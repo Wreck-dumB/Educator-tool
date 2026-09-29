@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, useEffect, useTransition } from "react";
 import { inputClass, primaryButtonClass } from "@/lib/ui";
+import PhotoEditorModal from "@/components/PhotoEditorModal";
 
 interface Child {
   id: string;
@@ -157,6 +158,7 @@ export default function ObservationForm({
   // but the first instance). useId() gives each mounted instance its own.
   const noteTextId = `obs_note_text-${useId()}`;
   const [preview, setPreview] = useState<string | null>(null);
+  const [editingFile, setEditingFile] = useState<File | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(
@@ -222,7 +224,41 @@ export default function ObservationForm({
       setPreview(null);
       return;
     }
-    setPreview(URL.createObjectURL(file));
+    // Every photo — new pick or camera capture — routes through the editor
+    // before it becomes the accepted preview, so staff always get a chance
+    // to blur out any other children before the photo can be saved.
+    setEditingFile(file);
+  }
+
+  function openEditorForCurrentPhoto() {
+    const current = fileRef.current?.files?.[0];
+    if (current) setEditingFile(current);
+  }
+
+  function handleEditorSave(blob: Blob) {
+    const filename = (editingFile?.name || "photo").replace(/\.[^./\\]+$/, "") + ".jpg";
+    const editedFile = new File([blob], filename, { type: "image/jpeg" });
+    if (fileRef.current) {
+      // Real <input type="file"> elements can't have their `files` set
+      // directly, so swap in the edited image via a DataTransfer — this is
+      // the standard trick for programmatically replacing a file input's
+      // selected file while still submitting through the same form field.
+      const dt = new DataTransfer();
+      dt.items.add(editedFile);
+      fileRef.current.files = dt.files;
+    }
+    setPreview(URL.createObjectURL(blob));
+    setEditingFile(null);
+  }
+
+  function handleEditorCancel() {
+    // If a photo was already accepted (preview set), re-opening the editor
+    // on it and cancelling should leave that accepted photo untouched. Only
+    // a brand-new pick that's cancelled before ever being saved should clear
+    // the input.
+    const wasReEdit = preview !== null;
+    setEditingFile(null);
+    if (!wasReEdit) clearPhoto();
   }
 
   function clearPhoto() {
@@ -475,6 +511,15 @@ export default function ObservationForm({
             />
             <button
               type="button"
+              onClick={openEditorForCurrentPhoto}
+              className="absolute -left-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-ink/70 text-xs text-white"
+              aria-label="Edit photo (crop or blur)"
+              title="Crop or blur this photo"
+            >
+              ✎
+            </button>
+            <button
+              type="button"
               onClick={clearPhoto}
               className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-coral-dark text-xs text-white"
               aria-label="Remove photo"
@@ -534,6 +579,14 @@ export default function ObservationForm({
           ? `Log observation for ${selectedIds.size} children`
           : "Log observation"}
       </button>
+
+      {editingFile && (
+        <PhotoEditorModal
+          file={editingFile}
+          onSave={handleEditorSave}
+          onCancel={handleEditorCancel}
+        />
+      )}
     </form>
   );
 }
