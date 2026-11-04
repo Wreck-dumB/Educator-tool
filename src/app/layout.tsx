@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Nunito, Fredoka } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import PwaRegister from "@/components/PwaRegister";
 import InstallPrompt from "@/components/InstallPrompt";
 import "./globals.css";
@@ -71,6 +72,7 @@ export default function RootLayout({
         {children}
         <PwaRegister />
         <InstallPrompt />
+        <Analytics />
       </body>
     </html>
   );

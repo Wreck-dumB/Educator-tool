@@ -20,15 +20,16 @@
     "@supabase/ssr": "^0.12.0",
     "@supabase/supabase-js": "^2.108.2",
     "@types/pdf-parse": "^1.1.5",
+    "@vercel/analytics": "^2.0.1",
     "docx": "^9.7.1",
     "fabric": "^7.4.0",
     "mammoth": "^1.12.0",
-    "next": "^16.3.5",
+    "next": "^16.4.5",
     "pdf-parse": "^2.4.5",
     "qrcode": "^1.5.4",
     "react": "19.2.4",
     "react-dom": "19.2.4",
-    "sharp": "^0.35.3",
+    "sharp": "^0.35.5",
     "stripe": "^22.5.0"
   },
   "devDependencies": {
