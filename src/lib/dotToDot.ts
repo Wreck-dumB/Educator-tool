@@ -58,6 +58,11 @@ export const DOT_TO_DOT_SHAPES: DotToDotShape[] = [
   {
     id: "butterfly",
     label: "Butterfly",
-    points: [[15, 20], [50, 50], [15, 80], [85, 80], [50, 50], [85, 20]],
+    // Two rounded wings each side of a pinched body (the old six-point
+    // version read as a bow tie, not a butterfly).
+    points: [
+      [50, 32], [36, 14], [16, 12], [8, 30], [18, 46], [30, 50], [16, 62], [14, 80], [30, 88], [46, 72],
+      [50, 62], [54, 72], [70, 88], [86, 80], [84, 62], [70, 50], [82, 46], [92, 30], [84, 12], [64, 14],
+    ],
   },
 ];

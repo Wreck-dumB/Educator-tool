@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { EylfOutcome, Material, ChildProfile, ActivitySuggestion, DevelopmentalMilestone } from "@/lib/types/domain";
 import type { GenerationMode } from "@/lib/types/database.types";
 import { saveActivity } from "./save";
+import ReadyMadeMatches from "./ReadyMadeMatches";
 import {
   getMaterialIcon,
   getEnergyIcon,
@@ -280,6 +281,7 @@ export default function GenerateForm({ outcomes, materials, childProfiles, miles
               placeholder="e.g. Torn Paper Colour Collage — 'This Is Me' · mindful breathing circle · name writing practice with sand trays"
               className="mt-3 w-full resize-none rounded-xl border border-sage-light bg-white px-3 py-2.5 text-sm text-ink placeholder-ink/30 focus:border-sage focus:outline-none focus:ring-1 focus:ring-sage"
             />
+            <ReadyMadeMatches text={ideaDescription} />
             <div className="mt-4 flex justify-end gap-3">
               <button
                 type="button"
@@ -486,6 +488,7 @@ export default function GenerateForm({ outcomes, materials, childProfiles, miles
             What you want the child to learn or practise — every activity will be built to genuinely teach this,
             not just touch on it. Different from focus interest below, which is what they already like.
           </p>
+          <ReadyMadeMatches text={teachingPurpose} />
         </div>
 
         <div className="mt-4">

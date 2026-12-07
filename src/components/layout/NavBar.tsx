@@ -57,6 +57,7 @@ const NAV_GROUPS: NavGroup[] = [
       { href: "/recipes", label: "Recipes" },
       { href: "/recipes/meal-planner", label: "Meal Planner" },
       { href: "/worksheets", label: "Printable Sheets" },
+      { href: "/worksheets/ready", label: "Ready-to-print Sheets" },
       { href: "/auslan", label: "Auslan Dictionary" },
       { href: "/posters", label: "Posters & Fliers" },
       { href: "/white-noise", label: "White Noise" },
