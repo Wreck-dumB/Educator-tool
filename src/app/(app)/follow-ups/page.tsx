@@ -6,6 +6,8 @@ import { addFollowUp, markFollowUpDone, reopenFollowUp } from "./actions";
 import GroupSuggestionPanel from "@/components/GroupSuggestionPanel";
 import type { FollowUpForGroup } from "@/components/GroupSuggestionPanel";
 import Link from "next/link";
+import { getDraftIdeas } from "@/lib/supabase/homeLearning";
+import { getShiftAccess } from "@/lib/supabase/shiftAccess";
 
 export const metadata: Metadata = { title: "Follow-ups · DR. SparkPlay" };
 
@@ -13,7 +15,7 @@ export default async function FollowUpsPage() {
   const supabase = await createClient();
   const ownerUserId = await getMyServiceOwnerId();
 
-  const [{ data: followUps }, { data: children }] = await Promise.all([
+  const [{ data: followUps }, { data: children }, draftIdeas] = await Promise.all([
     ownerUserId
       ? supabase
           .from("child_follow_ups")
@@ -28,6 +30,8 @@ export default async function FollowUpsPage() {
           .eq("owner_user_id", ownerUserId)
           .order("first_name")
       : { data: [] as never[] },
+    // Drafts name children, so they follow the same on-shift rule as child records.
+    getShiftAccess().then((access) => (access.restricted && !access.allowed ? [] : getDraftIdeas())),
   ]);
 
   const childMap = new Map((children ?? []).map((c) => [c.id, c.first_name as string]));
@@ -56,6 +60,29 @@ export default async function FollowUpsPage() {
           + Log observation
         </Link>
       </div>
+
+      {/* SparkPlay Learning drafts waiting for an educator to check and send */}
+      {draftIdeas.length > 0 && (
+        <div className={`mt-6 p-4 ${cardClass}`}>
+          <h2 className="font-display text-lg font-semibold text-ink">✨ Ready to send home</h2>
+          <p className="text-xs text-ink/50">Play ideas waiting to be checked before they go to families.</p>
+          <ul className="mt-3 space-y-2">
+            {draftIdeas.map((idea) => (
+              <li key={idea.id} className="flex items-center justify-between gap-3 text-sm">
+                <span className="text-ink/80">
+                  <span className="font-semibold text-ink">{idea.child_first_name}:</span> {idea.title}
+                </span>
+                <Link
+                  href={`/home-learning/${idea.id}`}
+                  className="shrink-0 rounded-full border border-coral-light px-3 py-1 text-xs font-medium text-coral-dark hover:bg-coral-light"
+                >
+                  Check and send
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {/* Quick add form */}
       <details className={`mt-6 group ${cardClass}`}>

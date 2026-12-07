@@ -126,6 +126,7 @@ const NAV_GROUPS: NavGroup[] = [
       { href: "/broadcasts", label: "Broadcasts" },
       { href: "/invoices", label: "Invoices", manager: true },
       { href: "/ccs-estimator", label: "CCS Estimator", manager: true },
+      { href: "/settings/sparkplay-learning", label: "SparkPlay Learning", manager: true },
       { href: "/billing", label: "Billing", manager: true },
       { href: "/settings", label: "Service Settings", manager: true },
     ],
@@ -202,7 +203,10 @@ export default function NavBar({ email, role }: { email: string; role: NavRole }
     .filter((item): item is NavItem => Boolean(item));
 
   const renderItem = (item: NavItem, keyPrefix: string) => {
-    const active = pathname.startsWith(item.href);
+    // A longer menu path wins, so /settings/sparkplay-learning doesn't also light up Service Settings.
+    const active =
+      pathname.startsWith(item.href) &&
+      !allVisibleItems.some((other) => other.href.length > item.href.length && other.href.startsWith(item.href) && pathname.startsWith(other.href));
     const pinned = favourites.includes(item.href);
     const full = !pinned && favourites.length >= MAX_FAVOURITES;
     return (

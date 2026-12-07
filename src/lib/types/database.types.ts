@@ -669,6 +669,84 @@ export interface Database {
         Update: Partial<Database["public"]["Tables"]["shared_library_activities"]["Insert"]>;
         Relationships: [];
       };
+      sparkplay_learning_settings: {
+        Row: {
+          owner_user_id: string;
+          enabled: boolean;
+          family_requests_enabled: boolean;
+          family_weekly_limit: number;
+          photos_allowed: boolean;
+          credits_per_child_per_month: number;
+          office_reserve_credits: number;
+          updated_at: string;
+        };
+        Insert: {
+          owner_user_id: string;
+          enabled?: boolean;
+          family_requests_enabled?: boolean;
+          family_weekly_limit?: number;
+          photos_allowed?: boolean;
+          credits_per_child_per_month?: number;
+          office_reserve_credits?: number;
+          updated_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["sparkplay_learning_settings"]["Insert"]>;
+        Relationships: [];
+      };
+      home_learning_ideas: {
+        Row: {
+          id: string;
+          owner_user_id: string;
+          child_id: string;
+          room_id: string | null;
+          source: "educator" | "family";
+          status: "draft" | "sent" | "discarded";
+          title: string;
+          why_this_idea: string;
+          materials: string[];
+          steps: string[];
+          conversation_starters: string[];
+          make_it_easier: string | null;
+          make_it_harder: string | null;
+          safety_note: string | null;
+          eylf_codes: string[];
+          observation_id: string | null;
+          created_by: string | null;
+          sent_by: string | null;
+          sent_at: string | null;
+          family_saved_at: string | null;
+          family_dismissed_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          owner_user_id: string;
+          child_id: string;
+          room_id?: string | null;
+          source?: "educator" | "family";
+          status?: "draft" | "sent" | "discarded";
+          title: string;
+          why_this_idea?: string;
+          materials?: string[];
+          steps?: string[];
+          conversation_starters?: string[];
+          make_it_easier?: string | null;
+          make_it_harder?: string | null;
+          safety_note?: string | null;
+          eylf_codes?: string[];
+          observation_id?: string | null;
+          created_by?: string | null;
+          sent_by?: string | null;
+          sent_at?: string | null;
+          family_saved_at?: string | null;
+          family_dismissed_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["home_learning_ideas"]["Insert"]>;
+        Relationships: [];
+      };
       activity_eylf_links: {
         Row: {
           activity_id: string;
@@ -2258,7 +2336,7 @@ export interface Database {
         Row: {
           id: string;
           recipient_user_id: string;
-          type: "observation_shared" | "new_message" | "permission_slip" | "wall_post_approved" | "absence_acknowledged" | "broadcast_message" | "incident_update" | "daily_summary" | "enrolment_update_reviewed";
+          type: "observation_shared" | "new_message" | "permission_slip" | "wall_post_approved" | "absence_acknowledged" | "broadcast_message" | "incident_update" | "daily_summary" | "enrolment_update_reviewed" | "home_learning_idea";
           title: string;
           body: string | null;
           href: string | null;
@@ -2268,7 +2346,7 @@ export interface Database {
         Insert: {
           id?: string;
           recipient_user_id: string;
-          type: "observation_shared" | "new_message" | "permission_slip" | "wall_post_approved" | "absence_acknowledged" | "broadcast_message" | "incident_update" | "daily_summary" | "enrolment_update_reviewed";
+          type: "observation_shared" | "new_message" | "permission_slip" | "wall_post_approved" | "absence_acknowledged" | "broadcast_message" | "incident_update" | "daily_summary" | "enrolment_update_reviewed" | "home_learning_idea";
           title: string;
           body?: string | null;
           href?: string | null;
@@ -2817,6 +2895,10 @@ export interface Database {
       accept_staff_invite: {
         Args: { _token: string };
         Returns: string;
+      };
+      set_home_learning_idea_family_state: {
+        Args: { _idea_id: string; _action: "save" | "unsave" | "dismiss" };
+        Returns: void;
       };
       get_shared_observations: {
         Args: { _child_id: string };

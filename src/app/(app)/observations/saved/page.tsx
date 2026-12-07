@@ -6,6 +6,7 @@ import { updateChildInterests } from "@/app/(app)/children/actions";
 import { addActivityToProgram } from "@/app/(app)/programs/actions";
 import { addFollowUp } from "@/app/(app)/follow-ups/actions";
 import { cardClass, errorBannerClass, inputClass } from "@/lib/ui";
+import SuggestForHomeButton from "@/components/SuggestForHomeButton";
 
 export default async function ObservationSavedPage({
   searchParams,
@@ -194,6 +195,15 @@ export default async function ObservationSavedPage({
                     </p>
                   </div>
                 )}
+
+                {/* SparkPlay Learning: turn this observation into a play idea for home */}
+                <div className="px-4 py-3">
+                  <p className="text-sm font-medium text-ink">Suggest for home</p>
+                  <p className="mb-2 text-xs text-ink/50">
+                    Turn this into a play idea {child.first_name}&apos;s family can try at home.
+                  </p>
+                  <SuggestForHomeButton childId={child.id} childName={child.first_name} observationId={obs.id} />
+                </div>
 
                 {/* Note a follow-up */}
                 <details className="group px-4 py-3">

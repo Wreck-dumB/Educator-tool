@@ -2,6 +2,14 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## 🚧 SparkPlay Learning ("SparkPlay at Home" for families) — phases 1 and 2 written, NOT yet tested (2026-12-07)
+Written in a Claude chat (claude.ai, cloud session) on branch `sparkplay-learning`. That session had no package installs or env keys, so **nothing here has been built, linted or run** — test before merging. Design doc: "Home Learning — Design Plan" (Claude doc).
+- **Phase 1, easier menus:** staff menu hides manager-only tools from regular staff (UX only, pages still check roles), up to 6 favourites per account stored in localStorage, live menu filter in the search box (Enter still goes to /search). Parent app: 11 links → 5 sections (Home, Our day, Messages, Forms & requests, My child) with a bottom tab bar on phones; new hub pages `/parent/our-day`, `/parent/requests`, `/parent/my-child`; parent "Observations" heading → "Learning moments".
+- **Phase 2, educator-picked ideas:** migration `0075_sparkplay_learning.sql` (**not applied** — apply to Supabase first): `sparkplay_learning_settings`, `home_learning_ideas`, `set_home_learning_idea_family_state()` RPC, new `home_learning_idea` notification type. `POST /api/home-learning/draft` drafts an idea (`generateHomeIdea` in anthropic.ts; names redacted; allergies passed as hard exclusions; additional needs only if the educator ticks the box). Room credit budgets: credits per child per month × enrolled children per room; an office reserve that SparkPlay Learning never spends below; 1 service credit per idea via `checkAndConsumeCredit`, refunded on failure. Educator surfaces: child profile panel, "Suggest for home" on /observations/saved, "Ready to send home" on /follow-ups, check-and-send page `/home-learning/[id]`, manager settings + room budget table at `/settings/sparkplay-learning`. Parent home now opens with "SparkPlay at Home" cards (Save for later / Not for us).
+- [ ] Apply migration 0075, then `tsc`, `eslint`, `next build`.
+- [ ] Test as director, 2IC, regular staff (on and off shift) and parent, including the room budget running out and the office reserve.
+- [ ] Not built yet: phase 3 (families ask for ideas, weekly limit), phase 4 ("We tried it" notes/photos back to educators), phase 5 (director monthly summary), "Send home" from the Activities library.
+
 ## ✅ Photo editor for observations — crop/blur to protect other children's confidentiality (2026-09-29)
 Dan asked for a way to redact other children's faces from photos attached to activity/observation logs before saving — a photo of the observation's own child is fine, but other children in frame must not be identifiable.
 - `ObservationForm.tsx` is the single shared photo-upload component used by both the standalone Observations page and the embedded observation panel on activity detail pages — so one change covers both surfaces, no separate "activities" upload path exists.

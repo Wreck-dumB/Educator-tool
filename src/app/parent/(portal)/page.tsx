@@ -3,10 +3,13 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getChildren } from "@/lib/supabase/children";
 import { cardClass } from "@/lib/ui";
-import { markAllNotificationsRead } from "./actions";
+import { markAllNotificationsRead, setHomeIdeaState } from "./actions";
+import { getSentIdeasForParent } from "@/lib/supabase/homeLearning";
+import HomeIdeaCard from "@/components/HomeIdeaCard";
 
 const NOTIF_ICONS: Record<string, string> = {
   daily_summary: "📋",
+  home_learning_idea: "✨",
   observation_shared: "👁️",
   new_message: "💬",
   permission_slip: "✍️",
@@ -35,8 +38,76 @@ export default async function ParentDashboardPage() {
 
   const unread = (notifications ?? []).filter((n) => !n.read_at);
 
+  // SparkPlay at Home: ideas educators have sent, newest first, saved ones on top.
+  const ideas = await getSentIdeasForParent(children.map((c) => c.id));
+  const ideasByChild = children
+    .map((child) => ({
+      child,
+      ideas: ideas
+        .filter((i) => i.child_id === child.id)
+        .sort((a, b) => Number(Boolean(b.family_saved_at)) - Number(Boolean(a.family_saved_at)))
+        .slice(0, 4),
+    }))
+    .filter((group) => group.ideas.length > 0);
+
   return (
     <div className="space-y-6">
+      {/* SparkPlay at Home: play ideas from educators, the first thing families see */}
+      <section id="sparkplay-at-home" className="rounded-3xl bg-coral-light/30 p-5">
+        <h2 className="font-display text-2xl font-semibold text-coral-dark">✨ SparkPlay at Home</h2>
+        <p className="mt-1 text-sm text-ink/70">
+          Simple play ideas from your child&apos;s educators, based on what they&apos;ve been loving and learning.
+        </p>
+        {ideasByChild.length === 0 ? (
+          <p className="mt-4 text-sm text-ink/60">
+            No ideas yet. When your child&apos;s educators send one, it will appear here.
+          </p>
+        ) : (
+          <div className="mt-4 space-y-5">
+            {ideasByChild.map(({ child, ideas: childIdeas }) => (
+              <div key={child.id}>
+                <h3 className="mb-2 font-display text-lg font-semibold text-ink">
+                  Play together this week with {child.first_name}
+                </h3>
+                <div className="space-y-3">
+                  {childIdeas.map((idea) => (
+                    <HomeIdeaCard
+                      key={idea.id}
+                      idea={idea}
+                      childName={child.first_name}
+                      actions={
+                        <>
+                          <form action={setHomeIdeaState}>
+                            <input type="hidden" name="idea_id" value={idea.id} />
+                            <input type="hidden" name="action" value={idea.family_saved_at ? "unsave" : "save"} />
+                            <button
+                              type="submit"
+                              className="rounded-full border border-coral-light px-3 py-1 text-xs font-medium text-coral-dark hover:bg-coral-light"
+                            >
+                              {idea.family_saved_at ? "★ Saved" : "☆ Save for later"}
+                            </button>
+                          </form>
+                          <form action={setHomeIdeaState}>
+                            <input type="hidden" name="idea_id" value={idea.id} />
+                            <input type="hidden" name="action" value="dismiss" />
+                            <button
+                              type="submit"
+                              className="rounded-full px-3 py-1 text-xs font-medium text-ink/50 hover:text-coral-dark"
+                            >
+                              Not for us
+                            </button>
+                          </form>
+                        </>
+                      }
+                    />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
       {/* Notifications */}
       {(notifications ?? []).length > 0 && (
         <div>

@@ -2311,3 +2311,163 @@ Rules:
 
   return asArray<MealPlanAssignment>(data.assignments ?? [], "meal plan assignments");
 }
+
+// =========================================
+// SparkPlay Learning: play ideas for families to try at home
+// =========================================
+// Families see this as "SparkPlay at Home". Every idea here is drafted for an
+// educator to check and edit before it reaches a family (phase 2). The child's
+// name is never sent: callers pass "the child" in free text (see
+// childNameGuard.ts) and the UI adds the name back.
+
+export interface HomeIdeaInput {
+  /** e.g. "about 3 years old". Never a date of birth. */
+  ageDescription: string | null;
+  interests: string | null;
+  /** Observations already shared with the family, names redacted. */
+  sharedObservations: ChildObservationSummary[];
+  /** The observation the educator is suggesting from, if any (may be unshared; educator reviews the draft). */
+  sourceObservation: string | null;
+  /** Milestones the educator has recorded, as plain text with their domain. */
+  recordedMilestones: string[];
+  /** Food or material restrictions that must never appear in the idea. */
+  restrictions: string | null;
+  /** Additional needs, only when the educator chose to include them. */
+  supportNeeds: string | null;
+  /** Optional steer: indoors, outdoors, 10 minutes, rainy day, kitchen... */
+  focus: string | null;
+}
+
+export interface RawHomeIdea {
+  title: string;
+  why_this_idea: string;
+  materials: string[];
+  steps: string[];
+  conversation_starters: string[];
+  make_it_easier?: string;
+  make_it_harder?: string;
+  safety_note?: string;
+  eylf_codes: string[];
+}
+
+const PROPOSE_HOME_IDEA_TOOL: Anthropic.Tool = {
+  name: "propose_home_idea",
+  description: "Propose one simple play experience a family can do with their child at home.",
+  input_schema: {
+    type: "object",
+    required: ["title", "why_this_idea", "materials", "steps", "conversation_starters", "eylf_codes"],
+    properties: {
+      title: { type: "string", description: "Short, warm and playful, under 8 words." },
+      why_this_idea: {
+        type: "string",
+        description:
+          "One or two sentences for the family, starting with what the child has been enjoying or practising at the service. Refer to the child as 'your child'. Positive framing only: what they are practising or enjoying, never a gap, delay or concern.",
+      },
+      materials: {
+        type: "array",
+        items: { type: "string" },
+        description: "Things most Australian homes already have. Nothing to buy. 2 to 6 items.",
+      },
+      steps: { type: "array", items: { type: "string" }, description: "3 to 5 short, plain-English steps." },
+      conversation_starters: {
+        type: "array",
+        items: { type: "string" },
+        description: "2 or 3 open questions or comments a parent can use while playing.",
+      },
+      make_it_easier: { type: "string", description: "One way to make it simpler." },
+      make_it_harder: { type: "string", description: "One way to stretch it." },
+      safety_note: {
+        type: "string",
+        description:
+          "Include whenever the idea involves water, small parts, cooking or food, heat, heights, cords, or being outdoors near roads. Omit otherwise.",
+      },
+      eylf_codes: {
+        type: "array",
+        items: { type: "string" },
+        description: "EYLF outcome codes this idea supports, from the list given.",
+      },
+    },
+  },
+};
+
+function buildHomeIdeaSystemPrompt(outcomes: EylfOutcome[]): string {
+  const outcomeList = outcomes
+    .map((o) => `${o.code} (Outcome ${o.outcome_number}: ${o.outcome_title}) — ${o.sub_outcome_text}`)
+    .join("\n");
+  return `You write play ideas that Australian families can do with their young child at home, on behalf of the child's early childhood educators.
+
+Who reads it: busy parents and carers with no early childhood training. Write warmly and simply, in Australian English, like a friendly educator talking at pick-up. No jargon, no EYLF codes or terms in the family-facing text.
+
+What a good idea looks like:
+- Builds on the child's real interests and what educators have seen them enjoying or practising.
+- Takes 10 to 20 minutes, uses everyday household things, needs no preparation or purchases.
+- Suits the child's age. Is open-ended, so there's no wrong way to play.
+
+Rules you must follow:
+- Never use or suggest any food, ingredient or material listed under restrictions. If a restriction mentions ANAPHYLAXIS, keep that allergen out completely and avoid food-based ideas involving related foods.
+- Never give medical, therapy, diagnostic or behaviour-management advice. Never describe the child as behind, delayed or struggling. Describe development only as what the child is practising or enjoying.
+- Never invent facts about the child beyond what you are given. Never mention other children.
+- Choking hazards: no small objects for children under 3, and say so in the safety note when relevant.
+
+EYLF outcomes you may tag (eylf_codes only, never in the family text). Never invent a code not in this list:
+${outcomeList}
+
+PRIVACY: Never include any child's name or personal identifier. In the family text, say "your child".`;
+}
+
+export async function generateHomeIdea(input: HomeIdeaInput, outcomes: EylfOutcome[]): Promise<RawHomeIdea> {
+  const lines: string[] = [];
+  lines.push(`Child's age: ${input.ageDescription ?? "not given (assume 2 to 5 years)"}.`);
+  if (input.interests) lines.push(`Current interests: ${input.interests}`);
+  if (input.sourceObservation) {
+    lines.push(`What the educator just observed (base the idea on this):\n${input.sourceObservation}`);
+  }
+  if (input.sharedObservations.length > 0) {
+    lines.push(
+      "Recent observations shared with the family:\n" +
+        input.sharedObservations.map((o) => `- (${o.observedAt}) ${o.noteText}`).join("\n"),
+    );
+  }
+  if (input.recordedMilestones.length > 0) {
+    lines.push(`Milestones educators have recorded recently:\n${input.recordedMilestones.map((m) => `- ${m}`).join("\n")}`);
+  }
+  if (input.supportNeeds) {
+    lines.push(
+      `Support needs the educator asked you to keep in mind (adapt the idea quietly; do not mention these in the family text):\n${input.supportNeeds}`,
+    );
+  }
+  lines.push(`Restrictions (never include): ${input.restrictions ?? "none recorded"}.`);
+  if (input.focus) lines.push(`The idea should suit: ${input.focus}.`);
+  lines.push("Propose exactly one idea using the propose_home_idea tool.");
+
+  const raw = await callTool<Partial<RawHomeIdea>>(
+    buildHomeIdeaSystemPrompt(outcomes),
+    lines.join("\n\n"),
+    PROPOSE_HOME_IDEA_TOOL,
+    2048,
+  );
+
+  const strings = (v: unknown, context: string) =>
+    asArray<unknown>(v ?? [], context)
+      .filter((s): s is string => typeof s === "string" && s.trim() !== "")
+      .map((s) => s.trim());
+  const optional = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : undefined);
+
+  const title = optional(raw.title);
+  const steps = strings(raw.steps, "home idea steps");
+  if (!title || steps.length === 0) {
+    throw new Error("Model did not return a usable home idea");
+  }
+
+  return {
+    title,
+    why_this_idea: optional(raw.why_this_idea) ?? "",
+    materials: strings(raw.materials, "home idea materials"),
+    steps,
+    conversation_starters: strings(raw.conversation_starters, "home idea conversation starters"),
+    make_it_easier: optional(raw.make_it_easier),
+    make_it_harder: optional(raw.make_it_harder),
+    safety_note: optional(raw.safety_note),
+    eylf_codes: strings(raw.eylf_codes, "home idea EYLF codes"),
+  };
+}

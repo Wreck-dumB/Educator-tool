@@ -29,6 +29,7 @@ import PrintButton from "@/components/PrintButton";
 import { logAuditEvent } from "@/lib/supabase/auditLog";
 import { getDevelopmentalMilestones } from "@/lib/supabase/milestones";
 import MilestoneObservations from "./MilestoneObservations";
+import HomeLearningPanel from "@/components/HomeLearningPanel";
 import { AUTHORISATION_LABELS } from "@/lib/childContactLabels";
 import { getEnrolmentDocuments } from "@/lib/supabase/enrolmentSubmissions";
 
@@ -765,6 +766,9 @@ export default async function ChildDetailPage({
           />
         )}
       </div>
+
+      {/* SparkPlay Learning: play ideas for the family */}
+      {!child.enrolment_ended_at && <HomeLearningPanel childId={child.id} childName={child.first_name} />}
 
       {/* Milestone observations */}
       <div className={`mt-6 p-5 ${cardClass} print:hidden`}>
