@@ -2415,6 +2415,35 @@ ${outcomeList}
 PRIVACY: Never include any child's name or personal identifier. In the family text, say "your child".`;
 }
 
+// Seen in testing (2026-12-07): the model sometimes returns a string-array
+// field as one string with its outer brackets and quotes stripped, e.g.
+//   Paper", "Pencils or textas", "Stapler
+// deepParseJsonStrings leaves that untouched (it doesn't look like JSON), so
+// a whole idea was being thrown away over one list. Only applied to fields
+// the schema says are string arrays, never to shared generator code.
+function recoverStringList(value: unknown): unknown {
+  if (typeof value !== "string") return value;
+  const trimmed = value.trim();
+  if (trimmed === "") return [];
+  // Variants seen: outer [" "] both missing, or only one end missing. Strip
+  // whatever is left of the brackets/quotes at each end and rebuild them.
+  const core = trimmed.replace(/^[\s[]*"?/, "").replace(/"?[\s\]]*$/, "");
+  for (const candidate of [trimmed, `[${trimmed}]`, `["${core}"]`]) {
+    try {
+      const parsed = JSON.parse(candidate);
+      if (Array.isArray(parsed) && parsed.every((s) => typeof s === "string")) return parsed;
+    } catch {
+      // try the next shape
+    }
+  }
+  // Plain text list: one item per line (bullets stripped), else a single item.
+  const lines = trimmed
+    .split(/\r?\n/)
+    .map((l) => l.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, "").trim())
+    .filter(Boolean);
+  return lines.length > 0 ? lines : [trimmed];
+}
+
 export async function generateHomeIdea(input: HomeIdeaInput, outcomes: EylfOutcome[]): Promise<RawHomeIdea> {
   const lines: string[] = [];
   lines.push(`Child's age: ${input.ageDescription ?? "not given (assume 2 to 5 years)"}.`);
@@ -2448,7 +2477,7 @@ export async function generateHomeIdea(input: HomeIdeaInput, outcomes: EylfOutco
   );
 
   const strings = (v: unknown, context: string) =>
-    asArray<unknown>(v ?? [], context)
+    asArray<unknown>(recoverStringList(v) ?? [], context)
       .filter((s): s is string => typeof s === "string" && s.trim() !== "")
       .map((s) => s.trim());
   const optional = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : undefined);
