@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getServiceAccess, isPlatformOwner } from "@/lib/supabase/serviceAccess";
-import NavBar from "@/components/layout/NavBar";
+import NavBar, { type NavRole } from "@/components/layout/NavBar";
 import { WhiteNoiseProvider } from "@/components/providers/WhiteNoiseProvider";
 
 export default async function AppLayout({
@@ -38,6 +38,22 @@ export default async function AppLayout({
   // Platform access gate: a centre whose access has been suspended/expired (or
   // whose trial has lapsed) is sent to /access-paused. Platform owners (Dan) are
   // never gated. Fails open — see getServiceAccess.
+  // The menu shows regular staff a shorter list (manager-only tools hidden).
+  // UX only: every manager-only page still checks the role itself.
+  const { data: memberships } = await supabase
+    .from("staff_memberships")
+    .select("role")
+    .eq("user_id", user.id)
+    .eq("status", "active");
+  const memberRoles = (memberships ?? []).map((m) => m.role as string);
+  const navRole: NavRole = memberRoles.includes("director")
+    ? "director"
+    : memberRoles.includes("2ic")
+      ? "2ic"
+      : memberRoles.includes("staff")
+        ? "staff"
+        : null;
+
   if (!isPlatformOwner(user.email)) {
     const access = await getServiceAccess();
     if (!access.allowed) {
@@ -48,7 +64,7 @@ export default async function AppLayout({
   return (
     <WhiteNoiseProvider>
       <div className="flex min-h-screen bg-cream print:block print:bg-white">
-        <NavBar email={user.email ?? ""} />
+        <NavBar email={user.email ?? ""} role={navRole} />
         <div className="flex flex-col flex-1 min-w-0">
           <main className="flex-1 mx-auto w-full max-w-4xl px-6 py-6 pt-18 md:pt-6 print:max-w-none print:p-0">
             {children}

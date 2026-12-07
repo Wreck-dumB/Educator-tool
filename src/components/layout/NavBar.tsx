@@ -2,11 +2,25 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { logout } from "@/app/auth/actions";
 import { useWhiteNoise } from "@/components/providers/WhiteNoiseProvider";
 
-const NAV_GROUPS = [
+type NavItem = {
+  href: string;
+  label: string;
+  /** Manager-only tools (Director/2IC). Hidden from regular staff's menu.
+   *  UX only — each page still enforces its own access check. */
+  manager?: boolean;
+};
+
+type NavGroup = { label: string; items: NavItem[] };
+
+export type NavRole = "director" | "2ic" | "staff" | null;
+
+const MAX_FAVOURITES = 6;
+
+const NAV_GROUPS: NavGroup[] = [
   {
     label: "Front Desk",
     items: [
@@ -53,8 +67,8 @@ const NAV_GROUPS = [
     items: [
       { href: "/children", label: "Children" },
       { href: "/rooms", label: "Rooms" },
-      { href: "/occupancy", label: "Occupancy" },
-      { href: "/waiting-list", label: "Waiting List" },
+      { href: "/occupancy", label: "Occupancy", manager: true },
+      { href: "/waiting-list", label: "Waiting List", manager: true },
     ],
   },
   {
@@ -67,7 +81,7 @@ const NAV_GROUPS = [
       { href: "/permission-slips", label: "Permission Slips" },
       { href: "/excursions", label: "Excursions" },
       { href: "/health-plans", label: "Health Plans" },
-      { href: "/forms", label: "Document Templates" },
+      { href: "/forms", label: "Document Templates", manager: true },
       { href: "/sleep", label: "Sleep Chart" },
       { href: "/food", label: "Food Chart" },
       { href: "/nappy", label: "Nappy Chart" },
@@ -82,9 +96,9 @@ const NAV_GROUPS = [
       { href: "/safe-work-procedures", label: "Safe Work" },
       { href: "/qip", label: "QIP" },
       { href: "/qip/checkin", label: "QIP Check-in" },
-      { href: "/nqs", label: "NQS Self-Assessment" },
+      { href: "/nqs", label: "NQS Self-Assessment", manager: true },
       { href: "/risk-assessments", label: "Risk Assessments" },
-      { href: "/import", label: "Import & Review" },
+      { href: "/import", label: "Import & Review", manager: true },
     ],
   },
   {
@@ -104,24 +118,127 @@ const NAV_GROUPS = [
   {
     label: "Administration",
     items: [
-      { href: "/staff", label: "Staff" },
+      { href: "/staff", label: "Staff", manager: true },
       { href: "/staff/roster", label: "Staff Roster" },
       { href: "/staff/roster/leave", label: "Leave Calendar" },
-      { href: "/compliance", label: "Compliance Tracker" },
+      { href: "/compliance", label: "Compliance Tracker", manager: true },
       { href: "/closures", label: "Service Closures" },
       { href: "/broadcasts", label: "Broadcasts" },
-      { href: "/invoices", label: "Invoices" },
-      { href: "/ccs-estimator", label: "CCS Estimator" },
-      { href: "/billing", label: "Billing" },
-      { href: "/settings", label: "Service Settings" },
+      { href: "/invoices", label: "Invoices", manager: true },
+      { href: "/ccs-estimator", label: "CCS Estimator", manager: true },
+      { href: "/billing", label: "Billing", manager: true },
+      { href: "/settings", label: "Service Settings", manager: true },
     ],
   },
 ];
 
-export default function NavBar({ email }: { email: string }) {
+export default function NavBar({ email, role }: { email: string; role: NavRole }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [favourites, setFavourites] = useState<string[]>([]);
   const { playing, stop } = useWhiteNoise();
+
+  // Regular staff see a shorter menu. A null role (e.g. the service owner
+  // without a membership row) keeps the full menu, matching getShiftAccess.
+  const isManager = role !== "staff";
+
+  // Favourites live in this browser only, keyed by account so two staff
+  // sharing a tablet don't see each other's pins. Storage can throw
+  // (private mode, blocked storage) — fall back to no favourites.
+  const storageKey = `sparkplay:nav-favourites:${email}`;
+  // Read on mount, not in a lazy initializer: localStorage doesn't exist
+  // during SSR, so initialising from it would cause a hydration mismatch
+  // (same reasoning as InstallPrompt.tsx).
+  useEffect(() => {
+    let stored: string[] = [];
+    try {
+      const raw = window.localStorage.getItem(storageKey);
+      const parsed: unknown = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(parsed)) {
+        stored = parsed.filter((v): v is string => typeof v === "string").slice(0, MAX_FAVOURITES);
+      }
+    } catch {
+      stored = [];
+    }
+    /* eslint-disable-next-line react-hooks/set-state-in-effect -- see comment above */
+    setFavourites(stored);
+  }, [storageKey]);
+
+  function toggleFavourite(href: string) {
+    setFavourites((current) => {
+      const next = current.includes(href)
+        ? current.filter((h) => h !== href)
+        : current.length >= MAX_FAVOURITES
+          ? current
+          : [...current, href];
+      try {
+        window.localStorage.setItem(storageKey, JSON.stringify(next));
+      } catch {
+        // Not persisted; the pin still applies for this visit.
+      }
+      return next;
+    });
+  }
+
+  const visibleGroups = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return NAV_GROUPS.map((group) => ({
+      label: group.label,
+      items: group.items.filter(
+        (item) =>
+          (isManager || !item.manager) &&
+          (q === "" || item.label.toLowerCase().includes(q) || group.label.toLowerCase().includes(q)),
+      ),
+    })).filter((group) => group.items.length > 0);
+  }, [isManager, query]);
+
+  const allVisibleItems = useMemo(
+    () => NAV_GROUPS.flatMap((g) => g.items).filter((item) => isManager || !item.manager),
+    [isManager],
+  );
+  const favouriteItems = favourites
+    .map((href) => allVisibleItems.find((item) => item.href === href))
+    .filter((item): item is NavItem => Boolean(item));
+
+  const renderItem = (item: NavItem, keyPrefix: string) => {
+    const active = pathname.startsWith(item.href);
+    const pinned = favourites.includes(item.href);
+    const full = !pinned && favourites.length >= MAX_FAVOURITES;
+    return (
+      <div key={`${keyPrefix}${item.href}`} className="group relative flex items-center">
+        <Link
+          href={item.href}
+          onClick={() => {
+            setOpen(false);
+            setQuery("");
+          }}
+          className={`flex flex-1 items-center border-l-2 px-4 py-2 pr-9 text-sm font-medium transition-colors ${
+            active
+              ? "border-coral bg-coral-light text-coral-dark"
+              : "border-transparent text-ink/60 hover:bg-coral-light/50 hover:text-coral-dark"
+          }`}
+        >
+          {item.label}
+        </Link>
+        <button
+          type="button"
+          onClick={() => toggleFavourite(item.href)}
+          disabled={full}
+          aria-pressed={pinned}
+          aria-label={pinned ? `Remove ${item.label} from favourites` : `Add ${item.label} to favourites`}
+          title={full ? `You can pin up to ${MAX_FAVOURITES} favourites` : pinned ? "Unpin" : "Pin to favourites"}
+          className={`absolute right-2 rounded px-1 text-sm transition-opacity disabled:cursor-not-allowed disabled:opacity-20 ${
+            pinned
+              ? "text-coral opacity-100"
+              : "text-ink/30 opacity-100 hover:text-coral md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100"
+          }`}
+        >
+          {pinned ? "★" : "☆"}
+        </button>
+      </div>
+    );
+  };
 
   const sidebar = (
     <aside className="flex h-full w-56 flex-shrink-0 flex-col border-r border-coral-light bg-white">
@@ -136,41 +253,48 @@ export default function NavBar({ email }: { email: string }) {
         </Link>
       </div>
 
-      {/* Search */}
+      {/* Find a tool: typing filters the menu; Enter searches the service's records */}
       <form method="GET" action="/search" className="border-b border-coral-light px-3 py-2">
         <input
           type="search"
           name="q"
-          placeholder="Search…"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Find a tool or search…"
+          aria-label="Find a tool, or press Enter to search records"
           className="w-full rounded-lg border border-coral-light bg-white/70 px-3 py-1.5 text-xs text-ink placeholder-ink/30 focus:border-coral focus:outline-none focus:ring-1 focus:ring-coral"
         />
+        {query.trim() !== "" && (
+          <p className="mt-1 px-1 text-[10px] text-ink/40">Press Enter to search records instead</p>
+        )}
       </form>
 
       {/* Nav groups */}
-      <nav className="flex-1 overflow-y-auto py-3">
-        {NAV_GROUPS.map((group) => (
+      <nav className="flex-1 overflow-y-auto py-3" aria-label="Main menu">
+        {query.trim() === "" && (
+          <div className="mb-4">
+            <p className="px-4 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-widest text-coral-dark/70">
+              ★ Favourites
+            </p>
+            {favouriteItems.length > 0 ? (
+              favouriteItems.map((item) => renderItem(item, "fav-"))
+            ) : (
+              <p className="px-4 py-1 text-xs text-ink/40">Tap ☆ next to any tool to pin it here.</p>
+            )}
+          </div>
+        )}
+
+        {visibleGroups.length === 0 && (
+          <p className="px-4 py-2 text-xs text-ink/50">No tools match. Press Enter to search records.</p>
+        )}
+
+        {visibleGroups.map((group) => (
           <div key={group.label} className="mb-4">
             <p className="px-4 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-widest text-ink/40">
               {group.label}
             </p>
 
-            {group.items.map((item) => {
-              const active = pathname.startsWith(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className={`flex items-center border-l-2 px-4 py-2 text-sm font-medium transition-colors ${
-                    active
-                      ? "border-coral bg-coral-light text-coral-dark"
-                      : "border-transparent text-ink/60 hover:bg-coral-light/50 hover:text-coral-dark"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
+            {group.items.map((item) => renderItem(item, ""))}
           </div>
         ))}
       </nav>

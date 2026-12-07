@@ -31,7 +31,7 @@ export default async function ParentObservationsPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl font-semibold text-coral-dark">Observations</h1>
+      <h1 className="font-display text-3xl font-semibold text-coral-dark">Learning moments</h1>
       <p className="mt-1 text-sm text-ink/60">
         Moments your educator has shared with you from your child&apos;s day.
       </p>

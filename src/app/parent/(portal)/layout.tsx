@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { logout } from "@/app/auth/actions";
+import { ParentBottomNav, ParentTopNav } from "@/components/layout/ParentNav";
 
 export default async function ParentPortalLayout({
   children,
@@ -43,31 +44,15 @@ export default async function ParentPortalLayout({
 
   const unread = unreadCount ?? 0;
 
-  const NAV_LINKS = [
-    { href: "/parent", label: "Home" },
-    { href: "/parent/file", label: "My File" },
-    { href: "/parent/enrolment", label: "Update Enrolment" },
-    { href: "/parent/observations", label: "Observations" },
-    { href: "/parent/diary", label: "Diary" },
-    { href: "/parent/messages", label: "Messages" },
-    { href: "/parent/wall", label: "Wall" },
-    { href: "/parent/permission-slips", label: "Permission Slips" },
-    { href: "/parent/absences", label: "Absences" },
-    { href: "/parent/casual-days", label: "Casual Days" },
-    { href: "/parent/behaviour-support", label: "Support Plans" },
-  ];
-
   return (
     <div className="min-h-screen bg-cream">
       <header className="border-b border-coral-light bg-white">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-4">
-          <div className="flex items-center gap-1 flex-wrap">
-            <span className="font-display text-base font-semibold text-coral-dark mr-3">DR. SparkPlay</span>
-            {NAV_LINKS.map((l) => (
-              <Link key={l.href} href={l.href} className="rounded-full px-3 py-1 text-sm font-medium text-ink/60 hover:bg-coral-light hover:text-coral-dark transition-colors">
-                {l.label}
-              </Link>
-            ))}
+          <div className="flex items-center gap-1">
+            <Link href="/parent" className="font-display text-base font-semibold text-coral-dark mr-3">
+              DR. SparkPlay
+            </Link>
+            <ParentTopNav />
           </div>
           <div className="flex items-center gap-3 shrink-0">
             {unread > 0 && (
@@ -83,7 +68,8 @@ export default async function ParentPortalLayout({
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-3xl px-4 py-6">{children}</main>
+      <main className="mx-auto max-w-3xl px-4 py-6 pb-24 md:pb-6">{children}</main>
+      <ParentBottomNav />
     </div>
   );
 }
