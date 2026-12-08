@@ -57,13 +57,14 @@ async function asUser(browser, role, fn, mobile = false) {
   await page.locator("#password").fill(env.TEST_LOGIN_PASSWORD);
   await page.getByRole("button", { name: /log in/i }).click();
   await page.waitForURL((u) => !u.pathname.startsWith("/login"), { timeout: 30000 });
-  await page.waitForLoadState("networkidle");
+  await page.waitForLoadState("load");
   try { await fn(page); } finally { await ctx.close(); }
 }
 
 async function look(page, url, label) {
-  if (url) await page.goto(url, { waitUntil: "networkidle" });
-  else await page.waitForLoadState("networkidle");
+  if (url) await page.goto(url, { waitUntil: "load" });
+  else await page.waitForLoadState("load");
+  await page.waitForTimeout(1500);
   const text = await page.locator("body").innerText();
   await page.screenshot({ path: path.join(outDir, `${label}.png`) });
   const h1 = ((await page.locator("h1").first().textContent().catch(() => "")) || "").trim();
@@ -89,13 +90,13 @@ async function look(page, url, label) {
   try {
     // ── A. Staff member accepts a parent invite ─────────────────────────
     await asUser(browser, "staff", async (page) => {
-      await page.goto(`/parent/accept-invite/${childInvite.token}`, { waitUntil: "networkidle" });
+      await page.goto(`/parent/accept-invite/${childInvite.token}`, { waitUntil: "load" });
       await page.getByRole("button", { name: /accept|join/i }).first().click();
       await page.waitForURL((u) => !u.pathname.includes("accept-invite"), { timeout: 20000 }).catch(() => {});
       let r = await look(page, null, "A1-after-accept");
       if (r.url.includes("accept-media-consent")) {
         await page.getByRole("button", { name: /accept|agree|continue/i }).first().click();
-        await page.waitForLoadState("networkidle");
+        await page.waitForLoadState("load");
         r = await look(page, null, "A1b-after-consent");
       }
       log({ case: "A1 staff accepts parent invite", landed: r.url, h1: r.h1, error: (r.text.match(/[^\n]*(only parent|error|different email)[^\n]*/i) || [""])[0] });
@@ -113,7 +114,7 @@ async function look(page, url, label) {
 
     // Staff signs in for a shift on the kiosk.
     await asUser(browser, "staff", async (page) => {
-      await page.goto("/signin", { waitUntil: "networkidle" });
+      await page.goto("/signin", { waitUntil: "load" });
       await page.getByRole("button", { name: /^Staff/ }).first().click();
       await page.getByText("Test Staff", { exact: false }).first().click();
       await page.waitForTimeout(3000);
@@ -126,7 +127,7 @@ async function look(page, url, label) {
 
     // ── B. Parent accepts a staff invite ────────────────────────────────
     await asUser(browser, "parent", async (page) => {
-      await page.goto(`/onboarding/accept-invite/${staffInvite.token}`, { waitUntil: "networkidle" });
+      await page.goto(`/onboarding/accept-invite/${staffInvite.token}`, { waitUntil: "load" });
       await page.getByRole("button", { name: /accept|join/i }).first().click();
       await page.waitForURL((u) => !u.pathname.includes("accept-invite"), { timeout: 20000 }).catch(() => {});
       let r = await look(page, null, "B1-after-accept");
