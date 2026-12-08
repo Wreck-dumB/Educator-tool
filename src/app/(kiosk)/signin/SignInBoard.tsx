@@ -545,7 +545,7 @@ export default function SignInBoard({ children, staff, visitors, currentUserId, 
             }`}
           >
             {t.label}
-            <span className={`ml-1.5 text-xs ${tab === t.id ? "text-white/70" : t.color}`}>
+            <span className={`ml-1.5 text-xs ${tab === t.id ? "text-white" : t.color}`}>
               {t.count} in
             </span>
           </button>

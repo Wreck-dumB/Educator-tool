@@ -167,7 +167,7 @@ export default function OnsiteBoard({
         </div>
         <div className="flex-1 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-center">
           <p className="font-display text-3xl font-bold text-amber-700">{visitors.length}</p>
-          <p className="text-xs font-semibold text-amber-600/70 uppercase tracking-widest">Visitors</p>
+          <p className="text-xs font-semibold text-amber-800 uppercase tracking-widest">Visitors</p>
         </div>
       </div>
 

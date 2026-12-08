@@ -119,6 +119,7 @@ export default async function PhysicalActivityPage({
       {/* Date picker */}
       <form method="get" className="mt-4 flex items-center gap-2">
         <input
+          aria-label="Choose date"
           type="date"
           name="date"
           defaultValue={selectedDate}

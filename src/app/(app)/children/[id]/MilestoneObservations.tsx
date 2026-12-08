@@ -145,6 +145,7 @@ export default function MilestoneObservations({ childId, initialObservations, mi
         </div>
         <div>
           <input
+            aria-label="Date observed"
             type="date"
             value={observedAt}
             onChange={(e) => setObservedAt(e.target.value)}

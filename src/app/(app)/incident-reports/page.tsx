@@ -640,7 +640,7 @@ export default async function IncidentReportsPage({
 
         <ul className="mt-4 divide-y divide-coral-light">
           {staffReports.length === 0 && (
-            <p className="py-3 text-sm text-ink/70">No reports yet.</p>
+            <li className="py-3 text-sm text-ink/70">No reports yet.</li>
           )}
           {staffReports.map((r) => (
             <li key={r.id} className="py-3">
