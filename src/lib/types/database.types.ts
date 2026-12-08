@@ -3252,6 +3252,10 @@ export interface Database {
         Args: Record<PropertyKey, never>;
         Returns: void;
       };
+      can_view_fees: {
+        Args: { _owner_user_id: string };
+        Returns: boolean;
+      };
       rp_eligible: {
         Args: { _owner_user_id: string; _user: string };
         Returns: boolean;

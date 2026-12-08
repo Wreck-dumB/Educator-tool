@@ -45,7 +45,7 @@ export default async function AppLayout({
   // UX only: every manager-only page still checks the role itself.
   const { data: memberships } = await supabase
     .from("staff_memberships")
-    .select("role")
+    .select("role, is_responsible_person")
     .eq("user_id", user.id)
     .eq("status", "active");
   const memberRoles = (memberships ?? []).map((m) => m.role as string);
@@ -73,7 +73,12 @@ export default async function AppLayout({
   return (
     <WhiteNoiseProvider>
       <div className="flex min-h-screen bg-cream print:block print:bg-white">
-        <NavBar email={user.email ?? ""} role={navRole} hasFamilyView={!!hasFamilyView} />
+        <NavBar
+          email={user.email ?? ""}
+          role={navRole}
+          hasFamilyView={!!hasFamilyView}
+          isResponsiblePerson={(memberships ?? []).some((m) => m.is_responsible_person)}
+        />
         <div className="flex flex-col flex-1 min-w-0 pb-16 md:pb-0 print:pb-0">
           <main className="flex-1 mx-auto w-full max-w-4xl px-6 py-6 pt-18 md:pt-6 print:max-w-none print:p-0">
             {offShift && (

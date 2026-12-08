@@ -6,6 +6,8 @@ export type NavItem = {
   manager?: boolean;
   /** Director-only tools (also hidden from 2IC). */
   director?: boolean;
+  /** Also shown to a regular staff member ticked as Responsible Person. */
+  responsiblePerson?: boolean;
   /** Extra words people search for (regulation numbers, synonyms). */
   keywords?: string;
 };
@@ -154,7 +156,7 @@ export const NAV_GROUPS: NavGroup[] = [
     icon: "⚙️",
     items: [
       { href: "/closures", label: "Service Closures", keywords: "public holidays" },
-      { href: "/invoices", label: "Invoices", manager: true, keywords: "fees payments" },
+      { href: "/invoices", label: "Invoices", manager: true, responsiblePerson: true, keywords: "fees payments" },
       { href: "/ccs-estimator", label: "CCS Estimator", manager: true, keywords: "child care subsidy" },
       { href: "/settings/sparkplay-learning", label: "SparkPlay Learning", manager: true, keywords: "ai credits budget" },
       { href: "/billing", label: "Billing", manager: true, director: true, keywords: "subscription plan" },
@@ -182,16 +184,17 @@ export type NavRole = "director" | "2ic" | "staff" | null;
 
 /** Whether a role sees a menu entry. A null role (the service owner without
  *  a membership row) sees everything, matching getShiftAccess. */
-export function canSeeNavItem(item: NavItem, role: NavRole) {
+export function canSeeNavItem(item: NavItem, role: NavRole, isResponsiblePerson = false) {
   if (role === null || role === "director") return true;
   if (item.director) return false;
+  if (item.responsiblePerson && isResponsiblePerson) return true;
   return role === "2ic" || !item.manager;
 }
 
 /** Simple ranked match over label, keywords and group name. */
-export function matchNavItems(query: string, role: NavRole) {
+export function matchNavItems(query: string, role: NavRole, isResponsiblePerson = false) {
   const q = query.trim().toLowerCase();
-  const pool = ALL_NAV_ITEMS.filter((i) => canSeeNavItem(i, role));
+  const pool = ALL_NAV_ITEMS.filter((i) => canSeeNavItem(i, role, isResponsiblePerson));
   if (!q) return pool;
   const words = q.split(/\s+/);
   return pool

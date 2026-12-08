@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FeesPrivateNotice from "@/components/FeesPrivateNotice";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
@@ -30,6 +31,9 @@ export default async function InvoiceDetailPage({
 
   const ownerUserId = await getMyServiceOwnerId();
   if (!ownerUserId) redirect("/invoices");
+
+  const { data: canViewFees } = await supabase.rpc("can_view_fees", { _owner_user_id: ownerUserId });
+  if (!canViewFees) return <FeesPrivateNotice />;
 
   const [{ data: inv }, { data: lineItems }, { data: service }] = await Promise.all([
     supabase

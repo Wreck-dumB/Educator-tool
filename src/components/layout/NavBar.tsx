@@ -23,7 +23,17 @@ const MAX_FAVOURITES = 6;
 const MAX_RECENT = 6;
 const DEFAULT_OPEN = ["today", "front-desk"];
 
-export default function NavBar({ email, role, hasFamilyView = false }: { email: string; role: NavRole; hasFamilyView?: boolean }) {
+export default function NavBar({
+  email,
+  role,
+  hasFamilyView = false,
+  isResponsiblePerson = false,
+}: {
+  email: string;
+  role: NavRole;
+  hasFamilyView?: boolean;
+  isResponsiblePerson?: boolean;
+}) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -123,14 +133,14 @@ export default function NavBar({ email, role, hasFamilyView = false }: { email: 
 
   const searching = query.trim() !== "";
   const visibleGroups = useMemo(() => {
-    const matches = searching ? new Set(matchNavItems(query, role).map((i) => i.href)) : null;
+    const matches = searching ? new Set(matchNavItems(query, role, isResponsiblePerson).map((i) => i.href)) : null;
     return NAV_GROUPS.map((group) => ({
       ...group,
-      items: group.items.filter((item) => canSeeNavItem(item, role) && (!matches || matches.has(item.href))),
+      items: group.items.filter((item) => canSeeNavItem(item, role, isResponsiblePerson) && (!matches || matches.has(item.href))),
     })).filter((group) => group.items.length > 0);
-  }, [role, query, searching]);
+  }, [role, isResponsiblePerson, query, searching]);
 
-  const visibleItems = useMemo(() => ALL_NAV_ITEMS.filter((i) => canSeeNavItem(i, role)), [role]);
+  const visibleItems = useMemo(() => ALL_NAV_ITEMS.filter((i) => canSeeNavItem(i, role, isResponsiblePerson)), [role, isResponsiblePerson]);
   const favouriteItems = favourites
     .map((href) => visibleItems.find((item) => item.href === href))
     .filter((item): item is (typeof ALL_NAV_ITEMS)[number] => Boolean(item));
@@ -292,7 +302,7 @@ export default function NavBar({ email, role, hasFamilyView = false }: { email: 
 
   return (
     <>
-      <CommandPalette email={email} role={role} open={paletteOpen} onOpenChange={setPaletteOpen} />
+      <CommandPalette email={email} role={role} isResponsiblePerson={isResponsiblePerson} open={paletteOpen} onOpenChange={setPaletteOpen} />
 
       {/* Desktop: static sidebar */}
       <div className="hidden md:sticky md:top-0 md:flex md:h-screen md:flex-col print:hidden">{sidebar}</div>

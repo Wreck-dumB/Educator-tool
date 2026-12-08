@@ -12,11 +12,13 @@ import { ALL_NAV_ITEMS, matchNavItems, RECENT_KEY, type NavRole } from "./navCon
 export default function CommandPalette({
   email,
   role,
+  isResponsiblePerson = false,
   open,
   onOpenChange,
 }: {
   email: string;
   role: NavRole;
+  isResponsiblePerson?: boolean;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
@@ -60,13 +62,13 @@ export default function CommandPalette({
   }, [open, email]);
 
   const results = useMemo(() => {
-    if (query.trim()) return matchNavItems(query, role).slice(0, 12);
-    const visible = matchNavItems("", role);
+    if (query.trim()) return matchNavItems(query, role, isResponsiblePerson).slice(0, 12);
+    const visible = matchNavItems("", role, isResponsiblePerson);
     const recents = recent
       .map((href) => visible.find((i) => i.href === href))
       .filter((i): i is (typeof ALL_NAV_ITEMS)[number] => Boolean(i));
     return recents.length ? recents : visible.slice(0, 8);
-  }, [query, role, recent]);
+  }, [query, role, isResponsiblePerson, recent]);
 
   const rows = query.trim() ? results.length + 1 : results.length;
 

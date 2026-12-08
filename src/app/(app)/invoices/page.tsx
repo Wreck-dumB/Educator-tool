@@ -7,6 +7,7 @@ import { getMyStaffRole } from "@/lib/supabase/staff";
 import { getChildren } from "@/lib/supabase/children";
 import { cardClass, inputClass, primaryButtonClass, errorBannerClass } from "@/lib/ui";
 import { createInvoice } from "./actions";
+import FeesPrivateNotice from "@/components/FeesPrivateNotice";
 
 export const metadata: Metadata = { title: "Invoices · DR. SparkPlay" };
 
@@ -39,7 +40,11 @@ export default async function InvoicesPage({
 
   const params = await searchParams;
   const ownerUserId = await getMyServiceOwnerId();
-  if (!ownerUserId) redirect("/generate");
+  if (!ownerUserId) redirect("/dashboard");
+
+  // Same rule the database enforces (can_view_fees, migration 0079).
+  const { data: canViewFees } = await supabase.rpc("can_view_fees", { _owner_user_id: ownerUserId });
+  if (!canViewFees) return <FeesPrivateNotice />;
 
   const myRole = await getMyStaffRole();
   const canManage = myRole === "director" || myRole === "2ic";
