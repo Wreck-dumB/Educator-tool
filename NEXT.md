@@ -11,6 +11,8 @@ Dan asked to spend the session improving the app and how easy it is to find your
 - Desktop sidebar now stays put when the page scrolls. Director-only items (Audit Log, Billing) hidden from 2IC; Audit Log was unreachable from the menu before.
 - 51 pages had no browser tab title (every tab said the marketing tagline); all have one now.
 - Parent portal: `/parent/records` now highlights the Forms tab.
+- **Lost-page help:** the 404 page guesses the tool from the address (`/incident-form` → Incidents) and offers Staff home / Family home; a crash inside the staff app now keeps the menu on screen (`(app)/error.tsx`). Both used to send everyone to the activity generator.
+- **Bug found while testing on production:** the roster, leave calendar and compliance expiry checks still worked out "today" from the server clock (UTC), so until 10-11am Sydney the roster highlighted yesterday and could start the week on the wrong Monday. Now `todayInCentre()`. (The 2026-12-08 sweep only caught `toISOString().slice(0, 10)`, not `toLocaleDateString("en-CA")` without a time zone.)
 - Tests: `playwright/qa-nav.script.js` (16 checks, passes locally and on production), `playwright/qa-linkcrawl.script.js <role>` follows every internal link (286 director pages, 15 parent, none broken).
 - **Ideas not done:** per-role default favourites (e.g. Room Leader gets their room's charts); a "what's new" note when the menu changes; dashboard tiles driven by the same config.
 
