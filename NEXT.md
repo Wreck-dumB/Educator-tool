@@ -2,6 +2,24 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Easier navigation (2026-12-09)
+Dan asked to spend the session improving the app and how easy it is to find your way around.
+- **Menu regrouped** (`src/components/layout/navConfig.ts`, the one list everything reads): Today, Front Desk, Children & Families, Daily Care, Learning & Programming, Resources, Safety & Incidents, Compliance & Quality, Team, Administration. "Daily Forms" used to mix nappy charts with regulator notices. Groups collapse and remember it per account; the current page's group always opens; Today + Front Desk open by default. Each entry has search keywords (e.g. "wwcc", "fire drill", "reg 88").
+- **Ctrl+K (or "/") palette** (`CommandPalette.tsx`): jump to any tool, recent tools when empty, last row searches records.
+- **Page trail** (`PageTrail.tsx`) above every staff page: group › tool, and detail pages link back to their list.
+- **Mobile:** bottom quick bar (Home, Sign in, Roll call, Observe, Menu), search button in the top bar; the drawer no longer covers its own close button or Log out; Escape closes it; page behind doesn't scroll.
+- Desktop sidebar now stays put when the page scrolls. Director-only items (Audit Log, Billing) hidden from 2IC; Audit Log was unreachable from the menu before.
+- 51 pages had no browser tab title (every tab said the marketing tagline); all have one now.
+- Parent portal: `/parent/records` now highlights the Forms tab.
+- Tests: `playwright/qa-nav.script.js` (16 checks, passes locally and on production), `playwright/qa-linkcrawl.script.js <role>` follows every internal link (286 director pages, 15 parent, none broken).
+- **Ideas not done:** per-role default favourites (e.g. Room Leader gets their room's charts); a "what's new" note when the menu changes; dashboard tiles driven by the same config.
+
+## ✅ Regulatory gap closure L1–L29 (2026-12-09)
+From `reports/Australian ECEC software gap analysis.md` (local only, not committed). Migration 0077 applied live. Centre devices + photo lock, regulator notification register with countdowns, drills, transport, noticeboard + Responsible Person in charge, WWCC verification + mandatory child-safety training (roster refuses unverified staff), kiosk handover signatures + blocked collectors, attendance edit history, retention lock in the database (Reg 183), departed-family access revocation cron, parent record requests, 12-month media consent renewal, policy change notices, privacy v1.3 / terms v1.1, PII scrubbing for AI + Sentry, breach response plan. `playwright/qa-regulatory.script.js`: 24/24.
+- **Dan to do (not code):** lawyer review of privacy policy; data processing agreements with Anthropic, Vercel, Sentry, Stripe; register drsparkplay.com.au so privacy@ works; a privacy impact assessment.
+- **Partial:** CCS — weekly session CSV only, no statements of entitlement / CCMS.
+- **Behaviour changes staff will notice:** photos only on a registered centre device (Administration → Centre Devices); rostering needs a verified, current WWCC.
+
 ## ✅ Staff who are also parents + real off-shift lock (2026-12-09)
 Dan is both a parent and a staff member at his centre, and so are several others. Before this, one email could only be one or the other: a staff member couldn't accept a family invite ("Only parent accounts..."), and a parent who accepted a staff invite became a "ghost" staff member who could never reach the staff side. Dan also wants staff locked out of children's/families' information outside their shifts, with Responsible Persons exempt.
 - **One login, both views.** `accept_child_invite` accepts any signed-in account (email still must match); accepting a staff invite makes the profile `educator` and keeps family links. `proxy.ts` routes on what the person *is* (has a staff membership / has linked children) rather than one fixed role. Staff menu shows "Family view →" and the family header shows "Staff view" for people with both.
