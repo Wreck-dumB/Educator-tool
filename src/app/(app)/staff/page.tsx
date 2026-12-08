@@ -3,6 +3,7 @@ import { getMyService, getStaffMembers, getStaffInvites } from "@/lib/supabase/s
 import { inputClass, cardClass, primaryButtonClass, errorBannerClass, successBannerClass } from "@/lib/ui";
 import { createStaffInvite, revokeStaffInvite, setStaffMemberStatus } from "./actions";
 import RoleSelect from "./RoleSelect";
+import ResponsiblePersonToggle from "./ResponsiblePersonToggle";
 import AttendanceExport from "./AttendanceExport";
 
 const ROLE_LABELS: Record<string, string> = {
@@ -69,6 +70,12 @@ export default async function StaffPage({
       <div className={`mt-6 ${cardClass}`}>
         <div className="border-b border-coral-light px-4 py-3">
           <h2 className="font-display text-sm font-semibold text-ink">Team</h2>
+          {canManage && (
+            <p className="mt-1 text-xs text-ink/50">
+              Staff and 2ICs can only see children&apos;s and families&apos; information while signed in for a shift.
+              The Director and anyone ticked as a Responsible Person can see it at any time.
+            </p>
+          )}
         </div>
         <ul className="divide-y divide-coral-light">
           {members.map((m) => (
@@ -77,10 +84,12 @@ export default async function StaffPage({
                 <p className="text-sm font-medium text-ink">{m.displayName}</p>
                 <p className="text-xs text-ink/50">
                   {ROLE_LABELS[m.role]} · {m.status === "active" ? "Active" : "Removed"}
+                  {m.role !== "director" && m.is_responsible_person && " · Responsible Person"}
                 </p>
               </div>
               {isDirector && m.role !== "director" && (
                 <div className="flex items-center gap-2">
+                  <ResponsiblePersonToggle membershipId={m.id} value={m.is_responsible_person} />
                   <RoleSelect membershipId={m.id} role={m.role} />
                   <form action={setStaffMemberStatus}>
                     <input type="hidden" name="id" value={m.id} />

@@ -13,7 +13,11 @@ export interface MessageWithSender extends MessageRow {
   is_mine: boolean;
 }
 
-export async function getMyConversations(): Promise<ConversationWithChild[]> {
+/**
+ * `side` keeps a staff member who is also a parent from seeing their own
+ * family conversations in the staff inbox, and vice versa.
+ */
+export async function getMyConversations(side: "staff" | "family"): Promise<ConversationWithChild[]> {
   const supabase = await createClient();
   const {
     data: { user },
@@ -25,6 +29,7 @@ export async function getMyConversations(): Promise<ConversationWithChild[]> {
   const { data: convs } = await supabase
     .from("conversations")
     .select("*")
+    .eq(side === "family" ? "parent_user_id" : "educator_user_id", user.id)
     .order("created_at", { ascending: false }) as { data: ConversationRow[] | null };
 
   if (!convs || convs.length === 0) return [];
@@ -56,6 +61,7 @@ export async function getMyConversations(): Promise<ConversationWithChild[]> {
 
 export async function getConversationById(
   id: string,
+  side: "staff" | "family",
 ): Promise<{ conversation: ConversationWithChild; messages: MessageWithSender[] } | null> {
   const supabase = await createClient();
   const {
@@ -70,6 +76,7 @@ export async function getConversationById(
     .single() as { data: ConversationRow | null };
 
   if (!conv) return null;
+  if ((side === "family" ? conv.parent_user_id : conv.educator_user_id) !== user.id) return null;
 
   const { data: child } = await supabase.from("children").select("first_name").eq("id", conv.child_id).single();
   const { data: msgs } = await supabase

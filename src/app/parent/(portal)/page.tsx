@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getChildren } from "@/lib/supabase/children";
+import { getMyLinkedChildren } from "@/lib/supabase/children";
 import { cardClass } from "@/lib/ui";
 import { markAllNotificationsRead, setHomeIdeaState } from "./actions";
 import { getSentIdeasForParent } from "@/lib/supabase/homeLearning";
@@ -27,7 +27,7 @@ export default async function ParentDashboardPage() {
   if (!user) redirect("/login");
 
   const [children, { data: notifications }] = await Promise.all([
-    getChildren(),
+    getMyLinkedChildren(),
     supabase
       .from("parent_notifications")
       .select("id, type, title, body, href, read_at, created_at")

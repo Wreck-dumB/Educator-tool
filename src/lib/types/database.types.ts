@@ -1683,6 +1683,7 @@ export interface Database {
           invited_by: string | null;
           created_at: string;
           removed_at: string | null;
+          is_responsible_person: boolean;
         };
         Insert: {
           id?: string;
@@ -1693,6 +1694,7 @@ export interface Database {
           invited_by?: string | null;
           created_at?: string;
           removed_at?: string | null;
+          is_responsible_person?: boolean;
         };
         Update: Partial<Database["public"]["Tables"]["staff_memberships"]["Insert"]>;
         Relationships: [];
@@ -2866,6 +2868,22 @@ export interface Database {
       my_service_owner_id: {
         Args: Record<PropertyKey, never>;
         Returns: string;
+      };
+      has_service_role_any_time: {
+        Args: { _owner_user_id: string; _min_role: string };
+        Returns: boolean;
+      };
+      service_shift_ok: {
+        Args: { _owner_user_id: string };
+        Returns: boolean;
+      };
+      my_child_data_access: {
+        Args: Record<PropertyKey, never>;
+        Returns: { role: string; is_responsible_person: boolean; on_shift: boolean; allowed: boolean }[];
+      };
+      i_have_linked_children: {
+        Args: Record<PropertyKey, never>;
+        Returns: boolean;
       };
       my_service_id: {
         Args: Record<PropertyKey, never>;

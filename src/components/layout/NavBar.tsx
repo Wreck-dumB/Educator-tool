@@ -134,7 +134,7 @@ const NAV_GROUPS: NavGroup[] = [
   },
 ];
 
-export default function NavBar({ email, role }: { email: string; role: NavRole }) {
+export default function NavBar({ email, role, hasFamilyView = false }: { email: string; role: NavRole; hasFamilyView?: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -325,6 +325,14 @@ export default function NavBar({ email, role }: { email: string; role: NavRole }
       {/* Footer */}
       <div className="border-t border-coral-light px-4 py-3">
         <p className="mb-2 truncate text-xs text-ink/40">{email}</p>
+        {hasFamilyView && (
+          <Link
+            href="/parent"
+            className="mb-1 block w-full rounded-md px-3 py-1.5 text-left text-sm font-semibold text-coral-dark hover:bg-coral-light/40"
+          >
+            Family view →
+          </Link>
+        )}
         <form action={logout}>
           <button
             type="submit"

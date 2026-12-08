@@ -1,4 +1,4 @@
-import { getChildren } from "@/lib/supabase/children";
+import { getMyLinkedChildren } from "@/lib/supabase/children";
 import { cardClass, errorBannerClass, successBannerClass } from "@/lib/ui";
 import ChildEnrolmentSection from "./ChildEnrolmentSection";
 
@@ -8,7 +8,7 @@ export default async function ParentEnrolmentPage({
   searchParams: Promise<{ error?: string; message?: string }>;
 }) {
   const { error, message } = await searchParams;
-  const children = await getChildren();
+  const children = await getMyLinkedChildren();
 
   return (
     <div className="space-y-8">

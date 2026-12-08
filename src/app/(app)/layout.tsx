@@ -3,6 +3,8 @@ import { createClient } from "@/lib/supabase/server";
 import { getServiceAccess, isPlatformOwner } from "@/lib/supabase/serviceAccess";
 import NavBar, { type NavRole } from "@/components/layout/NavBar";
 import { WhiteNoiseProvider } from "@/components/providers/WhiteNoiseProvider";
+import Link from "next/link";
+import { getShiftAccess } from "@/lib/supabase/shiftAccess";
 
 export default async function AppLayout({
   children,
@@ -54,6 +56,12 @@ export default async function AppLayout({
         ? "staff"
         : null;
 
+  const [shift, { data: hasFamilyView }] = await Promise.all([
+    getShiftAccess(),
+    supabase.rpc("i_have_linked_children"),
+  ]);
+  const offShift = shift.restricted && !shift.allowed;
+
   if (!isPlatformOwner(user.email)) {
     const access = await getServiceAccess();
     if (!access.allowed) {
@@ -64,9 +72,18 @@ export default async function AppLayout({
   return (
     <WhiteNoiseProvider>
       <div className="flex min-h-screen bg-cream print:block print:bg-white">
-        <NavBar email={user.email ?? ""} role={navRole} />
+        <NavBar email={user.email ?? ""} role={navRole} hasFamilyView={!!hasFamilyView} />
         <div className="flex flex-col flex-1 min-w-0">
           <main className="flex-1 mx-auto w-full max-w-4xl px-6 py-6 pt-18 md:pt-6 print:max-w-none print:p-0">
+            {offShift && (
+              <div role="status" className="mb-5 rounded-2xl border border-amber bg-amber-light px-4 py-3 text-sm text-ink print:hidden">
+                <strong>You&apos;re off shift.</strong> Children&apos;s and families&apos; information is hidden until you{" "}
+                <Link href="/signin" className="font-semibold text-coral-dark underline">
+                  sign in for your shift
+                </Link>
+                .{hasFamilyView ? " Your own family view is still available from the menu." : ""}
+              </div>
+            )}
             {children}
           </main>
           <footer className="border-t border-ink/10 px-6 py-3 print:hidden">

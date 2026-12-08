@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
-import { getChildren } from "@/lib/supabase/children";
+import { getMyLinkedChildren } from "@/lib/supabase/children";
 import { getApprovedWallPosts } from "@/lib/supabase/wall";
 import { cardClass, inputClass, errorBannerClass } from "@/lib/ui";
 import { submitWallPost, deleteOwnPendingPost } from "./actions";
@@ -18,10 +18,11 @@ export default async function ParentWallPage({
 
   // Get the educator linked to one of the parent's children (any one is fine —
   // the wall is scoped to one service and all their children are at the same service).
-  const children = await getChildren();
+  const children = await getMyLinkedChildren();
   const { data: links } = await supabase
     .from("parent_child_links")
     .select("educator_user_id")
+    .eq("parent_user_id", user?.id ?? "")
     .limit(1)
     .maybeSingle();
 

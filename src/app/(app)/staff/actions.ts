@@ -94,3 +94,17 @@ export async function setStaffMemberStatus(formData: FormData) {
 
   revalidatePath("/staff");
 }
+
+// Director-only (RLS: "Director can update staff role/status for own
+// service"). A Responsible Person can see children's and families'
+// information outside their rostered shift; everyone else only while signed
+// in for a shift (migration 0076).
+export async function setResponsiblePerson(formData: FormData) {
+  const supabase = await createClient();
+  const id = formData.get("id") as string;
+  const value = formData.get("value") === "true";
+
+  await supabase.from("staff_memberships").update({ is_responsible_person: value }).eq("id", id);
+
+  revalidatePath("/staff");
+}

@@ -7,7 +7,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { sendEmail } from "@/lib/email";
 
-export async function acceptMediaConsent() {
+export async function acceptMediaConsent(formData?: FormData) {
   const supabase = await createClient();
   const {
     data: { user },
@@ -22,7 +22,8 @@ export async function acceptMediaConsent() {
     .eq("id", user.id)
     .maybeSingle();
 
-  redirect(profile?.role === "parent" ? "/parent" : "/dashboard");
+  const toFamily = formData?.get("next") === "/parent";
+  redirect(toFamily || profile?.role === "parent" ? "/parent" : "/dashboard");
 }
 
 // Deliberately record-only, not access-revoking — see migration 0064 for why.

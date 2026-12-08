@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import type { Observation } from "@/lib/types/domain";
 
 export async function getSignedPhotoUrl(path: string): Promise<string | null> {
@@ -7,6 +8,23 @@ export async function getSignedPhotoUrl(path: string): Promise<string | null> {
     .from("observation-photos")
     .createSignedUrl(path, 3600);
   return data?.signedUrl ?? null;
+}
+
+/**
+ * Signs a photo for the family view. Parents have no storage read policy on
+ * observation-photos (only the centre's on-shift staff do), so this signs
+ * with the service key. Only call it with a photo_url taken from
+ * getSharedObservationsForParent() results: that RPC is what proves the
+ * caller is a linked parent of a child the observation was shared for.
+ */
+export async function getSignedFamilyPhotoUrl(path: string): Promise<string | null> {
+  try {
+    const admin = createAdminClient();
+    const { data } = await admin.storage.from("observation-photos").createSignedUrl(path, 3600);
+    return data?.signedUrl ?? null;
+  } catch {
+    return null;
+  }
 }
 
 export interface ObservationWithDetails extends Observation {

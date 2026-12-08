@@ -13,7 +13,7 @@ export default async function ConversationPage({
 }) {
   const { id } = await params;
   const { error } = await searchParams;
-  const result = await getConversationById(id);
+  const result = await getConversationById(id, "staff");
 
   if (!result) notFound();
 

@@ -1,67 +1,38 @@
 import { createClient } from "@/lib/supabase/server";
-import { getMyServiceOwnerId } from "@/lib/supabase/services";
 
 export interface ShiftAccessState {
   role: "director" | "2ic" | "staff" | null;
-  /** Whether this user is subject to the on-shift rule (regular staff only). */
+  /** Marked by the Director as a Responsible Person (access at any time). */
+  isResponsiblePerson: boolean;
+  /** Whether this user is subject to the on-shift rule. */
   restricted: boolean;
   /** Currently signed in for a shift today. */
   onShift: boolean;
-  /** May view children's information right now. */
+  /** May view children's and families' information right now. */
   allowed: boolean;
 }
 
 /**
- * App-level "staff can only see children's information while on shift" check.
- * Regular staff must be signed in for a shift today (a staff_attendance row with
- * no sign-out) to view child data. Directors, 2ICs, and the service owner are
- * not restricted. This is a UX-level gate; it is not enforced at the database
- * (RLS) layer — see NEXT.md for the hardening option.
+ * "Staff can only see children's and families' information while on shift."
+ * The Director and anyone marked as a Responsible Person are exempt; 2ICs and
+ * Staff must be signed in for a shift today. Enforced by the database since
+ * migration 0076 (has_service_role checks service_shift_ok), so this is the
+ * same rule, read for the UI: lock screens and the off-shift banner.
  */
 export async function getShiftAccess(): Promise<ShiftAccessState> {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return { role: null, restricted: false, onShift: false, allowed: false };
-
-  const { data: memberships } = await supabase
-    .from("staff_memberships")
-    .select("role")
-    .eq("user_id", user.id)
-    .eq("status", "active");
-
-  const roles = (memberships ?? []).map((m) => m.role);
-  const role: ShiftAccessState["role"] = roles.includes("director")
-    ? "director"
-    : roles.includes("2ic")
-      ? "2ic"
-      : roles.includes("staff")
-        ? "staff"
-        : null;
-
-  // Only regular staff are shift-restricted; managers/owner always allowed.
-  if (role !== "staff") {
-    return { role, restricted: false, onShift: true, allowed: true };
+  const { data } = await supabase.rpc("my_child_data_access");
+  const row = Array.isArray(data) ? data[0] : data;
+  if (!row) {
+    return { role: null, isResponsiblePerson: false, restricted: false, onShift: false, allowed: false };
   }
-
-  const ownerUserId = await getMyServiceOwnerId();
-  if (!ownerUserId) {
-    return { role, restricted: true, onShift: false, allowed: false };
-  }
-
-  // Local (AEST) calendar date, matching how sign-ins are recorded.
-  const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Australia/Sydney" });
-
-  const { data: att } = await supabase
-    .from("staff_attendance")
-    .select("id")
-    .eq("owner_user_id", ownerUserId)
-    .eq("user_id", user.id)
-    .eq("date", today)
-    .is("signed_out_at", null)
-    .maybeSingle();
-
-  const onShift = !!att;
-  return { role, restricted: true, onShift, allowed: onShift };
+  const role = row.role as ShiftAccessState["role"];
+  const exempt = role === "director" || !!row.is_responsible_person;
+  return {
+    role,
+    isResponsiblePerson: !!row.is_responsible_person,
+    restricted: !exempt,
+    onShift: !!row.on_shift,
+    allowed: !!row.allowed,
+  };
 }

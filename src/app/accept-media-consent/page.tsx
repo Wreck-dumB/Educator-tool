@@ -5,7 +5,14 @@ import { acceptMediaConsent } from "./actions";
 
 export const metadata: Metadata = { title: "Photo & Media Consent · DR. SparkPlay" };
 
-export default async function AcceptMediaConsentPage() {
+export default async function AcceptMediaConsentPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string }>;
+}) {
+  const { next } = await searchParams;
+  // Staff who are also parents arrive here from the family view.
+  const toFamily = next === "/parent";
   const supabase = await createClient();
   const {
     data: { user },
@@ -20,10 +27,10 @@ export default async function AcceptMediaConsentPage() {
 
   // Already given — don't show the gate again.
   if (profile?.media_consent_at) {
-    redirect(profile.role === "parent" ? "/parent" : "/dashboard");
+    redirect(toFamily || profile.role === "parent" ? "/parent" : "/dashboard");
   }
 
-  const isParent = profile?.role === "parent";
+  const isParent = toFamily || profile?.role === "parent";
 
   return (
     <>
@@ -84,6 +91,7 @@ export default async function AcceptMediaConsentPage() {
       </div>
 
       <form action={acceptMediaConsent} className="mt-5">
+        {toFamily && <input type="hidden" name="next" value="/parent" />}
         <button
           type="submit"
           className="w-full rounded-2xl bg-coral px-6 py-3 font-semibold text-white hover:bg-coral-dark focus:outline-none focus:ring-2 focus:ring-coral focus:ring-offset-2"

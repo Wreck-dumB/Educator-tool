@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getChildren } from "@/lib/supabase/children";
+import { getMyLinkedChildren } from "@/lib/supabase/children";
 import { cardClass } from "@/lib/ui";
 import PrintButton from "./PrintButton";
 import WithdrawConsentButton from "@/components/WithdrawConsentButton";
@@ -42,7 +42,7 @@ export default async function ParentFilePage() {
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  const children = await getChildren();
+  const children = await getMyLinkedChildren();
 
   const { data: myProfile } = await supabase
     .from("profiles")

@@ -6,7 +6,7 @@ import { cardClass } from "@/lib/ui";
 export const metadata: Metadata = { title: "Messages · DR. SparkPlay" };
 
 export default async function MessagesPage() {
-  const conversations = await getMyConversations();
+  const conversations = await getMyConversations("staff");
 
   return (
     <div className="mx-auto max-w-2xl">

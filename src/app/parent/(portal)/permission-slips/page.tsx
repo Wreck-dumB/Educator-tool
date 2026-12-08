@@ -1,4 +1,4 @@
-import { getChildren } from "@/lib/supabase/children";
+import { getMyLinkedChildren } from "@/lib/supabase/children";
 import { getSlipsForParentChild } from "@/lib/supabase/permissionSlips";
 import { cardClass, inputClass, primaryButtonClass, errorBannerClass } from "@/lib/ui";
 import { signPermissionSlip } from "./actions";
@@ -16,7 +16,7 @@ export default async function ParentPermissionSlipsPage({
   searchParams: Promise<{ error?: string }>;
 }) {
   const { error } = await searchParams;
-  const children = await getChildren();
+  const children = await getMyLinkedChildren();
   const entriesByChild = await Promise.all(
     children.map(async (child) => ({
       child,

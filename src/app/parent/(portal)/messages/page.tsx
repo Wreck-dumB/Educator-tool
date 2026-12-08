@@ -3,7 +3,7 @@ import { getMyConversations } from "@/lib/supabase/messaging";
 import { cardClass } from "@/lib/ui";
 
 export default async function ParentMessagesPage() {
-  const conversations = await getMyConversations();
+  const conversations = await getMyConversations("family");
 
   return (
     <div>

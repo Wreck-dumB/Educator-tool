@@ -18,22 +18,23 @@ export default async function ParentPortalLayout({
     redirect("/login");
   }
 
-  // Defense-in-depth alongside proxy.ts's UX-only redirect -- this layout
-  // itself refuses to render educator-role content for a parent route.
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("role, media_consent_at")
-    .eq("id", user.id)
-    .single();
-  if (profile?.role !== "parent") {
+  // Defense-in-depth alongside proxy.ts's UX-only redirect. A staff
+  // member whose own child attends the centre also gets this family view.
+  const [{ data: profile }, { data: hasChildren }, { data: staffOwner }] = await Promise.all([
+    supabase.from("profiles").select("role, media_consent_at").eq("id", user.id).single(),
+    supabase.rpc("i_have_linked_children"),
+    supabase.rpc("my_service_owner_id"),
+  ]);
+  if (!profile || (profile.role !== "parent" && !hasChildren)) {
     redirect("/generate");
   }
+  const alsoStaff = !!staffOwner;
 
   // Gate on photo/media consent. /accept-media-consent lives outside the
   // portal so this never runs on that page itself (and is proxy-public so a
   // parent isn't bounced back here before accepting).
   if (!profile.media_consent_at) {
-    redirect("/accept-media-consent");
+    redirect("/accept-media-consent?next=/parent");
   }
 
   const { count: unreadCount } = await supabase
@@ -59,6 +60,14 @@ export default async function ParentPortalLayout({
               <span className="rounded-full bg-coral px-2.5 py-0.5 text-xs font-bold text-white">
                 {unread} new
               </span>
+            )}
+            {alsoStaff && (
+              <Link
+                href="/dashboard"
+                className="rounded-full border border-coral-light px-3 py-1 text-xs font-semibold text-coral-dark hover:bg-coral-light/40"
+              >
+                Staff view
+              </Link>
             )}
             <form action={logout}>
               <button type="submit" className="text-sm font-medium text-ink/60 hover:text-coral-dark">

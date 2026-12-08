@@ -1,10 +1,10 @@
-import { getChildren } from "@/lib/supabase/children";
+import { getMyLinkedChildren } from "@/lib/supabase/children";
 import { getSharedObservationsForParent } from "@/lib/supabase/observations";
-import { getSignedPhotoUrl } from "@/lib/supabase/observations";
+import { getSignedFamilyPhotoUrl } from "@/lib/supabase/observations";
 import { cardClass } from "@/lib/ui";
 
 export default async function ParentObservationsPage() {
-  const children = await getChildren();
+  const children = await getMyLinkedChildren();
 
   const observationsByChild = await Promise.all(
     children.map(async (child) => ({
@@ -22,7 +22,7 @@ export default async function ParentObservationsPage() {
   const photoUrlMap = new Map<string, string>();
   await Promise.all(
     photoPaths.map(async (path) => {
-      const url = await getSignedPhotoUrl(path);
+      const url = await getSignedFamilyPhotoUrl(path);
       if (url) photoUrlMap.set(path, url);
     }),
   );

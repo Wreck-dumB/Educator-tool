@@ -48,49 +48,63 @@ export async function proxy(request: NextRequest) {
   if (user) {
     // Role-based routing is UX only -- the real security boundary is the
     // RLS policies and security-definer functions, not this redirect.
+    //
+    // One login can be staff, a parent, or both (staff whose own children
+    // attend the centre). profiles.role is just the view they start in.
     const { data: profile } = await supabase
       .from("profiles")
       .select("role")
       .eq("id", user.id)
       .single();
-    const isParent = profile?.role === "parent";
-    const home = isParent ? "/parent" : "/generate";
+    const startsAsParent = profile?.role === "parent";
+
+    let staffCache: boolean | undefined;
+    const isStaff = async () => {
+      if (staffCache === undefined) {
+        const { data } = await supabase.rpc("my_service_owner_id");
+        staffCache = !!data;
+      }
+      return staffCache;
+    };
+    let familyCache: boolean | undefined;
+    const isFamily = async () => {
+      if (familyCache === undefined) {
+        if (startsAsParent) familyCache = true;
+        else {
+          const { data } = await supabase.rpc("i_have_linked_children");
+          familyCache = !!data;
+        }
+      }
+      return familyCache;
+    };
+    const redirectTo = (pathname: string) => {
+      const url = request.nextUrl.clone();
+      url.pathname = pathname;
+      url.search = "";
+      return NextResponse.redirect(url);
+    };
 
     const isAuthPage = path === "/login" || path === "/signup" || path.startsWith("/parent/signup");
     const isParentInvitePage = path.startsWith("/parent/accept-invite");
+    const isParentRoute = path.startsWith("/parent") && !isParentInvitePage;
 
     if (isAuthPage) {
-      const url = request.nextUrl.clone();
-      url.pathname = home;
-      return NextResponse.redirect(url);
+      if (startsAsParent && !(await isStaff())) return redirectTo("/parent");
+      return redirectTo("/generate");
     }
 
-    if (!isParentInvitePage) {
-      const isParentRoute = path.startsWith("/parent");
-      if (isParentRoute && !isParent) {
-        const url = request.nextUrl.clone();
-        url.pathname = "/generate";
-        return NextResponse.redirect(url);
-      }
-      if (!isParentRoute && isParent && !isPublic) {
-        const url = request.nextUrl.clone();
-        url.pathname = "/parent";
-        return NextResponse.redirect(url);
-      }
-
-      // Educator-side users with no active service membership at all (a
-      // brand-new signup, before "start a new service" or redeeming a
-      // staff invite) get routed to onboarding instead of the app -- UX
-      // only, RLS is what actually blocks them from doing anything useful
-      // in the meantime either way.
-      const isOnboardingPath = path.startsWith("/onboarding");
-      if (!isParentRoute && !isParent && !isOnboardingPath && !isPublic) {
-        const { data: hasService } = await supabase.rpc("my_service_owner_id");
-        if (!hasService) {
-          const url = request.nextUrl.clone();
-          url.pathname = "/onboarding";
-          return NextResponse.redirect(url);
-        }
+    if (isParentRoute) {
+      if (!(await isFamily())) return redirectTo("/generate");
+    } else if (!isPublic && !isParentInvitePage) {
+      // Staff side.
+      if (!(await isStaff())) {
+        if (await isFamily()) return redirectTo("/parent");
+        // Educator-side users with no active service membership at all (a
+        // brand-new signup, before "start a new service" or redeeming a
+        // staff invite) get routed to onboarding instead of the app -- UX
+        // only, RLS is what actually blocks them from doing anything useful
+        // in the meantime either way.
+        if (!path.startsWith("/onboarding")) return redirectTo("/onboarding");
       }
     }
   }

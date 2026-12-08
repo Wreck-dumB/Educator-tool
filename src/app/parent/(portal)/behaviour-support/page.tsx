@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getChildren } from "@/lib/supabase/children";
+import { getMyLinkedChildren } from "@/lib/supabase/children";
 import {
   getBSPsForParent,
   getMyFamilyResponse,
@@ -21,7 +21,7 @@ export default async function ParentBSPPage() {
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  const children = await getChildren();
+  const children = await getMyLinkedChildren();
   if (children.length === 0) {
     return (
       <div>

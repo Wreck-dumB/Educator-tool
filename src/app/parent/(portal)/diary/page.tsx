@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import { getChildren } from "@/lib/supabase/children";
-import { getSharedObservationsForParent, getSignedPhotoUrl } from "@/lib/supabase/observations";
+import { getMyLinkedChildren } from "@/lib/supabase/children";
+import { getSharedObservationsForParent, getSignedFamilyPhotoUrl } from "@/lib/supabase/observations";
 import {
   getPhysicalActivityForParent,
   getNutritionEducationForParent,
@@ -85,7 +85,7 @@ export default async function ParentDiaryPage({
   const params = await searchParams;
   const today = todayAEST();
   const selectedDate = params.date ?? today;
-  const children = await getChildren();
+  const children = await getMyLinkedChildren();
 
   const selectedChildId = params.child ?? children[0]?.id;
   const selectedChild = children.find((c) => c.id === selectedChildId) ?? children[0];
@@ -151,7 +151,7 @@ export default async function ParentDiaryPage({
     observations
       .filter((o) => o.photo_url)
       .map(async (o) => {
-        const url = await getSignedPhotoUrl(o.photo_url!);
+        const url = await getSignedFamilyPhotoUrl(o.photo_url!);
         if (url) photoUrls.set(o.id, url);
       }),
   );

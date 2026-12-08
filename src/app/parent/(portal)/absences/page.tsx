@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getChildren } from "@/lib/supabase/children";
+import { getMyLinkedChildren } from "@/lib/supabase/children";
 import { cardClass, inputClass, primaryButtonClass, errorBannerClass } from "@/lib/ui";
 import { submitAbsence } from "./actions";
 
@@ -26,7 +26,7 @@ export default async function ParentAbsencesPage({
   if (!user) redirect("/login");
 
   const params = await searchParams;
-  const children = await getChildren();
+  const children = await getMyLinkedChildren();
   const today = todayAEST();
 
   // Fetch past submissions
