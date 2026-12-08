@@ -1,4 +1,5 @@
 import Link from "next/link";
+import NotFoundSuggestions from "./NotFoundSuggestions";
 
 export default function NotFound() {
   return (
@@ -8,12 +9,22 @@ export default function NotFound() {
       <p className="mt-3 max-w-sm text-ink/60">
         The page you&apos;re looking for doesn&apos;t exist or has been moved.
       </p>
-      <Link
-        href="/generate"
-        className="mt-8 rounded-full bg-coral px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-coral-dark"
-      >
-        Back to home
-      </Link>
+      <NotFoundSuggestions />
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <Link
+          href="/dashboard"
+          className="rounded-full bg-coral px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-coral-dark"
+        >
+          Staff home
+        </Link>
+        <Link
+          href="/parent"
+          className="rounded-full border border-coral px-6 py-3 text-sm font-semibold text-coral-dark hover:bg-coral-light"
+        >
+          Family home
+        </Link>
+      </div>
+      <p className="mt-6 text-xs text-ink/40">Tip: in the staff app, press Ctrl+K to jump to any tool.</p>
     </div>
   );
 }

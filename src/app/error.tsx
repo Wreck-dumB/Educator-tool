@@ -30,7 +30,7 @@ export default function GlobalError({
           Try again
         </button>
         <a
-          href="/generate"
+          href="/dashboard"
           className="rounded-full bg-coral px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-coral-dark"
         >
           Back to home
