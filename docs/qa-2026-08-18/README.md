@@ -9,7 +9,7 @@ Four parallel QA passes covering every nav feature, 3+ real tests each, with gen
 Log in as the QA Test Centre director account to browse everything created during this pass:
 - URL: `http://localhost:3000/login`
 - Email: `krondor2024+qa-director-a@gmail.com`
-- Password: `QaTest-Dl9_guGihFa1`
+- Password: `<QA_PASSWORD from .env.local>`
 
 (Disposable test account, not a real centre — safe to poke around in, and safe to delete/regenerate later.)
 

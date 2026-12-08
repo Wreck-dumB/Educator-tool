@@ -31,7 +31,7 @@ async function shot(page, name) {
   // ---- Login ----
   await page.goto(`${BASE}/login`);
   await page.locator('#email').fill('krondor2024+qa-director-a@gmail.com');
-  await page.locator('#password').fill('QaTest-Dl9_guGihFa1');
+  await page.locator('#password').fill(require("fs").readFileSync(require("path").join(__dirname, "../.env.local"), "utf8").match(/^QA_PASSWORD=(.*)$/m)[1].trim());
   await page.getByRole('button', { name: 'Log in' }).click();
   await page.waitForURL('**/generate', { timeout: 20000 });
   log({ step: 'login', ok: true, url: page.url() });

@@ -13,7 +13,13 @@ const AUTH_FILE = path.join(__dirname, '.auth', 'qa-group-c.json');
 const SHOT_DIR = path.join(__dirname, '..', 'docs', 'qa-2026-08-18', 'group-c', 'screenshots');
 const RESULTS_FILE = path.join(__dirname, 'results-group-c-quality.jsonl');
 const EMAIL = 'krondor2024+qa-director-a@gmail.com';
-const PASSWORD = 'QaTest-Dl9_guGihFa1';
+const PASSWORD = (() => {
+  // Read from .env.local (git-ignored). Never hard-code it: this repo is public.
+  const envFile = require("fs").readFileSync(require("path").join(__dirname, "../.env.local"), "utf8");
+  const m = envFile.match(/^QA_PASSWORD=(.*)$/m);
+  if (!m) throw new Error("Add QA_PASSWORD=... to .env.local");
+  return m[1].trim();
+})();
 
 fs.mkdirSync(SHOT_DIR, { recursive: true });
 if (fs.existsSync(RESULTS_FILE)) fs.unlinkSync(RESULTS_FILE);
