@@ -43,7 +43,7 @@ alter table public.children
   add column if not exists enrolment_ended_at timestamptz;
 
 comment on column public.children.enrolment_ended_at is
-  'Date enrolment ceased. Used to surface data-retention obligations under Australian Privacy Act APP 12 and Reg 175.';
+  'Date enrolment ceased. Used to surface data-retention obligations under Australian Privacy Act APP 12 and Reg 183.';
 
 -- ── Mandatory reporting fields (NSW s23 obligation) ───────────────────────
 -- NSW Children and Young Persons (Care and Protection) Act 1998 s23

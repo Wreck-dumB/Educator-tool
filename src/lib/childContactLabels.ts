@@ -8,4 +8,5 @@ export const AUTHORISATION_LABELS: Record<string, string> = {
   can_consent_medical_treatment: "Medical treatment consent",
   can_authorise_medication: "Medication consent",
   can_authorise_excursions: "Excursion consent",
+  can_authorise_transport: "Transport consent",
 };

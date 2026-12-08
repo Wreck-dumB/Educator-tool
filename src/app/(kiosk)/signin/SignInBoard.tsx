@@ -11,12 +11,13 @@ import {
   addVisitor,
   signOutVisitor,
 } from "./actions";
+import HandoverDialog, { type HandoverInfo } from "./HandoverDialog";
 
 type Tab = "children" | "staff" | "visitors";
 
 type OfflineAction =
-  | { type: "signInChild"; childId: string; ts: number }
-  | { type: "signOutChild"; childId: string; ts: number }
+  | { type: "signInChild"; childId: string; ts: number; info?: HandoverInfo }
+  | { type: "signOutChild"; childId: string; ts: number; info?: HandoverInfo }
   | { type: "signInStaff"; ts: number }
   | { type: "signOutStaff"; staffUserId: string; ts: number }
   | { type: "addVisitor"; name: string; company: string; reason: string; ts: number }
@@ -77,17 +78,23 @@ function ChildCard({ child, optimisticStatus, isOnline, onQueueAction, onOptimis
   const effectiveStatus = optimisticStatus ?? child.attendance_status;
   const signedIn = effectiveStatus === "signed_in";
   const absent = child.attendance_status === "absent";
+  const [dialog, setDialog] = useState(false);
 
   function handleTap() {
     if (absent || pending) return;
+    setDialog(true);
+  }
+
+  function handleConfirmed(info: HandoverInfo) {
+    setDialog(false);
     const nextStatus = signedIn ? "signed_out" : "signed_in";
     onOptimistic(child.id, nextStatus);
 
     if (!isOnline) {
       onQueueAction(
         signedIn
-          ? { type: "signOutChild", childId: child.id, ts: Date.now() }
-          : { type: "signInChild", childId: child.id, ts: Date.now() },
+          ? { type: "signOutChild", childId: child.id, ts: Date.now(), info }
+          : { type: "signInChild", childId: child.id, ts: Date.now(), info },
       );
       return;
     }
@@ -98,7 +105,7 @@ function ChildCard({ child, optimisticStatus, isOnline, onQueueAction, onOptimis
       // the centre's legal attendance record.
       let message = "";
       try {
-        const result = signedIn ? await signOutChild(child.id) : await signInChild(child.id);
+        const result = signedIn ? await signOutChild(child.id, info) : await signInChild(child.id, info);
         message = result.error ?? "";
       } catch {
         message = "Couldn't save. Check the connection and tap again.";
@@ -113,6 +120,10 @@ function ChildCard({ child, optimisticStatus, isOnline, onQueueAction, onOptimis
   const queued = optimisticStatus !== undefined;
 
   return (
+    <>
+    {dialog && (
+      <HandoverDialog child={child} mode={signedIn ? "out" : "in"} onCancel={() => setDialog(false)} onConfirm={handleConfirmed} />
+    )}
     <button
       type="button"
       onClick={handleTap}
@@ -160,6 +171,7 @@ function ChildCard({ child, optimisticStatus, isOnline, onQueueAction, onOptimis
         {absent ? "Absent" : signedIn ? "Sign Out" : "Sign In"}
       </span>
     </button>
+    </>
   );
 }
 
@@ -417,8 +429,8 @@ export default function SignInBoard({ children, staff, visitors, currentUserId, 
       for (const action of queue) {
         try {
           switch (action.type) {
-            case "signInChild": await signInChild(action.childId); break;
-            case "signOutChild": await signOutChild(action.childId); break;
+            case "signInChild": await signInChild(action.childId, action.info); break;
+            case "signOutChild": await signOutChild(action.childId, action.info); break;
             case "signInStaff": await signInStaff(); break;
             case "signOutStaff": await signOutStaff(action.staffUserId); break;
             case "addVisitor": await addVisitor(action.name, action.company, action.reason); break;

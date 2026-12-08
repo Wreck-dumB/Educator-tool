@@ -25,6 +25,25 @@ export async function addShift(formData: FormData): Promise<{ error?: string }> 
   if (!staffUserId || !rosterDate || !shiftStart || !shiftEnd) return { error: "Staff member, date, start and end time are all required" };
   if (shiftStart >= shiftEnd) return { error: "End time must be after start time" };
 
+  // A regulator suspension/prohibition, or a barred/cancelled WWCC, means
+  // this person must not work (National Law, 27 Feb 2026).
+  const { data: barred } = await supabase.rpc("staff_barred_on", { _owner_user_id: ownerUserId, _user: staffUserId, _date: rosterDate });
+  if (barred) return { error: "This person can't be rostered: a regulator notice or WWCC status bars them from working on that date (see Staff page)." };
+
+  // Regs 145–147 / 176B: a verified, current WWCC is needed before they start.
+  const { data: wwcc } = await supabase
+    .from("staff_compliance")
+    .select("verified_at, expiry_date, wwcc_status")
+    .eq("owner_user_id", ownerUserId)
+    .eq("staff_user_id", staffUserId)
+    .eq("compliance_type", "wwcc");
+  const validWwcc = (wwcc ?? []).some(
+    (w) => w.verified_at && (!w.expiry_date || w.expiry_date >= rosterDate) && (!w.wwcc_status || w.wwcc_status === "current"),
+  );
+  if (!validWwcc) {
+    return { error: "No verified, current WWCC on file for this person. Record and verify it on the Compliance Tracker before rostering them." };
+  }
+
   const { error } = await supabase.from("staff_roster").insert({
     owner_user_id: ownerUserId,
     staff_user_id: staffUserId,

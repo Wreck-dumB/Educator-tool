@@ -27,6 +27,11 @@ export async function signInVisitor(formData: FormData) {
   if (!visitorName || !visitorType || !purposeOfVisit) {
     redirect("/visitor-log?error=Name%2C+type+and+purpose+are+required");
   }
+  const address = (formData.get("address") as string)?.trim() || null;
+  const dateOfBirth = (formData.get("date_of_birth") as string) || null;
+  if ((visitorType === "volunteer" || visitorType === "student_placement") && (!address || !dateOfBirth || !wwccChecked)) {
+    redirect("/visitor-log?error=" + encodeURIComponent("Volunteers and students need their address, date of birth and a checked WWCC recorded (Reg 149)."));
+  }
 
   const { error } = await supabase.from("visitor_log").insert({
     owner_user_id: ownerUserId,
@@ -41,6 +46,8 @@ export async function signInVisitor(formData: FormData) {
     supervised,
     signed_in_by_user_id: user.id,
     notes,
+    address,
+    date_of_birth: dateOfBirth,
   });
 
   if (error) redirect(`/visitor-log?error=${encodeURIComponent(error.message)}`);

@@ -4,6 +4,9 @@ import { inputClass, cardClass, primaryButtonClass, errorBannerClass, successBan
 import { createStaffInvite, revokeStaffInvite, setStaffMemberStatus } from "./actions";
 import RoleSelect from "./RoleSelect";
 import ResponsiblePersonToggle from "./ResponsiblePersonToggle";
+import FlagToggle from "./FlagToggle";
+import StaffRegulatoryPanels from "./StaffRegulatoryPanels";
+import { setEducationalLeader, updateStaffEmployment } from "./regulatory-actions";
 import AttendanceExport from "./AttendanceExport";
 
 const ROLE_LABELS: Record<string, string> = {
@@ -71,6 +74,15 @@ export default async function StaffPage({
         <div className="border-b border-coral-light px-4 py-3">
           <h2 className="font-display text-sm font-semibold text-ink">Team</h2>
           {canManage && (
+        <StaffRegulatoryPanels
+          ownerUserId={service.director_user_id}
+          members={members}
+          registerUpdatedAt={service.worker_register_updated_at ?? null}
+          isDirector={isDirector}
+        />
+      )}
+
+      {canManage && (
             <p className="mt-1 text-xs text-ink/50">
               Staff and 2ICs can only see children&apos;s and families&apos; information while signed in for a shift.
               The Director and anyone ticked as a Responsible Person can see it at any time.
@@ -85,10 +97,35 @@ export default async function StaffPage({
                 <p className="text-xs text-ink/50">
                   {ROLE_LABELS[m.role]} · {m.status === "active" ? "Active" : "Removed"}
                   {m.role !== "director" && m.is_responsible_person && " · Responsible Person"}
+                  {m.is_educational_leader && " · Educational Leader"}
+                  {m.engagement_type !== "direct" && ` · ${m.engagement_type}`}
+                  {m.started_on && ` · started ${new Date(m.started_on + "T00:00:00").toLocaleDateString("en-AU")}`}
                 </p>
+                {isDirector && (
+                  <details className="mt-1">
+                    <summary className="cursor-pointer text-[11px] text-ink/40 hover:text-coral-dark">Employment details</summary>
+                    <form action={updateStaffEmployment} className="mt-1 flex flex-wrap items-center gap-2">
+                      <input type="hidden" name="id" value={m.id} />
+                      <input type="date" name="started_on" defaultValue={m.started_on ?? ""} className="rounded-lg border border-coral-light px-2 py-1 text-xs" />
+                      <select name="engagement_type" defaultValue={m.engagement_type} className="rounded-lg border border-coral-light px-2 py-1 text-xs">
+                        <option value="direct">Employed directly</option>
+                        <option value="agency">Agency</option>
+                        <option value="volunteer">Volunteer</option>
+                        <option value="student">Student</option>
+                      </select>
+                      <button className="text-xs font-semibold text-coral-dark hover:underline">Save</button>
+                    </form>
+                  </details>
+                )}
               </div>
+              {isDirector && m.role === "director" && m.status === "active" && (
+                <FlagToggle id={m.id} value={m.is_educational_leader} label="Educational Leader" action={setEducationalLeader} />
+              )}
               {isDirector && m.role !== "director" && (
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center justify-end gap-2">
+                  {m.status === "active" && (
+                    <FlagToggle id={m.id} value={m.is_educational_leader} label="Educational Leader" action={setEducationalLeader} />
+                  )}
                   <ResponsiblePersonToggle membershipId={m.id} value={m.is_responsible_person} />
                   <RoleSelect membershipId={m.id} role={m.role} />
                   <form action={setStaffMemberStatus}>

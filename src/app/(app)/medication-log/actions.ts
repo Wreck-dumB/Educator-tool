@@ -86,6 +86,7 @@ export async function deleteMedicationLog(id: string) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  await supabase.from("medication_administration_log").delete().eq("id", id);
+  const { error } = await supabase.from("medication_administration_log").delete().eq("id", id);
+  if (error) redirect(`/medication-log?error=${encodeURIComponent(error.message)}`);
   revalidatePath("/medication-log");
 }

@@ -17,6 +17,22 @@ import Anthropic from "@anthropic-ai/sdk";
 
 export type ChatMessage = { role: "user" | "assistant"; content: string };
 
+/**
+ * Last-line PII scrub on every prompt before it leaves Australia (APP 8/11).
+ * Names are handled upstream (childNameGuard), which needs the database; this
+ * catches contact details and identity numbers anywhere in any prompt.
+ */
+export function scrubPII(text: string): string {
+  return text
+    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[email removed]")
+    .replace(/(?:\+?61[\s-]?|\(?0)[2-478]\)?(?:[\s-]?\d){8}\b/g, "[phone removed]")
+    .replace(/\b\d(?:[\s-]?\d){8,}\b/g, "[number removed]");
+}
+
+function scrubMessages(messages: ChatMessage[]): ChatMessage[] {
+  return messages.map((m) => (m.role === "user" ? { ...m, content: scrubPII(m.content) } : m));
+}
+
 const PROXY_URL = process.env.CLAUDE_PROXY_URL ?? "http://127.0.0.1:8799";
 
 export function aiBackendMode(): "proxy" | "api" {
@@ -113,7 +129,8 @@ export interface ToolCallArgs {
 /** Runs one forced-tool-call generation. In "api" mode this is an ordinary tool_choice
  * call. In "proxy" mode it asks for the same JSON shape via the prompt and parses the
  * response text, since the local daemon doesn't support `tools`. */
-export async function runToolCall<T>({ model, system, messages, tool, maxTokens }: ToolCallArgs): Promise<T> {
+export async function runToolCall<T>({ model, system, messages: rawMessages, tool, maxTokens }: ToolCallArgs): Promise<T> {
+  const messages = scrubMessages(rawMessages);
   const mode = assertBackendAllowed();
   const client = getClient();
 
@@ -167,7 +184,8 @@ export interface TextCallArgs {
 
 /** Runs one plain text generation (no tool schema) - works unchanged against either
  * backend since the proxy's /v1/messages is already Anthropic-shaped for this case. */
-export async function runTextCall({ model, system, messages, maxTokens }: TextCallArgs): Promise<string> {
+export async function runTextCall({ model, system, messages: rawMessages, maxTokens }: TextCallArgs): Promise<string> {
+  const messages = scrubMessages(rawMessages);
   const client = getClient();
   const message = await client.messages.create({ model, max_tokens: maxTokens, system, messages });
   return message.content.find((b): b is Anthropic.TextBlock => b.type === "text")?.text ?? "";

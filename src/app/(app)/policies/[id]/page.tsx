@@ -3,14 +3,18 @@ import { notFound } from "next/navigation";
 import { getPolicy } from "@/lib/supabase/policies";
 import PrintButton from "@/components/PrintButton";
 import PolicySteps from "@/components/PolicySteps";
-import { markPolicyReviewed } from "../actions";
+import { markPolicyReviewed, notifyFamiliesOfPolicyChange } from "../actions";
+import { errorBannerClass, successBannerClass, inputClass } from "@/lib/ui";
 
 export default async function PolicyDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ error?: string; ok?: string }>;
 }) {
   const { id } = await params;
+  const { error, ok } = await searchParams;
   const policy = await getPolicy(id);
   if (!policy) notFound();
 
@@ -88,6 +92,24 @@ export default async function PolicyDetailPage({
           </div>
         )}
 
+        {error && <p className={`${errorBannerClass} print:hidden`}>{error}</p>}
+        {ok && <p className={`${successBannerClass} print:hidden`}>{ok}</p>}
+        <details className="mt-4 rounded-xl border border-coral-light p-3 print:hidden">
+          <summary className="cursor-pointer text-sm font-semibold text-ink">
+            Notify families of a change {policy.families_notified_at ? `(last: ${new Date(policy.families_notified_at).toLocaleDateString("en-AU")}, effective ${policy.change_effective_from ?? "?"})` : ""}
+          </summary>
+          <form action={notifyFamiliesOfPolicyChange} className="mt-2 space-y-2">
+            <input type="hidden" name="id" value={policy.id} />
+            <textarea name="change_summary" required rows={2} placeholder="What is changing and how it affects families" className={inputClass} />
+            <label className="block text-xs text-ink/60">Change takes effect (at least 14 days away)
+              <input type="date" name="change_effective_from" required className={inputClass} />
+            </label>
+            <label className="flex items-center gap-2 text-xs text-ink/70">
+              <input type="checkbox" name="urgent_safety" /> Urgent change needed for children&apos;s safety (less than 14 days allowed)
+            </label>
+            <button className="rounded-full bg-coral px-4 py-1.5 text-xs font-semibold text-white">Notify all families</button>
+          </form>
+        </details>
         <details className="mt-4 print:hidden">
           <summary className="cursor-pointer text-xs text-ink/40">What was originally described</summary>
           <p className="mt-1 text-xs text-ink/50">{policy.your_input}</p>

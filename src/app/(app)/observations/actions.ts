@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
+import { getCurrentServiceDeviceId } from "@/lib/devices";
 
 // returnTo can already carry its own query string (e.g. the program Today
 // view's `?date=`), so a naive `${returnTo}?error=...` would produce a
@@ -67,7 +68,15 @@ export async function logObservation(formData: FormData) {
   // Upload photo once — shared across all child records
   let photoUrl: string | null = null;
   let photoFailed = false;
+  let photoBlocked = false;
+  let photoDeviceId: string | null = null;
+  // Photos of children may only come from a registered service device
+  // (National Law Part 6A). Personal phones save the note without the photo.
   if (photo && photo.size > 0) {
+    photoDeviceId = await getCurrentServiceDeviceId(ownerUserId);
+    if (!photoDeviceId) photoBlocked = true;
+  }
+  if (photo && photo.size > 0 && photoDeviceId) {
     const ext = photo.type === "image/png" ? "png" : photo.type === "image/webp" ? "webp" : "jpg";
     const path = `${ownerUserId}/${Date.now()}.${ext}`;
     const arrayBuffer = await photo.arrayBuffer();
@@ -104,6 +113,7 @@ export async function logObservation(formData: FormData) {
         program_entry_id: verifiedProgramEntryId,
         note_text: noteText,
         photo_url: photoUrl,
+        photo_device_id: photoUrl ? photoDeviceId : null,
         observation_type: observationType,
         observation_title: observationTitle,
         observation_context: observationContext,
@@ -131,6 +141,9 @@ export async function logObservation(formData: FormData) {
   const activityParam = activityId ? `&activity=${encodeURIComponent(activityId)}` : "";
   const savedUrl = `/observations/saved?obs=${obsIds}${activityParam}&from=${encodeURIComponent(returnTo)}`;
 
+  if (photoBlocked) {
+    redirect(`${savedUrl}&error=${encodeURIComponent("Observation saved without the photo: photos of children can only be taken on a registered centre device (Administration → Centre Devices)")}`);
+  }
   if (photoFailed) {
     redirect(`${savedUrl}&error=${encodeURIComponent("Observation saved, but photo upload failed — try re-adding the photo from the observation log")}`);
   }

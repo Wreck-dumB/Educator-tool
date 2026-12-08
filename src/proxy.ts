@@ -4,7 +4,10 @@ import { NextResponse, type NextRequest } from "next/server";
 const PUBLIC_PATHS = ["/", "/login", "/signup", "/auth", "/tour", "/faq", "/about", "/privacy", "/terms", "/demo", "/api/demo", "/parent/signup", "/parent/accept-invite", "/onboarding/accept-invite", "/accept-media-consent",
   // Fetched by browsers without a session (PWA install, offline fallback,
   // crawlers). Redirecting these to /login broke "Add to Home Screen".
-  "/offline", "/manifest.webmanifest", "/sw.js", "/robots.txt", "/sitemap.xml"];
+  "/offline", "/manifest.webmanifest", "/sw.js", "/robots.txt", "/sitemap.xml",
+  // Vercel Cron jobs: no session cookie, they check Bearer CRON_SECRET
+  // themselves. Without this the proxy sent them to /login and they never ran.
+  "/api/material-alerts", "/api/compliance-cron"];
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });

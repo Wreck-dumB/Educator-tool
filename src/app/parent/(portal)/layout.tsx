@@ -36,6 +36,11 @@ export default async function ParentPortalLayout({
   if (!profile.media_consent_at) {
     redirect("/accept-media-consent?next=/parent");
   }
+  // Consent is re-confirmed every 12 months (draft Children's Online Privacy
+  // Code; Reg 168 digital technology policy).
+  if (Date.now() - new Date(profile.media_consent_at).getTime() > 365 * 86400000) {
+    redirect("/accept-media-consent?next=/parent&renew=1");
+  }
 
   const { count: unreadCount } = await supabase
     .from("parent_notifications")

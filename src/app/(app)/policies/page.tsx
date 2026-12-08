@@ -3,6 +3,7 @@ import { getPolicies } from "@/lib/supabase/policies";
 import { getMyStaffRole } from "@/lib/supabase/staff";
 import { cardClass } from "@/lib/ui";
 import PolicyForm from "./PolicyForm";
+import { policyCoverage } from "@/lib/requiredPolicies";
 
 export default async function PoliciesPage() {
   const [policies, myRole] = await Promise.all([getPolicies(), getMyStaffRole()]);
@@ -18,6 +19,29 @@ export default async function PoliciesPage() {
         didn&apos;t cover. Every draft needs review and approval by your approved provider/nominated
         supervisor before adoption.
       </p>
+
+      {(() => {
+        const coverage = policyCoverage(policies.map((p) => ({ category: p.category, title: p.title })));
+        const missing = coverage.filter((c) => !c.covered);
+        return (
+          <details className={`mt-4 p-4 ${cardClass}`} open={missing.length > 0}>
+            <summary className="cursor-pointer text-sm font-semibold text-ink">
+              Required policies (Reg 168): {coverage.length - missing.length} of {coverage.length} found
+            </summary>
+            <ul className="mt-2 space-y-1 text-xs">
+              {coverage.map((c) => (
+                <li key={c.label} className={c.covered ? "text-sage-dark" : "text-coral-dark"}>
+                  {c.covered ? "✓" : "✗"} {c.label}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-xs text-ink/50">
+              Matched by policy name. When you change a policy, use &quot;Notify families&quot; on it: families need 14
+              days&apos; notice of changes that affect them, including fees (Reg 172).
+            </p>
+          </details>
+        );
+      })()}
 
       {canManage && (
         <div className="mt-6">

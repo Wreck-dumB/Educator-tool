@@ -2,6 +2,11 @@
 // Once the Supabase project is set up, regenerate with:
 //   npx supabase gen types typescript --project-id <project-id> > src/lib/types/database.types.ts
 
+export type RegulatoryNotificationKind =
+  | "serious_incident" | "abuse_allegation" | "complaint_serious_incident" | "complaint_breach"
+  | "wwcc_status_change" | "reportable_conduct" | "mandatory_report" | "change_of_circumstances"
+  | "infectious_disease" | "other";
+
 export type EnergyLevel = "calm" | "moderate" | "high";
 export type GroupSizeFit = "solo" | "small_group" | "whole_group";
 export type GenerationMode = "materials" | "time" | "outcome" | "interest" | "surprise_me" | "shared_library";
@@ -137,6 +142,15 @@ export interface Database {
           enrolment_proof_exemption_category: "out_of_home_care" | "guardianship_order" | "atsi" | "emergency_care" | "state_of_emergency" | null;
           enrolment_proof_exemption_deadline: string | null;
           created_at: string;
+          home_language: string | null;
+          cultural_background: string | null;
+          atsi_status: "aboriginal" | "torres_strait_islander" | "both" | "neither" | "not_stated" | null;
+          court_orders_held: boolean;
+          court_order_details: string | null;
+          cwa_confirmed_at: string | null;
+          cwa_confirmed_by_name: string | null;
+          cwa_reference: string | null;
+          family_access_revoked_at: string | null;
         };
         Insert: {
           id?: string;
@@ -161,6 +175,15 @@ export interface Database {
           enrolment_proof_exemption_category?: "out_of_home_care" | "guardianship_order" | "atsi" | "emergency_care" | "state_of_emergency" | null;
           enrolment_proof_exemption_deadline?: string | null;
           created_at?: string;
+          home_language?: string | null;
+          cultural_background?: string | null;
+          atsi_status?: "aboriginal" | "torres_strait_islander" | "both" | "neither" | "not_stated" | null;
+          court_orders_held?: boolean;
+          court_order_details?: string | null;
+          cwa_confirmed_at?: string | null;
+          cwa_confirmed_by_name?: string | null;
+          cwa_reference?: string | null;
+          family_access_revoked_at?: string | null;
         };
         Update: Partial<Database["public"]["Tables"]["children"]["Insert"]>;
         Relationships: [];
@@ -297,6 +320,7 @@ export interface Database {
           restriction_notes: string | null;
           notes: string | null;
           created_at: string;
+          can_authorise_transport: boolean;
         };
         Insert: {
           id?: string;
@@ -317,6 +341,7 @@ export interface Database {
           restriction_notes?: string | null;
           notes?: string | null;
           created_at?: string;
+          can_authorise_transport?: boolean;
         };
         Update: Partial<Database["public"]["Tables"]["child_contacts"]["Insert"]>;
         Relationships: [];
@@ -434,6 +459,7 @@ export interface Database {
           moderated_at: string | null;
           rejection_reason: string | null;
           created_at: string;
+          can_authorise_transport: boolean;
         };
         Insert: {
           id?: string;
@@ -459,6 +485,7 @@ export interface Database {
           moderated_at?: string | null;
           rejection_reason?: string | null;
           created_at?: string;
+          can_authorise_transport?: boolean;
         };
         Update: Partial<Database["public"]["Tables"]["child_contact_submissions"]["Insert"]>;
         Relationships: [];
@@ -775,6 +802,7 @@ export interface Database {
           observation_type: string;
           observation_title: string | null;
           observation_context: string | null;
+          photo_device_id: string | null;
         };
         Insert: {
           id?: string;
@@ -791,6 +819,7 @@ export interface Database {
           observation_type?: string;
           observation_title?: string | null;
           observation_context?: string | null;
+          photo_device_id?: string | null;
         };
         Update: Partial<Database["public"]["Tables"]["observations"]["Insert"]>;
         Relationships: [];
@@ -877,6 +906,9 @@ export interface Database {
           suggested_additions: string[];
           reviewed_at: string | null;
           created_at: string;
+          families_notified_at: string | null;
+          change_effective_from: string | null;
+          change_summary: string | null;
         };
         Insert: {
           id?: string;
@@ -891,6 +923,9 @@ export interface Database {
           suggested_additions?: string[];
           reviewed_at?: string | null;
           created_at?: string;
+          families_notified_at?: string | null;
+          change_effective_from?: string | null;
+          change_summary?: string | null;
         };
         Update: Partial<Database["public"]["Tables"]["policies"]["Insert"]>;
         Relationships: [];
@@ -1539,6 +1574,9 @@ export interface Database {
           jurisdiction: "national" | "nsw" | "vic" | "qld" | "wa" | "sa" | "tas" | "act" | "nt";
           is_demo: boolean;
           created_at: string;
+          worker_register_updated_at: string | null;
+          emergency_procedures_reviewed_on: string | null;
+          emergency_floor_plan_displayed_on: string | null;
         };
         Insert: {
           id?: string;
@@ -1559,6 +1597,9 @@ export interface Database {
           jurisdiction?: "national" | "nsw" | "vic" | "qld" | "wa" | "sa" | "tas" | "act" | "nt";
           is_demo?: boolean;
           created_at?: string;
+          worker_register_updated_at?: string | null;
+          emergency_procedures_reviewed_on?: string | null;
+          emergency_floor_plan_displayed_on?: string | null;
         };
         Update: Partial<Database["public"]["Tables"]["services"]["Insert"]>;
         Relationships: [];
@@ -1684,6 +1725,9 @@ export interface Database {
           created_at: string;
           removed_at: string | null;
           is_responsible_person: boolean;
+          is_educational_leader: boolean;
+          engagement_type: "direct" | "agency" | "volunteer" | "student";
+          started_on: string | null;
         };
         Insert: {
           id?: string;
@@ -1695,6 +1739,9 @@ export interface Database {
           created_at?: string;
           removed_at?: string | null;
           is_responsible_person?: boolean;
+          is_educational_leader?: boolean;
+          engagement_type?: "direct" | "agency" | "volunteer" | "student";
+          started_on?: string | null;
         };
         Update: Partial<Database["public"]["Tables"]["staff_memberships"]["Insert"]>;
         Relationships: [];
@@ -1745,6 +1792,11 @@ export interface Database {
           wellbeing_note: string | null;
           created_at: string;
           updated_at: string;
+          signed_in_signature: string | null;
+          signed_out_signature: string | null;
+          signed_in_relationship: string | null;
+          signed_out_relationship: string | null;
+          client_action_id: string | null;
         };
         Insert: {
           id?: string;
@@ -1761,6 +1813,11 @@ export interface Database {
           wellbeing_note?: string | null;
           created_at?: string;
           updated_at?: string;
+          signed_in_signature?: string | null;
+          signed_out_signature?: string | null;
+          signed_in_relationship?: string | null;
+          signed_out_relationship?: string | null;
+          client_action_id?: string | null;
         };
         Update: Partial<Database["public"]["Tables"]["attendance_records"]["Insert"]>;
         Relationships: [];
@@ -1952,7 +2009,7 @@ export interface Database {
           id: string;
           owner_user_id: string;
           staff_user_id: string;
-          compliance_type: "wwcc" | "first_aid" | "anaphylaxis" | "asthma" | "child_protection" | "fire_safety" | "food_safety" | "other";
+          compliance_type: "wwcc" | "first_aid" | "anaphylaxis" | "asthma" | "child_protection" | "child_safety_foundation" | "child_safety_advanced" | "fire_safety" | "food_safety" | "other";
           label: string;
           reference_number: string | null;
           issued_date: string | null;
@@ -1960,12 +2017,16 @@ export interface Database {
           notes: string | null;
           created_at: string;
           updated_at: string;
+          verified_at: string | null;
+          verified_by_user_id: string | null;
+          verification_method: string | null;
+          wwcc_status: "current" | "pending" | "interim_bar" | "suspended" | "cancelled" | "expired" | null;
         };
         Insert: {
           id?: string;
           owner_user_id: string;
           staff_user_id: string;
-          compliance_type: "wwcc" | "first_aid" | "anaphylaxis" | "asthma" | "child_protection" | "fire_safety" | "food_safety" | "other";
+          compliance_type: "wwcc" | "first_aid" | "anaphylaxis" | "asthma" | "child_protection" | "child_safety_foundation" | "child_safety_advanced" | "fire_safety" | "food_safety" | "other";
           label: string;
           reference_number?: string | null;
           issued_date?: string | null;
@@ -1973,6 +2034,10 @@ export interface Database {
           notes?: string | null;
           created_at?: string;
           updated_at?: string;
+          verified_at?: string | null;
+          verified_by_user_id?: string | null;
+          verification_method?: string | null;
+          wwcc_status?: "current" | "pending" | "interim_bar" | "suspended" | "cancelled" | "expired" | null;
         };
         Update: Partial<Database["public"]["Tables"]["staff_compliance"]["Insert"]>;
         Relationships: [];
@@ -2296,6 +2361,344 @@ export interface Database {
         Update: Partial<Database["public"]["Tables"]["shift_handover_notes"]["Insert"]>;
         Relationships: [];
       };
+      service_devices: {
+        Row: {
+          id: string;
+          owner_user_id: string;
+          label: string;
+          device_type: "tablet" | "phone" | "laptop" | "desktop" | "camera" | "other";
+          make_model: string | null;
+          serial_number: string | null;
+          token_hash: string;
+          setup_declaration: boolean;
+          registered_by_user_id: string;
+          registered_by_name: string;
+          registered_at: string;
+          last_used_at: string | null;
+          revoked_at: string | null;
+          revoked_by_user_id: string | null;
+          revoked_reason: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          owner_user_id: string;
+          label: string;
+          device_type?: "tablet" | "phone" | "laptop" | "desktop" | "camera" | "other";
+          make_model?: string | null;
+          serial_number?: string | null;
+          token_hash: string;
+          setup_declaration?: boolean;
+          registered_by_user_id: string;
+          registered_by_name: string;
+          registered_at?: string;
+          last_used_at?: string | null;
+          revoked_at?: string | null;
+          revoked_by_user_id?: string | null;
+          revoked_reason?: string | null;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["service_devices"]["Insert"]>;
+        Relationships: [];
+      };
+      personal_device_authorisations: {
+        Row: {
+          id: string;
+          owner_user_id: string;
+          staff_user_id: string;
+          reason: "emergency_communication" | "family_emergency" | "medical_need" | "disability_aid" | "excursion_or_transport" | "other_prescribed";
+          purpose: string;
+          starts_on: string;
+          ends_on: string | null;
+          review_due_on: string;
+          authorised_by_user_id: string;
+          authorised_by_name: string;
+          revoked_at: string | null;
+          revoked_by_user_id: string | null;
+          revoked_reason: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          owner_user_id: string;
+          staff_user_id: string;
+          reason: "emergency_communication" | "family_emergency" | "medical_need" | "disability_aid" | "excursion_or_transport" | "other_prescribed";
+          purpose: string;
+          starts_on: string;
+          ends_on?: string | null;
+          review_due_on: string;
+          authorised_by_user_id: string;
+          authorised_by_name: string;
+          revoked_at?: string | null;
+          revoked_by_user_id?: string | null;
+          revoked_reason?: string | null;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["personal_device_authorisations"]["Insert"]>;
+        Relationships: [];
+      };
+      responsible_person_log: {
+        Row: {
+          id: string;
+          owner_user_id: string;
+          staff_user_id: string;
+          staff_name: string;
+          started_at: string;
+          ended_at: string | null;
+          ended_reason: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          owner_user_id: string;
+          staff_user_id: string;
+          staff_name: string;
+          started_at?: string;
+          ended_at?: string | null;
+          ended_reason?: string | null;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["responsible_person_log"]["Insert"]>;
+        Relationships: [];
+      };
+      staff_regulator_notices: {
+        Row: {
+          id: string;
+          owner_user_id: string;
+          staff_user_id: string;
+          notice_type: "suspension" | "prohibition" | "supervision_required" | "training_required" | "other";
+          issued_on: string;
+          effective_from: string;
+          effective_to: string | null;
+          details: string | null;
+          recorded_by_user_id: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          owner_user_id: string;
+          staff_user_id: string;
+          notice_type: "suspension" | "prohibition" | "supervision_required" | "training_required" | "other";
+          issued_on: string;
+          effective_from: string;
+          effective_to?: string | null;
+          details?: string | null;
+          recorded_by_user_id: string;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["staff_regulator_notices"]["Insert"]>;
+        Relationships: [];
+      };
+      regulatory_notifications: {
+        Row: {
+          id: string;
+          owner_user_id: string;
+          kind: RegulatoryNotificationKind;
+          title: string;
+          details: string | null;
+          became_aware_at: string;
+          due_at: string;
+          notify_body: string;
+          child_incident_id: string | null;
+          complaint_id: string | null;
+          restricted: boolean;
+          lodged_at: string | null;
+          lodged_by_user_id: string | null;
+          lodgement_reference: string | null;
+          lodgement_method: string | null;
+          outcome_notes: string | null;
+          created_by_user_id: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          owner_user_id: string;
+          kind: RegulatoryNotificationKind;
+          title: string;
+          details?: string | null;
+          became_aware_at: string;
+          due_at: string;
+          notify_body: string;
+          child_incident_id?: string | null;
+          complaint_id?: string | null;
+          restricted?: boolean;
+          lodged_at?: string | null;
+          lodged_by_user_id?: string | null;
+          lodgement_reference?: string | null;
+          lodgement_method?: string | null;
+          outcome_notes?: string | null;
+          created_by_user_id: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["regulatory_notifications"]["Insert"]>;
+        Relationships: [];
+      };
+      emergency_drills: {
+        Row: {
+          id: string;
+          owner_user_id: string;
+          drill_date: string;
+          drill_type: "evacuation" | "lockdown" | "shelter_in_place" | "other";
+          scenario: string | null;
+          start_time: string | null;
+          duration_minutes: number | null;
+          children_present: number | null;
+          staff_present: number | null;
+          all_accounted_for: boolean;
+          issues: string | null;
+          improvements: string | null;
+          conducted_by_name: string;
+          recorded_by_user_id: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          owner_user_id: string;
+          drill_date: string;
+          drill_type: "evacuation" | "lockdown" | "shelter_in_place" | "other";
+          scenario?: string | null;
+          start_time?: string | null;
+          duration_minutes?: number | null;
+          children_present?: number | null;
+          staff_present?: number | null;
+          all_accounted_for?: boolean;
+          issues?: string | null;
+          improvements?: string | null;
+          conducted_by_name: string;
+          recorded_by_user_id: string;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["emergency_drills"]["Insert"]>;
+        Relationships: [];
+      };
+      service_compliance_history: {
+        Row: {
+          id: string;
+          owner_user_id: string;
+          event_date: string;
+          event_type: string;
+          summary: string;
+          issued_by: string | null;
+          reference: string | null;
+          resolved_on: string | null;
+          recorded_by_user_id: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          owner_user_id: string;
+          event_date: string;
+          event_type: string;
+          summary: string;
+          issued_by?: string | null;
+          reference?: string | null;
+          resolved_on?: string | null;
+          recorded_by_user_id: string;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["service_compliance_history"]["Insert"]>;
+        Relationships: [];
+      };
+      record_access_requests: {
+        Row: {
+          id: string;
+          owner_user_id: string;
+          child_id: string;
+          requested_by_user_id: string;
+          records_requested: string;
+          status: "open" | "provided" | "partly_provided" | "refused";
+          response_notes: string | null;
+          responded_at: string | null;
+          responded_by_user_id: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          owner_user_id: string;
+          child_id: string;
+          requested_by_user_id: string;
+          records_requested: string;
+          status?: "open" | "provided" | "partly_provided" | "refused";
+          response_notes?: string | null;
+          responded_at?: string | null;
+          responded_by_user_id?: string | null;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["record_access_requests"]["Insert"]>;
+        Relationships: [];
+      };
+      transport_trips: {
+        Row: {
+          id: string;
+          owner_user_id: string;
+          trip_date: string;
+          purpose: string;
+          vehicle: string;
+          driver_name: string;
+          risk_assessment_id: string | null;
+          children_count: number;
+          departed_at: string | null;
+          departure_headcount: number | null;
+          departure_checked_by_name: string | null;
+          arrived_at: string | null;
+          arrival_headcount: number | null;
+          arrival_checked_by_name: string | null;
+          vehicle_checked_empty: boolean;
+          vehicle_checked_by_name: string | null;
+          notes: string | null;
+          recorded_by_user_id: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          owner_user_id: string;
+          trip_date: string;
+          purpose: string;
+          vehicle: string;
+          driver_name: string;
+          risk_assessment_id?: string | null;
+          children_count: number;
+          departed_at?: string | null;
+          departure_headcount?: number | null;
+          departure_checked_by_name?: string | null;
+          arrived_at?: string | null;
+          arrival_headcount?: number | null;
+          arrival_checked_by_name?: string | null;
+          vehicle_checked_empty?: boolean;
+          vehicle_checked_by_name?: string | null;
+          notes?: string | null;
+          recorded_by_user_id: string;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["transport_trips"]["Insert"]>;
+        Relationships: [];
+      };
+      attendance_record_history: {
+        Row: {
+          id: number;
+          attendance_id: string;
+          owner_user_id: string;
+          changed_at: string;
+          changed_by: string | null;
+          operation: string;
+          old_row: unknown | null;
+          new_row: unknown | null;
+        };
+        Insert: {
+          id?: number;
+          attendance_id: string;
+          owner_user_id: string;
+          changed_at?: string;
+          changed_by?: string | null;
+          operation: string;
+          old_row?: unknown | null;
+          new_row?: unknown | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["attendance_record_history"]["Insert"]>;
+        Relationships: [];
+      };
       visitor_log: {
         Row: {
           id: string;
@@ -2313,6 +2716,8 @@ export interface Database {
           signed_in_by_user_id: string;
           notes: string | null;
           created_at: string;
+          address: string | null;
+          date_of_birth: string | null;
         };
         Insert: {
           id?: string;
@@ -2330,6 +2735,8 @@ export interface Database {
           signed_in_by_user_id: string;
           notes?: string | null;
           created_at?: string;
+          address?: string | null;
+          date_of_birth?: string | null;
         };
         Update: Partial<Database["public"]["Tables"]["visitor_log"]["Insert"]>;
         Relationships: [];
@@ -2833,6 +3240,30 @@ export interface Database {
     };
     Views: Record<string, never>;
     Functions: {
+      registered_device_id: {
+        Args: { _owner_user_id: string; _token_hash: string };
+        Returns: string | null;
+      };
+      take_charge: {
+        Args: Record<PropertyKey, never>;
+        Returns: void;
+      };
+      end_charge: {
+        Args: Record<PropertyKey, never>;
+        Returns: void;
+      };
+      rp_eligible: {
+        Args: { _owner_user_id: string; _user: string };
+        Returns: boolean;
+      };
+      staff_barred_on: {
+        Args: { _owner_user_id: string; _user: string; _date: string };
+        Returns: boolean;
+      };
+      revoke_departed_family_access: {
+        Args: { _grace_days?: number };
+        Returns: number;
+      };
       accept_terms: {
         Args: { _version?: string };
         Returns: void;

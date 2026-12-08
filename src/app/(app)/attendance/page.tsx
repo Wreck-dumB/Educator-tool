@@ -56,6 +56,20 @@ export default async function AttendancePage({ searchParams }: Props) {
         />
       </div>
 
+      {/* CCS weekly session data (Director keys it into the Provider Entry Point) */}
+      <details className={`mt-4 p-4 text-sm ${cardClass} print:hidden`}>
+        <summary className="cursor-pointer font-semibold text-ink">Weekly session report data (CCS)</summary>
+        <p className="mt-1 text-xs text-ink/50">
+          Session reports are due within 14 days after the end of each week. Download the week&apos;s sign-in and
+          sign-out times and absences, then enter them in the Provider Entry Point or your CCS software.
+        </p>
+        <form action="/api/session-report-export" method="get" className="mt-2 flex flex-wrap items-end gap-2">
+          <label className="text-xs text-ink/60">From<input type="date" name="from" required className="block rounded-lg border border-coral-light px-2 py-1" /></label>
+          <label className="text-xs text-ink/60">To<input type="date" name="to" required className="block rounded-lg border border-coral-light px-2 py-1" /></label>
+          <button className="rounded-full bg-coral px-4 py-1.5 text-xs font-semibold text-white">Download CSV</button>
+        </form>
+      </details>
+
       {/* Date picker */}
       <div className={`mt-5 flex items-center gap-3 p-4 ${cardClass} print:hidden`}>
         <label htmlFor="roll-date" className="text-sm font-medium text-ink/70 shrink-0">

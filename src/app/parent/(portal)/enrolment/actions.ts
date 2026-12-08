@@ -182,6 +182,7 @@ export async function submitChildContactChange(formData: FormData) {
     can_consent_medical_treatment: formData.get("can_consent_medical_treatment") === "on",
     can_authorise_medication: formData.get("can_authorise_medication") === "on",
     can_authorise_excursions: formData.get("can_authorise_excursions") === "on",
+    can_authorise_transport: formData.get("can_authorise_transport") === "on",
     notes: field(formData, "notes"),
   });
 

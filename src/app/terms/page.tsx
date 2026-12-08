@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = { title: "Terms of Service · DR. SparkPlay" };
 
-const EFFECTIVE_DATE = "12 July 2026";
+const EFFECTIVE_DATE = "9 December 2026";
 const CONTACT_EMAIL = "support@drsparkplay.com.au";
 
 export default function TermsPage() {
@@ -12,7 +12,7 @@ export default function TermsPage() {
       <Link href="/login" className="text-sm text-coral-dark hover:underline">← Back</Link>
 
       <h1 className="mt-4 font-display text-4xl font-semibold text-coral-dark">Terms of Service</h1>
-      <p className="mt-1 text-sm text-ink/50">Effective date: {EFFECTIVE_DATE} · Version 1.0</p>
+      <p className="mt-1 text-sm text-ink/50">Effective date: {EFFECTIVE_DATE} · Version 1.1</p>
 
       <p className="mt-6 text-sm text-ink/70">
         These terms govern your use of DR. SparkPlay. By creating an account or clicking &ldquo;I accept&rdquo;,
@@ -135,6 +135,18 @@ export default function TermsPage() {
           DR. SparkPlay&apos;s role-based access controls are designed to assist with this obligation, but
           you remain responsible for managing who has access to your DR. SparkPlay account and for
           ensuring your service&apos;s data handling practices meet regulatory requirements.
+        </p>
+      </Section>
+
+      <Section title="8A. Who is responsible for records, and data breaches">
+        <p>
+          Your service owns the records it keeps in DR. SparkPlay and remains responsible for them under the
+          Education and Care Services National Law and the Privacy Act. DR. SparkPlay stores and processes them on
+          your behalf, only to provide the app. If we become aware of a breach affecting your service&apos;s data we
+          will tell your Director within 24 hours of confirming it, help assess it, and agree with you who notifies
+          the OAIC and affected people so that one notice covers both of us where the law allows. Records the law
+          requires you to keep (for example incident records until a child turns 25) cannot be deleted in the app
+          before their retention date.
         </p>
       </Section>
 

@@ -62,3 +62,48 @@ export async function markPolicyReviewed(formData: FormData) {
   revalidatePath(`/policies/${id}`);
   revalidatePath("/policies");
 }
+
+// Regulation 172: families get at least 14 days' notice before a change to a
+// policy that affects them (fees, the way children are cared for), unless the
+// change is needed urgently for children's safety (then as soon as practicable).
+export async function notifyFamiliesOfPolicyChange(formData: FormData) {
+  const { requireStaffContext } = await import("@/lib/supabase/regulatory");
+  const { createAdminClient } = await import("@/lib/supabase/admin");
+  const { redirect } = await import("next/navigation");
+  const ctx = await requireStaffContext();
+  const id = formData.get("id") as string;
+  if (!ctx.isManager) redirect(`/policies/${id}?error=Only+the+Director+or+2IC+can+notify+families`);
+  const summary = (formData.get("change_summary") as string)?.trim();
+  const effective = formData.get("change_effective_from") as string;
+  const urgent = formData.get("urgent_safety") === "on";
+  if (!summary || !effective) redirect(`/policies/${id}?error=Describe+the+change+and+when+it+starts`);
+  const earliest = new Date();
+  earliest.setDate(earliest.getDate() + 14);
+  if (!urgent && effective < earliest.toLocaleDateString("en-CA", { timeZone: "Australia/Sydney" })) {
+    redirect(`/policies/${id}?error=${encodeURIComponent("The change must start at least 14 days from today, unless it is urgently needed for children's safety.")}`);
+  }
+  const { data: policy } = await ctx.supabase.from("policies").select("title").eq("id", id).single();
+  const admin = createAdminClient();
+  const { data: kids } = await admin.from("children").select("id").eq("owner_user_id", ctx.ownerUserId).is("enrolment_ended_at", null);
+  const { data: links } = kids?.length
+    ? await admin.from("parent_child_links").select("parent_user_id").in("child_id", kids.map((k) => k.id))
+    : { data: [] as { parent_user_id: string }[] };
+  const parents = [...new Set((links ?? []).map((l) => l.parent_user_id))];
+  if (parents.length) {
+    await admin.from("parent_notifications").insert(
+      parents.map((p) => ({
+        recipient_user_id: p,
+        type: "broadcast_message" as const,
+        title: `Policy change: ${policy?.title ?? "service policy"} (from ${new Date(effective + "T00:00:00").toLocaleDateString("en-AU")})`,
+        body: summary,
+        href: "/parent",
+      })),
+    );
+  }
+  await ctx.supabase
+    .from("policies")
+    .update({ families_notified_at: new Date().toISOString(), change_effective_from: effective, change_summary: summary })
+    .eq("id", id);
+  revalidatePath(`/policies/${id}`);
+  redirect(`/policies/${id}?ok=${encodeURIComponent(`${parents.length} families notified.`)}`);
+}

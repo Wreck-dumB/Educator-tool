@@ -1,8 +1,11 @@
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { isRegisteredServiceDevice } from "@/lib/devices";
 import type { Observation } from "@/lib/types/domain";
 
 export async function getSignedPhotoUrl(path: string): Promise<string | null> {
+  // Staff only see children's photos on a registered service device.
+  if (!(await isRegisteredServiceDevice())) return null;
   const supabase = await createClient();
   const { data } = await supabase.storage
     .from("observation-photos")

@@ -11,9 +11,16 @@ async function enrolledChildFirstNames(): Promise<string[]> {
     .select("first_name")
     .eq("owner_user_id", ownerUserId);
 
-  if (!children || children.length === 0) return [];
+  // Family contacts' names too (parents, nominees): each word of the full name.
+  const { data: contacts } = await supabase
+    .from("child_contacts")
+    .select("full_name")
+    .eq("owner_user_id", ownerUserId);
+  const contactWords = (contacts ?? []).flatMap((c) => (c.full_name ?? "").split(/\s+/));
+
+  const all = [...(children ?? []).map((c) => c.first_name.trim()), ...contactWords.map((w) => w.trim())];
   // Too short to match reliably without noise (e.g. "Al", "Bo").
-  return children.map((c) => c.first_name.trim()).filter((name) => name.length >= 3);
+  return [...new Set(all.filter((name) => name.length >= 3))];
 }
 
 function namePattern(name: string): RegExp {

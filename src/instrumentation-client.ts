@@ -1,10 +1,13 @@
 import * as Sentry from "@sentry/nextjs";
+import { scrubSentryEvent } from "@/lib/sentryScrub";
 
 Sentry.init({
   dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
 
   // 100% in dev, 10% in production — enough to catch real perf issues
   // without shipping every single request's trace data.
+  sendDefaultPii: false,
+  beforeSend: scrubSentryEvent,
   tracesSampleRate: process.env.NODE_ENV === "development" ? 1.0 : 0.1,
 
   // Session Replay and other richer signals deliberately not enabled yet —

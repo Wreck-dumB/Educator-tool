@@ -122,6 +122,17 @@ export default async function VisitorLogPage({
             </div>
           </div>
 
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-ink">Address (volunteers &amp; students)</label>
+              <input type="text" name="address" placeholder="Required by Reg 149 for volunteers and students" className={inputClass} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-ink">Date of birth (volunteers &amp; students)</label>
+              <input type="date" name="date_of_birth" className={inputClass} />
+            </div>
+          </div>
+
           <div>
             <label className="block text-sm font-medium text-ink">WWCC number</label>
             <input type="text" name="wwcc_number" placeholder="WWC1234567A (if applicable)" className={inputClass} />

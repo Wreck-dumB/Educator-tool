@@ -53,7 +53,8 @@ export async function updateExcursion(formData: FormData) {
 export async function deleteExcursion(formData: FormData) {
   const supabase = await createClient();
   const id = formData.get("id") as string;
-  await supabase.from("excursions").delete().eq("id", id);
+  const { error } = await supabase.from("excursions").delete().eq("id", id);
+  if (error) redirect(`/excursions?error=${encodeURIComponent(error.message)}`);
   redirect("/excursions");
 }
 

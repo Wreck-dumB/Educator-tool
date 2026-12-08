@@ -33,6 +33,12 @@ export default function RequestsPage() {
           description: "Send changes to contacts, health details or documents. Staff check them first.",
           icon: "📝",
         },
+        {
+          href: "/parent/records",
+          label: "Ask for your child's records",
+          description: "Request copies of records the service holds about your child.",
+          icon: "📂",
+        },
       ]}
     />
   );

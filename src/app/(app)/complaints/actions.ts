@@ -73,7 +73,8 @@ export async function deleteComplaintRecord(formData: FormData) {
   if (!user) redirect("/login");
 
   const id = formData.get("id") as string;
-  await supabase.from("complaint_records").delete().eq("id", id);
+  const { error } = await supabase.from("complaint_records").delete().eq("id", id);
+  if (error) redirect(`/complaints?error=${encodeURIComponent(error.message)}`);
   revalidatePath("/complaints");
   redirect("/complaints");
 }

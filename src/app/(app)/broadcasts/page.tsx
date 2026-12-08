@@ -9,9 +9,25 @@ import TranslatePanel from "./TranslatePanel";
 export default async function BroadcastsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; template?: string }>;
 }) {
-  const { error } = await searchParams;
+  const { error, template } = await searchParams;
+  // Reg 88: when an infectious disease is present, families are told as soon
+  // as practicable.
+  const tpl =
+    template === "infectious"
+      ? {
+          title: "Notice: infectious illness at the service",
+          body: [
+            "We have been made aware of a case of [illness] at the service on [date].",
+            "",
+            "Signs to watch for: [symptoms].",
+            "Exclusion period: [period, per the Staying Healthy guidelines].",
+            "",
+            "If your child shows any of these signs, please keep them home and let us know. Contact us if you have any questions.",
+          ].join("\n"),
+        }
+      : null;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
@@ -57,6 +73,10 @@ export default async function BroadcastsPage({
               No linked parents yet. Invite families via the Children page first.
             </p>
           )}
+          <p className="mb-3 text-xs text-ink/50">
+            Template:{" "}
+            <a href="/broadcasts?template=infectious" className="font-semibold text-coral-dark underline">Infectious disease notice (Reg 88)</a>
+          </p>
           <form action={sendBroadcast} className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-ink/70 mb-1">Subject / title</label>
@@ -65,6 +85,7 @@ export default async function BroadcastsPage({
                 name="title"
                 required
                 placeholder="e.g. Upcoming pupil-free day"
+                defaultValue={tpl?.title}
                 className={inputClass}
               />
             </div>
@@ -75,6 +96,7 @@ export default async function BroadcastsPage({
                 required
                 rows={5}
                 placeholder="Write your message to families…"
+                defaultValue={tpl?.body}
                 className={inputClass + " resize-none"}
               />
             </div>

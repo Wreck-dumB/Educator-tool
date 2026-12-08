@@ -79,7 +79,8 @@ export async function deleteChild(formData: FormData) {
   const supabase = await createClient();
   const id = formData.get("id") as string;
 
-  await supabase.from("children").delete().eq("id", id);
+  const { error } = await supabase.from("children").delete().eq("id", id);
+  if (error) redirect(`/children/${id}?error=${encodeURIComponent(error.message)}`);
 
   revalidatePath("/children");
   redirect("/children");
@@ -173,6 +174,14 @@ export async function updateChildEnrolment(formData: FormData) {
       is_anaphylaxis_risk: formData.get("is_anaphylaxis_risk") === "on",
       medical_management_plan: field("medical_management_plan"),
       dietary_restrictions: field("dietary_restrictions"),
+      home_language: field("home_language"),
+      cultural_background: field("cultural_background"),
+      atsi_status: (field("atsi_status") as "not_stated" | null) ?? null,
+      court_orders_held: formData.get("court_orders_held") === "on",
+      court_order_details: encryptField(field("court_order_details")),
+      cwa_confirmed_at: field("cwa_confirmed_on") ? new Date(field("cwa_confirmed_on")! + "T00:00:00").toISOString() : null,
+      cwa_confirmed_by_name: field("cwa_confirmed_by_name"),
+      cwa_reference: field("cwa_reference"),
     })
     .eq("id", id);
 
@@ -236,6 +245,7 @@ export async function createChildContact(formData: FormData) {
     can_consent_medical_treatment: formData.get("can_consent_medical_treatment") === "on",
     can_authorise_medication: formData.get("can_authorise_medication") === "on",
     can_authorise_excursions: formData.get("can_authorise_excursions") === "on",
+    can_authorise_transport: formData.get("can_authorise_transport") === "on",
   });
 
   if (error) {
@@ -384,4 +394,16 @@ export async function deleteChildContact(formData: FormData) {
 
   revalidatePath(`/children/${childId}`);
   redirect(`/children/${childId}`);
+}
+
+// Immediately end a departed family's portal access (the daily job does it
+// 14 days after the enrolment ends).
+export async function revokeDepartedFamilyAccessNow(formData: FormData) {
+  const supabase = await createClient();
+  const id = formData.get("id") as string;
+  const { error } = await supabase.from("parent_child_links").delete().eq("child_id", id);
+  if (error) redirect(`/children/${id}?error=${encodeURIComponent(error.message)}`);
+  await supabase.from("children").update({ family_access_revoked_at: new Date().toISOString() }).eq("id", id);
+  revalidatePath(`/children/${id}`);
+  redirect(`/children/${id}`);
 }

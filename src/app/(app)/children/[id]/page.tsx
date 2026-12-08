@@ -11,6 +11,7 @@ import {
   removeFamilyAccess,
   updateChildEnrolment,
   updateEnrolmentEndDate,
+  revokeDepartedFamilyAccessNow,
   createChildContact,
   deleteChildContact,
   setAttendanceDays,
@@ -33,6 +34,7 @@ import HomeLearningPanel from "@/components/HomeLearningPanel";
 import { AUTHORISATION_LABELS } from "@/lib/childContactLabels";
 import { getEnrolmentDocuments } from "@/lib/supabase/enrolmentSubmissions";
 import { todayInCentre } from "@/lib/dates";
+import { decryptField } from "@/lib/encryption";
 
 const INVITE_STATUS_LABELS: Record<string, string> = {
   pending: "Pending",
@@ -102,6 +104,18 @@ export default async function ChildDetailPage({
       new Date(child.enrolment_proof_exemption_deadline) >= new Date(new Date().toDateString()),
   );
   const canManage = myRole === "director" || myRole === "2ic";
+  const courtOrderDetails = decryptField(child.court_order_details);
+  // Family Assistance Law: 42 absence days per child per financial year
+  // before families need evidence for further absences.
+  const todayStr = todayInCentre();
+  const fyStart = `${Number(todayStr.slice(5, 7)) >= 7 ? todayStr.slice(0, 4) : Number(todayStr.slice(0, 4)) - 1}-07-01`;
+  const { count: absenceCountRaw } = await supabase
+    .from("attendance_records")
+    .select("id", { count: "exact", head: true })
+    .eq("child_id", id)
+    .eq("status", "absent")
+    .gte("date", fyStart);
+  const absenceCount = absenceCountRaw ?? 0;
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
   // Log access to this child's detailed record (fire and forget)
@@ -310,6 +324,48 @@ export default async function ChildDetailPage({
               defaultValue={child.medicare_number ?? ""}
               className={inputClass}
             />
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div>
+              <label className="block text-sm font-medium text-ink/70">Language(s) at home</label>
+              <input name="home_language" defaultValue={child.home_language ?? ""} className={inputClass} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-ink/70">Cultural background</label>
+              <input name="cultural_background" defaultValue={child.cultural_background ?? ""} className={inputClass} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-ink/70">Aboriginal / Torres Strait Islander</label>
+              <select name="atsi_status" defaultValue={child.atsi_status ?? "not_stated"} className={inputClass}>
+                <option value="not_stated">Not stated</option>
+                <option value="aboriginal">Aboriginal</option>
+                <option value="torres_strait_islander">Torres Strait Islander</option>
+                <option value="both">Both</option>
+                <option value="neither">Neither</option>
+              </select>
+            </div>
+          </div>
+          <div className="rounded-xl border border-coral-light p-3">
+            <label className="flex items-center gap-2 text-sm font-medium text-ink/80">
+              <input type="checkbox" name="court_orders_held" defaultChecked={child.court_orders_held} />
+              Court orders, parenting orders or plans affect this child (Reg 160)
+            </label>
+            <textarea
+              name="court_order_details"
+              rows={2}
+              defaultValue={courtOrderDetails ?? ""}
+              placeholder="Who may not collect or contact the child, conditions, order date. Keep a copy in Documents."
+              className={`${inputClass} mt-2`}
+            />
+          </div>
+          <div className="rounded-xl border border-coral-light p-3">
+            <p className="text-sm font-medium text-ink/80">Complying written arrangement (Child Care Subsidy)</p>
+            <p className="text-xs text-ink/50">The family&apos;s confirmation of the care arrangement, needed before CCS can be paid.</p>
+            <div className="mt-2 grid gap-2 sm:grid-cols-3">
+              <input type="date" name="cwa_confirmed_on" defaultValue={child.cwa_confirmed_at ? child.cwa_confirmed_at.slice(0, 10) : ""} className={inputClass} />
+              <input name="cwa_confirmed_by_name" placeholder="Confirmed by (parent)" defaultValue={child.cwa_confirmed_by_name ?? ""} className={inputClass} />
+              <input name="cwa_reference" placeholder="Enrolment ID / reference" defaultValue={child.cwa_reference ?? ""} className={inputClass} />
+            </div>
           </div>
           <div>
             <label htmlFor="medical_conditions" className="block text-sm font-medium text-ink/70">
@@ -615,9 +671,10 @@ export default async function ChildDetailPage({
           <div className="border-b border-coral-light px-4 py-3">
             <h2 className="font-display text-sm font-semibold text-ink">Enrolment status</h2>
             <p className="mt-0.5 text-xs text-ink/50">
-              Record when {child.first_name} left the service. Under Australian Privacy Act APP 12
-              and Reg 175, enrolment records must be kept for at least 3 years after enrolment ends.
-              After that period expires, consider de-identifying or archiving this child&apos;s data.
+              Record when {child.first_name} left the service. Family portal access ends automatically 14
+              days later. Records must be kept: 3 years after the child last attended (Reg 183), 7 years for
+              attendance and subsidy records (Family Assistance Law), and incident records until the child turns
+              25. The app blocks deleting them before then.
             </p>
           </div>
           <form action={updateEnrolmentEndDate} className="px-4 py-4">
@@ -637,7 +694,7 @@ export default async function ChildDetailPage({
             {child.enrolment_ended_at && (() => {
               const endDate = new Date(child.enrolment_ended_at);
               const retentionDate = new Date(endDate);
-              retentionDate.setFullYear(retentionDate.getFullYear() + 3);
+              retentionDate.setFullYear(retentionDate.getFullYear() + 7);
               const now = new Date();
               const pastRetention = now > retentionDate;
               return (
@@ -652,6 +709,21 @@ export default async function ChildDetailPage({
               Save enrolment status
             </button>
           </form>
+          <div className="border-t border-coral-light px-4 py-3 text-xs text-ink/60">
+            <p>
+              Absences this financial year: <strong className={absenceCount > 42 ? "text-coral-dark" : "text-ink"}>{absenceCount}</strong> of 42
+              allowed before families must give evidence for CCS (from {fyStart}).
+            </p>
+            {child.enrolment_ended_at && !child.family_access_revoked_at && (
+              <form action={revokeDepartedFamilyAccessNow} className="mt-2">
+                <input type="hidden" name="id" value={child.id} />
+                <button className="font-semibold text-coral-dark hover:underline">End family portal access now</button>
+              </form>
+            )}
+            {child.family_access_revoked_at && (
+              <p className="mt-1">Family portal access ended {new Date(child.family_access_revoked_at).toLocaleDateString("en-AU")}.</p>
+            )}
+          </div>
         </div>
       )}
 

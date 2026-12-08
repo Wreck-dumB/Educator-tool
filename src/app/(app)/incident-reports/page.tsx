@@ -356,6 +356,14 @@ export default async function IncidentReportsPage({
                       {new Date(r.occurred_at).toLocaleString("en-AU")}
                     </p>
                     <p className="mt-1 text-sm text-ink/80">{r.description}</p>
+                    {!reg176 && (
+                      <a
+                        href={`/notifications?kind=${hasHarmFlag ? "abuse_allegation" : "serious_incident"}&incident=${r.id}&title=${encodeURIComponent(`${RECORD_TYPE_LABELS[r.record_type]} — ${child?.first_name ?? "child"}`)}`}
+                        className="mt-1 inline-block text-xs font-semibold text-coral-dark hover:underline"
+                      >
+                        Notifiable? Start the 24-hour regulator notification →
+                      </a>
+                    )}
                     <p className="mt-1 text-xs text-ink/40">
                       {r.parent_notified_at
                         ? `Parent notified ${new Date(r.parent_notified_at).toLocaleString("en-AU")} via ${r.parent_notification_method ?? "unknown"}`

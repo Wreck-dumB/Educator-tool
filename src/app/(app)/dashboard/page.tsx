@@ -8,6 +8,8 @@ import { getObservations } from "@/lib/supabase/observations";
 import { getIncidentAlerts } from "@/lib/supabase/incidents";
 import { getExpiringHealthPlans } from "@/lib/supabase/healthPlans";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
+import InChargeBar from "@/components/compliance/InChargeBar";
+import ComplianceAlerts from "@/components/compliance/ComplianceAlerts";
 import { getUnreadStaffNotifications, markStaffNotificationsRead } from "@/lib/supabase/staffNotifications";
 import { cardClass } from "@/lib/ui";
 import { getRatioTiers, requiredEducators } from "@/lib/nqf";
@@ -83,6 +85,15 @@ export default async function DashboardPage() {
         <h1 className="font-display text-3xl font-semibold text-coral-dark">{greeting()}</h1>
         <p className="mt-1 text-sm text-ink/60">{new Date().toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long" })}</p>
       </div>
+
+      {ownerUserId && (
+        <>
+          <div className="mb-4">
+            <InChargeBar ownerUserId={ownerUserId} />
+          </div>
+          <ComplianceAlerts ownerUserId={ownerUserId} />
+        </>
+      )}
 
       {/* Staff notifications (material order alerts, birthdays, immunisation alerts etc.) */}
       {staffNotifs.length > 0 && (

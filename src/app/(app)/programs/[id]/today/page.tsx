@@ -8,6 +8,7 @@ import { getServiceObservationTypes } from "@/lib/supabase/services";
 import { isWeekday, eachDateInRange } from "@/lib/programDates";
 import { DEFAULT_PROGRAM_BLOCKS } from "@/lib/programBlocks";
 import { logObservation } from "@/app/(app)/observations/actions";
+import { isRegisteredServiceDevice } from "@/lib/devices";
 import ObservationForm, { ObservationTypeName } from "@/components/ObservationForm";
 import { cardClass } from "@/lib/ui";
 import type { ProgramEntry } from "@/lib/types/domain";
@@ -29,6 +30,7 @@ export default async function ProgramTodayPage({
   params: Promise<{ id: string }>;
   searchParams: Promise<{ date?: string }>;
 }) {
+  const photosAllowed = await isRegisteredServiceDevice();
   const { id } = await params;
   const { date: dateParam } = await searchParams;
   const program = await getProgram(id);
@@ -121,6 +123,7 @@ export default async function ProgramTodayPage({
                   outcomes={outcomes}
                   enabledObsTypes={enabledObsTypes}
                   returnTo={returnTo}
+                  photosAllowed={photosAllowed}
                 />
               ))}
             </div>
@@ -139,6 +142,7 @@ function EntryCard({
   outcomes,
   enabledObsTypes,
   returnTo,
+  photosAllowed,
 }: {
   entry: ProgramEntry;
   activity: ActivityWithOutcomes | null;
@@ -147,6 +151,7 @@ function EntryCard({
   outcomes: { id: string; code: string; sub_outcome_text: string }[];
   enabledObsTypes: string[];
   returnTo: string;
+  photosAllowed: boolean;
 }) {
   const hasCustomSteps = !activity && entry.steps.length > 0;
 
@@ -218,6 +223,7 @@ function EntryCard({
             </summary>
             <div className="mt-3">
               <ObservationForm
+                photosAllowed={photosAllowed}
                 action={logObservation}
                 // eslint-disable-next-line react/no-children-prop -- a list of enrolled children, not React children
                 children={children}

@@ -5,7 +5,7 @@ import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { getMyStaffRole } from "@/lib/supabase/staff";
 import { decryptField } from "@/lib/encryption";
 import { cardClass, inputClass, primaryButtonClass, errorBannerClass } from "@/lib/ui";
-import { addComplianceRecord, deleteComplianceRecord } from "./actions";
+import { addComplianceRecord, deleteComplianceRecord, verifyWwcc, changeWwccStatus } from "./actions";
 
 export const metadata: Metadata = { title: "Staff Compliance · DR. SparkPlay" };
 
@@ -15,6 +15,8 @@ const TYPE_LABELS: Record<string, string> = {
   anaphylaxis: "Anaphylaxis Management",
   asthma: "Asthma First Aid",
   child_protection: "Child Protection Training",
+  child_safety_foundation: "Child Safety Training: Foundation",
+  child_safety_advanced: "Child Safety Training: Advanced",
   fire_safety: "Fire Safety / Warden",
   food_safety: "Food Safety Certificate",
   other: "Other",
@@ -55,7 +57,7 @@ export default async function CompliancePage({
     ownerUserId
       ? supabase
           .from("staff_memberships")
-          .select("user_id, role")
+          .select("user_id, role, created_at, started_on, engagement_type")
           .eq("service_id", (await supabase.from("services").select("id").maybeSingle()).data?.id ?? "")
           .eq("status", "active")
       : { data: [] },
@@ -70,7 +72,32 @@ export default async function CompliancePage({
     user_id: m.user_id,
     display_name: nameById.get(m.user_id) ?? "Unknown",
     role: m.role,
+    start: m.started_on ?? m.created_at.slice(0, 10),
   }));
+
+  // Required for every staff member, volunteer and student since 27 Feb 2026
+  // (Regs 128B–128E, 146–147): a verified WWCC before starting, child
+  // protection training, Foundation child safety training within 14 days of
+  // starting and Advanced within 3 months. Renewed every 2 years.
+  const today = new Date().toLocaleDateString("en-CA");
+  const REQUIRED: { type: string; label: string; withinDays: number }[] = [
+    { type: "wwcc", label: "WWCC (verified)", withinDays: 0 },
+    { type: "child_protection", label: "Child protection", withinDays: 14 },
+    { type: "child_safety_foundation", label: "Child safety: Foundation", withinDays: 14 },
+    { type: "child_safety_advanced", label: "Child safety: Advanced", withinDays: 90 },
+  ];
+  function requirementStatus(userId: string, start: string, req: { type: string; withinDays: number }) {
+    const recs = (records ?? []).filter((r) => r.staff_user_id === userId && r.compliance_type === req.type);
+    const ok = recs.some(
+      (r) => (!r.expiry_date || r.expiry_date >= today) && (req.type !== "wwcc" || (r.verified_at && (!r.wwcc_status || r.wwcc_status === "current"))),
+    );
+    if (ok) return { cls: "bg-sage-light text-sage-dark", text: "✓" };
+    const due = new Date(start + "T00:00:00");
+    due.setDate(due.getDate() + req.withinDays);
+    const dueStr = due.toLocaleDateString("en-CA");
+    if (dueStr < today) return { cls: "bg-coral text-white", text: recs.length ? "Expired / unverified" : "Missing" };
+    return { cls: "bg-amber-100 text-amber-800", text: `Due ${due.toLocaleDateString("en-AU")}` };
+  }
 
   // Group records by staff member
   type CompRow = Database["public"]["Tables"]["staff_compliance"]["Row"];
@@ -112,6 +139,40 @@ export default async function CompliancePage({
               );
             })}
           </ul>
+        </div>
+      )}
+
+      {/* Required training matrix */}
+      {canManage && staffList.length > 0 && (
+        <div className={`mt-6 overflow-x-auto ${cardClass}`}>
+          <p className="px-4 pt-3 text-sm font-semibold text-ink">Mandatory checks and training</p>
+          <p className="px-4 text-xs text-ink/50">
+            Everyone working at the service, including volunteers, students and management. Child safety training is
+            done through ACECQA-approved modules and renewed every 2 years.
+          </p>
+          <table className="mt-2 w-full text-xs">
+            <thead>
+              <tr className="text-left text-ink/50">
+                <th className="px-4 py-2">Staff</th>
+                {REQUIRED.map((r) => <th key={r.type} className="px-2 py-2">{r.label}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {staffList.map((st) => (
+                <tr key={st.user_id} className="border-t border-coral-light">
+                  <td className="px-4 py-2 font-medium text-ink">{st.display_name}</td>
+                  {REQUIRED.map((r) => {
+                    const v = requirementStatus(st.user_id, st.start, r);
+                    return (
+                      <td key={r.type} className="px-2 py-2">
+                        <span className={`rounded-full px-2 py-0.5 font-semibold ${v.cls}`}>{v.text}</span>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
 
@@ -158,6 +219,11 @@ export default async function CompliancePage({
                 <input type="date" name="expiry_date" className={inputClass} />
               </div>
             </div>
+            <label className="flex items-start gap-2 text-xs text-ink/70">
+              <input type="checkbox" name="verified" className="mt-0.5" />
+              WWCC only: I have verified this check is current with the state screening agency today
+            </label>
+            <input type="text" name="verification_method" placeholder="How verified (e.g. Service NSW employer verification, ref no.)" className={inputClass} />
             <div>
               <label className="mb-1 block text-xs font-medium text-ink/60">Notes (optional)</label>
               <input type="text" name="notes" placeholder="Provider, renewal reminder, etc." className={inputClass} />
@@ -209,6 +275,41 @@ export default async function CompliancePage({
                             {r.expiry_date && <span>Expires {new Date(r.expiry_date + "T00:00:00").toLocaleDateString("en-AU")}</span>}
                           </div>
                           {r.notes && <p className="mt-0.5 text-xs text-ink/50">{r.notes}</p>}
+                          {r.compliance_type === "wwcc" && (
+                            <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
+                              {r.verified_at ? (
+                                <span className="rounded-full bg-sage-light px-2 py-0.5 font-semibold text-sage-dark">
+                                  Verified {new Date(r.verified_at).toLocaleDateString("en-AU")}{r.verification_method ? ` · ${r.verification_method}` : ""}
+                                </span>
+                              ) : (
+                                <span className="rounded-full bg-coral px-2 py-0.5 font-semibold text-white">Not verified</span>
+                              )}
+                              {r.wwcc_status && r.wwcc_status !== "current" && (
+                                <span className="rounded-full bg-coral px-2 py-0.5 font-semibold uppercase text-white">{r.wwcc_status.replace("_", " ")}</span>
+                              )}
+                              {canManage && !r.verified_at && (
+                                <form action={verifyWwcc} className="flex items-center gap-1">
+                                  <input type="hidden" name="id" value={r.id} />
+                                  <input name="verification_method" placeholder="How verified" className="w-36 rounded border border-coral-light px-1.5 py-0.5" />
+                                  <button className="font-semibold text-sage-dark hover:underline">Mark verified</button>
+                                </form>
+                              )}
+                              {canManage && (
+                                <form action={changeWwccStatus} className="flex items-center gap-1">
+                                  <input type="hidden" name="id" value={r.id} />
+                                  <select name="wwcc_status" defaultValue={r.wwcc_status ?? "current"} className="rounded border border-coral-light px-1 py-0.5">
+                                    <option value="current">Current</option>
+                                    <option value="pending">Application pending</option>
+                                    <option value="interim_bar">Interim bar</option>
+                                    <option value="suspended">Suspended</option>
+                                    <option value="cancelled">Cancelled / barred</option>
+                                    <option value="expired">Expired</option>
+                                  </select>
+                                  <button className="font-semibold text-coral-dark hover:underline">Record status change</button>
+                                </form>
+                              )}
+                            </div>
+                          )}
                         </div>
                         <div className="flex shrink-0 items-center gap-2">
                           {badge && <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${badge.cls}`}>{badge.label}</span>}

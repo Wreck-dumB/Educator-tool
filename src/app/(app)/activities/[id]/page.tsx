@@ -16,6 +16,7 @@ import { getServiceObservationTypes } from "@/lib/supabase/services";
 import { getMaterialStatuses } from "@/lib/materialsMatch";
 import RiskAssessmentPanel from "./RiskAssessmentPanel";
 import PersonalisePanel from "./PersonalisePanel";
+import { isRegisteredServiceDevice } from "@/lib/devices";
 import ObservationForm, { ObservationTypeName } from "@/components/ObservationForm";
 import ObservationList from "@/components/ObservationList";
 import { detectPrintTemplate, buildWorksheetUrl, TEMPLATE_LABELS } from "@/lib/utils/printable";
@@ -31,6 +32,7 @@ export default async function ActivityDetailPage({
   params: Promise<{ id: string }>;
   searchParams: Promise<{ error?: string }>;
 }) {
+  const photosAllowed = await isRegisteredServiceDevice();
   const { id } = await params;
   const { error } = await searchParams;
   const activity = await getActivity(id);
@@ -195,6 +197,7 @@ export default async function ActivityDetailPage({
         ) : (
           <div className="mt-4">
             <ObservationForm
+                photosAllowed={photosAllowed}
               action={logObservation}
               children={children}
               outcomes={outcomes}

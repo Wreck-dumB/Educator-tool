@@ -76,6 +76,9 @@ const NAV_GROUPS: NavGroup[] = [
     label: "Daily Forms",
     items: [
       { href: "/incident-reports", label: "Incidents" },
+      { href: "/notifications", label: "Regulator Notifications" },
+      { href: "/drills", label: "Emergency Drills" },
+      { href: "/transport", label: "Transport" },
       { href: "/medication-log", label: "Medication Log" },
       { href: "/safety-checks", label: "Safety Checks" },
       { href: "/complaints", label: "Complaints" },
@@ -93,6 +96,7 @@ const NAV_GROUPS: NavGroup[] = [
   {
     label: "Centre Information",
     items: [
+      { href: "/noticeboard", label: "Compliance Noticeboard" },
       { href: "/policies", label: "Policies" },
       { href: "/safe-work-procedures", label: "Safe Work" },
       { href: "/qip", label: "QIP" },
@@ -123,6 +127,8 @@ const NAV_GROUPS: NavGroup[] = [
       { href: "/staff/roster", label: "Staff Roster" },
       { href: "/staff/roster/leave", label: "Leave Calendar" },
       { href: "/compliance", label: "Compliance Tracker", manager: true },
+      { href: "/devices", label: "Centre Devices" },
+      { href: "/record-requests", label: "Record Requests", manager: true },
       { href: "/closures", label: "Service Closures" },
       { href: "/broadcasts", label: "Broadcasts" },
       { href: "/invoices", label: "Invoices", manager: true },

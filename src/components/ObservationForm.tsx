@@ -28,6 +28,8 @@ interface Props {
   enabledTypes?: ObservationTypeName[];
   /** Child interests for AI expand context */
   childInterests?: string;
+  /** False on a device that isn't a registered service device: no photo picker. */
+  photosAllowed?: boolean;
 }
 
 export type ObservationTypeName =
@@ -150,6 +152,7 @@ export default function ObservationForm({
   defaultChildId,
   enabledTypes,
   childInterests,
+  photosAllowed = true,
 }: Props) {
   // Multiple ObservationForm instances can render on one page (e.g. one per
   // activity card on /programs/[id]/today) - a fixed "obs_note_text" id
@@ -501,7 +504,13 @@ export default function ObservationForm({
             <span className="font-normal text-ink/40">(optional)</span>
           )}
         </p>
-        {preview ? (
+        {!photosAllowed ? (
+          <p className="mt-2 rounded-xl border border-dashed border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+            Photos of children can only be taken on a registered centre device (the law since 27 Feb 2026 bans
+            personal phones). Write your note here, and add photos from a centre tablet.{" "}
+            <a href="/devices" className="font-semibold underline">About centre devices</a>
+          </p>
+        ) : preview ? (
           <div className="relative mt-2 inline-block">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

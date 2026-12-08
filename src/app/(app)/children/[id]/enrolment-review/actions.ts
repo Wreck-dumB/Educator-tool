@@ -227,6 +227,7 @@ export async function approveContactSubmission(formData: FormData) {
       can_consent_medical_treatment: submission.can_consent_medical_treatment,
       can_authorise_medication: submission.can_authorise_medication,
       can_authorise_excursions: submission.can_authorise_excursions,
+        can_authorise_transport: submission.can_authorise_transport,
       notes: submission.notes,
     });
   } else if (submission.action === "update" && submission.existing_contact_id) {
@@ -244,6 +245,7 @@ export async function approveContactSubmission(formData: FormData) {
         can_consent_medical_treatment: submission.can_consent_medical_treatment,
         can_authorise_medication: submission.can_authorise_medication,
         can_authorise_excursions: submission.can_authorise_excursions,
+        can_authorise_transport: submission.can_authorise_transport,
         notes: submission.notes,
       })
       .eq("id", submission.existing_contact_id);

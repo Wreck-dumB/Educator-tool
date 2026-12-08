@@ -7,6 +7,10 @@
     {
       "path": "/api/demo/cleanup",
       "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/compliance-cron",
+      "schedule": "0 20 * * *"
     }
   ],
   "headers": [

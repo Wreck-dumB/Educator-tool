@@ -11,6 +11,8 @@ export interface ChildSignInRow {
   signed_in_at: string | null;
   signed_out_at: string | null;
   signed_in_by: string | null;
+  court_orders_held: boolean;
+  contacts: { name: string; relationship: string | null; canCollect: boolean; blocked: boolean }[];
 }
 
 export interface StaffSignInRow {
@@ -48,7 +50,8 @@ export async function getChildrenForSignIn(date: string): Promise<ChildSignInRow
 
   const { data: children } = await supabase
     .from("children")
-    .select("id, first_name, date_of_birth, room_id")
+    .select("id, first_name, date_of_birth, room_id, court_orders_held, enrolment_ended_at")
+    .is("enrolment_ended_at", null)
     .order("first_name");
 
   if (!children || children.length === 0) return [];
@@ -61,6 +64,22 @@ export async function getChildrenForSignIn(date: string): Promise<ChildSignInRow
     .from("attendance_records")
     .select("child_id, status, signed_in_at, signed_out_at, signed_in_by")
     .eq("date", date);
+
+  const { data: contacts } = await supabase
+    .from("child_contacts")
+    .select("child_id, full_name, relationship, is_parent_guardian, is_authorised_nominee, is_not_authorised_to_collect")
+    .in("child_id", children.map((c) => c.id));
+  const contactsByChild = new Map<string, ChildSignInRow["contacts"]>();
+  for (const k of contacts ?? []) {
+    const list = contactsByChild.get(k.child_id) ?? [];
+    list.push({
+      name: k.full_name,
+      relationship: k.relationship,
+      canCollect: !k.is_not_authorised_to_collect && (k.is_parent_guardian || k.is_authorised_nominee),
+      blocked: k.is_not_authorised_to_collect,
+    });
+    contactsByChild.set(k.child_id, list);
+  }
 
   const roomById = new Map((rooms ?? []).map((r) => [r.id, r.name]));
   const attendanceByChild = new Map(
@@ -79,6 +98,8 @@ export async function getChildrenForSignIn(date: string): Promise<ChildSignInRow
       signed_in_at: att?.signed_in_at ?? null,
       signed_out_at: att?.signed_out_at ?? null,
       signed_in_by: att?.signed_in_by ?? null,
+      court_orders_held: c.court_orders_held,
+      contacts: contactsByChild.get(c.id) ?? [],
     };
   });
 }

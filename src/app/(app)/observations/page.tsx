@@ -7,6 +7,7 @@ import { getServiceObservationTypes } from "@/lib/supabase/services";
 import { logObservation, shareObservation, unshareObservation } from "@/app/(app)/observations/actions";
 import { addFollowUp } from "@/app/(app)/follow-ups/actions";
 import { cardClass, errorBannerClass } from "@/lib/ui";
+import { isRegisteredServiceDevice } from "@/lib/devices";
 import ObservationForm, { ObservationTypeName } from "@/components/ObservationForm";
 import { getShiftAccess } from "@/lib/supabase/shiftAccess";
 import ShiftLockedNotice from "@/components/ShiftLockedNotice";
@@ -26,6 +27,7 @@ export default async function ObservationsPage({
 }: {
   searchParams: Promise<{ child?: string; error?: string }>;
 }) {
+  const photosAllowed = await isRegisteredServiceDevice();
   const { child: childFilter, error } = await searchParams;
 
   const access = await getShiftAccess();
@@ -89,6 +91,7 @@ export default async function ObservationsPage({
           <h2 className="font-display text-sm font-semibold text-ink">Log a new observation</h2>
           <div className="mt-4">
             <ObservationForm
+                photosAllowed={photosAllowed}
               action={logObservation}
               children={children}
               outcomes={outcomes}

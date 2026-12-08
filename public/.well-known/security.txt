@@ -1,0 +1,6 @@
+Contact: mailto:privacy@drsparkplay.com.au
+Expires: 2027-12-31T00:00:00.000Z
+Preferred-Languages: en
+Policy: https://sparkplay-lyart.vercel.app/privacy
+# We aim to acknowledge reports within 2 business days. Please do not access
+# or download children's or families' data while testing.

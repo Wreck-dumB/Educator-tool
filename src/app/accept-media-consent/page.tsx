@@ -25,8 +25,9 @@ export default async function AcceptMediaConsentPage({
     .eq("id", user.id)
     .maybeSingle();
 
-  // Already given — don't show the gate again.
-  if (profile?.media_consent_at) {
+  // Already given (and less than 12 months old) — don't show the gate again.
+  const expired = profile?.media_consent_at && Date.now() - new Date(profile.media_consent_at).getTime() > 365 * 86400000;
+  if (profile?.media_consent_at && !expired) {
     redirect(toFamily || profile.role === "parent" ? "/parent" : "/dashboard");
   }
 
@@ -38,7 +39,9 @@ export default async function AcceptMediaConsentPage({
         <span className="font-display text-2xl font-semibold text-coral-dark">DR. SparkPlay</span>
         <h1 className="mt-2 text-xl font-semibold text-ink">Photo &amp; media consent</h1>
         <p className="mt-1 text-sm text-ink/60">
-          Please read and accept the following to use the app.
+          {expired
+            ? "It's been a year since you gave consent. Please read it again and confirm it's still OK."
+            : "Please read and accept the following to use the app."}
         </p>
       </div>
 

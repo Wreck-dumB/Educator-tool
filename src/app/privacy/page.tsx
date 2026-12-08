@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = { title: "Privacy Policy · DR. SparkPlay" };
 
-const EFFECTIVE_DATE = "26 August 2026";
+const EFFECTIVE_DATE = "9 December 2026";
 const CONTACT_EMAIL = "privacy@drsparkplay.com.au";
 
 export default function PrivacyPolicyPage() {
@@ -12,7 +12,7 @@ export default function PrivacyPolicyPage() {
       <Link href="/login" className="text-sm text-coral-dark hover:underline">← Back</Link>
 
       <h1 className="mt-4 font-display text-4xl font-semibold text-coral-dark">Privacy Policy</h1>
-      <p className="mt-1 text-sm text-ink/50">Effective date: {EFFECTIVE_DATE} · Version 1.2</p>
+      <p className="mt-1 text-sm text-ink/50">Effective date: {EFFECTIVE_DATE} · Version 1.3</p>
 
       <p className="mt-6 text-sm text-ink/70">
         DR. SparkPlay (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) is an early childhood education tool operated as
@@ -100,11 +100,12 @@ export default function PrivacyPolicyPage() {
 
       <Section title="4. How we store and protect information">
         <p>
-          All data is stored in Australia using Supabase (hosted on AWS ap-southeast-2, Sydney). An
-          earlier version of this policy incorrectly stated this while the database was still hosted
-          overseas; the database was migrated to Australia on 26 August 2026 and this statement is now
-          accurate. All connections are encrypted in transit (TLS 1.2+), and data at rest is encrypted by
-          the storage provider.
+          Our primary database and file storage are in Australia (Supabase on AWS ap-southeast-2, Sydney;
+          migrated there on 26 August 2026). Some information still passes through, or is processed by,
+          providers outside Australia: see section 6 for the full list and what each receives. All
+          connections are encrypted in transit (TLS 1.2+), data at rest is encrypted by the storage
+          provider, and selected sensitive fields (such as health and identity numbers) are additionally
+          encrypted by the app.
         </p>
         <p className="mt-2">
           Access to data within the app is controlled by row-level security policies enforced at the
@@ -112,9 +113,16 @@ export default function PrivacyPolicyPage() {
           can only access records for their own linked child.
         </p>
         <p className="mt-2">
-          We use Anthropic&apos;s Claude API to generate activity suggestions and staff reflections. Inputs
-          sent to the AI may include EYLF outcome codes and generic activity context, but we do not send
-          children&apos;s names, dates of birth, incident report content, or health information to the AI.
+          We use Anthropic&apos;s Claude API to generate activity suggestions, draft documents and staff
+          reflections. Before any text is sent, enrolled children&apos;s and family contacts&apos; names,
+          email addresses, phone numbers and identity numbers are removed or replaced. We do not send
+          dates of birth, incident report content, health information or photos of children to any AI
+          service, and our providers may not use your data to train their models.
+        </p>
+        <p className="mt-2">
+          <strong>Photos of children</strong> can only be uploaded and viewed from devices the centre has
+          registered as its own (as required by the Education and Care Services National Law from
+          27 February 2026). Photos are stored privately and are only shown through short-lived signed links.
         </p>
       </Section>
 
@@ -122,12 +130,20 @@ export default function PrivacyPolicyPage() {
         <p>We retain information in line with legal requirements:</p>
         <ul>
           <li>
-            <strong>Child incident reports</strong> — Regulation 87 requires these records to be kept
-            confidential until the child turns 25. DR. SparkPlay retains these records for the duration
-            of your subscription and displays the mandatory retention date on each child&apos;s profile.
+            <strong>Incident, injury, trauma and illness records</strong> — until the child turns 25
+            (Regulation 183). The app will not let these be deleted before then.
           </li>
           <li>
-            <strong>Attendance records</strong> — 3 years from the date of the record (Regulation 175).
+            <strong>Attendance and Child Care Subsidy records</strong> — 7 years (Family Assistance Law).
+          </li>
+          <li>
+            <strong>Other child records</strong> (e.g. medication records) — 3 years after the child last
+            attended (Regulation 183). <strong>Staff records</strong> — 3 years after the staff member
+            leaves; staff time records 7 years (Fair Work Act).
+          </li>
+          <li>
+            <strong>Family portal access</strong> — ends automatically 14 days after a child&apos;s
+            enrolment ends.
           </li>
           <li>
             <strong>Educator account data</strong> — Retained while your account is active. On account
@@ -156,8 +172,24 @@ export default function PrivacyPolicyPage() {
             sent to a parent, and educator-parent messages are visible to the relevant parent.
           </li>
           <li>
-            <strong>Service providers</strong> — We use Supabase (data storage), Anthropic (AI generation),
-            and Vercel (hosting). Each is a contracted processor; none may use your data independently.
+            <strong>Service providers</strong> — Each is a contracted processor and may not use your data
+            for its own purposes:
+            <ul>
+              <li>Supabase (database, login and file storage) — Australia (Sydney).</li>
+              <li>Vercel (web hosting) — United States and global edge network; page requests and the
+                information shown on them pass through Vercel servers.</li>
+              <li>Anthropic (AI drafting) — United States; receives de-identified text only (see section 4).</li>
+              <li>Sentry (error monitoring) — United States; receives technical error details with personal
+                information filtered out.</li>
+              <li>Stripe (subscription payments) — United States and other countries; receives the
+                centre&apos;s billing details only.</li>
+              <li>Resend (email delivery) — United States; receives email addresses and the email content.</li>
+              <li>Image services used for activity pictures (Pollinations, Google Gemini, Pexels, Openverse) —
+                overseas; receive generic activity descriptions only, never children&apos;s information.</li>
+            </ul>
+            Because some of these providers are overseas, Australian Privacy Principle 8 applies. We take
+            reasonable steps (contract terms and data minimisation) so they handle information consistently
+            with the APPs.
           </li>
           <li>
             <strong>Legal obligations</strong> — We may disclose information if required by law, court
@@ -193,9 +225,23 @@ export default function PrivacyPolicyPage() {
 
       <Section title="8. Notifiable data breaches">
         <p>
-          If we become aware of a data breach that is likely to result in serious harm, we will notify
-          affected individuals and the OAIC as required under the Notifiable Data Breaches scheme
-          (Part IIIC of the Privacy Act 1988).
+          If we become aware of a suspected data breach we will contain it immediately, assess it within
+          72 hours (well inside the 30 days the law allows), and tell the affected centre&apos;s Director
+          straight away. Where the breach is likely to result in serious harm we will notify affected
+          individuals and the OAIC under the Notifiable Data Breaches scheme (Part IIIC of the Privacy Act
+          1988). Centres remain responsible for their own records; we will work with each centre so that
+          one notification covers both of us where the law allows.
+        </p>
+      </Section>
+
+      <Section title="8A. Automated decisions">
+        <p>
+          DR. SparkPlay does not make decisions that significantly affect anyone&apos;s rights or interests
+          using only automated means. Computer programs, including AI, are used to: draft activity ideas,
+          documents, reflections and translations for educators to review and edit; calculate due dates,
+          reminders and ratio figures; and estimate Child Care Subsidy amounts (estimates only — Services
+          Australia decides actual entitlement). A person at the centre always reviews and decides. If you
+          have questions about how a result was produced, contact us.
         </p>
       </Section>
 

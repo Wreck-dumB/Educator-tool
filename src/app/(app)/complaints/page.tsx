@@ -150,6 +150,12 @@ export default async function ComplaintsPage({
                       Received {new Date(c.received_at).toLocaleString("en-AU")}
                     </p>
                     <p className="mt-1 text-sm text-ink/80">{c.description}</p>
+                    <a
+                      href={`/notifications?kind=complaint_breach&complaint=${c.id}&title=${encodeURIComponent(`Complaint: ${c.subject}`)}`}
+                      className="mt-1 inline-block text-xs font-semibold text-coral-dark hover:underline"
+                    >
+                      Alleges a serious incident or a breach of the Law? Notify the regulator within 24 hours →
+                    </a>
 
                     {canManage && (
                       <details className="mt-3">
