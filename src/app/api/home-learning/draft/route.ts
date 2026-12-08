@@ -74,7 +74,11 @@ export async function POST(request: Request) {
   if (!budget || budget.used >= budget.limit) {
     return NextResponse.json(
       {
-        error: `${budget?.roomName ?? "This room"} has used its SparkPlay Learning credits for this month. Ask your director to raise the room budget.`,
+        error: `${budget?.roomName ?? "This room"} has used its SparkPlay Learning credits for this month. ${
+          access.role === "staff"
+            ? "Ask your director to raise the room budget."
+            : "You can raise it in Settings → SparkPlay Learning."
+        }`,
       },
       { status: 402 },
     );
