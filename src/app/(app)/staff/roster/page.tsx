@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { todayInCentre } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { getMyStaffRole, getMyService, getStaffMembers } from "@/lib/supabase/staff";
@@ -8,18 +9,18 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Staff Roster · DR. SparkPlay" };
 
-function weekStart(offset = 0): string {
-  const d = new Date();
-  const dow = d.getDay(); // 0=Sun
-  const mon = new Date(d);
-  mon.setDate(d.getDate() - (dow === 0 ? 6 : dow - 1) + offset * 7);
-  return mon.toLocaleDateString("en-CA"); // YYYY-MM-DD
+// Dates are calendar days (YYYY-MM-DD) in the centre's time zone; the maths
+// runs in UTC so the server's own zone (UTC on Vercel) can't shift them.
+function addDays(base: string, days: number): string {
+  const d = new Date(base + "T00:00:00Z");
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
 }
 
-function addDays(base: string, days: number): string {
-  const d = new Date(base);
-  d.setDate(d.getDate() + days);
-  return d.toLocaleDateString("en-CA");
+function weekStart(offset = 0): string {
+  const today = todayInCentre();
+  const dow = new Date(today + "T00:00:00Z").getUTCDay(); // 0=Sun
+  return addDays(today, -(dow === 0 ? 6 : dow - 1) + offset * 7);
 }
 
 const DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -93,12 +94,12 @@ export default async function StaffRosterPage({
       {/* Week grid */}
       <div className={cardClass + " p-4 overflow-x-auto"}>
         <p className="text-xs text-ink/40 mb-3">
-          Week of {new Date(monday).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" })}
+          Week of {new Date(monday + "T00:00:00Z").toLocaleDateString("en-AU", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })}
         </p>
         <div className="grid grid-cols-7 gap-1 min-w-[480px]">
           {DAY_LABELS.map((label, i) => {
             const date = weekDates[i];
-            const today = new Date().toLocaleDateString("en-CA");
+            const today = todayInCentre();
             const isToday = date === today;
             const dayShifts = (shifts ?? []).filter((s) => s.roster_date === date);
             return (
@@ -106,7 +107,7 @@ export default async function StaffRosterPage({
                 <p className={`text-[10px] font-bold uppercase tracking-wide mb-1 ${isToday ? "text-coral-dark" : "text-ink/40"}`}>
                   {label}
                   <br />
-                  <span className="normal-case font-normal">{new Date(date).getDate()}</span>
+                  <span className="normal-case font-normal">{Number(date.slice(8, 10))}</span>
                 </p>
                 {dayShifts.length === 0 ? (
                   <p className="text-[10px] text-ink/20">—</p>

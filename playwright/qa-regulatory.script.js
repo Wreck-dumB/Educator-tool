@@ -77,6 +77,16 @@ async function go(page, url, label) {
   const parentId = await userId(email("parent"));
   const created = { devices: [], notifs: [], drills: [], contacts: [], requests: [], rp: true };
 
+  // Sweep leftovers from an earlier run that was interrupted before cleanup.
+  await sql(`begin; set local sparkplay.purge_ok = 'on';
+    delete from public.emergency_drills where owner_user_id = '${owner}' and scenario like 'QA%';
+    delete from public.regulatory_notifications where owner_user_id = '${owner}' and title like 'QA%';
+    delete from public.service_devices where owner_user_id = '${owner}' and label like 'QA%';
+    delete from public.personal_device_authorisations where owner_user_id = '${owner}' and purpose like 'QA:%';
+    delete from public.child_contacts where owner_user_id = '${owner}' and full_name = 'Blocked QA Person';
+    delete from public.record_access_requests where owner_user_id = '${owner}' and records_requested like 'QA%';
+    commit;`);
+
   const browser = await chromium.launch();
   try {
     // ── 1. Cron routes reach their handler (were redirected to /login) ──────
@@ -134,6 +144,7 @@ async function go(page, url, label) {
     // Drills
     t = await go(d.page, "/drills", "11-drills");
     const hadDrill = !/Now — none recorded/.test(t);
+    if (!(await d.page.locator('input[name="scenario"]').isVisible())) await d.page.getByText("+ Record a drill").click();
     await d.page.locator('input[name="scenario"]').fill("QA kitchen fire drill");
     await d.page.locator('input[name="duration_minutes"]').fill("4");
     await submit(d.page, d.page.getByRole("button", { name: /save drill/i }));
@@ -160,6 +171,7 @@ async function go(page, url, label) {
     await d.page.locator('input[name="shift_start"]').fill("09:00");
     await d.page.locator('input[name="shift_end"]').fill("15:00");
     await submit(d.page, d.page.getByRole("button", { name: "Add shift", exact: true }));
+    await d.page.waitForURL(/error=/, { timeout: 15000 }).catch(() => {});
     await d.page.waitForTimeout(1000);
     t = await d.page.locator("body").innerText();
     await d.page.screenshot({ path: path.join(outDir, "17-roster-refused.png"), fullPage: true });

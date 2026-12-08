@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { todayInCentre } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { getMyStaffRole, getMyService, getStaffMembers } from "@/lib/supabase/staff";
@@ -140,7 +141,7 @@ export default async function LeaveCalendarPage({
             const inMonth = dayNum >= 1 && dayNum <= daysInMonth;
             if (!inMonth) return <div key={i} className="rounded-xl bg-ink/[0.03] min-h-[90px]" />;
             const dateStr = new Date(year, monthIndex, dayNum).toLocaleDateString("en-CA");
-            const today = new Date().toLocaleDateString("en-CA");
+            const today = todayInCentre();
             const isToday = dateStr === today;
             const entries = leaveByDate.get(dateStr) ?? [];
             return (

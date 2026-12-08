@@ -1,5 +1,6 @@
 "use server";
 
+import { todayInCentre } from "@/lib/dates";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireStaffContext } from "@/lib/supabase/regulatory";
@@ -70,7 +71,7 @@ export async function endRegulatorNotice(formData: FormData) {
   if (!ctx.isDirector) back("Only the Director can change regulator notices.");
   const { error } = await ctx.supabase
     .from("staff_regulator_notices")
-    .update({ effective_to: (formData.get("effective_to") as string) || new Date().toLocaleDateString("en-CA") })
+    .update({ effective_to: (formData.get("effective_to") as string) || todayInCentre() })
     .eq("id", formData.get("id") as string);
   if (error) back(error.message);
   revalidatePath("/staff");

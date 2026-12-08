@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { todayInCentre } from "@/lib/dates";
 import type { Database } from "@/lib/types/database.types";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
@@ -79,7 +80,7 @@ export default async function CompliancePage({
   // (Regs 128B–128E, 146–147): a verified WWCC before starting, child
   // protection training, Foundation child safety training within 14 days of
   // starting and Advanced within 3 months. Renewed every 2 years.
-  const today = new Date().toLocaleDateString("en-CA");
+  const today = todayInCentre();
   const REQUIRED: { type: string; label: string; withinDays: number }[] = [
     { type: "wwcc", label: "WWCC (verified)", withinDays: 0 },
     { type: "child_protection", label: "Child protection", withinDays: 14 },
