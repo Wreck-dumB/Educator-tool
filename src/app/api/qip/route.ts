@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { generateQipItems } from "@/lib/anthropic";
 import { getNqsStandards } from "@/lib/supabase/qip";
 import { isRateLimited } from "@/lib/rateLimit";
-import { checkAndConsumeCredit, creditErrorResponse } from "@/lib/credits";
+import { checkAndConsumeCredit, creditErrorResponse, refundCredit } from "@/lib/credits";
 
 export async function POST(request: Request) {
   const supabase = await createClient();
@@ -22,11 +22,6 @@ export async function POST(request: Request) {
     );
   }
 
-  const credit = await checkAndConsumeCredit("qip");
-  if (!credit.ok) {
-    return NextResponse.json(creditErrorResponse(credit.reason), { status: credit.reason === "out_of_credits" ? 402 : 403 });
-  }
-
   const body = await request.json().catch(() => null);
   const userInput = typeof body?.userInput === "string" ? body.userInput.trim().slice(0, 3000) : "";
   const targetQualityAreas = Array.isArray(body?.targetQualityAreas)
@@ -43,11 +38,19 @@ export async function POST(request: Request) {
   }
   const validCodes = new Set(standards.map((s) => s.code));
 
+  // Charge only once the request is valid and we're about to call the AI;
+  // refunded below if the AI call fails.
+  const credit = await checkAndConsumeCredit("qip");
+  if (!credit.ok) {
+    return NextResponse.json(creditErrorResponse(credit.reason), { status: credit.reason === "out_of_credits" ? 402 : 403 });
+  }
+
   let raw;
   try {
     raw = await generateQipItems(standards, userInput, targetQualityAreas);
   } catch (err) {
     console.error("QIP item generation failed", err);
+    await refundCredit("qip-failed");
     return NextResponse.json({ error: "Failed to generate QIP items" }, { status: 502 });
   }
 

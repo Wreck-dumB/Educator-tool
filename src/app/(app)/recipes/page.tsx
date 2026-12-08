@@ -5,9 +5,10 @@ import { getAttendanceForDate } from "@/lib/supabase/attendance";
 import { cardClass } from "@/lib/ui";
 import RecipeGeneratorForm from "./RecipeGeneratorForm";
 import { deleteRecipe } from "./actions";
+import { todayInCentre } from "@/lib/dates";
 
 function todayLocal() {
-  return new Date().toISOString().slice(0, 10);
+  return todayInCentre();
 }
 
 export default async function RecipesPage() {

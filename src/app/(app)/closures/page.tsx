@@ -4,6 +4,7 @@ import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { getMyStaffRole } from "@/lib/supabase/staff";
 import { addClosure, deleteClosure } from "./actions";
 import { cardClass, inputClass, primaryButtonClass, errorBannerClass } from "@/lib/ui";
+import { todayInCentre } from "@/lib/dates";
 
 const TYPE_LABELS: Record<string, string> = {
   public_holiday: "Public Holiday",
@@ -37,7 +38,7 @@ export default async function ClosuresPage({
   const myRole = await getMyStaffRole();
   const canEdit = myRole === "director" || myRole === "2ic";
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayInCentre();
 
   const { data: closures } = await supabase
     .from("service_closures")

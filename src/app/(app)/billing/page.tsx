@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getBillingState, getCreditLedger } from "@/lib/supabase/billing";
 import { PLAN_CREDIT_ALLOWANCE, PLAN_PRICE_AUD, type Plan } from "@/lib/stripe";
 import { ChoosePlanButton, BuyTopupButton, ManageBillingButton } from "./BillingActions";
+import { getMyStaffRole } from "@/lib/supabase/staff";
 
 export const metadata: Metadata = { title: "Billing · DR. SparkPlay" };
 
@@ -34,6 +35,7 @@ export default async function BillingPage({
   const { welcome } = await searchParams;
   const billingConfigured = Boolean(process.env.STRIPE_SECRET_KEY);
   const state = await getBillingState();
+  const isDirector = (await getMyStaffRole()) === "director";
   const ledger = state.plan ? await getCreditLedger() : [];
 
   const pct = state.creditMonthlyAllowance > 0 ? Math.round((state.creditBalance / state.creditMonthlyAllowance) * 100) : 0;
@@ -65,6 +67,13 @@ export default async function BillingPage({
         </div>
       )}
 
+      {!isDirector && (
+        <div className="rounded-2xl border border-ink/10 bg-cream p-4 text-sm text-ink/70">
+          Only your centre&apos;s Director can choose a plan, buy credits or change billing. You can still see how many
+          credits are left.
+        </div>
+      )}
+
       {state.plan ? (
         <div className="rounded-2xl border border-ink/10 bg-white p-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
@@ -78,7 +87,7 @@ export default async function BillingPage({
                   : ""}
               </p>
             </div>
-            <ManageBillingButton />
+            {isDirector && <ManageBillingButton />}
           </div>
 
           <div className="mt-5">
@@ -101,9 +110,11 @@ export default async function BillingPage({
             )}
           </div>
 
-          <div className="mt-5">
-            <BuyTopupButton />
-          </div>
+          {isDirector && (
+            <div className="mt-5">
+              <BuyTopupButton />
+            </div>
+          )}
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-3">
@@ -118,7 +129,7 @@ export default async function BillingPage({
                 <span className="text-sm font-normal text-ink/40">/mo</span>
               </p>
               <p className="text-xs text-ink/50">{PLAN_CREDIT_ALLOWANCE[plan]} creation credits / month</p>
-              <ChoosePlanButton plan={plan} />
+              {isDirector && <ChoosePlanButton plan={plan} />}
             </div>
           ))}
         </div>

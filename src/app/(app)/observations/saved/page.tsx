@@ -7,6 +7,7 @@ import { addActivityToProgram } from "@/app/(app)/programs/actions";
 import { addFollowUp } from "@/app/(app)/follow-ups/actions";
 import { cardClass, errorBannerClass, inputClass } from "@/lib/ui";
 import SuggestForHomeButton from "@/components/SuggestForHomeButton";
+import { todayInCentre } from "@/lib/dates";
 
 export default async function ObservationSavedPage({
   searchParams,
@@ -63,7 +64,7 @@ export default async function ObservationSavedPage({
         .limit(8)
     : { data: null };
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayInCentre();
   const savedUrl = `/observations/saved?obs=${obsIds.join(",")}&from=${encodeURIComponent(fromUrl)}${activityId ? `&activity=${encodeURIComponent(activityId)}` : ""}`;
 
   return (

@@ -3,6 +3,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { sendEmail, materialOrderAlertEmail } from "@/lib/email";
 import { getMaterialStatuses, itemsToSource } from "@/lib/materialsMatch";
 import type { Material } from "@/lib/types/domain";
+import { todayInCentre } from "@/lib/dates";
 
 // Called by Vercel Cron (Authorization: Bearer <CRON_SECRET>) or manually.
 // Creates in-app staff_notifications AND sends Resend emails to director + 2IC.
@@ -36,7 +37,7 @@ export async function GET(request: Request) {
 
   for (const svc of services ?? []) {
     const leadDays = svc.material_alert_lead_days ?? 14;
-    const today = new Date().toISOString().slice(0, 10);
+    const today = todayInCentre();
     const horizon = new Date(Date.now() + leadDays * 86400000).toISOString().slice(0, 10);
 
     // Get upcoming entries with activities

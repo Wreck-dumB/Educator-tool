@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
 import { createClient } from "@/lib/supabase/server";
 import { isRateLimited } from "@/lib/rateLimit";
-import { checkAndConsumeCredit, creditErrorResponse } from "@/lib/credits";
+import { checkAndConsumeCredit, creditErrorResponse, refundCredit } from "@/lib/credits";
 import { runToolCall, aiBackendMode } from "@/lib/ai/backend";
 import { redactEnrolledChildNames } from "@/lib/childNameGuard";
 import { decryptField } from "@/lib/encryption";
@@ -78,11 +78,6 @@ export async function POST(request: Request) {
       { error: "You've hit the plan generation limit — try again in a bit." },
       { status: 429 },
     );
-  }
-
-  const credit = await checkAndConsumeCredit("behaviour-support-plan");
-  if (!credit.ok) {
-    return NextResponse.json(creditErrorResponse(credit.reason), { status: credit.reason === "out_of_credits" ? 402 : 403 });
   }
 
   const body = await request.json().catch(() => null);
@@ -166,6 +161,13 @@ Please generate structured Behaviour Support Plan strategies using the generate_
     return NextResponse.json({ error: "AI not configured" }, { status: 500 });
   }
 
+  // Charge only once the request is valid and we're about to call the AI;
+  // refunded below if the AI call fails.
+  const credit = await checkAndConsumeCredit("behaviour-support-plan");
+  if (!credit.ok) {
+    return NextResponse.json(creditErrorResponse(credit.reason), { status: credit.reason === "out_of_credits" ? 402 : 403 });
+  }
+
   try {
     const result = await runToolCall({
       model: MODEL,
@@ -178,6 +180,7 @@ Please generate structured Behaviour Support Plan strategies using the generate_
     return NextResponse.json(result);
   } catch (err) {
     console.error("BSP strategy generation failed:", err);
+    await refundCredit("behaviour-support-plan-failed");
     return NextResponse.json(
       { error: "Failed to generate strategies" },
       { status: 502 },

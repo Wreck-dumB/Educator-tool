@@ -9,6 +9,7 @@ import QipGeneratorForm from "./QipGeneratorForm";
 import StatusSelect from "./StatusSelect";
 import { deleteQipItem, updateQipContextNotes } from "./actions";
 import type { QipItem } from "@/lib/types/domain";
+import { todayInCentre } from "@/lib/dates";
 
 const QUALITY_AREA_TITLES: Record<number, string> = {
   1: "Educational program and practice",
@@ -36,7 +37,7 @@ export default async function QipPage() {
   const canManage = myRole === "director" || myRole === "2ic";
   const isDirector = myRole === "director";
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayInCentre();
   const supabase = await createClient();
 
   const [items, standards, { data: todayCheckin }, { data: recentCheckins }] = await Promise.all([

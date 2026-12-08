@@ -3,6 +3,7 @@ import { getChildren } from "@/lib/supabase/children";
 import { getNappyForDate } from "@/lib/supabase/dailyCare";
 import { cardClass, inputClass, primaryButtonClass } from "@/lib/ui";
 import { addNappyRecord, deleteNappyRecord } from "./actions";
+import { todayInCentre } from "@/lib/dates";
 
 export const metadata: Metadata = { title: "Nappy Chart · DR. SparkPlay" };
 
@@ -26,7 +27,7 @@ function nappyBadgeClass(type: string) {
 }
 
 function todayLocal() {
-  return new Date().toISOString().slice(0, 10);
+  return todayInCentre();
 }
 
 function nowTime() {

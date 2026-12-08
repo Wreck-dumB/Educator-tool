@@ -3,6 +3,7 @@ import { getChildren } from "@/lib/supabase/children";
 import { getFoodForDate } from "@/lib/supabase/dailyCare";
 import { cardClass, inputClass, primaryButtonClass } from "@/lib/ui";
 import { addFoodRecord, deleteFoodRecord } from "./actions";
+import { todayInCentre } from "@/lib/dates";
 
 export const metadata: Metadata = { title: "Food Chart · DR. SparkPlay" };
 
@@ -37,7 +38,7 @@ function amountBadgeClass(amount: string) {
 }
 
 function todayLocal() {
-  return new Date().toISOString().slice(0, 10);
+  return todayInCentre();
 }
 
 export default async function FoodPage({

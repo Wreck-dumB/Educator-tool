@@ -4,6 +4,7 @@ import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { getMyStaffRole } from "@/lib/supabase/staff";
 import { logPdHours, deletePdEntry } from "./actions";
 import { cardClass, inputClass, primaryButtonClass, errorBannerClass } from "@/lib/ui";
+import { todayInCentre } from "@/lib/dates";
 
 const PD_TYPE_LABELS: Record<string, string> = {
   first_aid:        "First Aid / CPR",
@@ -72,7 +73,7 @@ export default async function PdHoursPage({
   const myHours   = myEntries.reduce((sum, e) => sum + e.hours, 0);
 
   const years = Array.from({ length: 5 }, (_, i) => currentYear - i);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayInCentre();
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">

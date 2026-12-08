@@ -6,6 +6,7 @@ import { cardClass, successBannerClass } from "@/lib/ui";
 import { saveQipCheckin } from "../actions";
 import type { QipCheckinResponse } from "@/lib/types/database.types";
 import DateNavInput from "@/components/DateNavInput";
+import { todayInCentre } from "@/lib/dates";
 
 export const metadata: Metadata = { title: "QIP Daily Check-in · DR. SparkPlay" };
 
@@ -61,7 +62,7 @@ const ANSWER_STYLES = {
 };
 
 function todayLocal() {
-  return new Date().toISOString().slice(0, 10);
+  return todayInCentre();
 }
 
 export default async function QipCheckinPage({

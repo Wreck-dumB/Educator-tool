@@ -3,6 +3,7 @@ import { getMyStaffRole, getMyService } from "@/lib/supabase/staff";
 import { getStaffMembers } from "@/lib/supabase/staff";
 import { inputClass, cardClass, primaryButtonClass, secondaryButtonClass, errorBannerClass } from "@/lib/ui";
 import { createHandoverNote, acknowledgeHandover, deleteHandoverNote } from "./actions";
+import { todayInCentre } from "@/lib/dates";
 
 const SHIFT_LABELS: Record<string, string> = {
   morning: "Morning",
@@ -25,7 +26,7 @@ export default async function HandoverPage({
 
   const staffMembers = service ? await getStaffMembers(service.id) : [];
   const isDirector = myRole === "director";
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayInCentre();
 
   return (
     <div className="mx-auto max-w-2xl">

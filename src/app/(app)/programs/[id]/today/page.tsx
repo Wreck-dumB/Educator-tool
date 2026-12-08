@@ -12,6 +12,7 @@ import ObservationForm, { ObservationTypeName } from "@/components/ObservationFo
 import { cardClass } from "@/lib/ui";
 import type { ProgramEntry } from "@/lib/types/domain";
 import type { ActivityWithOutcomes } from "@/lib/supabase/activities";
+import { todayInCentre } from "@/lib/dates";
 
 function formatDateLabel(dateStr: string): string {
   return new Date(`${dateStr}T00:00:00`).toLocaleDateString("en-AU", {
@@ -34,7 +35,7 @@ export default async function ProgramTodayPage({
   if (!program) notFound();
 
   const weekdayDates = eachDateInRange(program.start_date, program.end_date).filter(isWeekday);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayInCentre();
   const selectedDate =
     dateParam && weekdayDates.includes(dateParam)
       ? dateParam
@@ -115,6 +116,7 @@ export default async function ProgramTodayPage({
                   entry={entry}
                   activity={entry.activity_id ? activityById.get(entry.activity_id) ?? null : null}
                   programId={id}
+                  // eslint-disable-next-line react/no-children-prop -- a list of enrolled children, not React children
                   children={children}
                   outcomes={outcomes}
                   enabledObsTypes={enabledObsTypes}
@@ -217,6 +219,7 @@ function EntryCard({
             <div className="mt-3">
               <ObservationForm
                 action={logObservation}
+                // eslint-disable-next-line react/no-children-prop -- a list of enrolled children, not React children
                 children={children}
                 outcomes={outcomes}
                 activityId={activity?.id}

@@ -9,13 +9,14 @@ import DateNavInput from "@/components/DateNavInput";
 import RoutineEditor from "@/components/RoutineEditor";
 import { addProgramEntry } from "./actions";
 import type { RoutineBlock } from "@/lib/types/database.types";
+import { todayInCentre } from "@/lib/dates";
 
 export const metadata: Metadata = { title: "Day Plan · DR. SparkPlay" };
 
 const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
 function todayLocal() {
-  return new Date().toISOString().slice(0, 10);
+  return todayInCentre();
 }
 
 function localDayOfWeek(dateStr: string): number {

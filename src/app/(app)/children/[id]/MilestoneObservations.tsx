@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import type { DevelopmentalMilestone } from "@/lib/types/domain";
 import { getMilestoneDomainLabel } from "@/lib/icons";
+import { todayInCentre } from "@/lib/dates";
 
 interface MilestoneObs {
   id: string;
@@ -23,7 +24,7 @@ export default function MilestoneObservations({ childId, initialObservations, mi
   const [selectedMilestone, setSelectedMilestone] = useState("");
   const [customText, setCustomText] = useState("");
   const [notes, setNotes] = useState("");
-  const [observedAt, setObservedAt] = useState(new Date().toISOString().slice(0, 10));
+  const [observedAt, setObservedAt] = useState(todayInCentre());
   const [mode, setMode] = useState<"from_list" | "custom">("from_list");
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);

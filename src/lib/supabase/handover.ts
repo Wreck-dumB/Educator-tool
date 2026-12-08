@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/lib/types/database.types";
+import { todayInCentre } from "@/lib/dates";
 
 export type HandoverRow = Database["public"]["Tables"]["shift_handover_notes"]["Row"];
 
@@ -16,7 +17,7 @@ export async function getHandoverNotes(limit = 14): Promise<HandoverRow[]> {
 
 export async function getTodayHandoverNotes(): Promise<HandoverRow[]> {
   const supabase = await createClient();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayInCentre();
   const { data } = await supabase
     .from("shift_handover_notes")
     .select("*")

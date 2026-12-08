@@ -1,7 +1,10 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PUBLIC_PATHS = ["/", "/login", "/signup", "/auth", "/tour", "/faq", "/about", "/privacy", "/terms", "/demo", "/api/demo", "/parent/signup", "/parent/accept-invite", "/onboarding/accept-invite", "/accept-media-consent"];
+const PUBLIC_PATHS = ["/", "/login", "/signup", "/auth", "/tour", "/faq", "/about", "/privacy", "/terms", "/demo", "/api/demo", "/parent/signup", "/parent/accept-invite", "/onboarding/accept-invite", "/accept-media-consent",
+  // Fetched by browsers without a session (PWA install, offline fallback,
+  // crawlers). Redirecting these to /login broke "Add to Home Screen".
+  "/offline", "/manifest.webmanifest", "/sw.js", "/robots.txt", "/sitemap.xml"];
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });

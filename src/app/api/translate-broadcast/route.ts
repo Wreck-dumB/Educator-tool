@@ -25,6 +25,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   }
 
+  if (title.length > 300 || text.length > 8000) {
+    return NextResponse.json({ error: "That message is too long to translate in one go (8,000 characters max)." }, { status: 400 });
+  }
+
   if (!SUPPORTED_LANGUAGES[language]) {
     return NextResponse.json({ error: "Unsupported language" }, { status: 400 });
   }

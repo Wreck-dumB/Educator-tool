@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { todayInCentre } from "@/lib/dates";
 
 interface Report {
   roomName: string;
@@ -17,7 +18,7 @@ export default function RoomDailyReportPanel({ roomId, roomName }: { roomId: str
   const [report, setReport] = useState<Report | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayInCentre();
 
   function handleGenerate() {
     setError(null);

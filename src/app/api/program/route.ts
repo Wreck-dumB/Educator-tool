@@ -5,7 +5,7 @@ import { getActivities } from "@/lib/supabase/activities";
 import { getRecentProgramEntryTitles } from "@/lib/supabase/programs";
 import { generateCulturalDays, generateProgram, type RawCulturalDay } from "@/lib/anthropic";
 import { isRateLimited } from "@/lib/rateLimit";
-import { checkAndConsumeCredit, creditErrorResponse } from "@/lib/credits";
+import { checkAndConsumeCredit, creditErrorResponse, refundCredit } from "@/lib/credits";
 import { withBathurst1000 } from "@/lib/bathurst1000";
 import { DEFAULT_PROGRAM_BLOCKS } from "@/lib/programBlocks";
 import type { ProgramBlock } from "@/lib/types/domain";
@@ -47,11 +47,6 @@ export async function POST(request: Request) {
     );
   }
 
-  const credit = await checkAndConsumeCredit("program");
-  if (!credit.ok) {
-    return NextResponse.json(creditErrorResponse(credit.reason), { status: credit.reason === "out_of_credits" ? 402 : 403 });
-  }
-
   const body = await request.json().catch(() => null);
   const startDate = typeof body?.startDate === "string" ? body.startDate : "";
   const endDate = typeof body?.endDate === "string" ? body.endDate : "";
@@ -81,6 +76,13 @@ export async function POST(request: Request) {
   const existingActivities = activities.slice(0, 30).map((a) => ({ title: a.title, eylfCodes: a.eylf_codes }));
   const activityByTitle = new Map(activities.map((a) => [a.title.trim().toLowerCase(), a.id]));
 
+  // Charge only once the request is valid and we're about to call the AI;
+  // refunded below if the AI call fails.
+  const credit = await checkAndConsumeCredit("program");
+  if (!credit.ok) {
+    return NextResponse.json(creditErrorResponse(credit.reason), { status: credit.reason === "out_of_credits" ? 402 : 403 });
+  }
+
   let culturalDays: RawCulturalDay[];
   try {
     culturalDays = await generateCulturalDays(startDate, endDate);
@@ -108,6 +110,7 @@ export async function POST(request: Request) {
     );
   } catch (err) {
     console.error("Program generation failed", err);
+    await refundCredit("program-failed");
     return NextResponse.json({ error: "Failed to generate program" }, { status: 502 });
   }
 

@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 import { cardClass } from "@/lib/ui";
 import AttendanceRegister from "./AttendanceRegister";
 import PrintButton from "@/components/PrintButton";
+import { todayInCentre } from "@/lib/dates";
 
 export const metadata: Metadata = { title: "Roll Call · DR. SparkPlay" };
 
@@ -16,10 +17,8 @@ interface Props {
 }
 
 function todayLocal(): string {
-  // AEST/AEDT: use the server's local date as a sensible default.
-  // In production on Vercel (UTC) this won't match the educator's local date,
-  // so we default to today UTC and let the date input correct it.
-  return new Date().toISOString().slice(0, 10);
+  // The centre's date, not the server's (Vercel runs in UTC).
+  return todayInCentre();
 }
 
 export default async function AttendancePage({ searchParams }: Props) {

@@ -9,6 +9,7 @@ import { sendMaterialAlertNow } from "../actions";
 import PrintButton from "@/components/PrintButton";
 import ProgramEditor from "./ProgramEditor";
 import DeleteProgramButton from "./DeleteProgramButton";
+import { todayInCentre } from "@/lib/dates";
 
 export default async function ProgramDetailPage({
   params,
@@ -20,7 +21,7 @@ export default async function ProgramDetailPage({
   if (!program) notFound();
   const canAlert = myRole === "director" || myRole === "2ic";
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayInCentre();
   const futureEntries = program.entries.filter((e) => e.activity_id && e.day_date >= today);
   const activityIds = [...new Set(futureEntries.map((e) => e.activity_id!))];
 

@@ -38,7 +38,7 @@ export async function signInChild(childId: string): Promise<{ error?: string }> 
     .maybeSingle();
 
   if (!existing) {
-    await supabase.from("attendance_records").insert({
+    const { error } = await supabase.from("attendance_records").insert({
       owner_user_id: ownerUserId,
       child_id: childId,
       date,
@@ -46,8 +46,9 @@ export async function signInChild(childId: string): Promise<{ error?: string }> 
       signed_in_at: new Date().toISOString(),
       signed_in_by: signedInBy,
     });
+    if (error) return { error: "Couldn't sign this child in. Please try again." };
   } else if (existing.status === "signed_out") {
-    await supabase
+    const { error } = await supabase
       .from("attendance_records")
       .update({
         status: "signed_in",
@@ -57,6 +58,7 @@ export async function signInChild(childId: string): Promise<{ error?: string }> 
         signed_out_by: null,
       })
       .eq("id", existing.id);
+    if (error) return { error: "Couldn't sign this child in. Please try again." };
   }
 
   revalidatePath("/signin");
@@ -93,7 +95,7 @@ export async function signOutChild(childId: string): Promise<{ error?: string }>
     .maybeSingle();
 
   if (existing?.status === "signed_in") {
-    await supabase
+    const { error } = await supabase
       .from("attendance_records")
       .update({
         status: "signed_out",
@@ -101,6 +103,7 @@ export async function signOutChild(childId: string): Promise<{ error?: string }>
         signed_out_by: signedOutBy,
       })
       .eq("id", existing.id);
+    if (error) return { error: "Couldn't sign this child out. Please try again." };
   }
 
   revalidatePath("/signin");

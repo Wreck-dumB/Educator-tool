@@ -3,11 +3,12 @@ import { getChildren } from "@/lib/supabase/children";
 import { getSleepForDate } from "@/lib/supabase/dailyCare";
 import { cardClass, inputClass, primaryButtonClass } from "@/lib/ui";
 import { addSleepRecord, updateSleepEnd, deleteSleepRecord } from "./actions";
+import { todayInCentre } from "@/lib/dates";
 
 export const metadata: Metadata = { title: "Sleep Chart · DR. SparkPlay" };
 
 function todayLocal() {
-  return new Date().toISOString().slice(0, 10);
+  return todayInCentre();
 }
 
 export default async function SleepPage({

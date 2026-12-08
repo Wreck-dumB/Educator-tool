@@ -1,7 +1,22 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getMyServiceId } from "@/lib/supabase/billing";
+import { isRateLimited } from "@/lib/rateLimit";
 
-export type CreditCheckResult = { ok: true } | { ok: false; reason: "no_service" | "out_of_credits" };
+export type CreditCheckResult = { ok: true } | { ok: false; reason: "no_service" | "out_of_credits" | "demo_limit" };
+
+const DEMO_AI_CREATIONS = 25;
+// Longer than a demo centre ever lives, so the cap is effectively per centre.
+const DEMO_WINDOW_MS = 60 * 24 * 60 * 60 * 1000;
+
+async function isDemoService(serviceId: string): Promise<boolean> {
+  try {
+    const admin = createAdminClient();
+    const { data } = await admin.from("services").select("is_demo").eq("id", serviceId).maybeSingle();
+    return data?.is_demo === true;
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Gate for the ~14 "creation" endpoints listed in docs/pricing-and-credits.md.
@@ -20,9 +35,19 @@ export type CreditCheckResult = { ok: true } | { ok: false; reason: "no_service"
  * rollout rather than a retroactive paywall.
  */
 export async function checkAndConsumeCredit(reason: string): Promise<CreditCheckResult> {
+  const serviceId = await getMyServiceId();
+
+  // Public demo centres (/demo) are free and anyone can make one, so without a
+  // cap each one is unlimited AI on our bill. Give each demo centre a fixed
+  // number of creations for its lifetime instead.
+  if (serviceId && (await isDemoService(serviceId))) {
+    if (await isRateLimited(`demo-ai:${serviceId}`, DEMO_AI_CREATIONS, DEMO_WINDOW_MS)) {
+      return { ok: false, reason: "demo_limit" };
+    }
+  }
+
   if (!process.env.STRIPE_SECRET_KEY) return { ok: true };
 
-  const serviceId = await getMyServiceId();
   if (!serviceId) return { ok: false, reason: "no_service" };
 
   try {
@@ -97,5 +122,7 @@ export function creditErrorResponse(reason: Exclude<CreditCheckResult, { ok: tru
       return { error: "No service found for your account yet." };
     case "out_of_credits":
       return { error: "You're out of creation credits for this cycle. Top up or upgrade to keep creating." };
+    case "demo_limit":
+      return { error: "This demo centre has used all its free AI creations. Sign up for your own centre to keep creating." };
   }
 }

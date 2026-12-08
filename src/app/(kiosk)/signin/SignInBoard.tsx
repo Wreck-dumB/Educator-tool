@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition, useCallback, useEffect, useRef } from "react";
+import { useState, useTransition, useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import type { ChildSignInRow, StaffSignInRow, VisitorSignInRow } from "@/lib/supabase/signinBoard";
 import {
@@ -23,6 +23,19 @@ type OfflineAction =
   | { type: "signOutVisitor"; visitorId: string; ts: number };
 
 const QUEUE_KEY = "sparkplay-kiosk-queue";
+
+// Online status via useSyncExternalStore so the server render (always
+// "online") and the first client render agree. Reading navigator.onLine in a
+// useState initialiser caused a hydration mismatch: Node has a `navigator`
+// with no onLine, so the server rendered the "offline" banner.
+function subscribeOnline(callback: () => void) {
+  window.addEventListener("online", callback);
+  window.addEventListener("offline", callback);
+  return () => {
+    window.removeEventListener("online", callback);
+    window.removeEventListener("offline", callback);
+  };
+}
 
 function loadQueue(): OfflineAction[] {
   try {
@@ -60,6 +73,7 @@ interface ChildCardProps {
 
 function ChildCard({ child, optimisticStatus, isOnline, onQueueAction, onOptimistic }: ChildCardProps) {
   const [pending, startTransition] = useTransition();
+  const [failed, setFailed] = useState("");
   const effectiveStatus = optimisticStatus ?? child.attendance_status;
   const signedIn = effectiveStatus === "signed_in";
   const absent = child.attendance_status === "absent";
@@ -78,11 +92,20 @@ function ChildCard({ child, optimisticStatus, isOnline, onQueueAction, onOptimis
       return;
     }
 
+    setFailed("");
     startTransition(async () => {
-      if (signedIn) {
-        await signOutChild(child.id);
-      } else {
-        await signInChild(child.id);
+      // Never leave the card showing a sign-in/out that didn't save: this is
+      // the centre's legal attendance record.
+      let message = "";
+      try {
+        const result = signedIn ? await signOutChild(child.id) : await signInChild(child.id);
+        message = result.error ?? "";
+      } catch {
+        message = "Couldn't save. Check the connection and tap again.";
+      }
+      if (message) {
+        onOptimistic(child.id, effectiveStatus);
+        setFailed(message);
       }
     });
   }
@@ -120,6 +143,11 @@ function ChildCard({ child, optimisticStatus, isOnline, onQueueAction, onOptimis
         <span className="mt-1 text-xs text-ink/40">Tap to sign in</span>
       )}
       {absent && <span className="mt-1 text-xs text-ink/40">Marked absent</span>}
+      {failed && (
+        <span role="alert" className="mt-1 text-xs font-medium text-red-600">
+          {failed}
+        </span>
+      )}
       <span
         className={`mt-auto rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest ${
           absent
@@ -352,10 +380,9 @@ interface Props {
 export default function SignInBoard({ children, staff, visitors, currentUserId, today }: Props) {
   const [tab, setTab] = useState<Tab>("children");
   const router = useRouter();
-  const [isOnline, setIsOnline] = useState(() =>
-    typeof navigator !== "undefined" ? navigator.onLine : true,
-  );
-  const [offlineQueue, setOfflineQueue] = useState<OfflineAction[]>(() => loadQueue());
+  const isOnline = useSyncExternalStore(subscribeOnline, () => navigator.onLine, () => true);
+  // Starts empty on both server and client; the stored queue is read after mount.
+  const [offlineQueue, setOfflineQueue] = useState<OfflineAction[]>([]);
   const [replaying, setReplaying] = useState(false);
   // Optimistic overrides: child/staff IDs → expected state
   const [childOptimistic, setChildOptimistic] = useState<Map<string, ChildSignInRow["attendance_status"]>>(new Map());
@@ -370,20 +397,11 @@ export default function SignInBoard({ children, staff, visitors, currentUserId, 
     return () => clearInterval(interval);
   }, [refresh]);
 
-  // Online/offline events
+  // Pick up anything queued in an earlier offline session.
   useEffect(() => {
-    function handleOnline() {
-      setIsOnline(true);
-    }
-    function handleOffline() {
-      setIsOnline(false);
-    }
-    window.addEventListener("online", handleOnline);
-    window.addEventListener("offline", handleOffline);
-    return () => {
-      window.removeEventListener("online", handleOnline);
-      window.removeEventListener("offline", handleOffline);
-    };
+    const stored = loadQueue();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of localStorage after mount
+    if (stored.length > 0) setOfflineQueue(stored);
   }, []);
 
   // Replay queue when we come back online
@@ -495,7 +513,7 @@ export default function SignInBoard({ children, staff, visitors, currentUserId, 
           </p>
         </div>
         <div className="flex gap-3 text-sm">
-          <span className="rounded-full bg-coral-light px-3 py-1 font-semibold text-coral-dark">{signedInCount} children</span>
+          <span className="rounded-full bg-coral-light px-3 py-1 font-semibold text-coral-dark">{signedInCount} {signedInCount === 1 ? "child" : "children"}</span>
           <span className="rounded-full bg-sage-light px-3 py-1 font-semibold text-sage-dark">{staffInCount} staff</span>
           {visitorsInCount > 0 && (
             <span className="rounded-full bg-amber-100 px-3 py-1 font-semibold text-amber-700">{visitorsInCount} visitors</span>

@@ -2,6 +2,17 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Break-it audit + hardening pass (2026-12-08)
+Dan asked for a full look-over: is everything working and appealing, try to break it, counter what breaks. Swept all 64 app pages as a fresh demo centre (all render), threw bad input at every API route (bad JSON, wrong types, oversized text, bogus ids/dates: all rejected cleanly), checked the live site's public routes and headers.
+- **Timezone bug, the big one:** ~30 screens and routes worked out "today" with `new Date().toISOString().slice(0, 10)`, which is UTC on Vercel. From midnight to 10–11am Sydney time, roll call, dashboard, sleep/nappy/food charts, handover, day plan, QIP check-in etc. read and wrote **yesterday**, while the kiosk (already on Sydney time) used today. All now use `todayInCentre()` in `src/lib/dates.ts` (Australia/Sydney). Not yet per-service: a WA/QLD centre is still on Sydney's date between midnight and 1–3am local.
+- **Credits burned on failures (12 routes):** every metered AI route except `/api/generate` and home-learning charged a credit *before* validating the request and never refunded when the AI failed. Now charged after validation, right before the AI call, and refunded on failure (same pattern as `/api/generate`).
+- **Any staff member could cancel the centre's subscription:** `/api/billing/checkout` and `/api/billing/portal` had no role check. Now Director-only. The billing page hides the plan/top-up/manage buttons for everyone else and says why.
+- **Demo = unlimited free AI on our bill:** anyone can make 5 demo centres an hour, each with no credit limit. Each demo centre now gets 25 AI creations total (`checkAndConsumeCredit`, `demo_limit`).
+- **Kiosk:** a failed child sign-in/out showed as done (write errors were ignored). Now the error shows on the card and the card goes back to its real state. Fixed a hydration mismatch too: the server rendered the "offline" banner because Node's `navigator` has no `onLine`.
+- **PWA / SEO:** `/manifest.webmanifest`, `/sw.js` and `/offline` redirected signed-out browsers to /login, which broke Add to Home Screen (browsers fetch the manifest without cookies). Now public. Added `robots.ts` (index only marketing pages) and `sitemap.ts`.
+- Smaller: brain breaks shared the activity generator's rate-limit bucket; translate-broadcast had no length cap; meal-plan AI fill accepted any date/any number of slots; "1 children" wording; fresh demo centres opened on a red "Under ratio" warning (now seeded with staff); cleared the 5 old eslint errors (`eslint src` is now clean).
+- **Not tested:** a real non-Director staff login against the new billing gate (code path is a one-line role check); parent side still untested from phase 1/2.
+
 ## ✅ Ready-to-print Sheets library — 326 zero-credit Kindy sheets (2026-12-08)
 Dan asked (overnight) for a big Twinkl-style bank of preschool / Kindy-readiness templates so the app stops spending AI credits on new worksheets. Researched the skill areas from Australian school-readiness checklists (NSW/WA Education, Goodstart), OT pre-writing and scissor-skill progressions, and early-numeracy research (subitising, ten frames, more/fewer). No provider's worksheets were copied — formats are generic, every sheet is original.
 - **Page:** `/worksheets/ready` (nav: Educator Tools → Ready-to-print Sheets; also linked from Printable Sheets). Filter by skill area / age (3+, 4+, 5+), search, set children's names + picture theme once, open any sheet in a new tab, print. One page per child.

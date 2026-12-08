@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { generatePosterCopy } from "@/lib/anthropic";
 import { isRateLimited } from "@/lib/rateLimit";
-import { checkAndConsumeCredit, creditErrorResponse } from "@/lib/credits";
+import { checkAndConsumeCredit, creditErrorResponse, refundCredit } from "@/lib/credits";
 
 export async function POST(request: Request) {
   const supabase = await createClient();
@@ -21,15 +21,17 @@ export async function POST(request: Request) {
     );
   }
 
-  const credit = await checkAndConsumeCredit("poster-copy");
-  if (!credit.ok) {
-    return NextResponse.json(creditErrorResponse(credit.reason), { status: credit.reason === "out_of_credits" ? 402 : 403 });
-  }
-
   const body = await request.json().catch(() => null);
   const userInput = typeof body?.userInput === "string" ? body.userInput.trim().slice(0, 2000) : "";
   if (!userInput) {
     return NextResponse.json({ error: "Describe the poster first" }, { status: 400 });
+  }
+
+  // Charge only once the request is valid and we're about to call the AI;
+  // refunded below if the AI call fails.
+  const credit = await checkAndConsumeCredit("poster-copy");
+  if (!credit.ok) {
+    return NextResponse.json(creditErrorResponse(credit.reason), { status: credit.reason === "out_of_credits" ? 402 : 403 });
   }
 
   let raw;
@@ -37,6 +39,7 @@ export async function POST(request: Request) {
     raw = await generatePosterCopy(userInput);
   } catch (err) {
     console.error("Poster copy generation failed", err);
+    await refundCredit("poster-copy-failed");
     return NextResponse.json({ error: "Failed to generate poster wording" }, { status: 502 });
   }
 

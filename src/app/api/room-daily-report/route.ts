@@ -3,6 +3,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { createClient } from "@/lib/supabase/server";
 import { isRateLimited } from "@/lib/rateLimit";
 import { runToolCall, aiBackendMode } from "@/lib/ai/backend";
+import { todayInCentre } from "@/lib/dates";
 
 const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-4-6";
 
@@ -75,7 +76,7 @@ export async function POST(request: Request) {
 
   const body = await request.json().catch(() => null);
   const roomId = typeof body?.roomId === "string" ? body.roomId : null;
-  const date = typeof body?.date === "string" ? body.date : new Date().toISOString().slice(0, 10);
+  const date = typeof body?.date === "string" ? body.date : todayInCentre();
 
   if (!roomId) {
     return NextResponse.json({ error: "roomId is required" }, { status: 400 });

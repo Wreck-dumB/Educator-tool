@@ -5,6 +5,7 @@ import { getChildren } from "@/lib/supabase/children";
 import { getMyStaffRole } from "@/lib/supabase/staff";
 import { cardClass, inputClass, primaryButtonClass, errorBannerClass } from "@/lib/ui";
 import { createHealthPlan, archiveHealthPlan } from "./actions";
+import { todayInCentre } from "@/lib/dates";
 
 export const metadata: Metadata = { title: "Health Plans · DR. SparkPlay" };
 
@@ -46,7 +47,7 @@ export default async function HealthPlansPage({
   const childMap = new Map(children.map((c) => [c.id, c.first_name]));
   const canManage = myRole === "director" || myRole === "2ic";
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayInCentre();
   const expired = plans.filter((p) => p.review_date && p.review_date < today);
   const dueSoon = plans.filter((p) => {
     const d = daysUntil(p.review_date);

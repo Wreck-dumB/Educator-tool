@@ -7,6 +7,7 @@ import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { cardClass } from "@/lib/ui";
 import MealPlanGrid from "./MealPlanGrid";
 import type { Metadata } from "next";
+import { todayInCentre } from "@/lib/dates";
 
 export const metadata: Metadata = { title: "Meal Planner · DR. SparkPlay" };
 
@@ -27,7 +28,7 @@ function getWeekDates(mondayStr: string): string[] {
 }
 
 function todayMonday(): string {
-  return getMondayOf(new Date().toISOString().slice(0, 10));
+  return getMondayOf(todayInCentre());
 }
 
 export default async function MealPlannerPage({
@@ -109,7 +110,7 @@ export default async function MealPlannerPage({
         <div className="text-center">
           <p className="font-display text-base font-semibold text-ink">Week of {displayWeek}</p>
           {(enrolledCount ?? 0) > 0 && (
-            <p className="text-xs text-ink/40">{enrolledCount} children enrolled</p>
+            <p className="text-xs text-ink/40">{enrolledCount} {enrolledCount === 1 ? "child" : "children"} enrolled</p>
           )}
         </div>
         <Link

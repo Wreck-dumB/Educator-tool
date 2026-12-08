@@ -32,6 +32,7 @@ import MilestoneObservations from "./MilestoneObservations";
 import HomeLearningPanel from "@/components/HomeLearningPanel";
 import { AUTHORISATION_LABELS } from "@/lib/childContactLabels";
 import { getEnrolmentDocuments } from "@/lib/supabase/enrolmentSubmissions";
+import { todayInCentre } from "@/lib/dates";
 
 const INVITE_STATUS_LABELS: Record<string, string> = {
   pending: "Pending",
@@ -39,6 +40,11 @@ const INVITE_STATUS_LABELS: Record<string, string> = {
   expired: "Expired",
   revoked: "Revoked",
 };
+
+// Default deadline for a proof-of-immunisation exemption (12 weeks from today).
+function twelveWeeksFromToday(): string {
+  return new Date(Date.now() + 84 * 24 * 60 * 60 * 1000).toISOString().substring(0, 10);
+}
 
 export default async function ChildDetailPage({
   params,
@@ -407,7 +413,7 @@ export default async function ChildDetailPage({
           penalty per incident. Out-of-home care, guardianship-order, Aboriginal/Torres Strait Islander,
           emergency-care, and declared-state-of-emergency children are exempt from providing proof before
           enrolling, but must still provide it within 12 weeks — record that below rather than leaving the
-          status as "not sighted".
+          status as &ldquo;not sighted&rdquo;.
         </p>
         {uncertifiedImmunisationDocument && (
           <p className="mb-4 rounded-xl bg-amber-light px-3 py-2 text-xs text-amber-dark">
@@ -485,7 +491,7 @@ export default async function ChildDetailPage({
                 name="enrolment_proof_exemption_deadline"
                 defaultValue={
                   child.enrolment_proof_exemption_deadline ??
-                  new Date(Date.now() + 84 * 24 * 60 * 60 * 1000).toISOString().substring(0, 10)
+                  twelveWeeksFromToday()
                 }
                 className={inputClass}
               />
@@ -624,7 +630,7 @@ export default async function ChildDetailPage({
                 type="date"
                 name="enrolment_ended_at"
                 defaultValue={child.enrolment_ended_at ? child.enrolment_ended_at.substring(0, 10) : ""}
-                max={new Date().toISOString().substring(0, 10)}
+                max={todayInCentre()}
                 className={`${inputClass} mt-1 w-auto`}
               />
             </div>

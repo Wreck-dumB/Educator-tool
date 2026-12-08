@@ -22,6 +22,7 @@ import { detectPrintTemplate, buildWorksheetUrl, TEMPLATE_LABELS } from "@/lib/u
 import DeleteActivityButton from "./DeleteActivityButton";
 import ShareToLibraryButton from "./ShareToLibraryButton";
 import { getSubmissionForActivity } from "@/lib/supabase/sharedLibrary";
+import { todayInCentre } from "@/lib/dates";
 
 export default async function ActivityDetailPage({
   params,
@@ -232,7 +233,7 @@ export default async function ActivityDetailPage({
                 <input
                   type="date"
                   name="day_date"
-                  defaultValue={new Date().toISOString().slice(0, 10)}
+                  defaultValue={todayInCentre()}
                   className="w-full rounded-xl border border-coral-light bg-white px-3 py-2 text-sm text-ink focus:border-coral focus:outline-none focus:ring-1 focus:ring-coral"
                 />
               </div>

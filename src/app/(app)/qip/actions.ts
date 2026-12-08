@@ -6,6 +6,7 @@ import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import type { QipItemSuggestion } from "@/lib/types/domain";
 import { redirect } from "next/navigation";
 import type { QipItemStatus, QipCheckinResponse } from "@/lib/types/database.types";
+import { todayInCentre } from "@/lib/dates";
 
 export async function saveQipItems(
   qipId: string,
@@ -70,7 +71,7 @@ export async function saveQipCheckin(formData: FormData) {
   const ownerUserId = await getMyServiceOwnerId();
   if (!ownerUserId) redirect("/qip/checkin");
 
-  const checkinDate = (formData.get("checkin_date") as string) || new Date().toISOString().slice(0, 10);
+  const checkinDate = (formData.get("checkin_date") as string) || todayInCentre();
   const overallNotes = (formData.get("overall_notes") as string)?.trim() || null;
 
   const QA_QUESTIONS: Record<number, string> = {

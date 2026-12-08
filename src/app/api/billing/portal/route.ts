@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getMyServiceId } from "@/lib/supabase/billing";
+import { getMyStaffRole } from "@/lib/supabase/staff";
 import { getStripe } from "@/lib/stripe";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -13,6 +14,12 @@ export async function POST() {
   } = await supabase.auth.getUser();
   if (!user) {
     return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
+  }
+
+  // Only the Director can change, cancel or pay for the centre's plan. Without
+  // this, any staff member could open the Stripe portal and cancel it.
+  if ((await getMyStaffRole()) !== "director") {
+    return NextResponse.json({ error: "Only the centre's Director can manage billing." }, { status: 403 });
   }
 
   const stripe = getStripe();

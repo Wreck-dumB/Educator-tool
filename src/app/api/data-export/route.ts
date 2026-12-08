@@ -4,6 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { getMyStaffRole } from "@/lib/supabase/staff";
 import { isRateLimited } from "@/lib/rateLimit";
+import { todayInCentre } from "@/lib/dates";
 
 // Full backup/portability export - every table scoped to this service, bundled
 // into one downloadable JSON file. Director-only (this includes every child's
@@ -99,7 +100,7 @@ export async function GET() {
     ...(Object.keys(errors).length > 0 ? { tableErrors: errors } : {}),
   };
 
-  const filename = `sparkplay-export-${new Date().toISOString().slice(0, 10)}.json`;
+  const filename = `sparkplay-export-${todayInCentre()}.json`;
   return new NextResponse(JSON.stringify(exportBody, null, 2), {
     headers: {
       "Content-Type": "application/json",

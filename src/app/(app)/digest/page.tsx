@@ -4,11 +4,12 @@ import { cardClass } from "@/lib/ui";
 import CopyButton from "@/components/CopyButton";
 import DigestDatePicker from "@/components/DigestDatePicker";
 import Link from "next/link";
+import { todayInCentre } from "@/lib/dates";
 
 export const metadata: Metadata = { title: "Daily Digest · DR. SparkPlay" };
 
 function todayLocal() {
-  return new Date().toISOString().slice(0, 10);
+  return todayInCentre();
 }
 
 const MEAL_ICONS: Record<string, string> = {

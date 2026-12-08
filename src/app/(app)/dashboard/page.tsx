@@ -11,11 +11,12 @@ import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { getUnreadStaffNotifications, markStaffNotificationsRead } from "@/lib/supabase/staffNotifications";
 import { cardClass } from "@/lib/ui";
 import { getRatioTiers, requiredEducators } from "@/lib/nqf";
+import { todayInCentre } from "@/lib/dates";
 
 export const metadata: Metadata = { title: "Dashboard · DR. SparkPlay" };
 
 function todayLocal() {
-  return new Date().toISOString().slice(0, 10);
+  return todayInCentre();
 }
 
 function greeting() {
@@ -141,7 +142,7 @@ export default async function DashboardPage() {
         <Link href="/observations" className={`${cardClass} p-4 hover:border-coral transition-colors sm:block hidden`}>
           <p className="text-xs font-semibold uppercase tracking-wide text-ink/40">Obs this week</p>
           <p className="mt-1 font-display text-4xl font-bold text-coral-dark">{obsThisWeek.length}</p>
-          <p className="text-xs text-ink/50">across {new Set(obsThisWeek.map((o) => o.child_id)).size} children</p>
+          <p className="text-xs text-ink/50">across {(() => { const n = new Set(obsThisWeek.map((o) => o.child_id)).size; return `${n} ${n === 1 ? "child" : "children"}`; })()}</p>
         </Link>
       </div>
       <p className="mt-1 text-[10px] text-ink/30">
@@ -165,7 +166,7 @@ export default async function DashboardPage() {
                 <div key={room.id} className="flex items-center justify-between text-sm">
                   <span className="font-medium text-ink">{room.name}</span>
                   <div className="flex items-center gap-3">
-                    <span className="text-ink/50">{roomChildren.length} children</span>
+                    <span className="text-ink/50">{roomChildren.length} {roomChildren.length === 1 ? "child" : "children"}</span>
                     <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${ok ? "bg-sage-light text-sage-dark" : "bg-coral-light text-coral-dark"}`}>
                       {staffCount}/{req} staff
                     </span>

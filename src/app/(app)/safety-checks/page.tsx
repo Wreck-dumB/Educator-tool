@@ -4,6 +4,7 @@ import { getRooms } from "@/lib/supabase/rooms";
 import { cardClass, primaryButtonClass, errorBannerClass } from "@/lib/ui";
 import { saveSafetyCheck } from "./actions";
 import PrintButton from "@/components/PrintButton";
+import { todayInCentre } from "@/lib/dates";
 
 // Standard checklist items keyed by category
 const CHECK_ITEMS: { category: string; key: string; label: string }[] = [
@@ -40,7 +41,7 @@ export default async function SafetyChecksPage({
   searchParams: Promise<{ date?: string; error?: string; room?: string }>;
 }) {
   const { date: dateParam, error, room: roomParam } = await searchParams;
-  const today = new Date().toISOString().substring(0, 10);
+  const today = todayInCentre();
   const selectedDate = dateParam ?? today;
 
   const ownerUserId = await getMyServiceOwnerId();

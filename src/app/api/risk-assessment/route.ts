@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { generateRiskAssessment, scoreHazards } from "@/lib/anthropic";
 import { isRateLimited } from "@/lib/rateLimit";
-import { checkAndConsumeCredit, creditErrorResponse } from "@/lib/credits";
+import { checkAndConsumeCredit, creditErrorResponse, refundCredit } from "@/lib/credits";
 
 export async function POST(request: Request) {
   const supabase = await createClient();
@@ -19,11 +19,6 @@ export async function POST(request: Request) {
       { error: "You've hit the generation limit for now — try again in a bit." },
       { status: 429 },
     );
-  }
-
-  const credit = await checkAndConsumeCredit("risk-assessment");
-  if (!credit.ok) {
-    return NextResponse.json(creditErrorResponse(credit.reason), { status: credit.reason === "out_of_credits" ? 402 : 403 });
   }
 
   const body = await request.json().catch(() => null);
@@ -43,11 +38,19 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Activity not found" }, { status: 404 });
   }
 
+  // Charge only once the request is valid and we're about to call the AI;
+  // refunded below if the AI call fails.
+  const credit = await checkAndConsumeCredit("risk-assessment");
+  if (!credit.ok) {
+    return NextResponse.json(creditErrorResponse(credit.reason), { status: credit.reason === "out_of_credits" ? 402 : 403 });
+  }
+
   let raw;
   try {
     raw = await generateRiskAssessment(activity);
   } catch (err) {
     console.error("Risk assessment generation failed", err);
+    await refundCredit("risk-assessment-failed");
     return NextResponse.json({ error: "Failed to generate risk assessment" }, { status: 502 });
   }
 

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
+import { todayInCentre } from "@/lib/dates";
 
 export async function POST(request: Request) {
   const supabase = await createClient();
@@ -27,7 +28,7 @@ export async function POST(request: Request) {
       child_id: childId,
       milestone_id: milestoneId ?? null,
       custom_milestone_text: customMilestoneText ?? null,
-      observed_at: observedAt ?? new Date().toISOString().slice(0, 10),
+      observed_at: observedAt ?? todayInCentre(),
       notes: notes ?? null,
     })
     .select("*")

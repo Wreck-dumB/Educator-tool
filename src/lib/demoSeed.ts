@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/types/database.types";
+import { todayInCentre } from "@/lib/dates";
 
 // Provisions a brand-new, fully isolated demo centre: its own auth user,
 // service, staff membership, and a small set of realistic-but-fictional
@@ -152,7 +153,7 @@ export async function createDemoAccount(admin: SupabaseClient<Database>) {
     ]);
     if (obsError) throw new Error(`observations: ${obsError.message}`);
 
-    const today = new Date().toISOString().slice(0, 10);
+    const today = todayInCentre();
     const { error: attendanceError } = await admin.from("attendance_records").insert(
       children.map((c) => ({
         owner_user_id: userId,
@@ -164,6 +165,22 @@ export async function createDemoAccount(admin: SupabaseClient<Database>) {
       })),
     );
     if (attendanceError) throw new Error(`attendance_records: ${attendanceError.message}`);
+
+    // Put one educator in each room and sign the director in, so a fresh demo
+    // doesn't open on a red "Under ratio" warning. Cosmetic, so not fatal.
+    const [{ error: staffCountError }, { error: staffAttendanceError }] = await Promise.all([
+      admin.from("room_staff_counts").insert(
+        rooms.map((r) => ({ owner_user_id: userId, room_id: r.id, date: today, staff_count: 1 })),
+      ),
+      admin.from("staff_attendance").insert({
+        owner_user_id: userId,
+        user_id: userId,
+        date: today,
+        signed_in_at: new Date().toISOString(),
+      }),
+    ]);
+    if (staffCountError) console.error("demo room_staff_counts seed failed:", staffCountError.message);
+    if (staffAttendanceError) console.error("demo staff_attendance seed failed:", staffAttendanceError.message);
 
     return { email, password, userId, serviceId: service.id };
   } catch (err) {
