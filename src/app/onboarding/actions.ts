@@ -31,5 +31,5 @@ export async function acceptStaffInvite(formData: FormData) {
     redirect(`/onboarding/accept-invite/${token}?error=${encodeURIComponent(error.message)}`);
   }
 
-  redirect("/generate");
+  redirect("/dashboard");
 }

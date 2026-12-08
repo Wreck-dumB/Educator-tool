@@ -85,6 +85,7 @@ async function go(page, url, label) {
     delete from public.personal_device_authorisations where owner_user_id = '${owner}' and purpose like 'QA:%';
     delete from public.child_contacts where owner_user_id = '${owner}' and full_name = 'Blocked QA Person';
     delete from public.record_access_requests where owner_user_id = '${owner}' and records_requested like 'QA%';
+    delete from public.parent_notifications where recipient_user_id = '${parentId}' and title like 'Your records request%';
     commit;`);
 
   const browser = await chromium.launch();
@@ -257,6 +258,7 @@ async function go(page, url, label) {
       delete from public.service_devices where id in (${ids(created.devices)});
       delete from public.responsible_person_log where owner_user_id = '${owner}';
       delete from public.record_access_requests where id in (${ids(created.requests)});
+      delete from public.parent_notifications where recipient_user_id = '${parentId}' and title like 'Your records request%';
       delete from public.child_contacts where id in (${ids(created.contacts)});
       delete from public.attendance_records where child_id = '${ruby.id}' and date = '${sydneyToday()}';
       commit;`);

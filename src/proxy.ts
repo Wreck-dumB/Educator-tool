@@ -93,11 +93,11 @@ export async function proxy(request: NextRequest) {
 
     if (isAuthPage) {
       if (startsAsParent && !(await isStaff())) return redirectTo("/parent");
-      return redirectTo("/generate");
+      return redirectTo("/dashboard");
     }
 
     if (isParentRoute) {
-      if (!(await isFamily())) return redirectTo("/generate");
+      if (!(await isFamily())) return redirectTo("/dashboard");
     } else if (!isPublic && !isParentInvitePage) {
       // Staff side.
       if (!(await isStaff())) {

@@ -2,6 +2,18 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Whole-app review: security, accessibility, time zones, speed (2026-12-09)
+Dan asked to keep reviewing every aspect from every standpoint.
+- **Security, critical (fixed, migration 0078 live):** `grant_credits`, `consume_credit`, `increment_rate_limit` and the `process_*` cron jobs were SECURITY DEFINER with the default EXECUTE-to-PUBLIC grant, so anyone with the public anon key, even signed out, could give any centre unlimited AI credits (Dan pays), drain another centre's credits, lock users out of rate-limited tools, or fire every centre's reminder jobs. Proved with a harmless probe, revoked, probe now gets "permission denied". Credit ledger shows no misuse. **Rule for new SQL functions:** `revoke execute ... from public, anon, authenticated` unless the app calls it with a user session, and check `auth.uid()` inside.
+- Also: staff timesheet export now Director/2IC only; user-typed names escaped in emails (`escapeHtml` in `src/lib/email.ts`); policy-change notices refuse another centre's policy.
+- Checked and fine: RLS on every table (only EYLF/NQS/milestone reference data is open to all signed-in users), security headers, device cookie flags, unauthenticated API calls redirect.
+- **Time zone (root fix):** the server ran on UTC, so any date/time formatted on the server without `timeZone` was 10-11 hours off (parents saw "10:21 pm" for a 9:21 am update). `src/instrumentation.ts` now sets `process.env.TZ = "Australia/Sydney"` at start-up, matching dev and tests.
+- **Accessibility (axe, WCAG 2 AA), `playwright/qa-sweep.script.js <role>`:** pinch-zoom was disabled on every page (re-enabled; phone fields get 16px text so iPhones don't auto-zoom); contrast failures 2,842 → 0 (faint `text-ink/30-65` → `/70`; `coral-dark` #d9683f → #a2532c, `sage-dark` → #586f4f, `amber-dark` → #986121, new `coral-deep`/`sage-deep` hover shades; white-text buttons use the dark shades); 240+ fields linked to their labels; invalid list markup fixed; inline links underlined. **Keep new UI at `text-ink/70` or darker for body text.**
+- **Speed:** pages took a median 2.2 s because Vercel ran the app in Washington (iad1) while the database is in Sydney, so every query crossed the Pacific. `vercel.json` now pins `"regions": ["syd1"]`.
+- **UX:** staff now land on the Dashboard after login/invite (was the activity generator); parent home shows the 3 newest updates and folds the rest (a busy week pushed the children's cards off screen); date pickers navigate without a full reload.
+- No console errors or crashes on any page for Director, Staff or Parent.
+- **To consider (Dan):** Supabase free plan has no downloadable backups, and the law needs most records kept 3-7 years. The Director's data export is the only backup today. Supabase Pro (US$25/month) adds daily backups; worth it before real children's records go in.
+
 ## ✅ Easier navigation (2026-12-09)
 Dan asked to spend the session improving the app and how easy it is to find your way around.
 - **Menu regrouped** (`src/components/layout/navConfig.ts`, the one list everything reads): Today, Front Desk, Children & Families, Daily Care, Learning & Programming, Resources, Safety & Incidents, Compliance & Quality, Team, Administration. "Daily Forms" used to mix nappy charts with regulator notices. Groups collapse and remember it per account; the current page's group always opens; Today + Front Desk open by default. Each entry has search keywords (e.g. "wwcc", "fire drill", "reg 88").

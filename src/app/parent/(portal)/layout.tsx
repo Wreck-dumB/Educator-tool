@@ -27,7 +27,7 @@ export default async function ParentPortalLayout({
     supabase.rpc("my_service_owner_id"),
   ]);
   if (!profile || (profile.role !== "parent" && !hasChildren)) {
-    redirect("/generate");
+    redirect("/dashboard");
   }
   const alsoStaff = !!staffOwner;
 
