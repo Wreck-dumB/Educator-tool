@@ -15,6 +15,9 @@ import {
   directorCountersignIncident,
   recordParentAcknowledgement,
 } from "./actions";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Incidents · DR. SparkPlay" };
 
 const RECORD_TYPE_LABELS: Record<string, string> = {
   incident: "Incident",

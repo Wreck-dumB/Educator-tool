@@ -5,6 +5,9 @@ import ShiftLockedNotice from "@/components/ShiftLockedNotice";
 import { createChild } from "@/app/(app)/children/actions";
 import { inputClass, cardClass, primaryButtonClass, errorBannerClass } from "@/lib/ui";
 import SubmitButton from "@/components/SubmitButton";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Children · DR. SparkPlay" };
 
 export default async function ChildrenPage({
   searchParams,

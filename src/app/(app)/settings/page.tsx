@@ -4,6 +4,9 @@ import { getMyStaffRole } from "@/lib/supabase/staff";
 import SettingsClient from "./SettingsClient";
 import WithdrawConsentButton from "@/components/WithdrawConsentButton";
 import { cardClass } from "@/lib/ui";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Service Settings · DR. SparkPlay" };
 
 export default async function SettingsPage() {
   const supabase = await createClient();

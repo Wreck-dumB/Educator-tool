@@ -4,6 +4,9 @@ import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { getOnsiteData, getRatioData } from "@/lib/supabase/signinBoard";
 import OnsiteBoard from "./OnsiteBoard";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "On Site Board · DR. SparkPlay" };
 
 function todayAEST(): string {
   return new Date().toLocaleDateString("en-CA", { timeZone: "Australia/Sydney" });

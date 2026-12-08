@@ -4,6 +4,9 @@ import { getMyStaffRole, getStaffMembers, getMyService } from "@/lib/supabase/st
 import { createClient } from "@/lib/supabase/server";
 import { inputClass, cardClass, primaryButtonClass, errorBannerClass } from "@/lib/ui";
 import { logMedication, deleteMedicationLog, witnessCountersign } from "./actions";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Medication Log · DR. SparkPlay" };
 
 const ROUTE_LABELS: Record<string, string> = {
   oral: "Oral",

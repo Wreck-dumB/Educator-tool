@@ -2,6 +2,9 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import RoomDailyReportPanel from "@/components/RoomDailyReportPanel";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Daily report · Rooms · DR. SparkPlay" };
 
 export default async function RoomDailyReportPage({
   params,

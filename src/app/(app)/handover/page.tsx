@@ -4,6 +4,9 @@ import { getStaffMembers } from "@/lib/supabase/staff";
 import { inputClass, cardClass, primaryButtonClass, secondaryButtonClass, errorBannerClass } from "@/lib/ui";
 import { createHandoverNote, acknowledgeHandover, deleteHandoverNote } from "./actions";
 import { todayInCentre } from "@/lib/dates";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Shift Handover · DR. SparkPlay" };
 
 const SHIFT_LABELS: Record<string, string> = {
   morning: "Morning",

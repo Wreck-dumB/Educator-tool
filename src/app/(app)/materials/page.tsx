@@ -3,6 +3,9 @@ import { addMaterial, deleteMaterial, updateMaterialStock } from "@/app/(app)/ma
 import { getMaterialIcon } from "@/lib/icons";
 import { inputClass, cardClass, primaryButtonClass, errorBannerClass } from "@/lib/ui";
 import type { Material } from "@/lib/types/domain";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Materials · DR. SparkPlay" };
 
 function isLowStock(m: Material) {
   return m.quantity !== null && m.low_stock_threshold !== null && m.quantity <= m.low_stock_threshold;

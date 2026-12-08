@@ -4,6 +4,9 @@ import { getMaterials } from "@/lib/supabase/materials";
 import { getChildren } from "@/lib/supabase/children";
 import { getDevelopmentalMilestones } from "@/lib/supabase/milestones";
 import GenerateForm from "./GenerateForm";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Generate Activity · DR. SparkPlay" };
 
 export default async function GeneratePage({
   searchParams,

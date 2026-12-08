@@ -4,6 +4,9 @@ import { getChild } from "@/lib/supabase/children";
 import { getChildIncidentReportsByChild } from "@/lib/supabase/incidents";
 import { cardClass } from "@/lib/ui";
 import BehaviourSupportForm from "@/components/BehaviourSupportForm";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Support · Children · DR. SparkPlay" };
 
 const RECORD_TYPE_LABELS: Record<string, string> = {
   incident: "Incident",

@@ -5,6 +5,9 @@ import { getMyStaffRole } from "@/lib/supabase/staff";
 import { logPdHours, deletePdEntry } from "./actions";
 import { cardClass, inputClass, primaryButtonClass, errorBannerClass } from "@/lib/ui";
 import { todayInCentre } from "@/lib/dates";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "PD Hours · DR. SparkPlay" };
 
 const PD_TYPE_LABELS: Record<string, string> = {
   first_aid:        "First Aid / CPR",

@@ -1,4 +1,7 @@
 import AuslanDictionary from "./AuslanDictionary";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Auslan Dictionary · DR. SparkPlay" };
 
 export default function AuslanPage() {
   return (

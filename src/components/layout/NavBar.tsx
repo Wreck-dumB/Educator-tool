@@ -2,224 +2,148 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { logout } from "@/app/auth/actions";
 import { useWhiteNoise } from "@/components/providers/WhiteNoiseProvider";
+import CommandPalette from "./CommandPalette";
+import {
+  NAV_GROUPS,
+  ALL_NAV_ITEMS,
+  RECENT_KEY,
+  canSeeNavItem,
+  findNavItem,
+  matchNavItems,
+  type NavItem,
+  type NavRole,
+} from "./navConfig";
 
-type NavItem = {
-  href: string;
-  label: string;
-  /** Manager-only tools (Director/2IC). Hidden from regular staff's menu.
-   *  UX only — each page still enforces its own access check. */
-  manager?: boolean;
-};
-
-type NavGroup = { label: string; items: NavItem[] };
-
-export type NavRole = "director" | "2ic" | "staff" | null;
+export type { NavRole };
 
 const MAX_FAVOURITES = 6;
-
-const NAV_GROUPS: NavGroup[] = [
-  {
-    label: "Front Desk",
-    items: [
-      { href: "/signin", label: "Sign In / Out" },
-      { href: "/onsite", label: "On Site Board" },
-      { href: "/attendance", label: "Roll Call" },
-      { href: "/casual-days", label: "Casual Days" },
-      { href: "/visitor-log", label: "Visitor Log" },
-    ],
-  },
-  {
-    label: "Today",
-    items: [
-      { href: "/dashboard", label: "Dashboard" },
-      { href: "/digest", label: "Daily Digest" },
-      { href: "/follow-ups", label: "Follow-ups" },
-      { href: "/day-plan", label: "Day Plan" },
-      { href: "/handover", label: "Shift Handover" },
-    ],
-  },
-  {
-    label: "Educator Tools",
-    items: [
-      { href: "/generate", label: "Generate Activity" },
-      { href: "/brain-breaks", label: "Brain Breaks" },
-      { href: "/activities", label: "Activities" },
-      { href: "/library", label: "Community Library" },
-      { href: "/observations", label: "Observations" },
-      { href: "/programming", label: "Programming Workspace" },
-      { href: "/programs", label: "Programs" },
-      { href: "/milestones", label: "Milestones" },
-      { href: "/transitions", label: "Transition Statements" },
-      { href: "/materials", label: "Materials" },
-      { href: "/recipes", label: "Recipes" },
-      { href: "/recipes/meal-planner", label: "Meal Planner" },
-      { href: "/worksheets", label: "Printable Sheets" },
-      { href: "/worksheets/ready", label: "Ready-to-print Sheets" },
-      { href: "/auslan", label: "Auslan Dictionary" },
-      { href: "/posters", label: "Posters & Fliers" },
-      { href: "/white-noise", label: "White Noise" },
-    ],
-  },
-  {
-    label: "Enrolments",
-    items: [
-      { href: "/children", label: "Children" },
-      { href: "/rooms", label: "Rooms" },
-      { href: "/occupancy", label: "Occupancy", manager: true },
-      { href: "/waiting-list", label: "Waiting List", manager: true },
-    ],
-  },
-  {
-    label: "Daily Forms",
-    items: [
-      { href: "/incident-reports", label: "Incidents" },
-      { href: "/notifications", label: "Regulator Notifications" },
-      { href: "/drills", label: "Emergency Drills" },
-      { href: "/transport", label: "Transport" },
-      { href: "/medication-log", label: "Medication Log" },
-      { href: "/safety-checks", label: "Safety Checks" },
-      { href: "/complaints", label: "Complaints" },
-      { href: "/permission-slips", label: "Permission Slips" },
-      { href: "/excursions", label: "Excursions" },
-      { href: "/health-plans", label: "Health Plans" },
-      { href: "/forms", label: "Document Templates", manager: true },
-      { href: "/sleep", label: "Sleep Chart" },
-      { href: "/food", label: "Food Chart" },
-      { href: "/nappy", label: "Nappy Chart" },
-      { href: "/physical-activity", label: "Physical Activity & Nutrition" },
-      { href: "/behaviour-support", label: "Behaviour Support Plans" },
-    ],
-  },
-  {
-    label: "Centre Information",
-    items: [
-      { href: "/noticeboard", label: "Compliance Noticeboard" },
-      { href: "/policies", label: "Policies" },
-      { href: "/safe-work-procedures", label: "Safe Work" },
-      { href: "/qip", label: "QIP" },
-      { href: "/qip/checkin", label: "QIP Check-in" },
-      { href: "/nqs", label: "NQS Self-Assessment", manager: true },
-      { href: "/risk-assessments", label: "Risk Assessments" },
-      { href: "/import", label: "Import & Review", manager: true },
-    ],
-  },
-  {
-    label: "Family",
-    items: [
-      { href: "/messages", label: "Messages" },
-      { href: "/wall", label: "Community Wall" },
-    ],
-  },
-  {
-    label: "Professional Development",
-    items: [
-      { href: "/reflections", label: "Reflections" },
-      { href: "/pd-hours", label: "PD Hours" },
-    ],
-  },
-  {
-    label: "Administration",
-    items: [
-      { href: "/staff", label: "Staff", manager: true },
-      { href: "/staff/roster", label: "Staff Roster" },
-      { href: "/staff/roster/leave", label: "Leave Calendar" },
-      { href: "/compliance", label: "Compliance Tracker", manager: true },
-      { href: "/devices", label: "Centre Devices" },
-      { href: "/record-requests", label: "Record Requests", manager: true },
-      { href: "/closures", label: "Service Closures" },
-      { href: "/broadcasts", label: "Broadcasts" },
-      { href: "/invoices", label: "Invoices", manager: true },
-      { href: "/ccs-estimator", label: "CCS Estimator", manager: true },
-      { href: "/settings/sparkplay-learning", label: "SparkPlay Learning", manager: true },
-      { href: "/billing", label: "Billing", manager: true },
-      { href: "/settings", label: "Service Settings", manager: true },
-    ],
-  },
-];
+const MAX_RECENT = 6;
+const DEFAULT_OPEN = ["today", "front-desk"];
 
 export default function NavBar({ email, role, hasFamilyView = false }: { email: string; role: NavRole; hasFamilyView?: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [favourites, setFavourites] = useState<string[]>([]);
+  const [expanded, setExpanded] = useState<string[]>(DEFAULT_OPEN);
+  const navRef = useRef<HTMLElement>(null);
   const { playing, stop } = useWhiteNoise();
 
-  // Regular staff see a shorter menu. A null role (e.g. the service owner
-  // without a membership row) keeps the full menu, matching getShiftAccess.
-  const isManager = role !== "staff";
-
-  // Favourites live in this browser only, keyed by account so two staff
-  // sharing a tablet don't see each other's pins. Storage can throw
-  // (private mode, blocked storage) — fall back to no favourites.
-  const storageKey = `sparkplay:nav-favourites:${email}`;
+  // Favourites, open groups and recent pages live in this browser only, keyed
+  // by account so two staff sharing a tablet don't see each other's. Storage
+  // can throw (private mode, blocked storage): fall back to defaults.
+  const favKey = `sparkplay:nav-favourites:${email}`;
+  const groupsKey = `sparkplay:nav-groups:${email}`;
   // Read on mount, not in a lazy initializer: localStorage doesn't exist
-  // during SSR, so initialising from it would cause a hydration mismatch
-  // (same reasoning as InstallPrompt.tsx).
+  // during SSR, so initialising from it would cause a hydration mismatch.
   useEffect(() => {
-    let stored: string[] = [];
-    try {
-      const raw = window.localStorage.getItem(storageKey);
-      const parsed: unknown = raw ? JSON.parse(raw) : [];
-      if (Array.isArray(parsed)) {
-        stored = parsed.filter((v): v is string => typeof v === "string").slice(0, MAX_FAVOURITES);
+    const read = (key: string): string[] | null => {
+      try {
+        const raw = window.localStorage.getItem(key);
+        const parsed: unknown = raw ? JSON.parse(raw) : null;
+        return Array.isArray(parsed) ? parsed.filter((v): v is string => typeof v === "string") : null;
+      } catch {
+        return null;
       }
+    };
+    /* eslint-disable react-hooks/set-state-in-effect -- see comment above */
+    setFavourites((read(favKey) ?? []).slice(0, MAX_FAVOURITES));
+    setExpanded(read(groupsKey) ?? DEFAULT_OPEN);
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [favKey, groupsKey]);
+
+  const save = useCallback((key: string, value: string[]) => {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value));
     } catch {
-      stored = [];
+      // Not persisted; still applies for this visit.
     }
-    /* eslint-disable-next-line react-hooks/set-state-in-effect -- see comment above */
-    setFavourites(stored);
-  }, [storageKey]);
+  }, []);
+
+  // Remember recently opened tools for the Ctrl+K palette, and close the
+  // mobile drawer whenever the page changes.
+  const current = findNavItem(pathname);
+  useEffect(() => {
+    /* eslint-disable-next-line react-hooks/set-state-in-effect -- route change closes the drawer */
+    setOpen(false);
+    if (!current) return;
+    try {
+      const key = RECENT_KEY(email);
+      const raw = window.localStorage.getItem(key);
+      const list: unknown = raw ? JSON.parse(raw) : [];
+      const prev = Array.isArray(list) ? list.filter((v): v is string => typeof v === "string") : [];
+      save(key, [current.href, ...prev.filter((h) => h !== current.href)].slice(0, MAX_RECENT));
+    } catch {
+      // ignore
+    }
+  }, [pathname, current, email, save]);
+
+  // Bring the current page's menu entry into view (the menu is long).
+  useEffect(() => {
+    const el = navRef.current?.querySelector<HTMLElement>('[aria-current="page"]');
+    el?.scrollIntoView({ block: "nearest" });
+  }, [pathname]);
+
+  // Mobile drawer: Escape closes it, and the page behind doesn't scroll.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
 
   function toggleFavourite(href: string) {
-    setFavourites((current) => {
-      const next = current.includes(href)
-        ? current.filter((h) => h !== href)
-        : current.length >= MAX_FAVOURITES
-          ? current
-          : [...current, href];
-      try {
-        window.localStorage.setItem(storageKey, JSON.stringify(next));
-      } catch {
-        // Not persisted; the pin still applies for this visit.
-      }
+    setFavourites((cur) => {
+      const next = cur.includes(href)
+        ? cur.filter((h) => h !== href)
+        : cur.length >= MAX_FAVOURITES
+          ? cur
+          : [...cur, href];
+      save(favKey, next);
       return next;
     });
   }
 
-  const visibleGroups = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return NAV_GROUPS.map((group) => ({
-      label: group.label,
-      items: group.items.filter(
-        (item) =>
-          (isManager || !item.manager) &&
-          (q === "" || item.label.toLowerCase().includes(q) || group.label.toLowerCase().includes(q)),
-      ),
-    })).filter((group) => group.items.length > 0);
-  }, [isManager, query]);
+  function toggleGroup(id: string) {
+    setExpanded((cur) => {
+      const next = cur.includes(id) ? cur.filter((g) => g !== id) : [...cur, id];
+      save(groupsKey, next);
+      return next;
+    });
+  }
 
-  const allVisibleItems = useMemo(
-    () => NAV_GROUPS.flatMap((g) => g.items).filter((item) => isManager || !item.manager),
-    [isManager],
-  );
+  const searching = query.trim() !== "";
+  const visibleGroups = useMemo(() => {
+    const matches = searching ? new Set(matchNavItems(query, role).map((i) => i.href)) : null;
+    return NAV_GROUPS.map((group) => ({
+      ...group,
+      items: group.items.filter((item) => canSeeNavItem(item, role) && (!matches || matches.has(item.href))),
+    })).filter((group) => group.items.length > 0);
+  }, [role, query, searching]);
+
+  const visibleItems = useMemo(() => ALL_NAV_ITEMS.filter((i) => canSeeNavItem(i, role)), [role]);
   const favouriteItems = favourites
-    .map((href) => allVisibleItems.find((item) => item.href === href))
-    .filter((item): item is NavItem => Boolean(item));
+    .map((href) => visibleItems.find((item) => item.href === href))
+    .filter((item): item is (typeof ALL_NAV_ITEMS)[number] => Boolean(item));
 
   const renderItem = (item: NavItem, keyPrefix: string) => {
-    // A longer menu path wins, so /settings/sparkplay-learning doesn't also light up Service Settings.
-    const active =
-      pathname.startsWith(item.href) &&
-      !allVisibleItems.some((other) => other.href.length > item.href.length && other.href.startsWith(item.href) && pathname.startsWith(other.href));
+    const active = current?.href === item.href;
     const pinned = favourites.includes(item.href);
     const full = !pinned && favourites.length >= MAX_FAVOURITES;
     return (
       <div key={`${keyPrefix}${item.href}`} className="group relative flex items-center">
         <Link
           href={item.href}
+          aria-current={active && keyPrefix === "" ? "page" : undefined}
           onClick={() => {
             setOpen(false);
             setQuery("");
@@ -252,41 +176,43 @@ export default function NavBar({ email, role, hasFamilyView = false }: { email: 
   };
 
   const sidebar = (
-    <aside className="flex h-full w-56 flex-shrink-0 flex-col border-r border-coral-light bg-white">
-      {/* Logo */}
-      <div className="border-b border-coral-light px-4 py-4">
-        <Link
-          href="/dashboard"
-          onClick={() => setOpen(false)}
-          className="font-display flex items-center gap-1.5 text-xl font-semibold text-coral-dark"
-        >
+    <aside className="flex h-full w-64 flex-shrink-0 flex-col border-r border-coral-light bg-white md:w-56">
+      {/* Logo (desktop only; mobile has the top bar) */}
+      <div className="hidden border-b border-coral-light px-4 py-4 md:block">
+        <Link href="/dashboard" className="font-display flex items-center gap-1.5 text-xl font-semibold text-coral-dark">
           <span aria-hidden>✨</span> DR. SparkPlay
         </Link>
       </div>
 
       {/* Find a tool: typing filters the menu; Enter searches the service's records */}
       <form method="GET" action="/search" className="border-b border-coral-light px-3 py-2">
-        <input
-          type="search"
-          name="q"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Find a tool or search…"
-          aria-label="Find a tool, or press Enter to search records"
-          className="w-full rounded-lg border border-coral-light bg-white/70 px-3 py-1.5 text-xs text-ink placeholder-ink/30 focus:border-coral focus:outline-none focus:ring-1 focus:ring-coral"
-        />
-        {query.trim() !== "" && (
-          <p className="mt-1 px-1 text-[10px] text-ink/40">Press Enter to search records instead</p>
-        )}
+        <div className="relative">
+          <input
+            type="search"
+            name="q"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Find a tool or search…"
+            aria-label="Find a tool, or press Enter to search records"
+            className="w-full rounded-lg border border-coral-light bg-white/70 px-3 py-1.5 pr-12 text-xs text-ink placeholder-ink/30 focus:border-coral focus:outline-none focus:ring-1 focus:ring-coral"
+          />
+          <button
+            type="button"
+            onClick={() => setPaletteOpen(true)}
+            title="Jump to any tool (Ctrl+K)"
+            className="absolute right-1.5 top-1/2 hidden -translate-y-1/2 rounded border border-ink/15 px-1 text-[10px] text-ink/40 hover:text-coral-dark md:block"
+          >
+            Ctrl K
+          </button>
+        </div>
+        {searching && <p className="mt-1 px-1 text-[10px] text-ink/40">Press Enter to search records instead</p>}
       </form>
 
       {/* Nav groups */}
-      <nav className="flex-1 overflow-y-auto py-3" aria-label="Main menu">
-        {query.trim() === "" && (
-          <div className="mb-4">
-            <p className="px-4 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-widest text-coral-dark/70">
-              ★ Favourites
-            </p>
+      <nav ref={navRef} className="flex-1 overflow-y-auto py-2" aria-label="Main menu">
+        {!searching && (
+          <div className="mb-2">
+            <p className="px-4 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-widest text-coral-dark/70">★ Favourites</p>
             {favouriteItems.length > 0 ? (
               favouriteItems.map((item) => renderItem(item, "fav-"))
             ) : (
@@ -299,15 +225,31 @@ export default function NavBar({ email, role, hasFamilyView = false }: { email: 
           <p className="px-4 py-2 text-xs text-ink/50">No tools match. Press Enter to search records.</p>
         )}
 
-        {visibleGroups.map((group) => (
-          <div key={group.label} className="mb-4">
-            <p className="px-4 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-widest text-ink/40">
-              {group.label}
-            </p>
-
-            {group.items.map((item) => renderItem(item, ""))}
-          </div>
-        ))}
+        {visibleGroups.map((group) => {
+          // Searching shows every match; otherwise the group holding the
+          // current page is always open so you can see where you are.
+          const isOpen = searching || expanded.includes(group.id) || current?.group.id === group.id;
+          const panelId = `nav-group-${group.id}`;
+          return (
+            <div key={group.id} className="mb-1">
+              <button
+                type="button"
+                onClick={() => toggleGroup(group.id)}
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                disabled={searching}
+                className="flex w-full items-center justify-between px-4 pb-1 pt-2 text-left text-[10px] font-semibold uppercase tracking-widest text-ink/45 hover:text-coral-dark disabled:cursor-default"
+              >
+                <span className="flex items-center gap-1.5">
+                  <span aria-hidden className="text-xs not-italic tracking-normal">{group.icon}</span>
+                  {group.label}
+                </span>
+                <span aria-hidden className={`text-ink/30 transition-transform ${isOpen ? "rotate-90" : ""}`}>›</span>
+              </button>
+              {isOpen && <div id={panelId}>{group.items.map((item) => renderItem(item, ""))}</div>}
+            </div>
+          );
+        })}
       </nav>
 
       {/* White noise playing indicator */}
@@ -317,12 +259,7 @@ export default function NavBar({ email, role, hasFamilyView = false }: { email: 
             <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-sage" />
             <span className="text-xs font-medium text-sage-dark">White noise on</span>
           </div>
-          <button
-            type="button"
-            onClick={stop}
-            className="text-xs text-sage-dark/60 hover:text-sage-dark"
-            aria-label="Stop white noise"
-          >
+          <button type="button" onClick={stop} className="text-xs text-sage-dark/60 hover:text-sage-dark" aria-label="Stop white noise">
             ■ Stop
           </button>
         </div>
@@ -332,18 +269,12 @@ export default function NavBar({ email, role, hasFamilyView = false }: { email: 
       <div className="border-t border-coral-light px-4 py-3">
         <p className="mb-2 truncate text-xs text-ink/40">{email}</p>
         {hasFamilyView && (
-          <Link
-            href="/parent"
-            className="mb-1 block w-full rounded-md px-3 py-1.5 text-left text-sm font-semibold text-coral-dark hover:bg-coral-light/40"
-          >
+          <Link href="/parent" className="mb-1 block w-full rounded-md px-3 py-1.5 text-left text-sm font-semibold text-coral-dark hover:bg-coral-light/40">
             Family view →
           </Link>
         )}
         <form action={logout}>
-          <button
-            type="submit"
-            className="w-full rounded-md px-3 py-1.5 text-left text-sm font-medium text-sage-dark hover:bg-sage-light"
-          >
+          <button type="submit" className="w-full rounded-md px-3 py-1.5 text-left text-sm font-medium text-sage-dark hover:bg-sage-light">
             Log out
           </button>
         </form>
@@ -351,52 +282,100 @@ export default function NavBar({ email, role, hasFamilyView = false }: { email: 
     </aside>
   );
 
+  // The four things staff reach for most on a phone, plus the full menu.
+  const quick = [
+    { href: "/dashboard", label: "Home", icon: "🏠" },
+    { href: "/signin", label: "Sign in", icon: "🚪" },
+    { href: "/attendance", label: "Roll call", icon: "✅" },
+    { href: "/observations", label: "Observe", icon: "📸" },
+  ];
+
   return (
     <>
-      {/* Desktop: static sidebar */}
-      <div className="hidden md:flex md:h-screen md:flex-col print:hidden">
-        {sidebar}
-      </div>
+      <CommandPalette email={email} role={role} open={paletteOpen} onOpenChange={setPaletteOpen} />
 
-      {/* Mobile: fixed top bar + slide-in drawer */}
+      {/* Desktop: static sidebar */}
+      <div className="hidden md:sticky md:top-0 md:flex md:h-screen md:flex-col print:hidden">{sidebar}</div>
+
+      {/* Mobile: fixed top bar + slide-in drawer + bottom quick bar */}
       <div className="md:hidden print:hidden">
-        <div className="fixed inset-x-0 top-0 z-40 flex h-12 items-center justify-between border-b border-coral-light bg-white px-4">
-          <Link href="/generate" className="font-display flex items-center gap-1.5 text-lg font-semibold text-coral-dark">
+        <div className="fixed inset-x-0 top-0 z-50 flex h-12 items-center justify-between border-b border-coral-light bg-white px-4">
+          <Link href="/dashboard" className="font-display flex items-center gap-1.5 text-lg font-semibold text-coral-dark">
             <span aria-hidden>✨</span> DR. SparkPlay
           </Link>
-          <button
-            onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
-            className="rounded-md p-1.5 text-coral-dark hover:bg-coral-light"
-          >
-            {open ? (
-              <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => setPaletteOpen(true)}
+              aria-label="Find a tool"
+              className="rounded-md p-1.5 text-coral-dark hover:bg-coral-light"
+            >
+              <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z" />
               </svg>
-            ) : (
-              <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            )}
-          </button>
+            </button>
+            <button
+              onClick={() => setOpen(!open)}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              className="rounded-md p-1.5 text-coral-dark hover:bg-coral-light"
+            >
+              {open ? (
+                <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              ) : (
+                <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              )}
+            </button>
+          </div>
         </div>
 
-        {/* Overlay */}
-        {open && (
-          <div
-            className="fixed inset-0 z-30 bg-black/30"
-            onClick={() => setOpen(false)}
-          />
-        )}
+        {open && <div className="fixed inset-x-0 bottom-14 top-12 z-30 bg-black/30" onClick={() => setOpen(false)} aria-hidden />}
 
-        {/* Drawer */}
         <div
-          className={`fixed inset-y-0 left-0 z-40 transition-transform duration-200 ${
-            open ? "translate-x-0" : "-translate-x-full"
-          }`}
+          className={`fixed left-0 top-12 z-40 transition-transform duration-200 ${open ? "translate-x-0" : "-translate-x-full"}`}
+          style={{ bottom: "calc(3.5rem + env(safe-area-inset-bottom))" }}
+          aria-hidden={!open}
+          inert={!open}
         >
           {sidebar}
         </div>
+
+        <nav
+          aria-label="Quick menu"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-coral-light bg-white pb-[env(safe-area-inset-bottom)]"
+        >
+          <ul className="flex h-14 items-stretch justify-around">
+            {quick.map((q) => {
+              const active = current?.href === q.href;
+              return (
+                <li key={q.href} className="flex-1">
+                  <Link
+                    href={q.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex h-full flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${active ? "text-coral-dark" : "text-ink/50"}`}
+                  >
+                    <span aria-hidden className="text-lg leading-none">{q.icon}</span>
+                    {q.label}
+                  </Link>
+                </li>
+              );
+            })}
+            <li className="flex-1">
+              <button
+                type="button"
+                onClick={() => setOpen(!open)}
+                className={`flex h-full w-full flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${open ? "text-coral-dark" : "text-ink/50"}`}
+              >
+                <span aria-hidden className="text-lg leading-none">☰</span>
+                Menu
+              </button>
+            </li>
+          </ul>
+        </nav>
       </div>
     </>
   );

@@ -3,6 +3,9 @@ import { getPosters } from "@/lib/supabase/posters";
 import { cardClass } from "@/lib/ui";
 import PosterMaker from "./PosterMaker";
 import { deletePoster } from "./actions";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Posters & Fliers · DR. SparkPlay" };
 
 export default async function PostersPage() {
   const posters = await getPosters();

@@ -13,6 +13,9 @@ const NOTICE_LABELS: Record<string, string> = {
   other: "Other condition",
 };
 
+// Server-rendered per request, so "now" is the request time.
+const requestTime = () => Date.now();
+
 export default async function StaffRegulatoryPanels({
   ownerUserId,
   members,
@@ -63,7 +66,7 @@ export default async function StaffRegulatoryPanels({
           ) : (
             <ul className="mt-2 space-y-1">
               {changes.map((c, i) => {
-                const overdue = c.due.getTime() < Date.now();
+                const overdue = c.due.getTime() < requestTime();
                 return (
                   <li key={i} className={overdue ? "font-semibold text-coral-dark" : "text-amber-800"}>
                     {c.name} {c.what} {fmtDate(c.at)} — update by {fmtDate(c.due.toISOString())}{overdue ? " (overdue)" : ""}

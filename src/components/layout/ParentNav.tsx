@@ -19,7 +19,7 @@ const SECTIONS = [
     href: "/parent/requests",
     label: "Forms",
     icon: "✍️",
-    matches: ["/parent/permission-slips", "/parent/absences", "/parent/casual-days", "/parent/enrolment"],
+    matches: ["/parent/permission-slips", "/parent/absences", "/parent/casual-days", "/parent/enrolment", "/parent/records"],
   },
   {
     href: "/parent/my-child",

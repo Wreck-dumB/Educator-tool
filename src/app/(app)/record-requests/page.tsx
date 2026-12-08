@@ -5,6 +5,9 @@ import { respondToRequest } from "./actions";
 
 export const metadata: Metadata = { title: "Record Requests · DR. SparkPlay" };
 
+// Server-rendered per request, so "now" is the request time.
+const requestTime = () => Date.now();
+
 export default async function RecordRequestsPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const { error } = await searchParams;
   const ctx = await requireStaffContext();
@@ -29,7 +32,7 @@ export default async function RecordRequestsPage({ searchParams }: { searchParam
         {(reqs ?? []).map((r) => {
           const k = kid.get(r.child_id);
           const due = new Date(new Date(r.created_at).getTime() + 30 * 86400000);
-          const overdue = r.status === "open" && due.getTime() < Date.now();
+          const overdue = r.status === "open" && due.getTime() < requestTime();
           return (
             <div key={r.id} className={`${cardClass} p-4 text-sm ${overdue ? "border-coral" : ""}`}>
               <p className="font-medium text-ink">{k?.first_name ?? "Child"} · asked {fmtDate(r.created_at)}{r.status === "open" ? ` · reply by ${fmtDate(due.toISOString())}` : ""}</p>

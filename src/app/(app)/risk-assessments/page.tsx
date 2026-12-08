@@ -2,6 +2,9 @@ import Link from "next/link";
 import { getRiskAssessments } from "@/lib/supabase/riskAssessments";
 import { getRiskRatingBadgeClass } from "@/lib/icons";
 import { cardClass } from "@/lib/ui";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Risk Assessments · DR. SparkPlay" };
 
 export default async function RiskAssessmentsPage() {
   const assessments = await getRiskAssessments();

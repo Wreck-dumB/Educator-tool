@@ -4,6 +4,9 @@ import { getMyStaffRole } from "@/lib/supabase/staff";
 import { cardClass } from "@/lib/ui";
 import PolicyForm from "./PolicyForm";
 import { policyCoverage } from "@/lib/requiredPolicies";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Policies · DR. SparkPlay" };
 
 export default async function PoliciesPage() {
   const [policies, myRole] = await Promise.all([getPolicies(), getMyStaffRole()]);

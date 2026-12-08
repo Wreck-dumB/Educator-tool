@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import { getRiskAssessment } from "@/lib/supabase/riskAssessments";
 import { getRiskRatingBadgeClass } from "@/lib/icons";
 import PrintButton from "@/components/PrintButton";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Risk Assessments details · DR. SparkPlay" };
 
 export default async function RiskAssessmentDetailPage({
   params,

@@ -4,6 +4,9 @@ import { createClient } from "@/lib/supabase/server";
 import { decryptField } from "@/lib/encryption";
 import { inputClass, cardClass, primaryButtonClass } from "@/lib/ui";
 import { updateHealthPlan } from "../../actions";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Edit · Health Plans · DR. SparkPlay" };
 
 const PLAN_TYPES = ["asthma", "anaphylaxis", "diabetes", "allergies", "epilepsy", "other"] as const;
 const PLAN_TYPE_LABELS: Record<string, string> = {

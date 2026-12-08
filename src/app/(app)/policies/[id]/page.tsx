@@ -5,6 +5,9 @@ import PrintButton from "@/components/PrintButton";
 import PolicySteps from "@/components/PolicySteps";
 import { markPolicyReviewed, notifyFamiliesOfPolicyChange } from "../actions";
 import { errorBannerClass, successBannerClass, inputClass } from "@/lib/ui";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Policies details · DR. SparkPlay" };
 
 export default async function PolicyDetailPage({
   params,

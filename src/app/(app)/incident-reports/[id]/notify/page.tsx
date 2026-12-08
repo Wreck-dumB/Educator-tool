@@ -2,6 +2,9 @@ import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import PrintButton from "@/app/(app)/invoices/[id]/PrintButton";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Notify · Incidents · DR. SparkPlay" };
 
 const RECORD_TYPE_LABELS: Record<string, string> = {
   incident: "Incident",

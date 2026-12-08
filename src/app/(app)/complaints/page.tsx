@@ -3,6 +3,9 @@ import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { getMyStaffRole } from "@/lib/supabase/staff";
 import { inputClass, cardClass, primaryButtonClass, errorBannerClass } from "@/lib/ui";
 import { createComplaintRecord, updateComplaintStatus, deleteComplaintRecord } from "./actions";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Complaints · DR. SparkPlay" };
 
 const COMPLAINANT_LABELS: Record<string, string> = {
   parent: "Family/parent",

@@ -17,6 +17,9 @@ import {
   approveContactSubmission,
   rejectContactSubmission,
 } from "./actions";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Enrolment review · Children · DR. SparkPlay" };
 
 const DOCUMENT_TYPE_LABELS: Record<string, string> = {
   immunisation_statement: "Immunisation history statement",

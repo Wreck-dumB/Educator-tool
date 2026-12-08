@@ -8,6 +8,9 @@ import { addFollowUp } from "@/app/(app)/follow-ups/actions";
 import { cardClass, errorBannerClass, inputClass } from "@/lib/ui";
 import SuggestForHomeButton from "@/components/SuggestForHomeButton";
 import { todayInCentre } from "@/lib/dates";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Saved · Observations · DR. SparkPlay" };
 
 export default async function ObservationSavedPage({
   searchParams,

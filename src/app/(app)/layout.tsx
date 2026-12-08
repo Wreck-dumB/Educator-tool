@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getServiceAccess, isPlatformOwner } from "@/lib/supabase/serviceAccess";
 import NavBar, { type NavRole } from "@/components/layout/NavBar";
+import PageTrail from "@/components/layout/PageTrail";
 import { WhiteNoiseProvider } from "@/components/providers/WhiteNoiseProvider";
 import Link from "next/link";
 import { getShiftAccess } from "@/lib/supabase/shiftAccess";
@@ -73,7 +74,7 @@ export default async function AppLayout({
     <WhiteNoiseProvider>
       <div className="flex min-h-screen bg-cream print:block print:bg-white">
         <NavBar email={user.email ?? ""} role={navRole} hasFamilyView={!!hasFamilyView} />
-        <div className="flex flex-col flex-1 min-w-0">
+        <div className="flex flex-col flex-1 min-w-0 pb-16 md:pb-0 print:pb-0">
           <main className="flex-1 mx-auto w-full max-w-4xl px-6 py-6 pt-18 md:pt-6 print:max-w-none print:p-0">
             {offShift && (
               <div role="status" className="mb-5 rounded-2xl border border-amber bg-amber-light px-4 py-3 text-sm text-ink print:hidden">
@@ -84,6 +85,7 @@ export default async function AppLayout({
                 .{hasFamilyView ? " Your own family view is still available from the menu." : ""}
               </div>
             )}
+            <PageTrail />
             {children}
           </main>
           <footer className="border-t border-ink/10 px-6 py-3 print:hidden">

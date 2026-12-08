@@ -5,6 +5,9 @@ import { getMyStaffRole, getMyService, getStaffMembers } from "@/lib/supabase/st
 import { addLeave, deleteLeave } from "./actions";
 import AnnualLeaveCalendarDownload from "./AnnualLeaveCalendarDownload";
 import { cardClass, inputClass, primaryButtonClass, errorBannerClass } from "@/lib/ui";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Leave Calendar · DR. SparkPlay" };
 
 const WEEKDAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const LEAVE_TYPE_LABELS: Record<string, string> = {

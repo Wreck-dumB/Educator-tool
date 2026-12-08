@@ -5,6 +5,9 @@ import { getMyStaffRole } from "@/lib/supabase/staff";
 import PrintButton from "@/components/PrintButton";
 import EditFormPanel from "./EditFormPanel";
 import { deleteFormTemplate, finaliseFormTemplate, revertFormToDraft } from "../actions";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Document Templates details · DR. SparkPlay" };
 
 export default async function FormTemplateDetailPage({
   params,

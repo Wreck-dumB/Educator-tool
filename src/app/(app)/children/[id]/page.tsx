@@ -35,6 +35,9 @@ import { AUTHORISATION_LABELS } from "@/lib/childContactLabels";
 import { getEnrolmentDocuments } from "@/lib/supabase/enrolmentSubmissions";
 import { todayInCentre } from "@/lib/dates";
 import { decryptField } from "@/lib/encryption";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Children details · DR. SparkPlay" };
 
 const INVITE_STATUS_LABELS: Record<string, string> = {
   pending: "Pending",

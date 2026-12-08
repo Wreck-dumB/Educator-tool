@@ -24,6 +24,9 @@ import DeleteActivityButton from "./DeleteActivityButton";
 import ShareToLibraryButton from "./ShareToLibraryButton";
 import { getSubmissionForActivity } from "@/lib/supabase/sharedLibrary";
 import { todayInCentre } from "@/lib/dates";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Activities details · DR. SparkPlay" };
 
 export default async function ActivityDetailPage({
   params,

@@ -4,6 +4,9 @@ import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { getMyStaffRole, getMyService, getStaffMembers } from "@/lib/supabase/staff";
 import { addShift, deleteShift } from "./actions";
 import { cardClass, inputClass, primaryButtonClass, errorBannerClass } from "@/lib/ui";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Staff Roster · DR. SparkPlay" };
 
 function weekStart(offset = 0): string {
   const d = new Date();

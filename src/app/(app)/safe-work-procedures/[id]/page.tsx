@@ -4,6 +4,9 @@ import { getSafeWorkProcedure } from "@/lib/supabase/safeWorkProcedures";
 import { getRiskRatingBadgeClass } from "@/lib/icons";
 import PrintButton from "@/components/PrintButton";
 import { markSafeWorkProcedureReviewed } from "../actions";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Safe Work details · DR. SparkPlay" };
 
 export default async function SafeWorkProcedureDetailPage({
   params,

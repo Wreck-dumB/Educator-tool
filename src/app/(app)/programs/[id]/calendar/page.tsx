@@ -5,6 +5,9 @@ import { getRooms } from "@/lib/supabase/rooms";
 import { DEFAULT_PROGRAM_BLOCKS } from "@/lib/programBlocks";
 import { isWeekday, eachDateInRange } from "@/lib/programDates";
 import PrintButton from "@/components/PrintButton";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Calendar · Programs · DR. SparkPlay" };
 
 function formatDayHeading(dateStr: string): { weekday: string; date: string } {
   const d = new Date(`${dateStr}T00:00:00`);

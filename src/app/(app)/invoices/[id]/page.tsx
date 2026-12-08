@@ -4,6 +4,9 @@ import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { markInvoicePaid, updateInvoiceStatus } from "../actions";
 import PrintButton from "./PrintButton";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Invoices details · DR. SparkPlay" };
 
 function formatCents(cents: number) {
   return `$${(cents / 100).toFixed(2)}`;

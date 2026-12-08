@@ -10,6 +10,9 @@ import StatusSelect from "./StatusSelect";
 import { deleteQipItem, updateQipContextNotes } from "./actions";
 import type { QipItem } from "@/lib/types/domain";
 import { todayInCentre } from "@/lib/dates";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "QIP · DR. SparkPlay" };
 
 const QUALITY_AREA_TITLES: Record<number, string> = {
   1: "Educational program and practice",

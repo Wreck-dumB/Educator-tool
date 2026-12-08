@@ -14,6 +14,9 @@ import { cardClass } from "@/lib/ui";
 import type { ProgramEntry } from "@/lib/types/domain";
 import type { ActivityWithOutcomes } from "@/lib/supabase/activities";
 import { todayInCentre } from "@/lib/dates";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Today · Programs · DR. SparkPlay" };
 
 function formatDateLabel(dateStr: string): string {
   return new Date(`${dateStr}T00:00:00`).toLocaleDateString("en-AU", {

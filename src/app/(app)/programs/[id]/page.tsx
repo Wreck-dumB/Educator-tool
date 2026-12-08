@@ -10,6 +10,9 @@ import PrintButton from "@/components/PrintButton";
 import ProgramEditor from "./ProgramEditor";
 import DeleteProgramButton from "./DeleteProgramButton";
 import { todayInCentre } from "@/lib/dates";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Programs details · DR. SparkPlay" };
 
 export default async function ProgramDetailPage({
   params,

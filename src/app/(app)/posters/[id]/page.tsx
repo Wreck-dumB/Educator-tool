@@ -4,6 +4,9 @@ import { getPoster, getPosterImageUrl } from "@/lib/supabase/posters";
 import PrintButton from "@/components/PrintButton";
 import PosterView from "../PosterView";
 import PosterMaker from "../PosterMaker";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Posters & Fliers details · DR. SparkPlay" };
 
 export default async function PosterDetailPage({
   params,

@@ -3,6 +3,9 @@ import { getFormTemplates } from "@/lib/supabase/forms";
 import { getMyStaffRole } from "@/lib/supabase/staff";
 import { cardClass } from "@/lib/ui";
 import FormBuilderForm from "./FormBuilderForm";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Document Templates · DR. SparkPlay" };
 
 export default async function FormsPage() {
   const [templates, myRole] = await Promise.all([getFormTemplates(), getMyStaffRole()]);

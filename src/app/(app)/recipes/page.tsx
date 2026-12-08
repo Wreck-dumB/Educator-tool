@@ -6,6 +6,9 @@ import { cardClass } from "@/lib/ui";
 import RecipeGeneratorForm from "./RecipeGeneratorForm";
 import { deleteRecipe } from "./actions";
 import { todayInCentre } from "@/lib/dates";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Recipes · DR. SparkPlay" };
 
 function todayLocal() {
   return todayInCentre();

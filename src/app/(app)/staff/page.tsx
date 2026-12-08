@@ -8,6 +8,9 @@ import FlagToggle from "./FlagToggle";
 import StaffRegulatoryPanels from "./StaffRegulatoryPanels";
 import { setEducationalLeader, updateStaffEmployment } from "./regulatory-actions";
 import AttendanceExport from "./AttendanceExport";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Staff · DR. SparkPlay" };
 
 const ROLE_LABELS: Record<string, string> = {
   director: "Director",

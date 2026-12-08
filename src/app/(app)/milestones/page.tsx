@@ -2,6 +2,9 @@ import { getDevelopmentalMilestones } from "@/lib/supabase/milestones";
 import { getMilestoneDomainIcon, getMilestoneDomainLabel } from "@/lib/icons";
 import { cardClass } from "@/lib/ui";
 import type { DevelopmentalMilestone } from "@/lib/types/domain";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Milestones · DR. SparkPlay" };
 
 export default async function MilestonesPage() {
   const milestones = await getDevelopmentalMilestones();

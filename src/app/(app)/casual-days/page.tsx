@@ -3,6 +3,9 @@ import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { cardClass, errorBannerClass } from "@/lib/ui";
 import { respondToCasualDayRequest } from "./actions";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Casual Days · DR. SparkPlay" };
 
 function todayAEST() {
   return new Date().toLocaleDateString("en-CA", { timeZone: "Australia/Sydney" });

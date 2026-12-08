@@ -5,6 +5,9 @@ import { getMyStaffRole } from "@/lib/supabase/staff";
 import { sendBroadcast, deleteBroadcast } from "./actions";
 import { cardClass, inputClass, primaryButtonClass, errorBannerClass } from "@/lib/ui";
 import TranslatePanel from "./TranslatePanel";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Broadcasts · DR. SparkPlay" };
 
 export default async function BroadcastsPage({
   searchParams,

@@ -4,6 +4,9 @@ import { getPrograms } from "@/lib/supabase/programs";
 import { getRooms } from "@/lib/supabase/rooms";
 import { cardClass } from "@/lib/ui";
 import ProgramPlannerClient from "./ProgramPlannerClient";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Programs · DR. SparkPlay" };
 
 export default async function ProgramsPage() {
   const [coverage, programs, rooms] = await Promise.all([getOutcomeCoverage(30), getPrograms(), getRooms()]);

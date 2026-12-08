@@ -3,6 +3,9 @@ import { getActivities } from "@/lib/supabase/activities";
 import { getEylfOutcomes } from "@/lib/supabase/eylf";
 import { getEnergyIcon } from "@/lib/icons";
 import ActivityCardActions from "./ActivityCardActions";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Activities · DR. SparkPlay" };
 
 const SORT_OPTIONS = [
   { value: "newest", label: "Newest" },

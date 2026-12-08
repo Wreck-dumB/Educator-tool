@@ -3,6 +3,9 @@ import Link from "next/link";
 import { getConversationById } from "@/lib/supabase/messaging";
 import { cardClass, inputClass, errorBannerClass } from "@/lib/ui";
 import { sendMessage } from "../actions";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Messages details · DR. SparkPlay" };
 
 export default async function ConversationPage({
   params,

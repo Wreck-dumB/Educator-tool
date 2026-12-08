@@ -2,6 +2,9 @@ import { getVisitorLog, getCurrentlyOnsiteVisitors } from "@/lib/supabase/visito
 import { getMyStaffRole } from "@/lib/supabase/staff";
 import { inputClass, cardClass, primaryButtonClass, errorBannerClass } from "@/lib/ui";
 import { signInVisitor, signOutVisitor, deleteVisitorLog } from "./actions";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Visitor Log · DR. SparkPlay" };
 
 const VISITOR_TYPE_LABELS: Record<string, string> = {
   volunteer: "Volunteer",

@@ -3,6 +3,9 @@ import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { getMyReflections } from "@/lib/supabase/reflections";
 import ReflectionSection from "@/components/ReflectionSection";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Reflections · DR. SparkPlay" };
 
 const TYPE_LABELS: Record<string, string> = {
   post_incident: "Post-incident",

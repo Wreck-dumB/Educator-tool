@@ -5,6 +5,9 @@ import { getMyStaffRole } from "@/lib/supabase/staff";
 import { addClosure, deleteClosure } from "./actions";
 import { cardClass, inputClass, primaryButtonClass, errorBannerClass } from "@/lib/ui";
 import { todayInCentre } from "@/lib/dates";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Service Closures · DR. SparkPlay" };
 
 const TYPE_LABELS: Record<string, string> = {
   public_holiday: "Public Holiday",

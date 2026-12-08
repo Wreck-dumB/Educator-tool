@@ -5,6 +5,9 @@ import { cardClass, primaryButtonClass, errorBannerClass } from "@/lib/ui";
 import { saveSafetyCheck } from "./actions";
 import PrintButton from "@/components/PrintButton";
 import { todayInCentre } from "@/lib/dates";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Safety Checks · DR. SparkPlay" };
 
 // Standard checklist items keyed by category
 const CHECK_ITEMS: { category: string; key: string; label: string }[] = [

@@ -11,6 +11,9 @@ import { isRegisteredServiceDevice } from "@/lib/devices";
 import ObservationForm, { ObservationTypeName } from "@/components/ObservationForm";
 import { getShiftAccess } from "@/lib/supabase/shiftAccess";
 import ShiftLockedNotice from "@/components/ShiftLockedNotice";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Observations · DR. SparkPlay" };
 
 const OBS_TYPE_LABELS: Record<string, string> = {
   anecdotal: "Anecdotal",
