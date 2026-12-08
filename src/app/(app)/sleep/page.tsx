@@ -33,7 +33,7 @@ export default async function SleepPage({
     <div className="mx-auto max-w-2xl">
       <div>
         <h1 className="font-display text-3xl font-semibold text-coral-dark">Sleep Chart</h1>
-        <p className="mt-1 text-sm text-ink/60">Record sleep and rest periods for each child.</p>
+        <p className="mt-1 text-sm text-ink/70">Record sleep and rest periods for each child.</p>
       </div>
 
       {/* Date picker */}
@@ -47,7 +47,7 @@ export default async function SleepPage({
             defaultValue={date}
             className="flex-1 rounded-xl border border-coral-light bg-white px-3 py-1.5 text-sm focus:border-coral focus:outline-none focus:ring-1 focus:ring-coral"
           />
-          <button type="submit" className="rounded-full bg-coral px-4 py-1.5 text-sm font-semibold text-white hover:bg-coral-dark">
+          <button type="submit" className="rounded-full bg-coral-dark px-4 py-1.5 text-sm font-semibold text-white hover:bg-coral-deep">
             Go
           </button>
         </form>
@@ -57,7 +57,7 @@ export default async function SleepPage({
       </div>
 
       {children.length === 0 && (
-        <p className="mt-6 text-sm text-ink/50">Add children first to use the sleep chart.</p>
+        <p className="mt-6 text-sm text-ink/70">Add children first to use the sleep chart.</p>
       )}
 
       <div className="mt-4 space-y-4">
@@ -75,7 +75,7 @@ export default async function SleepPage({
                   {childRecords.map((r) => (
                     <li key={r.id} className="flex items-center gap-3 px-4 py-2.5 text-sm">
                       <span className="font-medium tabular-nums text-ink">{r.sleep_start}</span>
-                      <span className="text-ink/40">→</span>
+                      <span className="text-ink/70">→</span>
                       {r.sleep_end ? (
                         <span className="tabular-nums text-ink/70">{r.sleep_end}</span>
                       ) : (
@@ -92,11 +92,11 @@ export default async function SleepPage({
                           </button>
                         </form>
                       )}
-                      {r.notes && <span className="ml-auto text-xs text-ink/40">{r.notes}</span>}
+                      {r.notes && <span className="ml-auto text-xs text-ink/70">{r.notes}</span>}
                       <form action={deleteSleepRecord}>
                         <input type="hidden" name="id" value={r.id} />
                         <input type="hidden" name="date" value={date} />
-                        <button type="submit" className="text-xs text-ink/30 hover:text-coral-dark" title="Remove">×</button>
+                        <button type="submit" className="text-xs text-ink/70 hover:text-coral-dark" title="Remove">×</button>
                       </form>
                     </li>
                   ))}
@@ -108,16 +108,16 @@ export default async function SleepPage({
                 <input type="hidden" name="child_id" value={child.id} />
                 <input type="hidden" name="date" value={date} />
                 <div>
-                  <label className="block text-xs font-medium text-ink/50">Sleep start</label>
-                  <input type="time" name="sleep_start" required className={`${inputClass} w-32 py-1`} />
+                  <label className="block text-xs font-medium text-ink/70">Sleep start</label>
+                  <input aria-label="Sleep start" type="time" name="sleep_start" required className={`${inputClass} w-32 py-1`} />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-ink/50">Sleep end (optional)</label>
-                  <input type="time" name="sleep_end" className={`${inputClass} w-32 py-1`} />
+                  <label className="block text-xs font-medium text-ink/70">Sleep end (optional)</label>
+                  <input aria-label="Sleep end (optional)" type="time" name="sleep_end" className={`${inputClass} w-32 py-1`} />
                 </div>
                 <div className="flex-1 min-w-32">
-                  <label className="block text-xs font-medium text-ink/50">Notes</label>
-                  <input type="text" name="notes" placeholder="e.g. settled quickly" className={`${inputClass} py-1`} />
+                  <label className="block text-xs font-medium text-ink/70">Notes</label>
+                  <input aria-label="Notes" type="text" name="notes" placeholder="e.g. settled quickly" className={`${inputClass} py-1`} />
                 </div>
                 <button type="submit" className={`${primaryButtonClass} py-1.5 shrink-0`}>
                   + Add

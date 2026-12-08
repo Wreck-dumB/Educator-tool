@@ -151,7 +151,7 @@ export default function NavBar({ email, role, hasFamilyView = false }: { email: 
           className={`flex flex-1 items-center border-l-2 px-4 py-2 pr-9 text-sm font-medium transition-colors ${
             active
               ? "border-coral bg-coral-light text-coral-dark"
-              : "border-transparent text-ink/60 hover:bg-coral-light/50 hover:text-coral-dark"
+              : "border-transparent text-ink/70 hover:bg-coral-light/50 hover:text-coral-dark"
           }`}
         >
           {item.label}
@@ -166,7 +166,7 @@ export default function NavBar({ email, role, hasFamilyView = false }: { email: 
           className={`absolute right-2 rounded px-1 text-sm transition-opacity disabled:cursor-not-allowed disabled:opacity-20 ${
             pinned
               ? "text-coral opacity-100"
-              : "text-ink/30 opacity-100 hover:text-coral md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100"
+              : "text-ink/70 opacity-100 hover:text-coral md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100"
           }`}
         >
           {pinned ? "★" : "☆"}
@@ -200,29 +200,29 @@ export default function NavBar({ email, role, hasFamilyView = false }: { email: 
             type="button"
             onClick={() => setPaletteOpen(true)}
             title="Jump to any tool (Ctrl+K)"
-            className="absolute right-1.5 top-1/2 hidden -translate-y-1/2 rounded border border-ink/15 px-1 text-[10px] text-ink/40 hover:text-coral-dark md:block"
+            className="absolute right-1.5 top-1/2 hidden -translate-y-1/2 rounded border border-ink/15 px-1 text-[10px] text-ink/70 hover:text-coral-dark md:block"
           >
             Ctrl K
           </button>
         </div>
-        {searching && <p className="mt-1 px-1 text-[10px] text-ink/40">Press Enter to search records instead</p>}
+        {searching && <p className="mt-1 px-1 text-[10px] text-ink/70">Press Enter to search records instead</p>}
       </form>
 
       {/* Nav groups */}
       <nav ref={navRef} className="flex-1 overflow-y-auto py-2" aria-label="Main menu">
         {!searching && (
           <div className="mb-2">
-            <p className="px-4 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-widest text-coral-dark/70">★ Favourites</p>
+            <p className="px-4 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-widest text-coral-dark">★ Favourites</p>
             {favouriteItems.length > 0 ? (
               favouriteItems.map((item) => renderItem(item, "fav-"))
             ) : (
-              <p className="px-4 py-1 text-xs text-ink/40">Tap ☆ next to any tool to pin it here.</p>
+              <p className="px-4 py-1 text-xs text-ink/70">Tap ☆ next to any tool to pin it here.</p>
             )}
           </div>
         )}
 
         {visibleGroups.length === 0 && (
-          <p className="px-4 py-2 text-xs text-ink/50">No tools match. Press Enter to search records.</p>
+          <p className="px-4 py-2 text-xs text-ink/70">No tools match. Press Enter to search records.</p>
         )}
 
         {visibleGroups.map((group) => {
@@ -238,13 +238,13 @@ export default function NavBar({ email, role, hasFamilyView = false }: { email: 
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 disabled={searching}
-                className="flex w-full items-center justify-between px-4 pb-1 pt-2 text-left text-[10px] font-semibold uppercase tracking-widest text-ink/45 hover:text-coral-dark disabled:cursor-default"
+                className="flex w-full items-center justify-between px-4 pb-1 pt-2 text-left text-[10px] font-semibold uppercase tracking-widest text-ink/70 hover:text-coral-dark disabled:cursor-default"
               >
                 <span className="flex items-center gap-1.5">
                   <span aria-hidden className="text-xs not-italic tracking-normal">{group.icon}</span>
                   {group.label}
                 </span>
-                <span aria-hidden className={`text-ink/30 transition-transform ${isOpen ? "rotate-90" : ""}`}>›</span>
+                <span aria-hidden className={`text-ink/70 transition-transform ${isOpen ? "rotate-90" : ""}`}>›</span>
               </button>
               {isOpen && <div id={panelId}>{group.items.map((item) => renderItem(item, ""))}</div>}
             </div>
@@ -267,7 +267,7 @@ export default function NavBar({ email, role, hasFamilyView = false }: { email: 
 
       {/* Footer */}
       <div className="border-t border-coral-light px-4 py-3">
-        <p className="mb-2 truncate text-xs text-ink/40">{email}</p>
+        <p className="mb-2 truncate text-xs text-ink/70">{email}</p>
         {hasFamilyView && (
           <Link href="/parent" className="mb-1 block w-full rounded-md px-3 py-1.5 text-left text-sm font-semibold text-coral-dark hover:bg-coral-light/40">
             Family view →
@@ -356,7 +356,7 @@ export default function NavBar({ email, role, hasFamilyView = false }: { email: 
                   <Link
                     href={q.href}
                     aria-current={active ? "page" : undefined}
-                    className={`flex h-full flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${active ? "text-coral-dark" : "text-ink/50"}`}
+                    className={`flex h-full flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${active ? "text-coral-dark" : "text-ink/70"}`}
                   >
                     <span aria-hidden className="text-lg leading-none">{q.icon}</span>
                     {q.label}
@@ -368,7 +368,7 @@ export default function NavBar({ email, role, hasFamilyView = false }: { email: 
               <button
                 type="button"
                 onClick={() => setOpen(!open)}
-                className={`flex h-full w-full flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${open ? "text-coral-dark" : "text-ink/50"}`}
+                className={`flex h-full w-full flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${open ? "text-coral-dark" : "text-ink/70"}`}
               >
                 <span aria-hidden className="text-lg leading-none">☰</span>
                 Menu

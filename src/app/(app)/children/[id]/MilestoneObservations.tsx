@@ -89,7 +89,7 @@ export default function MilestoneObservations({ childId, initialObservations, mi
           type="button"
           onClick={() => setMode("from_list")}
           className={`text-xs px-3 py-1 rounded-full border font-medium transition-colors ${
-            mode === "from_list" ? "bg-coral text-white border-coral" : "border-coral-light text-ink/60 hover:bg-coral-light/50"
+            mode === "from_list" ? "bg-coral-dark text-white border-coral" : "border-coral-light text-ink/70 hover:bg-coral-light/50"
           }`}
         >
           From milestone list
@@ -98,7 +98,7 @@ export default function MilestoneObservations({ childId, initialObservations, mi
           type="button"
           onClick={() => setMode("custom")}
           className={`text-xs px-3 py-1 rounded-full border font-medium transition-colors ${
-            mode === "custom" ? "bg-coral text-white border-coral" : "border-coral-light text-ink/60 hover:bg-coral-light/50"
+            mode === "custom" ? "bg-coral-dark text-white border-coral" : "border-coral-light text-ink/70 hover:bg-coral-light/50"
           }`}
         >
           Custom milestone
@@ -107,6 +107,7 @@ export default function MilestoneObservations({ childId, initialObservations, mi
 
       {mode === "from_list" ? (
         <select
+          aria-label="Milestone"
           value={selectedMilestone}
           onChange={(e) => setSelectedMilestone(e.target.value)}
           className="block w-full rounded-xl border border-coral-light bg-white px-3 py-2 text-sm shadow-sm focus:border-coral focus:outline-none focus:ring-1 focus:ring-coral"
@@ -154,7 +155,7 @@ export default function MilestoneObservations({ childId, initialObservations, mi
           type="button"
           onClick={handleAdd}
           disabled={pending}
-          className="rounded-full bg-coral px-4 py-2 text-sm font-semibold text-white hover:bg-coral-dark disabled:opacity-50"
+          className="rounded-full bg-coral-dark px-4 py-2 text-sm font-semibold text-white hover:bg-coral-deep disabled:opacity-50"
         >
           Add
         </button>
@@ -166,7 +167,7 @@ export default function MilestoneObservations({ childId, initialObservations, mi
 
       {/* List */}
       {observations.length === 0 ? (
-        <p className="text-sm text-ink/40">No milestone observations recorded yet.</p>
+        <p className="text-sm text-ink/70">No milestone observations recorded yet.</p>
       ) : (
         <ul className="divide-y divide-coral-light/50">
           {observations.map((obs) => {
@@ -177,13 +178,13 @@ export default function MilestoneObservations({ childId, initialObservations, mi
               <li key={obs.id} className="py-3 flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   {domain && (
-                    <span className="text-xs text-ink/40 font-medium">{domain} · </span>
+                    <span className="text-xs text-ink/70 font-medium">{domain} · </span>
                   )}
                   <span className="text-sm text-ink/80">{label}</span>
                   {obs.notes && (
-                    <p className="text-xs text-ink/50 mt-0.5">{obs.notes}</p>
+                    <p className="text-xs text-ink/70 mt-0.5">{obs.notes}</p>
                   )}
-                  <p className="text-xs text-ink/30 mt-0.5">
+                  <p className="text-xs text-ink/70 mt-0.5">
                     {new Date(obs.observed_at).toLocaleDateString("en-AU")}
                   </p>
                 </div>

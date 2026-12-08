@@ -12,7 +12,7 @@ export default async function RiskAssessmentsPage() {
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Risk assessment library</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Baseline drafts generated from your saved activities. Each is a starting point — review and
         finalize before relying on it, and use the separate excursion/sleep-rest/emergency
         processes where those apply.
@@ -20,7 +20,7 @@ export default async function RiskAssessmentsPage() {
 
       <div className="mt-6 space-y-4">
         {assessments.length === 0 && (
-          <p className="text-sm text-ink/50">
+          <p className="text-sm text-ink/70">
             No risk assessments yet — open a saved activity and generate one.
           </p>
         )}
@@ -41,7 +41,7 @@ export default async function RiskAssessmentsPage() {
                   </span>
                 )}
               </div>
-              <p className="mt-1 text-xs text-ink/50">
+              <p className="mt-1 text-xs text-ink/70">
                 {a.hazards.length} hazard{a.hazards.length === 1 ? "" : "s"} identified &middot;{" "}
                 {a.reviewed_at ? (
                   <span className="text-sage-dark">Reviewed {new Date(a.reviewed_at).toLocaleDateString()}</span>

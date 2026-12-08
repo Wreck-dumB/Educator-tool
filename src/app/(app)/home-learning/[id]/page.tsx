@@ -52,7 +52,7 @@ export default async function HomeLearningIdeaPage({
         </Link>
         <h1 className="mt-2 font-display text-3xl font-semibold text-coral-dark">Sent to {childName}&apos;s family</h1>
         {sent && <p className={successBannerClass}>Sent. {childName}&apos;s family has been notified.</p>}
-        <p className="mt-2 text-sm text-ink/60">
+        <p className="mt-2 text-sm text-ink/70">
           Sent {idea.sent_at ? new Date(idea.sent_at).toLocaleDateString("en-AU", { day: "numeric", month: "long" }) : ""}.
           {idea.family_saved_at && " The family saved it for later."}
           {idea.family_dismissed_at && " The family marked it as not for them."}
@@ -70,7 +70,7 @@ export default async function HomeLearningIdeaPage({
         ← {childName}
       </Link>
       <h1 className="mt-2 font-display text-3xl font-semibold text-coral-dark">Check this idea for {childName}</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         The app wrote this draft from what educators have recorded. Edit anything, then send it to{" "}
         {childName}&apos;s family. They&apos;ll see it under <strong>SparkPlay at Home</strong>.
       </p>
@@ -93,22 +93,22 @@ export default async function HomeLearningIdeaPage({
         </label>
 
         <label className="block text-sm font-medium text-ink">
-          Why this idea <span className="font-normal text-ink/50">(what the family reads first)</span>
+          Why this idea <span className="font-normal text-ink/70">(what the family reads first)</span>
           <textarea name="why_this_idea" defaultValue={idea.why_this_idea} rows={2} maxLength={500} className={inputClass} />
         </label>
 
         <label className="block text-sm font-medium text-ink">
-          What you need <span className="font-normal text-ink/50">(one per line)</span>
+          What you need <span className="font-normal text-ink/70">(one per line)</span>
           <textarea name="materials" defaultValue={idea.materials.join("\n")} rows={4} className={inputClass} />
         </label>
 
         <label className="block text-sm font-medium text-ink">
-          How to play <span className="font-normal text-ink/50">(one step per line)</span>
+          How to play <span className="font-normal text-ink/70">(one step per line)</span>
           <textarea name="steps" defaultValue={idea.steps.join("\n")} rows={5} required className={inputClass} />
         </label>
 
         <label className="block text-sm font-medium text-ink">
-          Things to say and ask <span className="font-normal text-ink/50">(one per line)</span>
+          Things to say and ask <span className="font-normal text-ink/70">(one per line)</span>
           <textarea
             name="conversation_starters"
             defaultValue={idea.conversation_starters.join("\n")}
@@ -129,7 +129,7 @@ export default async function HomeLearningIdeaPage({
         </div>
 
         <label className="block text-sm font-medium text-ink">
-          Safety note <span className="font-normal text-ink/50">(leave blank if none is needed)</span>
+          Safety note <span className="font-normal text-ink/70">(leave blank if none is needed)</span>
           <textarea name="safety_note" defaultValue={idea.safety_note ?? ""} rows={2} className={inputClass} />
         </label>
 
@@ -151,7 +151,7 @@ export default async function HomeLearningIdeaPage({
       <form action={discardHomeIdea} className="mt-4">
         <input type="hidden" name="id" value={idea.id} />
         <input type="hidden" name="returnTo" value={`/children/${idea.child_id}`} />
-        <button type="submit" className="text-sm font-medium text-ink/50 hover:text-coral-dark hover:underline">
+        <button type="submit" className="text-sm font-medium text-ink/70 hover:text-coral-dark hover:underline">
           Discard this idea
         </button>
       </form>

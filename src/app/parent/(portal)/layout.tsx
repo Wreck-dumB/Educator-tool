@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { mediaConsentExpired } from "@/lib/dates";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { logout } from "@/app/auth/actions";
@@ -38,7 +39,7 @@ export default async function ParentPortalLayout({
   }
   // Consent is re-confirmed every 12 months (draft Children's Online Privacy
   // Code; Reg 168 digital technology policy).
-  if (Date.now() - new Date(profile.media_consent_at).getTime() > 365 * 86400000) {
+  if (mediaConsentExpired(profile.media_consent_at)) {
     redirect("/accept-media-consent?next=/parent&renew=1");
   }
 
@@ -62,7 +63,7 @@ export default async function ParentPortalLayout({
           </div>
           <div className="flex items-center gap-3 shrink-0">
             {unread > 0 && (
-              <span className="rounded-full bg-coral px-2.5 py-0.5 text-xs font-bold text-white">
+              <span className="rounded-full bg-coral-dark px-2.5 py-0.5 text-xs font-bold text-white">
                 {unread} new
               </span>
             )}
@@ -75,7 +76,7 @@ export default async function ParentPortalLayout({
               </Link>
             )}
             <form action={logout}>
-              <button type="submit" className="text-sm font-medium text-ink/60 hover:text-coral-dark">
+              <button type="submit" className="text-sm font-medium text-ink/70 hover:text-coral-dark">
                 Log out
               </button>
             </form>

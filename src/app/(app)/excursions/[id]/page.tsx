@@ -79,7 +79,7 @@ export default async function ExcursionDetailPage({
       <h1 className="font-display mt-2 text-2xl font-semibold text-coral-dark print:text-3xl print:mt-0">
         {excursion.title}
       </h1>
-      <p className="text-sm text-ink/60">{dateLabel} · {excursion.destination}</p>
+      <p className="text-sm text-ink/70">{dateLabel} · {excursion.destination}</p>
 
       {error && <p className={errorBannerClass}>{error}</p>}
 
@@ -88,25 +88,25 @@ export default async function ExcursionDetailPage({
         <dl className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
           {excursion.departure_time && (
             <>
-              <dt className="text-ink/50">Departure</dt>
+              <dt className="text-ink/70">Departure</dt>
               <dd className="text-ink">{excursion.departure_time.slice(0, 5)}</dd>
             </>
           )}
           {excursion.return_time && (
             <>
-              <dt className="text-ink/50">Return</dt>
+              <dt className="text-ink/70">Return</dt>
               <dd className="text-ink">{excursion.return_time.slice(0, 5)}</dd>
             </>
           )}
           {excursion.transport_method && (
             <>
-              <dt className="text-ink/50">Transport</dt>
+              <dt className="text-ink/70">Transport</dt>
               <dd className="text-ink">{excursion.transport_method}</dd>
             </>
           )}
           {excursion.supervisor_ratio && (
             <>
-              <dt className="text-ink/50">Supervisor ratio</dt>
+              <dt className="text-ink/70">Supervisor ratio</dt>
               <dd className="text-ink">{excursion.supervisor_ratio}</dd>
             </>
           )}
@@ -123,7 +123,7 @@ export default async function ExcursionDetailPage({
               ✓ Risk assessment linked
             </Link>
           ) : (
-            <Link href="/risk-assessments" className="rounded-full border border-dashed border-sage-light px-3 py-1.5 text-xs text-ink/40 hover:border-sage hover:text-sage-dark transition-colors">
+            <Link href="/risk-assessments" className="rounded-full border border-dashed border-sage-light px-3 py-1.5 text-xs text-ink/70 hover:border-sage hover:text-sage-dark transition-colors">
               + Link risk assessment
             </Link>
           )}
@@ -132,7 +132,7 @@ export default async function ExcursionDetailPage({
               ✓ Permission slip linked
             </Link>
           ) : (
-            <Link href="/permission-slips" className="rounded-full border border-dashed border-sage-light px-3 py-1.5 text-xs text-ink/40 hover:border-sage hover:text-sage-dark transition-colors">
+            <Link href="/permission-slips" className="rounded-full border border-dashed border-sage-light px-3 py-1.5 text-xs text-ink/70 hover:border-sage hover:text-sage-dark transition-colors">
               + Link permission slip
             </Link>
           )}
@@ -154,8 +154,8 @@ export default async function ExcursionDetailPage({
               <input type="hidden" name="notes" value={excursion.notes ?? ""} />
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-ink/60">Risk assessment</label>
-                  <select name="linked_risk_assessment_id" defaultValue={excursion.linked_risk_assessment_id ?? ""} className={inputClass}>
+                  <label className="block text-xs font-medium text-ink/70">Risk assessment</label>
+                  <select aria-label="Risk assessment" name="linked_risk_assessment_id" defaultValue={excursion.linked_risk_assessment_id ?? ""} className={inputClass}>
                     <option value="">— None —</option>
                     {(riskAssessments ?? []).map((r) => (
                       <option key={r.id} value={r.id}>{r.title}</option>
@@ -163,8 +163,8 @@ export default async function ExcursionDetailPage({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-ink/60">Permission slip</label>
-                  <select name="linked_permission_slip_id" defaultValue={excursion.linked_permission_slip_id ?? ""} className={inputClass}>
+                  <label className="block text-xs font-medium text-ink/70">Permission slip</label>
+                  <select aria-label="Permission slip" name="linked_permission_slip_id" defaultValue={excursion.linked_permission_slip_id ?? ""} className={inputClass}>
                     <option value="">— None —</option>
                     {(permissionSlips ?? []).map((p) => (
                       <option key={p.id} value={p.id}>{p.title}</option>
@@ -172,7 +172,7 @@ export default async function ExcursionDetailPage({
                   </select>
                 </div>
               </div>
-              <button type="submit" className="rounded-full bg-sage px-4 py-1.5 text-xs font-semibold text-white hover:bg-sage-dark">Save links</button>
+              <button type="submit" className="rounded-full bg-sage-dark px-4 py-1.5 text-xs font-semibold text-white hover:bg-sage-deep">Save links</button>
             </form>
           </details>
         )}
@@ -187,7 +187,7 @@ export default async function ExcursionDetailPage({
         </div>
 
         {attendingChildren.length === 0 ? (
-          <p className="px-4 py-3 text-sm text-ink/40">No children added yet.</p>
+          <p className="px-4 py-3 text-sm text-ink/70">No children added yet.</p>
         ) : (
           <ul className="divide-y divide-coral-light">
             {attendingChildren.map((child) => {
@@ -245,7 +245,7 @@ export default async function ExcursionDetailPage({
                   <option key={c.id} value={c.id}>{c.first_name}</option>
                 ))}
               </select>
-              <button type="submit" className="shrink-0 rounded-full bg-sage px-3 py-1.5 text-xs font-semibold text-white hover:bg-sage-dark">Add</button>
+              <button type="submit" className="shrink-0 rounded-full bg-sage-dark px-3 py-1.5 text-xs font-semibold text-white hover:bg-sage-deep">Add</button>
             </form>
           </div>
         )}

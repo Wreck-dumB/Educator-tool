@@ -85,7 +85,7 @@ export default function TranslatePanel({ title, body }: Props) {
             type="button"
             onClick={handleTranslate}
             disabled={!language || loading}
-            className="rounded-full bg-coral px-3 py-1.5 text-xs font-semibold text-white hover:bg-coral-dark disabled:opacity-50"
+            className="rounded-full bg-coral-dark px-3 py-1.5 text-xs font-semibold text-white hover:bg-coral-deep disabled:opacity-50"
           >
             {loading ? "Translating…" : "Translate"}
           </button>
@@ -109,7 +109,7 @@ export default function TranslatePanel({ title, body }: Props) {
           </div>
         )}
 
-        <p className="text-xs text-ink/30">
+        <p className="text-xs text-ink/70">
           AI translations are approximate. For critical health or safety notices, have a qualified
           speaker review before sharing.
         </p>

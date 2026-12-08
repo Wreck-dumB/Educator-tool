@@ -114,7 +114,7 @@ export default function GroupSuggestionPanel({ followUps }: Props) {
   return (
     <div className="rounded-3xl border border-coral-light bg-white p-5 shadow-sm">
       <h2 className="font-display text-base font-semibold text-ink">Suggest a group activity</h2>
-      <p className="mt-0.5 text-sm text-ink/60">
+      <p className="mt-0.5 text-sm text-ink/70">
         Select follow-ups from different children — the AI will suggest one activity that covers them all.
       </p>
 
@@ -149,7 +149,7 @@ export default function GroupSuggestionPanel({ followUps }: Props) {
             type="button"
             onClick={handleSuggest}
             disabled={selected.size < 2 || state === "loading"}
-            className="mt-2 flex items-center gap-2 rounded-full bg-coral px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-coral-dark disabled:opacity-40"
+            className="mt-2 flex items-center gap-2 rounded-full bg-coral-dark px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-coral-deep disabled:opacity-40"
           >
             {state === "loading" ? (
               <>
@@ -198,7 +198,7 @@ export default function GroupSuggestionPanel({ followUps }: Props) {
             )}
 
             {suggestion.materials_used?.length > 0 && (
-              <p className="mt-2 text-xs text-ink/50">
+              <p className="mt-2 text-xs text-ink/70">
                 Materials: {suggestion.materials_used.join(", ")}
               </p>
             )}
@@ -211,14 +211,14 @@ export default function GroupSuggestionPanel({ followUps }: Props) {
               type="button"
               onClick={handleSave}
               disabled={state === "saving"}
-              className="rounded-full bg-sage px-4 py-2 text-sm font-semibold text-white hover:bg-sage-dark disabled:opacity-50"
+              className="rounded-full bg-sage-dark px-4 py-2 text-sm font-semibold text-white hover:bg-sage-deep disabled:opacity-50"
             >
               {state === "saving" ? "Saving…" : "Save to activity library"}
             </button>
             <button
               type="button"
               onClick={() => { setSuggestion(null); setState("idle"); setSelected(new Set()); }}
-              className="rounded-full border border-ink/20 px-3 py-2 text-sm text-ink/50 hover:text-ink/70"
+              className="rounded-full border border-ink/20 px-3 py-2 text-sm text-ink/70 hover:text-ink/70"
             >
               Try different selection
             </button>
@@ -235,7 +235,7 @@ export default function GroupSuggestionPanel({ followUps }: Props) {
               View →
             </a>
           </div>
-          <p className="text-xs text-ink/50">
+          <p className="text-xs text-ink/70">
             Mark the follow-ups as done once you&apos;ve run this activity:
           </p>
           <div className="space-y-1">

@@ -117,8 +117,8 @@ export default function PosterMaker({ initialJson, posterId }: Props) {
 
         {/* Poster name */}
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-widest text-ink/40 mb-1">Poster name</label>
-          <input
+          <label className="block text-xs font-semibold uppercase tracking-widest text-ink/70 mb-1">Poster name</label>
+          <input aria-label="Poster name"
             value={posterName}
             onChange={(e) => setPosterName(e.target.value)}
             className="w-full rounded-xl border border-coral-light px-3 py-2 text-sm text-ink focus:border-coral focus:outline-none"
@@ -133,7 +133,7 @@ export default function PosterMaker({ initialJson, posterId }: Props) {
             className="flex w-full items-center justify-between text-sm font-semibold text-ink"
           >
             <span>✨ Write it for me</span>
-            <span className="text-ink/40 text-xs">{showAI ? "▲" : "▼"}</span>
+            <span className="text-ink/70 text-xs">{showAI ? "▲" : "▼"}</span>
           </button>
           {showAI && (
             <div className="mt-3">
@@ -148,12 +148,12 @@ export default function PosterMaker({ initialJson, posterId }: Props) {
                 type="button"
                 onClick={handleGenerateCopy}
                 disabled={aiLoading || !aiInput.trim()}
-                className="mt-2 w-full rounded-full bg-coral px-4 py-2 text-sm font-semibold text-white hover:bg-coral-dark disabled:opacity-50 transition-colors"
+                className="mt-2 w-full rounded-full bg-coral-dark px-4 py-2 text-sm font-semibold text-white hover:bg-coral-deep disabled:opacity-50 transition-colors"
               >
                 {aiLoading ? "Writing…" : "Generate wording"}
               </button>
               {imageCredit && (
-                <p className="mt-2 text-[11px] text-ink/40">
+                <p className="mt-2 text-[11px] text-ink/70">
                   Background photo: {imageCredit} — free to use, but keep this credit if you can.
                 </p>
               )}
@@ -163,7 +163,7 @@ export default function PosterMaker({ initialJson, posterId }: Props) {
 
         {/* Add text */}
         <div className="rounded-2xl border border-coral-light bg-white p-4">
-          <p className="text-xs font-semibold uppercase tracking-widest text-ink/40 mb-2">Add text</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-ink/70 mb-2">Add text</p>
           <div className="flex flex-col gap-1.5">
             <button type="button" onClick={() => canvasRef.current?.addText("heading")}
               className="rounded-xl border border-coral-light px-3 py-2 text-left text-sm font-bold text-ink/70 hover:bg-coral-light/40 transition-colors">
@@ -188,23 +188,23 @@ export default function PosterMaker({ initialJson, posterId }: Props) {
               <button
                 type="button"
                 onClick={() => canvasRef.current?.boldSelected()}
-                className={`flex-1 rounded-xl border py-1.5 text-sm font-bold transition-colors ${selected.bold ? "border-sage bg-sage text-white" : "border-sage-light text-ink/60 hover:bg-sage-light"}`}
+                className={`flex-1 rounded-xl border py-1.5 text-sm font-bold transition-colors ${selected.bold ? "border-sage bg-sage-dark text-white" : "border-sage-light text-ink/70 hover:bg-sage-light"}`}
               >B</button>
               <button
                 type="button"
                 onClick={() => canvasRef.current?.italicSelected()}
-                className={`flex-1 rounded-xl border py-1.5 text-sm italic transition-colors ${selected.italic ? "border-sage bg-sage text-white" : "border-sage-light text-ink/60 hover:bg-sage-light"}`}
+                className={`flex-1 rounded-xl border py-1.5 text-sm italic transition-colors ${selected.italic ? "border-sage bg-sage-dark text-white" : "border-sage-light text-ink/70 hover:bg-sage-light"}`}
               >I</button>
             </div>
-            <label className="block text-xs text-ink/50 mb-1">Size</label>
-            <select
+            <label className="block text-xs text-ink/70 mb-1">Size</label>
+            <select aria-label="Size"
               value={selected.fontSize ?? 24}
               onChange={(e) => canvasRef.current?.setSelectedFontSize(Number(e.target.value))}
               className="w-full rounded-xl border border-sage-light bg-white px-2 py-1.5 text-sm focus:border-sage focus:outline-none mb-2"
             >
               {FONT_SIZES.map((s) => <option key={s} value={s}>{s}px</option>)}
             </select>
-            <label className="block text-xs text-ink/50 mb-1">Colour</label>
+            <label className="block text-xs text-ink/70 mb-1">Colour</label>
             <div className="flex flex-wrap gap-1.5">
               {TEXT_COLORS.map((c) => (
                 <button
@@ -223,14 +223,14 @@ export default function PosterMaker({ initialJson, posterId }: Props) {
         {/* Layer controls (shown when anything selected) */}
         {selected && (
           <div className="rounded-2xl border border-coral-light bg-white p-4">
-            <p className="text-xs font-semibold uppercase tracking-widest text-ink/40 mb-2">Arrange</p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-ink/70 mb-2">Arrange</p>
             <div className="flex gap-2">
               <button type="button" onClick={() => canvasRef.current?.bringForward()}
-                className="flex-1 rounded-xl border border-coral-light py-1.5 text-xs text-ink/60 hover:bg-coral-light/40 transition-colors">
+                className="flex-1 rounded-xl border border-coral-light py-1.5 text-xs text-ink/70 hover:bg-coral-light/40 transition-colors">
                 ↑ Forward
               </button>
               <button type="button" onClick={() => canvasRef.current?.sendBackward()}
-                className="flex-1 rounded-xl border border-coral-light py-1.5 text-xs text-ink/60 hover:bg-coral-light/40 transition-colors">
+                className="flex-1 rounded-xl border border-coral-light py-1.5 text-xs text-ink/70 hover:bg-coral-light/40 transition-colors">
                 ↓ Backward
               </button>
               <button type="button" onClick={() => canvasRef.current?.deleteSelected()}
@@ -243,7 +243,7 @@ export default function PosterMaker({ initialJson, posterId }: Props) {
 
         {/* Background colour */}
         <div className="rounded-2xl border border-coral-light bg-white p-4">
-          <p className="text-xs font-semibold uppercase tracking-widest text-ink/40 mb-2">Background</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-ink/70 mb-2">Background</p>
           <div className="flex flex-wrap gap-1.5">
             {BG_PRESETS.map((bg) => (
               <button
@@ -260,21 +260,21 @@ export default function PosterMaker({ initialJson, posterId }: Props) {
 
         {/* Clip art */}
         <div className="rounded-2xl border border-coral-light bg-white p-4">
-          <p className="text-xs font-semibold uppercase tracking-widest text-ink/40 mb-2">Clip art</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-ink/70 mb-2">Clip art</p>
           <ClipArtPanel onSelect={(src) => canvasRef.current?.addClipArt(src)} />
         </div>
 
         {/* Photo upload */}
         <div className="rounded-2xl border border-coral-light bg-white p-4">
-          <p className="text-xs font-semibold uppercase tracking-widest text-ink/40 mb-2">Add your own photo</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-ink/70 mb-2">Add your own photo</p>
           <input
             type="file"
             accept="image/jpeg,image/png,image/webp"
             onChange={(e) => handleUploadPhoto(e.target.files?.[0])}
-            className="block w-full text-xs text-ink/60 file:mr-3 file:rounded-full file:border-0 file:bg-coral-light file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-coral-dark hover:file:bg-coral-light/70"
+            className="block w-full text-xs text-ink/70 file:mr-3 file:rounded-full file:border-0 file:bg-coral-light file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-coral-dark hover:file:bg-coral-light/70"
           />
-          {uploading && <p className="mt-1 text-xs text-ink/50">Uploading…</p>}
-          <p className="mt-1 text-[11px] text-ink/40">Check photo/media consent before uploading photos of children.</p>
+          {uploading && <p className="mt-1 text-xs text-ink/70">Uploading…</p>}
+          <p className="mt-1 text-[11px] text-ink/70">Check photo/media consent before uploading photos of children.</p>
         </div>
 
         {/* Errors / success */}
@@ -294,7 +294,7 @@ export default function PosterMaker({ initialJson, posterId }: Props) {
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="flex-1 rounded-full bg-coral px-4 py-2.5 text-sm font-semibold text-white hover:bg-coral-dark disabled:opacity-50 transition-colors"
+            className="flex-1 rounded-full bg-coral-dark px-4 py-2.5 text-sm font-semibold text-white hover:bg-coral-deep disabled:opacity-50 transition-colors"
           >
             {saving ? "Saving…" : "Save poster"}
           </button>
@@ -307,14 +307,14 @@ export default function PosterMaker({ initialJson, posterId }: Props) {
           </button>
         </div>
 
-        <p className="text-[11px] text-ink/40 text-center">
+        <p className="text-[11px] text-ink/70 text-center">
           Download as a high-res PNG — print it or share it digitally.
         </p>
       </div>
 
       {/* ===== CANVAS ===== */}
       <div className="flex-1 overflow-x-auto">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-ink/40">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-ink/70">
           Canvas — click to select, drag to move, corner handles to resize
         </p>
         <PosterCanvas

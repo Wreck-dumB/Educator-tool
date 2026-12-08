@@ -32,12 +32,12 @@ export default async function ParentObservationsPage() {
   return (
     <div>
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Learning moments</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Moments your educator has shared with you from your child&apos;s day.
       </p>
 
       {totalShared === 0 && (
-        <p className={`mt-6 p-5 text-sm text-ink/50 ${cardClass}`}>
+        <p className={`mt-6 p-5 text-sm text-ink/70 ${cardClass}`}>
           No observations have been shared yet — check back soon!
         </p>
       )}
@@ -62,7 +62,7 @@ export default async function ParentObservationsPage() {
                         />
                       )}
                       <div className="min-w-0 flex-1">
-                        <p className="text-xs text-ink/40">
+                        <p className="text-xs text-ink/70">
                           {new Date(o.observed_at).toLocaleDateString("en-AU", {
                             weekday: "short",
                             day: "numeric",
@@ -72,7 +72,7 @@ export default async function ParentObservationsPage() {
                         </p>
                         <p className="mt-1 text-sm text-ink/80">{o.note_text}</p>
                         {o.activity_title && (
-                          <p className="mt-1 text-xs text-ink/50">Activity: {o.activity_title}</p>
+                          <p className="mt-1 text-xs text-ink/70">Activity: {o.activity_title}</p>
                         )}
                         {o.eylf_codes.length > 0 && (
                           <div className="mt-2 flex flex-wrap gap-1.5">

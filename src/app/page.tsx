@@ -17,7 +17,7 @@ export default function Home() {
           </Link>
           <Link
             href="/signup"
-            className="rounded-full bg-coral px-5 py-2 text-sm font-semibold text-white shadow-md hover:bg-coral-dark transition-colors"
+            className="rounded-full bg-coral-dark px-5 py-2 text-sm font-semibold text-white shadow-md hover:bg-coral-deep transition-colors"
           >
             Sign up
           </Link>
@@ -54,7 +54,7 @@ export default function Home() {
         <div className="mt-10 flex flex-col sm:flex-row gap-4">
           <Link
             href="/signup"
-            className="rounded-full bg-coral px-8 py-3 text-base font-semibold text-white shadow-lg hover:bg-coral-dark transition-colors"
+            className="rounded-full bg-coral-dark px-8 py-3 text-base font-semibold text-white shadow-lg hover:bg-coral-deep transition-colors"
           >
             Start free trial
           </Link>
@@ -97,7 +97,7 @@ export default function Home() {
               <p className="text-ink/70 leading-relaxed">
                 Kiosk sign-in, roll call, day plans, activities, observations, handover — the daily rhythm of a centre, minus the paper and the stress.
               </p>
-              <div className="mt-4 space-y-2 text-sm text-ink/60">
+              <div className="mt-4 space-y-2 text-sm text-ink/70">
                 <div>✓ Wellbeing check-ins at arrival</div>
                 <div>✓ Live ratio checks (your state&apos;s rules)</div>
                 <div>✓ EpiPen & allergy badges on the room board</div>
@@ -112,7 +112,7 @@ export default function Home() {
               <p className="text-ink/70 leading-relaxed">
                 Ratios, incident reports, medication logs, NQS self-assessment — compliance built into the workflow, not bolted on after.
               </p>
-              <div className="mt-4 space-y-2 text-sm text-ink/60">
+              <div className="mt-4 space-y-2 text-sm text-ink/70">
                 <div>✓ Regs automated (not memorised)</div>
                 <div>✓ Multi-state regulation handling</div>
                 <div>✓ QIP documentation ready to go</div>
@@ -127,7 +127,7 @@ export default function Home() {
               <p className="text-ink/70 leading-relaxed">
                 Daily diaries, messages, community wall, broadcasts in 15 languages — parents in the loop, not in the dark.
               </p>
-              <div className="mt-4 space-y-2 text-sm text-ink/60">
+              <div className="mt-4 space-y-2 text-sm text-ink/70">
                 <div>✓ Photo updates & observations shared instantly</div>
                 <div>✓ Multi-language broadcasts</div>
                 <div>✓ Invoices & payments integrated</div>
@@ -247,7 +247,7 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/signup"
-              className="rounded-full bg-coral px-8 py-3 text-base font-semibold text-white shadow-lg hover:bg-coral-dark transition-colors"
+              className="rounded-full bg-coral-dark px-8 py-3 text-base font-semibold text-white shadow-lg hover:bg-coral-deep transition-colors"
             >
               Start free trial
             </Link>
@@ -294,7 +294,7 @@ export default function Home() {
             </div>
           </div>
           
-          <div className="border-t border-ink/10 pt-8 text-center text-sm text-ink/60">
+          <div className="border-t border-ink/10 pt-8 text-center text-sm text-ink/70">
             <p>DR. SparkPlay © 2026 — Built for Australian educators.</p>
             <p className="mt-2">The DR. is a doctor joke. It also stands for Daniel Rust, who built it. Both facts hold up under peer review.</p>
           </div>

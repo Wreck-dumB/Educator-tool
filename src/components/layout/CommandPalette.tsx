@@ -120,7 +120,7 @@ export default function CommandPalette({
           className="w-full border-b border-coral-light px-4 py-3 text-base text-ink placeholder-ink/30 focus:outline-none"
         />
         {!query.trim() && (
-          <p className="px-4 pt-2 text-[10px] font-semibold uppercase tracking-widest text-ink/40">
+          <p className="px-4 pt-2 text-[10px] font-semibold uppercase tracking-widest text-ink/70">
             {recent.length ? "Recently opened" : "Suggestions"}
           </p>
         )}
@@ -142,7 +142,7 @@ export default function CommandPalette({
                 <span aria-hidden>{item.group.icon}</span>
                 <span className="font-medium">{item.label}</span>
               </span>
-              <span className="text-xs text-ink/40">{item.group.label}</span>
+              <span className="text-xs text-ink/70">{item.group.label}</span>
             </li>
           ))}
           {query.trim() && (
@@ -153,13 +153,13 @@ export default function CommandPalette({
               aria-selected={index === results.length}
               onMouseEnter={() => setIndex(results.length)}
               onClick={() => go(results.length)}
-              className={`cursor-pointer px-4 py-2 text-sm ${index === results.length ? "bg-coral-light text-coral-dark" : "text-ink/60"}`}
+              className={`cursor-pointer px-4 py-2 text-sm ${index === results.length ? "bg-coral-light text-coral-dark" : "text-ink/70"}`}
             >
               🔎 Search records for “{query.trim()}”
             </li>
           )}
         </ul>
-        <p className="border-t border-coral-light px-4 py-2 text-[11px] text-ink/40">
+        <p className="border-t border-coral-light px-4 py-2 text-[11px] text-ink/70">
           ↑↓ to move · Enter to open · Esc to close
         </p>
       </div>

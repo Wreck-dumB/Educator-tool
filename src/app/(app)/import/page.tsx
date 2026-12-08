@@ -15,18 +15,18 @@ export default async function ImportPage() {
       <h1 className="font-display text-3xl font-semibold text-coral-dark">
         Document Import &amp; Review
       </h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Upload an existing policy, form, or procedure and get AI-powered feedback on how to improve
         it or bring it up to NQS/EYLF standards before importing it into DR. SparkPlay.
       </p>
 
       <div className="mt-3 flex flex-wrap gap-2 text-xs">
-        <span className="text-ink/40">Jump to:</span>
-        <Link href="/policies" className="text-coral-dark hover:underline">Policies</Link>
-        <span className="text-ink/20">·</span>
-        <Link href="/forms" className="text-coral-dark hover:underline">Document Templates</Link>
-        <span className="text-ink/20">·</span>
-        <Link href="/safe-work-procedures" className="text-coral-dark hover:underline">Safe Work Procedures</Link>
+        <span className="text-ink/70">Jump to:</span>
+        <Link href="/policies" className="text-coral-dark underline hover:text-coral-deep">Policies</Link>
+        <span className="text-ink/70">·</span>
+        <Link href="/forms" className="text-coral-dark underline hover:text-coral-deep">Document Templates</Link>
+        <span className="text-ink/70">·</span>
+        <Link href="/safe-work-procedures" className="text-coral-dark underline hover:text-coral-deep">Safe Work Procedures</Link>
       </div>
 
       <div className={`mt-6 p-5 ${cardClass}`}>
@@ -34,7 +34,7 @@ export default async function ImportPage() {
       </div>
 
       <div className={`mt-4 p-4 ${cardClass}`}>
-        <h2 className="font-display text-xs font-semibold uppercase tracking-widest text-ink/40">
+        <h2 className="font-display text-xs font-semibold uppercase tracking-widest text-ink/70">
           How it works
         </h2>
         <ol className="mt-3 space-y-2 text-sm text-ink/70">
@@ -59,7 +59,7 @@ export default async function ImportPage() {
             </span>
           </li>
         </ol>
-        <p className="mt-3 text-xs text-ink/40">
+        <p className="mt-3 text-xs text-ink/70">
           Your document is not stored — it is read in memory and discarded after the review is complete.
         </p>
       </div>

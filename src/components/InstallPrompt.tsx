@@ -85,12 +85,12 @@ export default function InstallPrompt() {
           {deferredPrompt ? (
             <>
               <p className="font-semibold">Install DR. SparkPlay</p>
-              <p className="text-ink/60">Add it to your home screen for quick, full-screen access.</p>
+              <p className="text-ink/70">Add it to your home screen for quick, full-screen access.</p>
             </>
           ) : showIosHint ? (
             <>
               <p className="font-semibold">Add to Home Screen</p>
-              <p className="text-ink/60">
+              <p className="text-ink/70">
                 Tap the Share icon, then &quot;Add to Home Screen&quot;, for quick, full-screen access.
               </p>
             </>
@@ -101,7 +101,7 @@ export default function InstallPrompt() {
             <button
               type="button"
               onClick={install}
-              className="rounded-full bg-coral px-4 py-1.5 text-sm font-semibold text-white hover:bg-coral-dark"
+              className="rounded-full bg-coral-dark px-4 py-1.5 text-sm font-semibold text-white hover:bg-coral-deep"
             >
               Install
             </button>
@@ -109,7 +109,7 @@ export default function InstallPrompt() {
           <button
             type="button"
             onClick={dismiss}
-            className="text-xs text-ink/50 hover:text-ink"
+            className="text-xs text-ink/70 hover:text-ink"
           >
             Not now
           </button>

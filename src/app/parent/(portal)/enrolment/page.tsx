@@ -14,7 +14,7 @@ export default async function ParentEnrolmentPage({
     <div className="space-y-8">
       <div>
         <h1 className="font-display text-3xl font-semibold text-coral-dark">Update Enrolment</h1>
-        <p className="mt-1 text-sm text-ink/60">
+        <p className="mt-1 text-sm text-ink/70">
           Propose updates to your child&apos;s details, upload documents, and manage emergency
           contacts from home. Everything you submit is reviewed by the service before it&apos;s
           applied — nothing changes on file until then.
@@ -25,7 +25,7 @@ export default async function ParentEnrolmentPage({
       {message && <p className={successBannerClass}>{message}</p>}
 
       {children.length === 0 ? (
-        <p className={`p-5 text-sm text-ink/50 ${cardClass}`}>
+        <p className={`p-5 text-sm text-ink/70 ${cardClass}`}>
           No children are linked to your account yet. Ask your child&apos;s educator for an invite link.
         </p>
       ) : (

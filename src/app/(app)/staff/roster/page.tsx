@@ -67,7 +67,7 @@ export default async function StaffRosterPage({
       <div className="flex items-start justify-between">
         <div>
           <h1 className="font-display text-2xl font-bold text-ink">Staff Roster</h1>
-          <p className="mt-1 text-sm text-ink/50">Plan and view staff shifts for the week.</p>
+          <p className="mt-1 text-sm text-ink/70">Plan and view staff shifts for the week.</p>
         </div>
         <div className="flex gap-2">
           <a
@@ -93,7 +93,7 @@ export default async function StaffRosterPage({
 
       {/* Week grid */}
       <div className={cardClass + " p-4 overflow-x-auto"}>
-        <p className="text-xs text-ink/40 mb-3">
+        <p className="text-xs text-ink/70 mb-3">
           Week of {new Date(monday + "T00:00:00Z").toLocaleDateString("en-AU", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })}
         </p>
         <div className="grid grid-cols-7 gap-1 min-w-[480px]">
@@ -104,22 +104,22 @@ export default async function StaffRosterPage({
             const dayShifts = (shifts ?? []).filter((s) => s.roster_date === date);
             return (
               <div key={date} className={`rounded-xl p-2 ${isToday ? "bg-coral-light/40 border border-coral/30" : "bg-ink/5"}`}>
-                <p className={`text-[10px] font-bold uppercase tracking-wide mb-1 ${isToday ? "text-coral-dark" : "text-ink/40"}`}>
+                <p className={`text-[10px] font-bold uppercase tracking-wide mb-1 ${isToday ? "text-coral-dark" : "text-ink/70"}`}>
                   {label}
                   <br />
                   <span className="normal-case font-normal">{Number(date.slice(8, 10))}</span>
                 </p>
                 {dayShifts.length === 0 ? (
-                  <p className="text-[10px] text-ink/20">—</p>
+                  <p className="text-[10px] text-ink/70">—</p>
                 ) : (
                   <ul className="space-y-1">
                     {dayShifts.map((s) => (
                       <li key={s.id} className="rounded-lg bg-white px-1.5 py-1 text-[10px] leading-tight">
                         <p className="font-semibold text-ink truncate">{staffById.get(s.staff_user_id) ?? "Staff"}</p>
-                        <p className="text-ink/50">{s.shift_start.slice(0, 5)}–{s.shift_end.slice(0, 5)}</p>
+                        <p className="text-ink/70">{s.shift_start.slice(0, 5)}–{s.shift_end.slice(0, 5)}</p>
                         {canEdit && (
                           <form action={async () => { "use server"; await deleteShift(s.id); }}>
-                            <button type="submit" className="text-coral-dark hover:underline">✕</button>
+                            <button type="submit" className="text-coral-dark underline hover:text-coral-deep">✕</button>
                           </form>
                         )}
                       </li>
@@ -141,7 +141,7 @@ export default async function StaffRosterPage({
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-sm font-medium text-ink/70 mb-1">Staff member</label>
-                <select name="staff_user_id" required className={inputClass}>
+                <select aria-label="Staff member" name="staff_user_id" required className={inputClass}>
                   <option value="">Select staff…</option>
                   {activeStaff.map((s) => (
                     <option key={s.user_id} value={s.user_id}>{s.displayName} ({s.role})</option>
@@ -150,19 +150,19 @@ export default async function StaffRosterPage({
               </div>
               <div>
                 <label className="block text-sm font-medium text-ink/70 mb-1">Date</label>
-                <input type="date" name="roster_date" required className={inputClass} />
+                <input aria-label="Date" type="date" name="roster_date" required className={inputClass} />
               </div>
               <div>
                 <label className="block text-sm font-medium text-ink/70 mb-1">Start time</label>
-                <input type="time" name="shift_start" required className={inputClass} />
+                <input aria-label="Start time" type="time" name="shift_start" required className={inputClass} />
               </div>
               <div>
                 <label className="block text-sm font-medium text-ink/70 mb-1">End time</label>
-                <input type="time" name="shift_end" required className={inputClass} />
+                <input aria-label="End time" type="time" name="shift_end" required className={inputClass} />
               </div>
               <div className="col-span-2">
                 <label className="block text-sm font-medium text-ink/70 mb-1">Notes (optional)</label>
-                <input type="text" name="notes" placeholder="e.g. Covering for leave" className={inputClass} />
+                <input aria-label="Notes (optional)" type="text" name="notes" placeholder="e.g. Covering for leave" className={inputClass} />
               </div>
             </div>
             <button type="submit" className={primaryButtonClass}>Add shift</button>

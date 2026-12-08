@@ -9,9 +9,9 @@ const BLOCK_TYPES: Record<RoutineBlock["type"], { label: string; color: string }
   routine: { label: "Routine", color: "bg-ink/10 text-ink/70" },
   activity: { label: "Activity", color: "bg-sage-light text-sage-dark" },
   meal: { label: "Meal", color: "bg-amber-light text-amber-dark" },
-  rest: { label: "Rest", color: "bg-cream-dark text-ink/60" },
+  rest: { label: "Rest", color: "bg-cream-dark text-ink/70" },
   outdoor: { label: "Outdoor", color: "bg-sage-light/60 text-sage-dark" },
-  transition: { label: "Transition", color: "bg-ink/5 text-ink/50" },
+  transition: { label: "Transition", color: "bg-ink/5 text-ink/70" },
 };
 
 function makeId() {
@@ -124,7 +124,7 @@ export default function RoutineEditor({
     <div>
       {templates && templates.length > 0 && (
         <div className="mb-4">
-          <p className="mb-1.5 text-xs font-medium text-ink/60">Start from a template:</p>
+          <p className="mb-1.5 text-xs font-medium text-ink/70">Start from a template:</p>
           <div className="flex flex-wrap gap-2">
             {templates.map((t) => (
               <button
@@ -144,7 +144,7 @@ export default function RoutineEditor({
           type="button"
           onClick={handleGenerate}
           disabled={genState === "generating"}
-          className="flex items-center gap-1.5 rounded-full bg-sage px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-sage-dark disabled:opacity-50"
+          className="flex items-center gap-1.5 rounded-full bg-sage-dark px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-sage-deep disabled:opacity-50"
         >
           {genState === "generating" ? (
             <><span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" /> Generating…</>
@@ -165,7 +165,7 @@ export default function RoutineEditor({
       {/* Block list */}
       <div className="space-y-2">
         {blocks.length === 0 && (
-          <p className="py-6 text-center text-sm text-ink/40">
+          <p className="py-6 text-center text-sm text-ink/70">
             No blocks yet — generate a routine or add blocks manually.
           </p>
         )}
@@ -208,13 +208,13 @@ export default function RoutineEditor({
                   onChange={(e) => dispatch({ type: "update", id: b.id, field: "duration_minutes", value: parseInt(e.target.value) || 30 })}
                   className="w-16 rounded-lg border border-coral-light px-2 py-1 text-sm text-ink focus:border-coral focus:outline-none"
                 />
-                <span className="text-xs text-ink/40">min</span>
+                <span className="text-xs text-ink/70">min</span>
               </div>
               {/* Controls */}
               <div className="flex items-center gap-1">
-                <button type="button" onClick={() => dispatch({ type: "move", id: b.id, dir: -1 })} disabled={idx === 0} className="rounded px-1 py-0.5 text-xs text-ink/40 hover:text-ink/70 disabled:opacity-20">▲</button>
-                <button type="button" onClick={() => dispatch({ type: "move", id: b.id, dir: 1 })} disabled={idx === blocks.length - 1} className="rounded px-1 py-0.5 text-xs text-ink/40 hover:text-ink/70 disabled:opacity-20">▼</button>
-                <button type="button" onClick={() => dispatch({ type: "remove", id: b.id })} className="rounded px-1 py-0.5 text-xs text-coral-dark/50 hover:text-coral-dark">✕</button>
+                <button type="button" onClick={() => dispatch({ type: "move", id: b.id, dir: -1 })} disabled={idx === 0} className="rounded px-1 py-0.5 text-xs text-ink/70 hover:text-ink/70 disabled:opacity-20">▲</button>
+                <button type="button" onClick={() => dispatch({ type: "move", id: b.id, dir: 1 })} disabled={idx === blocks.length - 1} className="rounded px-1 py-0.5 text-xs text-ink/70 hover:text-ink/70 disabled:opacity-20">▼</button>
+                <button type="button" onClick={() => dispatch({ type: "remove", id: b.id })} className="rounded px-1 py-0.5 text-xs text-coral-dark hover:text-coral-dark">✕</button>
               </div>
             </div>
             {/* Linked activity — every block/section can be slotted with a saved activity, not just the top-of-page picker */}
@@ -232,7 +232,7 @@ export default function RoutineEditor({
                     <button
                       type="button"
                       onClick={() => dispatch({ type: "update", id: b.id, field: "activity_id", value: null })}
-                      className="shrink-0 text-xs text-ink/30 hover:text-coral-dark"
+                      className="shrink-0 text-xs text-ink/70 hover:text-coral-dark"
                     >
                       unlink
                     </button>
@@ -244,7 +244,7 @@ export default function RoutineEditor({
                       const activity = activities.find((a) => a.id === e.target.value);
                       if (activity) dispatch({ type: "link", id: b.id, activityId: activity.id, activityTitle: activity.title });
                     }}
-                    className="w-full rounded-lg border border-coral-light/60 bg-white px-2 py-1 text-xs text-ink/60 focus:border-coral focus:outline-none"
+                    className="w-full rounded-lg border border-coral-light/60 bg-white px-2 py-1 text-xs text-ink/70 focus:border-coral focus:outline-none"
                   >
                     <option value="" disabled>Link to a saved activity…</option>
                     {activities.map((a) => (
@@ -281,8 +281,8 @@ export default function RoutineEditor({
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="mb-1 block text-xs font-medium text-ink/60">Routine title</label>
-            <input
+            <label className="mb-1 block text-xs font-medium text-ink/70">Routine title</label>
+            <input aria-label="Routine title"
               type="text"
               name="title"
               defaultValue={existingTitle ?? `Day Plan — ${date}`}
@@ -290,8 +290,8 @@ export default function RoutineEditor({
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-ink/60">Focus topic (optional)</label>
-            <input
+            <label className="mb-1 block text-xs font-medium text-ink/70">Focus topic (optional)</label>
+            <input aria-label="Focus topic (optional)"
               type="text"
               name="focus_topic"
               defaultValue={initFocus ?? ""}
@@ -302,8 +302,8 @@ export default function RoutineEditor({
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-medium text-ink/60">Notes for casual staff (printed on plan)</label>
-          <textarea
+          <label className="mb-1 block text-xs font-medium text-ink/70">Notes for casual staff (printed on plan)</label>
+          <textarea aria-label="Notes for casual staff (printed on plan)"
             name="notes"
             rows={2}
             defaultValue={initNotes ?? ""}
@@ -315,11 +315,11 @@ export default function RoutineEditor({
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="submit"
-            className="rounded-full bg-coral px-5 py-2 text-sm font-semibold text-white hover:bg-coral-dark"
+            className="rounded-full bg-coral-dark px-5 py-2 text-sm font-semibold text-white hover:bg-coral-deep"
           >
             Save day plan
           </button>
-          <label className="flex cursor-pointer items-center gap-1.5 text-xs text-ink/60">
+          <label className="flex cursor-pointer items-center gap-1.5 text-xs text-ink/70">
             <input type="checkbox" name="is_template" value="1" className="accent-coral" />
             Save as reusable template
           </label>

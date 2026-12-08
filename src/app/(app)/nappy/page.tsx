@@ -20,10 +20,10 @@ function nappyBadgeClass(type: string) {
     wet: "bg-sage-light text-sage-dark",
     dirty: "bg-amber-light text-amber-dark",
     both: "bg-amber-light text-amber-dark",
-    dry: "bg-ink/5 text-ink/50",
-    na: "bg-ink/5 text-ink/30",
+    dry: "bg-ink/5 text-ink/70",
+    na: "bg-ink/5 text-ink/70",
   };
-  return map[type] ?? "bg-ink/5 text-ink/50";
+  return map[type] ?? "bg-ink/5 text-ink/70";
 }
 
 function todayLocal() {
@@ -56,7 +56,7 @@ export default async function NappyPage({
     <div className="mx-auto max-w-2xl">
       <div>
         <h1 className="font-display text-3xl font-semibold text-coral-dark">Nappy Chart</h1>
-        <p className="mt-1 text-sm text-ink/60">Record nappy changes for each child throughout the day.</p>
+        <p className="mt-1 text-sm text-ink/70">Record nappy changes for each child throughout the day.</p>
       </div>
 
       {/* Date picker */}
@@ -70,7 +70,7 @@ export default async function NappyPage({
             defaultValue={date}
             className="flex-1 rounded-xl border border-coral-light bg-white px-3 py-1.5 text-sm focus:border-coral focus:outline-none focus:ring-1 focus:ring-coral"
           />
-          <button type="submit" className="rounded-full bg-coral px-4 py-1.5 text-sm font-semibold text-white hover:bg-coral-dark">
+          <button type="submit" className="rounded-full bg-coral-dark px-4 py-1.5 text-sm font-semibold text-white hover:bg-coral-deep">
             Go
           </button>
         </form>
@@ -80,7 +80,7 @@ export default async function NappyPage({
       </div>
 
       {children.length === 0 && (
-        <p className="mt-6 text-sm text-ink/50">Add children first to use the nappy chart.</p>
+        <p className="mt-6 text-sm text-ink/70">Add children first to use the nappy chart.</p>
       )}
 
       <div className="mt-4 space-y-4">
@@ -92,7 +92,7 @@ export default async function NappyPage({
               <div className="flex items-center justify-between border-b border-coral-light px-4 py-3">
                 <h2 className="font-display font-semibold text-ink">{child.first_name}</h2>
                 {changeCount > 0 && (
-                  <span className="text-xs text-ink/40">{changeCount} change{changeCount !== 1 ? "s" : ""}</span>
+                  <span className="text-xs text-ink/70">{changeCount} change{changeCount !== 1 ? "s" : ""}</span>
                 )}
               </div>
 
@@ -107,11 +107,11 @@ export default async function NappyPage({
                         <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${nappyBadgeClass(r.nappy_type)}`}>
                           {typeInfo?.label ?? r.nappy_type}
                         </span>
-                        {r.notes && <span className="ml-auto text-xs text-ink/40">{r.notes}</span>}
+                        {r.notes && <span className="ml-auto text-xs text-ink/70">{r.notes}</span>}
                         <form action={deleteNappyRecord}>
                           <input type="hidden" name="id" value={r.id} />
                           <input type="hidden" name="date" value={date} />
-                          <button type="submit" className="text-xs text-ink/30 hover:text-coral-dark" title="Remove">×</button>
+                          <button type="submit" className="text-xs text-ink/70 hover:text-coral-dark" title="Remove">×</button>
                         </form>
                       </li>
                     );
@@ -124,8 +124,8 @@ export default async function NappyPage({
                 <input type="hidden" name="child_id" value={child.id} />
                 <input type="hidden" name="date" value={date} />
                 <div>
-                  <label className="block text-xs font-medium text-ink/50">Time</label>
-                  <input
+                  <label className="block text-xs font-medium text-ink/70">Time</label>
+                  <input aria-label="Time"
                     type="time"
                     name="changed_at"
                     required
@@ -135,16 +135,16 @@ export default async function NappyPage({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-ink/50">Type</label>
-                  <select name="nappy_type" className={`${inputClass} py-1`}>
+                  <label className="block text-xs font-medium text-ink/70">Type</label>
+                  <select aria-label="Type" name="nappy_type" className={`${inputClass} py-1`}>
                     {NAPPY_TYPES.map((t) => (
                       <option key={t.value} value={t.value}>{t.label}</option>
                     ))}
                   </select>
                 </div>
                 <div className="flex-1 min-w-28">
-                  <label className="block text-xs font-medium text-ink/50">Notes</label>
-                  <input type="text" name="notes" placeholder="optional" className={`${inputClass} py-1`} />
+                  <label className="block text-xs font-medium text-ink/70">Notes</label>
+                  <input aria-label="Notes" type="text" name="notes" placeholder="optional" className={`${inputClass} py-1`} />
                 </div>
                 <button type="submit" className={`${primaryButtonClass} py-1.5 shrink-0`}>
                   + Log
@@ -155,7 +155,7 @@ export default async function NappyPage({
         })}
       </div>
 
-      <p className="mt-6 text-xs text-ink/30 print:hidden">
+      <p className="mt-6 text-xs text-ink/70 print:hidden">
         All changes are logged against today&apos;s date. Use the date picker above to view or backfill previous days.
       </p>
     </div>

@@ -64,7 +64,7 @@ export default async function ActivityDetailPage({
         <div className="mt-1 flex shrink-0 items-center gap-2">
           <form action={activity.is_archived ? unarchiveActivity : archiveActivity}>
             <input type="hidden" name="id" value={activity.id} />
-            <button type="submit" className="rounded-full border border-ink/20 px-3 py-1.5 text-sm text-ink/50 hover:text-ink/70">
+            <button type="submit" className="rounded-full border border-ink/20 px-3 py-1.5 text-sm text-ink/70 hover:text-ink/70">
               {activity.is_archived ? "Unarchive" : "Archive"}
             </button>
           </form>
@@ -72,7 +72,7 @@ export default async function ActivityDetailPage({
         </div>
       </div>
       {activity.is_archived && (
-        <p className="mt-1 rounded-xl bg-ink/5 px-3 py-2 text-xs text-ink/50">
+        <p className="mt-1 rounded-xl bg-ink/5 px-3 py-2 text-xs text-ink/70">
           This activity is archived — it won&apos;t appear in your active library.
         </p>
       )}
@@ -91,8 +91,8 @@ export default async function ActivityDetailPage({
             {getGroupIcon(activity.group_size_fit)} {activity.group_size_fit.replace("_", " ")}
           </span>
         )}
-        {activity.duration_minutes && <span className="text-xs text-ink/50">{activity.duration_minutes} min</span>}
-        {activity.age_range && <span className="text-xs text-ink/50">&middot; {activity.age_range}</span>}
+        {activity.duration_minutes && <span className="text-xs text-ink/70">{activity.duration_minutes} min</span>}
+        {activity.age_range && <span className="text-xs text-ink/70">&middot; {activity.age_range}</span>}
       </div>
 
       {activity.eylf_codes.length > 0 && (
@@ -194,7 +194,7 @@ export default async function ActivityDetailPage({
       <div className={`mt-6 p-5 ${cardClass}`}>
         <h2 className="font-display text-sm font-semibold text-ink">Log an observation</h2>
         {children.length === 0 ? (
-          <p className="mt-2 text-sm text-ink/50">
+          <p className="mt-2 text-sm text-ink/70">
             Add a child profile first to log an observation against this activity.
           </p>
         ) : (
@@ -217,7 +217,7 @@ export default async function ActivityDetailPage({
         <details className={`mt-6 group ${cardClass}`}>
           <summary className="flex cursor-pointer items-center justify-between p-5">
             <span className="font-display text-sm font-semibold text-ink">Add to a program</span>
-            <span className="text-xs text-ink/40 group-open:hidden">Click to expand</span>
+            <span className="text-xs text-ink/70 group-open:hidden">Click to expand</span>
           </summary>
           <div className="border-t border-coral-light px-5 pb-5 pt-4">
             <form action={addActivityToProgram} className="space-y-3">
@@ -225,8 +225,8 @@ export default async function ActivityDetailPage({
               <input type="hidden" name="title" value={activity.title} />
               <input type="hidden" name="eylf_codes" value={JSON.stringify(activity.eylf_codes)} />
               <div>
-                <label className="mb-1 block text-xs font-medium text-ink/60">Program</label>
-                <select name="program_id" className="w-full rounded-xl border border-coral-light bg-white px-3 py-2 text-sm text-ink focus:border-coral focus:outline-none focus:ring-1 focus:ring-coral">
+                <label className="mb-1 block text-xs font-medium text-ink/70">Program</label>
+                <select aria-label="Program" name="program_id" className="w-full rounded-xl border border-coral-light bg-white px-3 py-2 text-sm text-ink focus:border-coral focus:outline-none focus:ring-1 focus:ring-coral">
                   {programs.map((p) => (
                     <option key={p.id} value={p.id}>
                       {p.title} ({new Date(p.start_date).toLocaleDateString("en-AU", { day: "numeric", month: "short" })} – {new Date(p.end_date).toLocaleDateString("en-AU", { day: "numeric", month: "short" })})
@@ -235,8 +235,8 @@ export default async function ActivityDetailPage({
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-ink/60">Day</label>
-                <input
+                <label className="mb-1 block text-xs font-medium text-ink/70">Day</label>
+                <input aria-label="Day"
                   type="date"
                   name="day_date"
                   defaultValue={todayInCentre()}
@@ -254,7 +254,7 @@ export default async function ActivityDetailPage({
                         }`} />
                         <span className="text-ink/80">{s.name}</span>
                         {s.status === "in_stock" && s.match?.quantity != null && (
-                          <span className="text-ink/40">— {s.match.quantity} {s.match.unit ?? ""} in stock</span>
+                          <span className="text-ink/70">— {s.match.quantity} {s.match.unit ?? ""} in stock</span>
                         )}
                         {s.status === "low_stock" && (
                           <span className="font-medium text-amber-700">— only {s.match!.quantity} left</span>

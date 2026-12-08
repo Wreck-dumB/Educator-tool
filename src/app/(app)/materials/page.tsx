@@ -19,7 +19,7 @@ function MaterialRow({ material }: { material: Material }) {
         <span className="text-ink">
           {getMaterialIcon(material.name)} {material.name}
           {material.quantity !== null && (
-            <span className="ml-2 text-sm text-ink/50">
+            <span className="ml-2 text-sm text-ink/70">
               {material.quantity} {material.unit ?? ""}
             </span>
           )}
@@ -37,12 +37,12 @@ function MaterialRow({ material }: { material: Material }) {
         </form>
       </div>
       <details className="mt-1">
-        <summary className="cursor-pointer text-xs text-ink/40">Update stock</summary>
+        <summary className="cursor-pointer text-xs text-ink/70">Update stock</summary>
         <form action={updateMaterialStock} className="mt-2 flex flex-wrap items-end gap-2">
           <input type="hidden" name="id" value={material.id} />
           <div>
-            <label className="block text-xs text-ink/50">Quantity</label>
-            <input
+            <label className="block text-xs text-ink/70">Quantity</label>
+            <input aria-label="Quantity"
               name="quantity"
               type="number"
               step="any"
@@ -51,12 +51,12 @@ function MaterialRow({ material }: { material: Material }) {
             />
           </div>
           <div>
-            <label className="block text-xs text-ink/50">Unit</label>
-            <input name="unit" type="text" defaultValue={material.unit ?? ""} placeholder="rolls, boxes…" className={`${inputClass} mt-0.5 w-28`} />
+            <label className="block text-xs text-ink/70">Unit</label>
+            <input aria-label="Unit" name="unit" type="text" defaultValue={material.unit ?? ""} placeholder="rolls, boxes…" className={`${inputClass} mt-0.5 w-28`} />
           </div>
           <div>
-            <label className="block text-xs text-ink/50">Low-stock at</label>
-            <input
+            <label className="block text-xs text-ink/70">Low-stock at</label>
+            <input aria-label="Low-stock at"
               name="low_stock_threshold"
               type="number"
               step="any"
@@ -87,7 +87,7 @@ export default async function MaterialsPage({
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Materials &amp; pantry</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Save what you commonly have around so you don&apos;t have to retype it every time you
         generate an activity or recipe. Set a quantity and a low-stock level on anything you want to
         track, and it&apos;ll flag here when it runs low — this is an in-app indicator only, not an
@@ -106,7 +106,7 @@ export default async function MaterialsPage({
           <h2 className="font-display text-sm font-semibold text-ink">Classroom materials</h2>
         </div>
         {classroomMaterials.length === 0 ? (
-          <p className="px-4 py-6 text-sm text-ink/50">No classroom materials saved yet.</p>
+          <p className="px-4 py-6 text-sm text-ink/70">No classroom materials saved yet.</p>
         ) : (
           <ul className="divide-y divide-coral-light">
             {classroomMaterials.map((m) => (
@@ -121,7 +121,7 @@ export default async function MaterialsPage({
           <h2 className="font-display text-sm font-semibold text-ink">Food &amp; pantry</h2>
         </div>
         {foodMaterials.length === 0 ? (
-          <p className="px-4 py-6 text-sm text-ink/50">No pantry items saved yet.</p>
+          <p className="px-4 py-6 text-sm text-ink/70">No pantry items saved yet.</p>
         ) : (
           <ul className="divide-y divide-coral-light">
             {foodMaterials.map((m) => (

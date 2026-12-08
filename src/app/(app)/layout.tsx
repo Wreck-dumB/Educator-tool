@@ -89,12 +89,12 @@ export default async function AppLayout({
             {children}
           </main>
           <footer className="border-t border-ink/10 px-6 py-3 print:hidden">
-            <div className="mx-auto max-w-4xl flex flex-wrap items-center justify-between gap-2 text-xs text-ink/30">
+            <div className="mx-auto max-w-4xl flex flex-wrap items-center justify-between gap-2 text-xs text-ink/70">
               <span>DR. SparkPlay &copy; {new Date().getFullYear()}</span>
               <div className="flex gap-4">
-                <a href="/privacy" className="hover:text-ink/60 hover:underline">Privacy Policy</a>
-                <a href="/terms" className="hover:text-ink/60 hover:underline">Terms of Service</a>
-                <a href="mailto:support@drsparkplay.com.au" className="hover:text-ink/60 hover:underline">Contact</a>
+                <a href="/privacy" className="hover:text-ink/70 hover:underline">Privacy Policy</a>
+                <a href="/terms" className="hover:text-ink/70 hover:underline">Terms of Service</a>
+                <a href="mailto:support@drsparkplay.com.au" className="hover:text-ink/70 hover:underline">Contact</a>
               </div>
             </div>
           </footer>

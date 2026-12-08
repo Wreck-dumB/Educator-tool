@@ -64,7 +64,7 @@ export function SheetPage({ title, instruction, name, children }: {
       <div className="mb-3 flex items-end justify-between gap-4 rounded-xl bg-coral-light px-5 py-3">
         <h1 className="font-display text-2xl font-bold text-ink">{title}</h1>
         <div className="flex shrink-0 items-end gap-2">
-          <span className="text-sm font-semibold text-ink/50">Name:</span>
+          <span className="text-sm font-semibold text-ink/70">Name:</span>
           {name ? (
             <span className="min-w-[140px] border-b-2 border-ink/30 px-1 text-xl font-bold text-ink">{name}</span>
           ) : (
@@ -74,7 +74,7 @@ export function SheetPage({ title, instruction, name, children }: {
       </div>
       <p className="mb-4 text-center text-base font-semibold text-ink/70">{instruction}</p>
       {children}
-      <p className="mt-3 text-right text-xs text-ink/25">DR. SparkPlay</p>
+      <p className="mt-3 text-right text-xs text-ink/70">DR. SparkPlay</p>
     </div>
   );
 }
@@ -411,7 +411,7 @@ function PatternSheet({ rows, ctx }: { rows: { unit: number[]; shown: number }[]
           </div>
         ))}
       </div>
-      <p className="mb-2 mt-8 text-xs font-bold uppercase tracking-widest text-ink/40">✂️ Cut out and glue in the empty boxes — or draw your own</p>
+      <p className="mb-2 mt-8 text-xs font-bold uppercase tracking-widest text-ink/70">✂️ Cut out and glue in the empty boxes — or draw your own</p>
       <div className="flex flex-wrap justify-center gap-1 rounded-xl border-2 border-dashed border-ink/25 p-2">
         {cutStrip.map((it, i) => (
           <div key={i} className="flex h-[60px] w-[60px] items-center justify-center border border-dashed border-ink/30">
@@ -466,7 +466,7 @@ function MoreLessSheet({ rows, ctx }: { rows: [number, number][]; ctx: Ctx }) {
         return (
           <div key={i} className="flex items-center gap-4">
             {box(a)}
-            <span className="text-sm font-bold text-ink/40">or</span>
+            <span className="text-sm font-bold text-ink/70">or</span>
             {box(b)}
           </div>
         );
@@ -553,7 +553,7 @@ function SequenceSheet({ sequenceId, ctx }: { sequenceId: string; ctx: Ctx }) {
   );
   return (
     <div>
-      <p className="mb-2 text-xs font-bold uppercase tracking-widest text-ink/40">✂️ Cut out the pictures</p>
+      <p className="mb-2 text-xs font-bold uppercase tracking-widest text-ink/70">✂️ Cut out the pictures</p>
       <div className="flex justify-center gap-2">
         {cards.map((s, i) => card(
           <>
@@ -562,13 +562,13 @@ function SequenceSheet({ sequenceId, ctx }: { sequenceId: string; ctx: Ctx }) {
           </>, true, i,
         ))}
       </div>
-      <p className="mb-2 mt-10 text-xs font-bold uppercase tracking-widest text-ink/40">🖌 Glue them in order</p>
+      <p className="mb-2 mt-10 text-xs font-bold uppercase tracking-widest text-ink/70">🖌 Glue them in order</p>
       <div className="flex justify-center gap-2">
         {seq.steps.map((_, i) => card(
-          <span className="text-4xl font-bold text-ink/15">{i + 1}</span>, false, i,
+          <span className="text-4xl font-bold text-ink/70">{i + 1}</span>, false, i,
         ))}
       </div>
-      <div className="mt-6 flex justify-center gap-2 text-sm font-semibold text-ink/50">
+      <div className="mt-6 flex justify-center gap-2 text-sm font-semibold text-ink/70">
         {seq.steps.map((_, i) => (
           <span key={i} style={{ width: size }} className="text-center">{i === 0 ? "First" : i === seq.steps.length - 1 ? "Last" : "Next"}</span>
         ))}
@@ -641,7 +641,7 @@ function PixelSheet({ mode, designId }: { mode: "code" | "symmetry"; designId: s
           <line x1={(cols / 2) * cell} x2={(cols / 2) * cell} y1={-2} y2={gh + 2} stroke="#e53935" strokeWidth="3" strokeDasharray="8 6" />
         )}
       </svg>
-      {mode === "symmetry" && <p className="mt-3 text-sm text-ink/50">The red dashed line is the mirror line.</p>}
+      {mode === "symmetry" && <p className="mt-3 text-sm text-ink/70">The red dashed line is the mirror line.</p>}
     </div>
   );
 }
@@ -673,7 +673,7 @@ function CopyDotsSheet({ designIds }: { designIds: string[] }) {
         return (
           <div key={i} className="flex items-center gap-10">
             <DotGrid size={d.size} segments={d.segments} gap={gap} />
-            <span className="text-3xl text-ink/30">→</span>
+            <span className="text-3xl text-ink/70">→</span>
             <DotGrid size={d.size} gap={gap} />
           </div>
         );
@@ -711,7 +711,7 @@ function BeginningSoundSheet({ letters, ctx }: { letters: string[]; ctx: Ctx }) 
           </div>
         ))}
       </div>
-      <p className="mt-4 text-center text-xs text-ink/40">
+      <p className="mt-4 text-center text-xs text-ink/70">
         For the educator — the pictures are: {items.map((it) => it.word.word).join(", ")}.
       </p>
     </div>
@@ -731,7 +731,7 @@ function SymbolHuntSheet({ target, pool, ctx }: { target: string; pool: string; 
   return (
     <div className="flex flex-col items-center">
       <div className="mb-4 flex items-center gap-3">
-        <span className="text-sm font-semibold text-ink/50">Find this one:</span>
+        <span className="text-sm font-semibold text-ink/70">Find this one:</span>
         <span className="flex h-[64px] w-[64px] items-center justify-center rounded-xl border-[3px] border-ink/60 text-5xl font-bold text-ink">{target}</span>
       </div>
       <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(${cols}, 76px)` }}>
@@ -740,7 +740,7 @@ function SymbolHuntSheet({ target, pool, ctx }: { target: string; pool: string; 
         ))}
       </div>
       <div className="mt-5 flex items-center gap-3">
-        <span className="text-base font-semibold text-ink/60">I found</span>
+        <span className="text-base font-semibold text-ink/70">I found</span>
         <span className="inline-block h-[48px] w-[64px] rounded-lg border-[3px] border-ink/50" />
       </div>
     </div>
@@ -772,7 +772,7 @@ function PlaydoughSheet({ text }: { text: string }) {
           )}
         </>
       )}
-      <p className="mt-4 text-center text-sm text-ink/50">Tip: slip the page into a plastic sleeve or laminate it so it can be used again and again.</p>
+      <p className="mt-4 text-center text-sm text-ink/70">Tip: slip the page into a plastic sleeve or laminate it so it can be used again and again.</p>
     </div>
   );
 }
@@ -798,7 +798,7 @@ function StickerDotsSheet({ shapeId }: { shapeId: string }) {
         <path d={polyline(loop)} fill="none" stroke="#e2e2e2" strokeWidth="3" />
         {dots.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="15" fill="#fff" stroke="#666" strokeWidth="2.5" />)}
       </svg>
-      <p className="mt-2 text-lg font-bold text-ink/60">{shape.label}</p>
+      <p className="mt-2 text-lg font-bold text-ink/70">{shape.label}</p>
     </div>
   );
 }

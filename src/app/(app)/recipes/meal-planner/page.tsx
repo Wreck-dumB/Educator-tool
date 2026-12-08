@@ -86,7 +86,7 @@ export default async function MealPlannerPage({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="font-display text-3xl font-semibold text-coral-dark">Meal Planner</h1>
-          <p className="mt-1 text-sm text-ink/60">
+          <p className="mt-1 text-sm text-ink/70">
             Plan the week&apos;s meals from your saved recipes. AI fills empty slots taking all enrolled
             children&apos;s dietary needs into account. Then print the shopping list for the kitchen.
           </p>
@@ -103,19 +103,19 @@ export default async function MealPlannerPage({
       <div className={`mt-6 flex items-center justify-between gap-3 p-4 ${cardClass}`}>
         <Link
           href={`/recipes/meal-planner?week=${prevWeek}`}
-          className="rounded-full border border-coral-light px-4 py-1.5 text-sm font-medium text-ink/60 hover:bg-coral-light/50"
+          className="rounded-full border border-coral-light px-4 py-1.5 text-sm font-medium text-ink/70 hover:bg-coral-light/50"
         >
           ← Prev
         </Link>
         <div className="text-center">
           <p className="font-display text-base font-semibold text-ink">Week of {displayWeek}</p>
           {(enrolledCount ?? 0) > 0 && (
-            <p className="text-xs text-ink/40">{enrolledCount} {enrolledCount === 1 ? "child" : "children"} enrolled</p>
+            <p className="text-xs text-ink/70">{enrolledCount} {enrolledCount === 1 ? "child" : "children"} enrolled</p>
           )}
         </div>
         <Link
           href={`/recipes/meal-planner?week=${nextWeek}`}
-          className="rounded-full border border-coral-light px-4 py-1.5 text-sm font-medium text-ink/60 hover:bg-coral-light/50"
+          className="rounded-full border border-coral-light px-4 py-1.5 text-sm font-medium text-ink/70 hover:bg-coral-light/50"
         >
           Next →
         </Link>

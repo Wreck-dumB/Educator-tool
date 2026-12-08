@@ -79,7 +79,7 @@ export default async function DayPlanPage({
   if (!ownerUserId) {
     return (
       <div className="mx-auto max-w-2xl">
-        <p className="text-sm text-ink/50">No active service membership.</p>
+        <p className="text-sm text-ink/70">No active service membership.</p>
       </div>
     );
   }
@@ -213,7 +213,7 @@ export default async function DayPlanPage({
       <div className="flex flex-wrap items-start justify-between gap-3 print:hidden">
         <div>
           <h1 className="font-display text-3xl font-semibold text-coral-dark">Day Plan</h1>
-          <p className="mt-1 text-sm text-ink/60">{displayDate}</p>
+          <p className="mt-1 text-sm text-ink/70">{displayDate}</p>
         </div>
         <div className="flex items-center gap-2">
           <DateNavInput date={date} path="/day-plan" extraParams={dateNavExtraParams} />
@@ -223,13 +223,13 @@ export default async function DayPlanPage({
 
       {rooms.length > 0 && (
         <div className="mt-3 flex flex-wrap items-center gap-2 text-sm print:hidden">
-          <span className="text-ink/50">Class:</span>
+          <span className="text-ink/70">Class:</span>
           <Link
             href={`/day-plan?date=${date}`}
             className={`rounded-full border px-3 py-1 font-medium transition-colors ${
               !selectedRoomId
                 ? "border-coral bg-coral-light text-coral-dark"
-                : "border-coral-light text-ink/50 hover:bg-coral-light/40"
+                : "border-coral-light text-ink/70 hover:bg-coral-light/40"
             }`}
           >
             Whole centre
@@ -241,7 +241,7 @@ export default async function DayPlanPage({
               className={`rounded-full border px-3 py-1 font-medium transition-colors ${
                 selectedRoomId === r.id
                   ? "border-coral bg-coral-light text-coral-dark"
-                  : "border-coral-light text-ink/50 hover:bg-coral-light/40"
+                  : "border-coral-light text-ink/70 hover:bg-coral-light/40"
               }`}
             >
               {r.name}
@@ -255,7 +255,7 @@ export default async function DayPlanPage({
       {added && <p className={successBannerClass}>Activity added to today&apos;s plan.</p>}
 
       {isWeekend && (
-        <div className="mt-4 rounded-xl bg-ink/5 p-4 text-sm text-ink/50 print:hidden">
+        <div className="mt-4 rounded-xl bg-ink/5 p-4 text-sm text-ink/70 print:hidden">
           Weekend selected — no enrolled children expected. Planning ahead?
         </div>
       )}
@@ -284,7 +284,7 @@ export default async function DayPlanPage({
               <h2 className="font-display font-semibold text-ink print:text-black">
                 Today&apos;s Roster
               </h2>
-              <span className="text-xs text-ink/50 print:text-black">
+              <span className="text-xs text-ink/70 print:text-black">
                 {presentCount} present · {expectedCount} expected · {absentCount} absent
               </span>
             </div>
@@ -292,7 +292,7 @@ export default async function DayPlanPage({
 
           {roster.length === 0 ? (
             <div className="px-4 py-6 text-center">
-              <p className="text-sm text-ink/50">No children enrolled for {dayName}.</p>
+              <p className="text-sm text-ink/70">No children enrolled for {dayName}.</p>
               <Link href="/children" className="mt-2 block text-xs text-coral-dark hover:underline print:hidden">
                 Set enrolled days on each child&apos;s profile →
               </Link>
@@ -317,7 +317,7 @@ export default async function DayPlanPage({
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className={`text-sm font-medium ${status === "absent" ? "line-through text-ink/50" : "text-ink"} print:text-black`}>
+                        <span className={`text-sm font-medium ${status === "absent" ? "line-through text-ink/70" : "text-ink"} print:text-black`}>
                           {child.first_name}
                         </span>
                         {status === "absent" && (
@@ -331,16 +331,16 @@ export default async function DayPlanPage({
                           </span>
                         )}
                         {session_type !== "full_day" && (
-                          <span className="text-xs text-ink/40 print:text-black">{SESSION_LABELS[session_type]}</span>
+                          <span className="text-xs text-ink/70 print:text-black">{SESSION_LABELS[session_type]}</span>
                         )}
                         {hasAlert && (
-                          <span className="rounded-full bg-coral px-2 py-0.5 text-[10px] font-bold text-white" title={[child.medical_conditions, child.dietary_restrictions].filter(Boolean).join("; ")}>
+                          <span className="rounded-full bg-coral-dark px-2 py-0.5 text-[10px] font-bold text-white" title={[child.medical_conditions, child.dietary_restrictions].filter(Boolean).join("; ")}>
                             ⚠
                           </span>
                         )}
                       </div>
                       {status === "present" && (
-                        <p className="text-[11px] text-ink/40 print:text-black">
+                        <p className="text-[11px] text-ink/70 print:text-black">
                           In {signed_in_at ? new Date(signed_in_at).toLocaleTimeString("en-AU", { hour: "numeric", minute: "2-digit" }) : "—"}
                           {signed_out_at && ` · Out ${new Date(signed_out_at).toLocaleTimeString("en-AU", { hour: "numeric", minute: "2-digit" })}`}
                         </p>
@@ -350,10 +350,10 @@ export default async function DayPlanPage({
                         <p className="text-[11px] font-semibold text-coral-dark print:text-black">Anaphylaxis risk — EpiPen required</p>
                       )}
                       {child.medical_conditions && (
-                        <p className="text-[11px] text-ink/60 print:text-black">{child.medical_conditions}</p>
+                        <p className="text-[11px] text-ink/70 print:text-black">{child.medical_conditions}</p>
                       )}
                       {child.dietary_restrictions && (
-                        <p className="text-[11px] text-ink/60 print:text-black">Diet: {child.dietary_restrictions}</p>
+                        <p className="text-[11px] text-ink/70 print:text-black">Diet: {child.dietary_restrictions}</p>
                       )}
                       {/* Follow-ups for present/expected children */}
                       {status !== "absent" && childFollowUps.length > 0 && (
@@ -373,7 +373,7 @@ export default async function DayPlanPage({
           {/* Print: general notes */}
           {savedRoutine?.notes && (
             <div className="border-t border-coral-light px-4 py-3 print:border-t-2 print:border-black">
-              <p className="text-xs font-semibold uppercase tracking-widest text-ink/40 print:text-black">Notes for staff</p>
+              <p className="text-xs font-semibold uppercase tracking-widest text-ink/70 print:text-black">Notes for staff</p>
               <p className="mt-1 whitespace-pre-wrap text-sm text-ink/80 print:text-black">{savedRoutine.notes}</p>
             </div>
           )}
@@ -386,7 +386,7 @@ export default async function DayPlanPage({
           </div>
 
           {(!programEntries || programEntries.length === 0) ? (
-            <div className="px-4 py-4 text-sm text-ink/50">
+            <div className="px-4 py-4 text-sm text-ink/70">
               No activities planned yet.
             </div>
           ) : (
@@ -394,7 +394,7 @@ export default async function DayPlanPage({
               {programEntries.map((e) => (
                 <li key={e.id} className="px-4 py-3">
                   <p className="text-sm font-medium text-ink print:text-black">{e.title}</p>
-                  {e.notes && <p className="mt-0.5 text-xs text-ink/60 print:text-black">{e.notes}</p>}
+                  {e.notes && <p className="mt-0.5 text-xs text-ink/70 print:text-black">{e.notes}</p>}
                   {e.eylf_codes.length > 0 && (
                     <div className="mt-1 flex flex-wrap gap-1">
                       {e.eylf_codes.map((code) => (
@@ -423,8 +423,8 @@ export default async function DayPlanPage({
               <input type="hidden" name="day_date" value={date} />
               <input type="hidden" name="room" value={selectedRoomId ?? ""} />
               <div>
-                <label className="mb-1 block text-xs text-ink/60">From saved activities</label>
-                <select name="activity_id" className={inputClass}>
+                <label className="mb-1 block text-xs text-ink/70">From saved activities</label>
+                <select aria-label="From saved activities" name="activity_id" className={inputClass}>
                   <option value="">Select a saved activity (optional)…</option>
                   {(savedActivities ?? []).map((a) => (
                     <option key={a.id} value={a.id}>{a.title}</option>
@@ -432,12 +432,12 @@ export default async function DayPlanPage({
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs text-ink/60">Or type a title</label>
-                <input type="text" name="title" placeholder="Activity title…" className={inputClass} />
+                <label className="mb-1 block text-xs text-ink/70">Or type a title</label>
+                <input aria-label="Or type a title" type="text" name="title" placeholder="Activity title…" className={inputClass} />
               </div>
               <div>
-                <label className="mb-1 block text-xs text-ink/60">Notes (optional)</label>
-                <input type="text" name="notes" placeholder="e.g. Set up in art corner" className={inputClass} />
+                <label className="mb-1 block text-xs text-ink/70">Notes (optional)</label>
+                <input aria-label="Notes (optional)" type="text" name="notes" placeholder="e.g. Set up in art corner" className={inputClass} />
               </div>
               <input type="hidden" name="eylf_codes" value="[]" />
               <button type="submit" className="rounded-full bg-coral-light px-4 py-1.5 text-xs font-semibold text-coral-dark hover:bg-coral/20">
@@ -458,7 +458,7 @@ export default async function DayPlanPage({
                 Daily Routine{selectedRoom && ` — ${selectedRoom.name}`}
               </h2>
               {savedRoutine?.focus_topic && (
-                <p className="text-xs text-ink/50 print:text-black">Focus: {savedRoutine.focus_topic}</p>
+                <p className="text-xs text-ink/70 print:text-black">Focus: {savedRoutine.focus_topic}</p>
               )}
             </div>
             <div className="mt-3 space-y-1 print:space-y-0.5">
@@ -472,9 +472,9 @@ export default async function DayPlanPage({
                       <span className="text-sm font-medium text-ink print:text-black">
                         {BLOCK_TYPE_ICONS[b.type]} {b.title}
                       </span>
-                      <span className="text-xs text-ink/40 print:text-black">{b.duration_minutes}min</span>
+                      <span className="text-xs text-ink/70 print:text-black">{b.duration_minutes}min</span>
                     </div>
-                    {b.notes && <p className="text-xs text-ink/60 print:text-black">{b.notes}</p>}
+                    {b.notes && <p className="text-xs text-ink/70 print:text-black">{b.notes}</p>}
                   </div>
                 </div>
               ))}
@@ -486,7 +486,7 @@ export default async function DayPlanPage({
         <details className="print:hidden">
           <summary className={`cursor-pointer border-t border-coral-light px-4 py-3 text-sm font-semibold text-ink ${routineBlocks.length > 0 ? "" : "border-t-0"}`}>
             {routineBlocks.length > 0 ? "Edit routine" : "Build a daily routine"}
-            {routineBlocks.length === 0 && <span className="ml-2 text-xs font-normal text-ink/40">— editable, printable, saveable</span>}
+            {routineBlocks.length === 0 && <span className="ml-2 text-xs font-normal text-ink/70">— editable, printable, saveable</span>}
           </summary>
           <div className="border-t border-coral-light px-4 pb-6 pt-4">
             <RoutineEditor

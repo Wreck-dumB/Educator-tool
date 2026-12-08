@@ -36,7 +36,7 @@ export default async function InChargeBar({ ownerUserId, back = "/dashboard" }: 
         {eligible && !mine && (
           <form action={takeCharge}>
             <input type="hidden" name="back" value={back} />
-            <button className="rounded-full bg-sage px-3 py-1 text-xs font-semibold text-white hover:bg-sage-dark">
+            <button className="rounded-full bg-sage-dark px-3 py-1 text-xs font-semibold text-white hover:bg-sage-deep">
               {current ? "I'm taking over" : "I'm in charge"}
             </button>
           </form>

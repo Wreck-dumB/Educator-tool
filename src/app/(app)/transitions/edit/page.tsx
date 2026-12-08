@@ -63,7 +63,7 @@ export default async function TransitionEditPage({
             {child.first_name} — {TYPE_LABELS[safeType] ?? safeType}
           </h1>
           {child.current_interests && (
-            <p className="mt-1 text-sm text-ink/50">
+            <p className="mt-1 text-sm text-ink/70">
               Current interests: {child.current_interests}
             </p>
           )}

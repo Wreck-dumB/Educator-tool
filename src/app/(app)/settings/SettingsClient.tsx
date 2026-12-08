@@ -182,7 +182,7 @@ export default function SettingsClient({
       {/* Centre name */}
       <section className="rounded-2xl border border-coral-light bg-white p-5">
         <h2 className="font-display text-base font-semibold text-ink mb-1">Centre name</h2>
-        <p className="text-sm text-ink/50 mb-4">
+        <p className="text-sm text-ink/70 mb-4">
           Shown on the kiosk screen and throughout the app.
         </p>
         <form action={handleNameSave} className="flex flex-col gap-3">
@@ -194,10 +194,10 @@ export default function SettingsClient({
             required
             disabled={!isDirector || namePending}
             placeholder="e.g. Sunshine Kids Childcare"
-            className="rounded-xl border border-coral-light px-3 py-2.5 text-sm text-ink placeholder-ink/30 focus:border-coral focus:outline-none disabled:bg-ink/5 disabled:text-ink/40"
+            className="rounded-xl border border-coral-light px-3 py-2.5 text-sm text-ink placeholder-ink/30 focus:border-coral focus:outline-none disabled:bg-ink/5 disabled:text-ink/70"
           />
           {!isDirector && (
-            <p className="text-xs text-ink/40">Only the Director can change the centre name.</p>
+            <p className="text-xs text-ink/70">Only the Director can change the centre name.</p>
           )}
           {nameError && <p className={errorBannerClass}>{nameError}</p>}
           {nameSuccess && <p className={successBannerClass}>Centre name updated — visible on the kiosk immediately.</p>}
@@ -205,7 +205,7 @@ export default function SettingsClient({
             <button
               type="submit"
               disabled={namePending}
-              className="self-start rounded-full bg-coral px-5 py-2 text-sm font-semibold text-white hover:bg-coral-dark disabled:opacity-50 transition-colors"
+              className="self-start rounded-full bg-coral-dark px-5 py-2 text-sm font-semibold text-white hover:bg-coral-deep disabled:opacity-50 transition-colors"
             >
               {namePending ? "Saving…" : "Save name"}
             </button>
@@ -216,7 +216,7 @@ export default function SettingsClient({
       {/* Centre logo */}
       <section className="rounded-2xl border border-coral-light bg-white p-5">
         <h2 className="font-display text-base font-semibold text-ink mb-1">Centre logo</h2>
-        <p className="text-sm text-ink/50 mb-4">
+        <p className="text-sm text-ink/70 mb-4">
           Displayed on the kiosk sign-in screen. PNG with a transparent background works best. Max 2 MB.
         </p>
 
@@ -233,7 +233,7 @@ export default function SettingsClient({
               />
             </div>
             <div className="flex flex-col gap-2">
-              <span className="text-xs text-ink/40">
+              <span className="text-xs text-ink/70">
                 {preview ? "Preview — not saved yet" : "Current logo"}
               </span>
               {!preview && isDirector && (
@@ -249,7 +249,7 @@ export default function SettingsClient({
             </div>
           </div>
         ) : (
-          <div className="mb-4 flex h-20 w-48 items-center justify-center rounded-xl border-2 border-dashed border-coral-light text-sm text-ink/30">
+          <div className="mb-4 flex h-20 w-48 items-center justify-center rounded-xl border-2 border-dashed border-coral-light text-sm text-ink/70">
             No logo yet
           </div>
         )}
@@ -261,7 +261,7 @@ export default function SettingsClient({
               type="file"
               accept="image/jpeg,image/png,image/webp"
               onChange={handleFileChange}
-              className="block w-full text-sm text-ink/60 file:mr-3 file:rounded-full file:border-0 file:bg-coral-light file:px-4 file:py-1.5 file:text-sm file:font-medium file:text-coral-dark hover:file:bg-coral-light/70"
+              className="block w-full text-sm text-ink/70 file:mr-3 file:rounded-full file:border-0 file:bg-coral-light file:px-4 file:py-1.5 file:text-sm file:font-medium file:text-coral-dark hover:file:bg-coral-light/70"
             />
             {logoError && <p className={errorBannerClass}>{logoError}</p>}
             {logoSuccess && !preview && (
@@ -271,20 +271,20 @@ export default function SettingsClient({
               type="button"
               onClick={handleUpload}
               disabled={uploadPending || !preview}
-              className="self-start rounded-full bg-coral px-5 py-2 text-sm font-semibold text-white hover:bg-coral-dark disabled:opacity-50 transition-colors"
+              className="self-start rounded-full bg-coral-dark px-5 py-2 text-sm font-semibold text-white hover:bg-coral-deep disabled:opacity-50 transition-colors"
             >
               {uploadPending ? "Uploading…" : "Upload logo"}
             </button>
           </div>
         ) : (
-          <p className="text-xs text-ink/40">Only the Director can upload a logo.</p>
+          <p className="text-xs text-ink/70">Only the Director can upload a logo.</p>
         )}
       </section>
 
       {/* Kiosk preview hint */}
       <div className="rounded-2xl border border-sage-light bg-sage-light/30 p-4 text-sm text-sage-dark">
         <p className="font-semibold mb-1">How it appears on the kiosk</p>
-        <p className="text-ink/60">
+        <p className="text-ink/70">
           The kiosk header shows your logo and centre name instead of the DR. SparkPlay branding.
           Changes appear immediately — no restart needed.
         </p>
@@ -293,7 +293,7 @@ export default function SettingsClient({
       {/* Service governance (Reg 168) */}
       <section className="rounded-2xl border border-coral-light bg-white p-5">
         <h2 className="font-display text-base font-semibold text-ink mb-1">Service governance</h2>
-        <p className="text-sm text-ink/50 mb-4">
+        <p className="text-sm text-ink/70 mb-4">
           Your ACECQA approval numbers and nominated supervisor details (Reg 168 of the Education
           and Care Services National Regulations 2011). Required for regulatory correspondence,
           incident notifications, and assessment and rating visits.
@@ -301,10 +301,10 @@ export default function SettingsClient({
         <form action={handleGovSave} className="space-y-3">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-ink/60 mb-1">
+              <label className="block text-xs font-medium text-ink/70 mb-1">
                 Approved Provider Number
               </label>
-              <input
+              <input aria-label="Approved Provider Number"
                 name="approved_provider_number"
                 type="text"
                 placeholder="AP0000000"
@@ -314,10 +314,10 @@ export default function SettingsClient({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-ink/60 mb-1">
+              <label className="block text-xs font-medium text-ink/70 mb-1">
                 Service Approval Number
               </label>
-              <input
+              <input aria-label="Service Approval Number"
                 name="service_approval_number"
                 type="text"
                 placeholder="SE-00000000"
@@ -327,7 +327,7 @@ export default function SettingsClient({
               />
             </div>
           </div>
-          <p className="text-xs font-semibold text-ink/50 pt-1">Nominated supervisor</p>
+          <p className="text-xs font-semibold text-ink/70 pt-1">Nominated supervisor</p>
           <input
             name="nominated_supervisor_name"
             type="text"
@@ -357,13 +357,13 @@ export default function SettingsClient({
           {govError && <p className={errorBannerClass}>{govError}</p>}
           {govSuccess && <p className={successBannerClass}>Governance details saved.</p>}
           {!isDirector && (
-            <p className="text-xs text-ink/40">Only the Director can update governance details.</p>
+            <p className="text-xs text-ink/70">Only the Director can update governance details.</p>
           )}
           {isDirector && (
             <button
               type="submit"
               disabled={govPending}
-              className="rounded-full bg-coral px-5 py-2 text-sm font-semibold text-white hover:bg-coral-dark disabled:opacity-50 transition-colors"
+              className="rounded-full bg-coral-dark px-5 py-2 text-sm font-semibold text-white hover:bg-coral-deep disabled:opacity-50 transition-colors"
             >
               {govPending ? "Saving…" : "Save governance details"}
             </button>
@@ -374,7 +374,7 @@ export default function SettingsClient({
       {/* Observation type preferences */}
       <section className="rounded-2xl border border-coral-light bg-white p-5">
         <h2 className="font-display text-base font-semibold text-ink mb-1">Observation formats</h2>
-        <p className="text-sm text-ink/50 mb-4">
+        <p className="text-sm text-ink/70 mb-4">
           Choose which observation formats educators can use at your centre. Selected formats appear
           in the observation form. Under NQS QA1, using a variety of methods is expected.
         </p>
@@ -397,8 +397,8 @@ export default function SettingsClient({
                 disabled={!isDirector || obsPending}
                 className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   checked
-                    ? "border-coral bg-coral text-white"
-                    : "border-coral-light text-ink/60 hover:border-coral"
+                    ? "border-coral bg-coral-dark text-white"
+                    : "border-coral-light text-ink/70 hover:border-coral"
                 } disabled:opacity-50`}
               >
                 {t.short}
@@ -409,14 +409,14 @@ export default function SettingsClient({
         {obsError && <p className={`mt-2 ${errorBannerClass}`}>{obsError}</p>}
         {obsSuccess && <p className={`mt-2 ${successBannerClass}`}>Observation preferences saved.</p>}
         {!isDirector && (
-          <p className="mt-2 text-xs text-ink/40">Only the Director can change observation preferences.</p>
+          <p className="mt-2 text-xs text-ink/70">Only the Director can change observation preferences.</p>
         )}
         {isDirector && (
           <button
             type="button"
             onClick={handleObsSave}
             disabled={obsPending}
-            className="mt-4 rounded-full bg-coral px-5 py-2 text-sm font-semibold text-white hover:bg-coral-dark disabled:opacity-50 transition-colors"
+            className="mt-4 rounded-full bg-coral-dark px-5 py-2 text-sm font-semibold text-white hover:bg-coral-deep disabled:opacity-50 transition-colors"
           >
             {obsPending ? "Saving…" : "Save preferences"}
           </button>
@@ -466,7 +466,7 @@ export default function SettingsClient({
       <section className="rounded-2xl border border-ink/10 bg-white p-5 space-y-4">
         <div>
           <h2 className="font-display text-base font-semibold text-ink">Material order alert lead time</h2>
-          <p className="mt-1 text-sm text-ink/60">
+          <p className="mt-1 text-sm text-ink/70">
             How many days before an activity is scheduled should DR. SparkPlay alert you that materials are
             missing or low in stock? The default is 14 days, giving you time to order and receive supplies.
           </p>
@@ -479,14 +479,14 @@ export default function SettingsClient({
             value={leadDays}
             onChange={(e) => setLeadDays(Number(e.target.value))}
             disabled={!isDirector}
-            className="w-24 rounded-xl border border-ink/20 px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-coral/40 disabled:bg-ink/5 disabled:text-ink/40"
+            className="w-24 rounded-xl border border-ink/20 px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-coral/40 disabled:bg-ink/5 disabled:text-ink/70"
           />
-          <span className="text-sm text-ink/60">days</span>
+          <span className="text-sm text-ink/70">days</span>
         </div>
         {leadDaysError && <p className={errorBannerClass}>{leadDaysError}</p>}
         {leadDaysSuccess && <p className={successBannerClass}>Alert lead time saved.</p>}
         {!isDirector && (
-          <p className="text-xs text-ink/40">Only the Director can change this setting.</p>
+          <p className="text-xs text-ink/70">Only the Director can change this setting.</p>
         )}
         {isDirector && (
           <button
@@ -503,7 +503,7 @@ export default function SettingsClient({
               });
             }}
             disabled={leadDaysPending}
-            className="rounded-full bg-coral px-5 py-2 text-sm font-semibold text-white hover:bg-coral-dark disabled:opacity-50 transition-colors"
+            className="rounded-full bg-coral-dark px-5 py-2 text-sm font-semibold text-white hover:bg-coral-deep disabled:opacity-50 transition-colors"
           >
             {leadDaysPending ? "Saving…" : "Save lead time"}
           </button>
@@ -514,7 +514,7 @@ export default function SettingsClient({
       <section className="rounded-2xl border border-ink/10 bg-white p-5 space-y-4">
         <div>
           <h2 className="font-display text-base font-semibold text-ink">State / territory jurisdiction</h2>
-          <p className="mt-1 text-sm text-ink/60">
+          <p className="mt-1 text-sm text-ink/70">
             Sets the ratio tier used on the On Site Board. NSW and WA use 1:10 for 3–6 year olds instead of the national 1:11.
           </p>
         </div>
@@ -523,7 +523,7 @@ export default function SettingsClient({
             value={selectedJurisdiction}
             onChange={(e) => setSelectedJurisdiction(e.target.value)}
             disabled={!isDirector}
-            className="rounded-xl border border-ink/20 px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-coral/40 disabled:bg-ink/5 disabled:text-ink/40"
+            className="rounded-xl border border-ink/20 px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-coral/40 disabled:bg-ink/5 disabled:text-ink/70"
           >
             <option value="national">National (default)</option>
             <option value="nsw">New South Wales</option>
@@ -539,7 +539,7 @@ export default function SettingsClient({
         {jurisdictionError && <p className={errorBannerClass}>{jurisdictionError}</p>}
         {jurisdictionSuccess && <p className={successBannerClass}>Jurisdiction saved.</p>}
         {!isDirector && (
-          <p className="text-xs text-ink/40">Only the Director can change this setting.</p>
+          <p className="text-xs text-ink/70">Only the Director can change this setting.</p>
         )}
         {isDirector && (
           <button
@@ -554,7 +554,7 @@ export default function SettingsClient({
               });
             }}
             disabled={jurisdictionPending}
-            className="rounded-full bg-coral px-5 py-2 text-sm font-semibold text-white hover:bg-coral-dark disabled:opacity-50 transition-colors"
+            className="rounded-full bg-coral-dark px-5 py-2 text-sm font-semibold text-white hover:bg-coral-deep disabled:opacity-50 transition-colors"
           >
             {jurisdictionPending ? "Saving…" : "Save jurisdiction"}
           </button>
@@ -564,18 +564,18 @@ export default function SettingsClient({
       {isDirector && (
         <section className="rounded-2xl border border-ink/10 bg-white p-5 space-y-2">
           <h2 className="font-display text-lg font-semibold text-ink">Data backup &amp; export</h2>
-          <p className="text-sm text-ink/60">
+          <p className="text-sm text-ink/70">
             Download every record your service owns — children, staff, observations, incidents, health plans,
             policies, invoices, and everything else — as one JSON file. Useful as a backup, or if you ever need
             to move your data elsewhere.
           </p>
           <a
             href="/api/data-export"
-            className="inline-block rounded-full bg-coral px-5 py-2 text-sm font-semibold text-white hover:bg-coral-dark transition-colors"
+            className="inline-block rounded-full bg-coral-dark px-5 py-2 text-sm font-semibold text-white hover:bg-coral-deep transition-colors"
           >
             Export all my data
           </a>
-          <p className="text-xs text-ink/40">Director-only. Limited to 3 exports per hour.</p>
+          <p className="text-xs text-ink/70">Director-only. Limited to 3 exports per hour.</p>
         </section>
       )}
     </div>

@@ -15,7 +15,7 @@ export default function PageTrail() {
   if (!item || pathname === "/dashboard") return null;
   const deeper = pathname !== item.href;
   return (
-    <nav aria-label="Breadcrumb" className="mb-3 text-xs text-ink/45 print:hidden">
+    <nav aria-label="Breadcrumb" className="mb-3 text-xs text-ink/70 print:hidden">
       <ol className="flex flex-wrap items-center gap-1">
         <li>
           <span aria-hidden>{item.group.icon}</span> {item.group.label}
@@ -27,13 +27,13 @@ export default function PageTrail() {
               {item.label}
             </Link>
           ) : (
-            <span aria-current="page" className="font-medium text-ink/60">{item.label}</span>
+            <span aria-current="page" className="font-medium text-ink/70">{item.label}</span>
           )}
         </li>
         {deeper && (
           <>
             <li aria-hidden>›</li>
-            <li className="text-ink/45">Details</li>
+            <li className="text-ink/70">Details</li>
           </>
         )}
       </ol>

@@ -28,7 +28,7 @@ export default async function ParentBSPPage() {
         <h1 className="font-display text-3xl font-semibold text-coral-dark">
           Behaviour Support Plans
         </h1>
-        <p className={`mt-6 p-5 text-sm text-ink/50 ${cardClass}`}>
+        <p className={`mt-6 p-5 text-sm text-ink/70 ${cardClass}`}>
           No children are linked to your account yet.
         </p>
       </div>
@@ -52,11 +52,11 @@ export default async function ParentBSPPage() {
         <h1 className="font-display text-3xl font-semibold text-coral-dark">
           Behaviour Support Plans
         </h1>
-        <p className="mt-1 text-sm text-ink/60">
+        <p className="mt-1 text-sm text-ink/70">
           Plans created by your child&apos;s educators will appear here when they&apos;re ready to
           share with you.
         </p>
-        <p className={`mt-6 p-5 text-sm text-ink/50 ${cardClass}`}>
+        <p className={`mt-6 p-5 text-sm text-ink/70 ${cardClass}`}>
           No active plans at the moment.
         </p>
       </div>
@@ -77,11 +77,11 @@ export default async function ParentBSPPage() {
       <h1 className="font-display text-3xl font-semibold text-coral-dark">
         Behaviour Support Plans
       </h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         These plans have been created by your child&apos;s educators. You can read the strategies,
         add your home approach, and acknowledge the plan.
       </p>
-      <p className="mt-1 text-xs text-ink/40">
+      <p className="mt-1 text-xs text-ink/70">
         These are confidential documents. They are not a clinical diagnosis — they are a shared
         approach to supporting your child&apos;s wellbeing at the service and at home.
       </p>
@@ -105,7 +105,7 @@ export default async function ParentBSPPage() {
                     </span>
                   </div>
                   {plan.review_date && (
-                    <p className="mt-0.5 text-xs text-ink/40">
+                    <p className="mt-0.5 text-xs text-ink/70">
                       Review date:{" "}
                       {new Date(plan.review_date).toLocaleDateString("en-AU", {
                         day: "numeric",
@@ -122,7 +122,7 @@ export default async function ParentBSPPage() {
                     <div className="grid gap-3 sm:grid-cols-2">
                       {plan.child_strengths && (
                         <div>
-                          <p className="text-xs font-semibold uppercase tracking-widest text-ink/40">
+                          <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">
                             Strengths
                           </p>
                           <p className="mt-1 whitespace-pre-wrap text-sm text-ink/80">
@@ -132,7 +132,7 @@ export default async function ParentBSPPage() {
                       )}
                       {plan.child_interests && (
                         <div>
-                          <p className="text-xs font-semibold uppercase tracking-widest text-ink/40">
+                          <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">
                             Current interests
                           </p>
                           <p className="mt-1 whitespace-pre-wrap text-sm text-ink/80">
@@ -145,22 +145,22 @@ export default async function ParentBSPPage() {
 
                   {/* Behaviour */}
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-widest text-ink/40">
+                    <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">
                       Behaviour
                     </p>
                     <p className="mt-1 whitespace-pre-wrap text-sm text-ink/80">
                       {plan.behaviour_description}
                     </p>
                     {plan.behaviour_triggers && (
-                      <p className="mt-1 text-sm text-ink/60">
+                      <p className="mt-1 text-sm text-ink/70">
                         <span className="font-medium">Triggers:</span> {plan.behaviour_triggers}
                       </p>
                     )}
-                    <p className="mt-1 text-xs text-ink/40">
+                    <p className="mt-1 text-xs text-ink/70">
                       {FREQUENCY_LABELS[plan.behaviour_frequency]}
                     </p>
                     {plan.behaviour_function && (
-                      <p className="mt-1 text-sm text-ink/60">
+                      <p className="mt-1 text-sm text-ink/70">
                         <span className="font-medium">Possible reason:</span>{" "}
                         {plan.behaviour_function}
                       </p>
@@ -170,7 +170,7 @@ export default async function ParentBSPPage() {
                   {/* Educator strategies */}
                   {plan.educator_strategies && (
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-widest text-ink/40">
+                      <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">
                         What we&apos;re doing at the service
                       </p>
                       <p className="mt-1 whitespace-pre-wrap text-sm text-ink/80">
@@ -194,7 +194,7 @@ export default async function ParentBSPPage() {
                   {/* Environment adjustments */}
                   {plan.environment_adjustments && (
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-widest text-ink/40">
+                      <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">
                         Environment adjustments
                       </p>
                       <p className="mt-1 whitespace-pre-wrap text-sm text-ink/80">
@@ -206,7 +206,7 @@ export default async function ParentBSPPage() {
                   {/* External supports */}
                   {plan.external_support_notes && (
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-widest text-ink/40">
+                      <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">
                         External support professionals
                       </p>
                       <p className="mt-1 whitespace-pre-wrap text-sm text-ink/80">
@@ -221,7 +221,7 @@ export default async function ParentBSPPage() {
                   <h3 className="font-display text-sm font-semibold text-ink">
                     Your family&apos;s response
                   </h3>
-                  <p className="mt-0.5 text-xs text-ink/50">
+                  <p className="mt-0.5 text-xs text-ink/70">
                     Share what you see at home and the strategies you&apos;ll use. This is shared
                     with your child&apos;s educators.
                   </p>
@@ -232,7 +232,7 @@ export default async function ParentBSPPage() {
                         ✓ You acknowledged this plan
                       </span>
                       {response.acknowledged_at && (
-                        <span className="text-xs text-ink/30">
+                        <span className="text-xs text-ink/70">
                           {new Date(response.acknowledged_at).toLocaleDateString("en-AU", {
                             day: "numeric",
                             month: "short",
@@ -248,10 +248,10 @@ export default async function ParentBSPPage() {
                     <input type="hidden" name="child_id" value={child.id} />
 
                     <div>
-                      <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+                      <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
                         What do you notice at home?
                       </label>
-                      <textarea
+                      <textarea aria-label="What do you notice at home?"
                         name="home_context"
                         defaultValue={response?.home_context ?? ""}
                         rows={3}
@@ -261,10 +261,10 @@ export default async function ParentBSPPage() {
                     </div>
 
                     <div>
-                      <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+                      <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
                         Our family strategies
                       </label>
-                      <textarea
+                      <textarea aria-label="Our family strategies"
                         name="family_strategies"
                         defaultValue={response?.family_strategies ?? ""}
                         rows={3}
@@ -290,7 +290,7 @@ export default async function ParentBSPPage() {
 
                     <button
                       type="submit"
-                      className="rounded-xl bg-coral px-4 py-2 text-sm font-semibold text-white hover:bg-coral-dark"
+                      className="rounded-xl bg-coral-dark px-4 py-2 text-sm font-semibold text-white hover:bg-coral-deep"
                     >
                       {response ? "Update response" : "Submit response"}
                     </button>

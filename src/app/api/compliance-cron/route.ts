@@ -45,7 +45,7 @@ export async function GET(request: Request) {
       await sendEmail({
         to: u.user.email,
         subject: "Regulator notifications due",
-        html: `<p>These notifications are overdue or due within 24 hours:</p><ul>${rows}</ul><p>Open <strong>Daily Forms → Regulator Notifications</strong> in DR. SparkPlay.</p>`,
+        html: `<p>These notifications are overdue or due within 24 hours:</p><ul>${rows}</ul><p>Open <strong>Safety &amp; Incidents → Regulator Notifications</strong> in DR. SparkPlay.</p>`,
       });
       emailed++;
     } catch (err) {

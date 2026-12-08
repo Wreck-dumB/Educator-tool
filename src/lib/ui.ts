@@ -7,7 +7,7 @@ export const inputClass =
 export const cardClass = "rounded-2xl border border-coral-light bg-white shadow-sm";
 
 export const primaryButtonClass =
-  "rounded-full bg-coral px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-coral-dark disabled:opacity-50";
+  "rounded-full bg-coral-dark px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-coral-deep disabled:opacity-50";
 
 export const secondaryButtonClass =
   "rounded-full border-2 border-sage px-4 py-2 text-sm font-semibold text-sage-dark transition-colors hover:bg-sage-light disabled:opacity-50";

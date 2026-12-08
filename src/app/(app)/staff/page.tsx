@@ -33,7 +33,7 @@ export default async function StaffPage({
   if (!service || !user) {
     return (
       <div className="mx-auto max-w-2xl">
-        <p className="text-sm text-ink/50">No active service membership.</p>
+        <p className="text-sm text-ink/70">No active service membership.</p>
       </div>
     );
   }
@@ -47,7 +47,7 @@ export default async function StaffPage({
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="font-display text-3xl font-semibold text-coral-dark">{service.name} — Staff</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         {canManage
           ? "Invite staff, change roles, or remove access. Removing someone keeps their historical records exactly as attributed — it only revokes future access."
           : "Your role at this service."}
@@ -86,7 +86,7 @@ export default async function StaffPage({
       )}
 
       {canManage && (
-            <p className="mt-1 text-xs text-ink/50">
+            <p className="mt-1 text-xs text-ink/70">
               Staff and 2ICs can only see children&apos;s and families&apos; information while signed in for a shift.
               The Director and anyone ticked as a Responsible Person can see it at any time.
             </p>
@@ -97,7 +97,7 @@ export default async function StaffPage({
             <li key={m.id} className="flex items-center justify-between gap-3 px-4 py-3">
               <div>
                 <p className="text-sm font-medium text-ink">{m.displayName}</p>
-                <p className="text-xs text-ink/50">
+                <p className="text-xs text-ink/70">
                   {ROLE_LABELS[m.role]} · {m.status === "active" ? "Active" : "Removed"}
                   {m.role !== "director" && m.is_responsible_person && " · Responsible Person"}
                   {m.is_educational_leader && " · Educational Leader"}
@@ -106,7 +106,7 @@ export default async function StaffPage({
                 </p>
                 {isDirector && (
                   <details className="mt-1">
-                    <summary className="cursor-pointer text-[11px] text-ink/40 hover:text-coral-dark">Employment details</summary>
+                    <summary className="cursor-pointer text-[11px] text-ink/70 hover:text-coral-dark">Employment details</summary>
                     <form action={updateStaffEmployment} className="mt-1 flex flex-wrap items-center gap-2">
                       <input type="hidden" name="id" value={m.id} />
                       <input type="date" name="started_on" defaultValue={m.started_on ?? ""} className="rounded-lg border border-coral-light px-2 py-1 text-xs" />
@@ -148,7 +148,7 @@ export default async function StaffPage({
       {canManage && (
         <div className={`mt-6 p-4 ${cardClass}`}>
           <h2 className="font-display text-sm font-semibold text-ink">Attendance export</h2>
-          <p className="mt-1 text-xs text-ink/50">
+          <p className="mt-1 text-xs text-ink/70">
             Download staff sign-in/out records as a CSV for payroll or compliance. Times are AEST.
           </p>
           <AttendanceExport />
@@ -182,7 +182,7 @@ export default async function StaffPage({
                 <li key={invite.id} className="flex items-center justify-between gap-3 py-2">
                   <div>
                     <p className="text-sm text-ink/80">{invite.invited_email}</p>
-                    <p className="text-xs text-ink/40">{ROLE_LABELS[invite.invited_role]} · {invite.status}</p>
+                    <p className="text-xs text-ink/70">{ROLE_LABELS[invite.invited_role]} · {invite.status}</p>
                   </div>
                   {invite.status === "pending" && (
                     <form action={revokeStaffInvite}>

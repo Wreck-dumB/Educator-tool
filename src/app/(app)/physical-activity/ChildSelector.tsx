@@ -64,7 +64,7 @@ export function ChildSelector({ children, name = "child_ids" }: Props) {
       >
         <span className="truncate">{label}</span>
         <svg
-          className={`h-4 w-4 shrink-0 text-ink/40 transition-transform ${open ? "rotate-180" : ""}`}
+          className={`h-4 w-4 shrink-0 text-ink/70 transition-transform ${open ? "rotate-180" : ""}`}
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -125,7 +125,7 @@ export function ChildSelector({ children, name = "child_ids" }: Props) {
                   setOpen(false);
                   setSearch("");
                 }}
-                className="ml-4 text-xs font-medium text-ink/40 hover:text-ink"
+                className="ml-4 text-xs font-medium text-ink/70 hover:text-ink"
               >
                 Done ({selected.length} selected)
               </button>

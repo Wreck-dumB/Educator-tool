@@ -82,7 +82,7 @@ export default async function ProgramTodayPage({
       </div>
 
       <h1 className="mt-4 font-display text-2xl font-semibold text-coral-dark">{program.title}</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         The room&rsquo;s plan for the day — open an activity for what to actually do, so it&rsquo;s easy to follow even if you&rsquo;re not usually in this room.
       </p>
 
@@ -96,8 +96,8 @@ export default async function ProgramTodayPage({
                 href={`/programs/${id}/today?date=${date}`}
                 className={
                   isSelected
-                    ? "rounded-full bg-coral px-4 py-1.5 text-sm font-semibold text-white"
-                    : "rounded-full border border-coral-light px-4 py-1.5 text-sm font-medium text-ink/60 hover:bg-coral-light/40"
+                    ? "rounded-full bg-coral-dark px-4 py-1.5 text-sm font-semibold text-white"
+                    : "rounded-full border border-coral-light px-4 py-1.5 text-sm font-medium text-ink/70 hover:bg-coral-light/40"
                 }
               >
                 {formatDateLabel(date)}
@@ -109,11 +109,11 @@ export default async function ProgramTodayPage({
 
       <div className="mt-6 space-y-6">
         {groups.length === 0 && (
-          <p className="text-sm text-ink/50">Nothing planned for this day yet.</p>
+          <p className="text-sm text-ink/70">Nothing planned for this day yet.</p>
         )}
         {groups.map((group) => (
           <div key={group.label}>
-            <h2 className="font-display text-sm font-semibold uppercase tracking-wide text-ink/50">{group.label}</h2>
+            <h2 className="font-display text-sm font-semibold uppercase tracking-wide text-ink/70">{group.label}</h2>
             <div className="mt-2 space-y-3">
               {group.entries.map((entry) => (
                 <EntryCard
@@ -163,9 +163,9 @@ function EntryCard({
       <summary className="flex cursor-pointer items-start justify-between gap-3 p-4">
         <div>
           <p className="font-display text-base font-semibold text-ink">{entry.title}</p>
-          {entry.notes && <p className="mt-0.5 text-sm text-ink/60">{entry.notes}</p>}
+          {entry.notes && <p className="mt-0.5 text-sm text-ink/70">{entry.notes}</p>}
         </div>
-        <span className="shrink-0 text-xs text-ink/40 group-open:hidden">Tap for directions</span>
+        <span className="shrink-0 text-xs text-ink/70 group-open:hidden">Tap for directions</span>
       </summary>
 
       <div className="border-t border-coral-light px-4 pb-4 pt-4">
@@ -173,7 +173,7 @@ function EntryCard({
           <>
             {activity.steps.length > 0 && (
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">What to do</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-ink/70">What to do</p>
                 <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm text-ink">
                   {activity.steps.map((step, i) => (
                     <li key={i}>{step}</li>
@@ -183,13 +183,13 @@ function EntryCard({
             )}
             {activity.materials_used.length > 0 && (
               <div className="mt-3">
-                <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">Materials</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-ink/70">Materials</p>
                 <p className="mt-1 text-sm text-ink/70">{activity.materials_used.join(", ")}</p>
               </div>
             )}
             {activity.reflection_prompts.length > 0 && (
               <div className="mt-3">
-                <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">Reflect afterward</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-ink/70">Reflect afterward</p>
                 <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-ink/70">
                   {activity.reflection_prompts.map((p, i) => (
                     <li key={i}>{p}</li>
@@ -203,7 +203,7 @@ function EntryCard({
           </>
         ) : hasCustomSteps ? (
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">What to do</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-ink/70">What to do</p>
             <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm text-ink">
               {entry.steps.map((step, i) => (
                 <li key={i}>{step}</li>
@@ -211,9 +211,9 @@ function EntryCard({
             </ol>
           </div>
         ) : (
-          <p className="text-sm text-ink/50">
+          <p className="text-sm text-ink/70">
             No step-by-step directions added yet.{" "}
-            <Link href={`/programs/${programId}`} className="text-coral-dark hover:underline">
+            <Link href={`/programs/${programId}`} className="text-coral-dark underline hover:text-coral-deep">
               Add some in the editor →
             </Link>
           </p>

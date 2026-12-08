@@ -74,7 +74,7 @@ export default function TransitionEditor({
           {generating ? "Generating…" : text ? "Re-generate with AI" : "Generate with AI"}
         </button>
         {text && (
-          <span className="text-xs text-ink/40">
+          <span className="text-xs text-ink/70">
             Review and edit the draft below before saving.
           </span>
         )}
@@ -85,7 +85,7 @@ export default function TransitionEditor({
       )}
 
       {generating && (
-        <div className="rounded-xl border border-coral-light bg-white px-4 py-8 text-center text-sm text-ink/40">
+        <div className="rounded-xl border border-coral-light bg-white px-4 py-8 text-center text-sm text-ink/70">
           Generating {TYPE_LABELS[transitionType]?.toLowerCase()} for {childName}…
         </div>
       )}
@@ -98,7 +98,7 @@ export default function TransitionEditor({
           <label className="block text-sm font-medium text-ink/70 mb-1">
             Statement text
           </label>
-          <textarea
+          <textarea aria-label="Statement text"
             name="draft_text"
             rows={16}
             value={text}
@@ -128,7 +128,7 @@ export default function TransitionEditor({
             Finalise statement
           </button>
         </div>
-        <p className="text-xs text-ink/40">
+        <p className="text-xs text-ink/70">
           Finalised statements are locked and cannot be edited. Use &ldquo;Save draft&rdquo; while
           still revising.
         </p>

@@ -27,7 +27,7 @@ export default async function ParentPermissionSlipsPage({
   return (
     <div>
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Permission slips</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Review and sign from here — no paper to lose, damage, or forget.
       </p>
 
@@ -35,7 +35,7 @@ export default async function ParentPermissionSlipsPage({
 
       <div className="mt-6 space-y-4">
         {entriesByChild.flatMap(({ entries }) => entries).length === 0 && (
-          <p className="text-sm text-ink/50">No permission slips right now.</p>
+          <p className="text-sm text-ink/70">No permission slips right now.</p>
         )}
 
         {entriesByChild.map(({ child, entries }) =>
@@ -50,7 +50,7 @@ export default async function ParentPermissionSlipsPage({
                     {SLIP_TYPE_LABELS[slip.slip_type]}
                   </span>
                 </div>
-                <p className="text-xs text-ink/50">For {child.first_name}</p>
+                <p className="text-xs text-ink/70">For {child.first_name}</p>
                 <p className="mt-2 whitespace-pre-line text-sm text-ink/80">{version.body_text}</p>
 
                 {version.requires_high_stakes_ack && (

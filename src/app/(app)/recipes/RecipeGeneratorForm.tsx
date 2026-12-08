@@ -106,14 +106,14 @@ export default function RecipeGeneratorForm({
               </li>
             ))}
           </ul>
-          <p className="mt-1.5 text-[11px] text-ink/40">
+          <p className="mt-1.5 text-[11px] text-ink/70">
             Recipes will avoid these allergens or provide substitutions. Always verify against the child&apos;s actual enrolment record.
           </p>
         </div>
       )}
 
       <label className="block text-sm font-medium text-ink/70">What do you need?</label>
-      <textarea
+      <textarea aria-label="What do you need?"
         rows={3}
         value={userInput}
         onChange={(e) => setUserInput(e.target.value)}
@@ -147,7 +147,7 @@ export default function RecipeGeneratorForm({
         <label className="block text-sm font-medium text-ink/70">
           Must avoid / allergens
           {allergyKids.length === 0 && (
-            <span className="ml-1.5 text-xs font-normal text-ink/40">(no restrictions found for today — edit manually if needed)</span>
+            <span className="ml-1.5 text-xs font-normal text-ink/70">(no restrictions found for today — edit manually if needed)</span>
           )}
         </label>
         <textarea
@@ -161,7 +161,7 @@ export default function RecipeGeneratorForm({
 
       <div className="mt-3 max-w-[10rem]">
         <label className="block text-sm font-medium text-ink/70">Servings</label>
-        <input
+        <input aria-label="Servings"
           type="number"
           min={1}
           value={servings}
@@ -180,8 +180,8 @@ export default function RecipeGeneratorForm({
               onClick={() => setCount(n)}
               className={`rounded-full px-3 py-1 text-sm font-medium transition-colors ${
                 count === n
-                  ? "bg-coral text-white"
-                  : "border border-coral-light/60 text-ink/60 hover:bg-coral-light/40"
+                  ? "bg-coral-dark text-white"
+                  : "border border-coral-light/60 text-ink/70 hover:bg-coral-light/40"
               }`}
             >
               {n}
@@ -230,7 +230,7 @@ export default function RecipeGeneratorForm({
                   onClick={() => toggleQuickList(idx)}
                   className={`mt-0.5 shrink-0 rounded-full px-2.5 py-1 text-xs font-medium transition-colors ${
                     quickList.has(idx)
-                      ? "bg-sage text-white hover:bg-sage-dark"
+                      ? "bg-sage-dark text-white hover:bg-sage-deep"
                       : "border border-sage-light text-sage-dark hover:bg-sage-light"
                   }`}
                 >
@@ -238,7 +238,7 @@ export default function RecipeGeneratorForm({
                 </button>
               </div>
               {recipe.description && <p className="mt-1 text-sm text-ink/70">{recipe.description}</p>}
-              <div className="mt-2 flex flex-wrap gap-2 text-xs text-ink/50">
+              <div className="mt-2 flex flex-wrap gap-2 text-xs text-ink/70">
                 {recipe.prepTimeMinutes && <span>⏱ {recipe.prepTimeMinutes} min</span>}
                 {recipe.servings && <span>🍽 {recipe.servings} servings</span>}
                 {recipe.ageRange && <span>👶 {recipe.ageRange}</span>}

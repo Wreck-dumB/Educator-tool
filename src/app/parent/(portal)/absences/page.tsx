@@ -42,7 +42,7 @@ export default async function ParentAbsencesPage({
   return (
     <div>
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Report Absence</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Let the service know your child won&apos;t be in. You can notify up to 14 days in advance.
       </p>
 
@@ -54,7 +54,7 @@ export default async function ParentAbsencesPage({
       )}
 
       {children.length === 0 ? (
-        <p className={`mt-6 p-5 text-sm text-ink/50 ${cardClass}`}>
+        <p className={`mt-6 p-5 text-sm text-ink/70 ${cardClass}`}>
           No children are linked to your account yet.
         </p>
       ) : (
@@ -77,7 +77,7 @@ export default async function ParentAbsencesPage({
 
           <div>
             <label className="mb-1 block text-sm font-medium text-ink">Date of absence</label>
-            <input
+            <input aria-label="Date of absence"
               type="date"
               name="absence_date"
               required
@@ -90,7 +90,7 @@ export default async function ParentAbsencesPage({
 
           <div>
             <label className="mb-1 block text-sm font-medium text-ink">Reason (optional)</label>
-            <select name="reason" className={inputClass}>
+            <select aria-label="Reason (optional)" name="reason" className={inputClass}>
               <option value="">Select a reason…</option>
               <option value="Sick">Sick</option>
               <option value="Family holiday">Family holiday</option>
@@ -124,12 +124,12 @@ export default async function ParentAbsencesPage({
                       month: "short",
                     })}
                   </p>
-                  {n.reason && <p className="text-xs text-ink/50">{n.reason}</p>}
+                  {n.reason && <p className="text-xs text-ink/70">{n.reason}</p>}
                 </div>
                 <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                   n.acknowledged_at
                     ? "bg-sage-light text-sage-dark"
-                    : "bg-ink/5 text-ink/50"
+                    : "bg-ink/5 text-ink/70"
                 }`}>
                   {n.acknowledged_at ? "Seen" : "Pending"}
                 </span>

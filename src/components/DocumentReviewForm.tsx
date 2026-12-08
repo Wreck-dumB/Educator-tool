@@ -48,7 +48,7 @@ function QualityDots({ score }: { score: number }) {
           className={`h-2.5 w-2.5 rounded-full ${i < score ? "bg-coral" : "bg-coral-light"}`}
         />
       ))}
-      <span className="ml-1.5 text-xs font-semibold text-ink/60">{score}/10</span>
+      <span className="ml-1.5 text-xs font-semibold text-ink/70">{score}/10</span>
     </div>
   );
 }
@@ -196,12 +196,12 @@ export default function DocumentReviewForm({ canManage }: { canManage: boolean }
           {file ? (
             <div>
               <p className="text-sm font-semibold text-ink">{file.name}</p>
-              <p className="text-xs text-ink/50">{(file.size / 1024).toFixed(0)} KB — click to change</p>
+              <p className="text-xs text-ink/70">{(file.size / 1024).toFixed(0)} KB — click to change</p>
             </div>
           ) : (
             <div>
               <p className="text-sm font-semibold text-ink">Drop a file here, or click to browse</p>
-              <p className="text-xs text-ink/50 mt-0.5">PDF or DOCX, up to 20 MB</p>
+              <p className="text-xs text-ink/70 mt-0.5">PDF or DOCX, up to 20 MB</p>
             </div>
           )}
         </div>
@@ -209,7 +209,7 @@ export default function DocumentReviewForm({ canManage }: { canManage: boolean }
         {/* Category */}
         <div>
           <label className="block text-sm font-medium text-ink/70">Document type</label>
-          <select
+          <select aria-label="Document type"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
             className="mt-1 block w-full rounded-xl border border-coral-light bg-white px-3 py-2 text-sm text-ink shadow-sm focus:border-coral focus:outline-none focus:ring-1 focus:ring-coral"
@@ -227,7 +227,7 @@ export default function DocumentReviewForm({ canManage }: { canManage: boolean }
         <button
           type="submit"
           disabled={!file || isPending}
-          className="rounded-full bg-coral px-6 py-2.5 text-sm font-semibold text-white hover:bg-coral-dark transition-colors disabled:opacity-50"
+          className="rounded-full bg-coral-dark px-6 py-2.5 text-sm font-semibold text-white hover:bg-coral-deep transition-colors disabled:opacity-50"
         >
           {isPending ? "Reviewing… this may take a moment" : "Review with AI"}
         </button>
@@ -239,7 +239,7 @@ export default function DocumentReviewForm({ canManage }: { canManage: boolean }
           <div className="rounded-2xl border border-coral-light bg-white p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-ink/40">
+                <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">
                   {result.document_type_detected}
                 </p>
                 <p className="mt-0.5 text-sm text-ink/70">{result.filename}</p>
@@ -252,7 +252,7 @@ export default function DocumentReviewForm({ canManage }: { canManage: boolean }
             </div>
             <p className="mt-3 text-sm text-ink/80">{result.summary}</p>
             <div className="mt-3">
-              <p className="mb-1.5 text-xs font-medium text-ink/50">Overall quality</p>
+              <p className="mb-1.5 text-xs font-medium text-ink/70">Overall quality</p>
               <QualityDots score={result.quality_score} />
             </div>
             {result.truncated && (
@@ -324,14 +324,14 @@ export default function DocumentReviewForm({ canManage }: { canManage: boolean }
             </section>
           )}
 
-          <p className="text-xs text-ink/40">
+          <p className="text-xs text-ink/70">
             AI-generated — use as a starting point for your professional review, not a replacement for it.
           </p>
 
           {canManage && (
             <section className="rounded-2xl border border-coral-light bg-white p-5">
               <h3 className="font-display text-sm font-semibold text-ink">Generate an updated policy</h3>
-              <p className="mt-1 text-xs text-ink/60">
+              <p className="mt-1 text-xs text-ink/70">
                 Describe anything you&apos;d like added or amended, and DR. SparkPlay will draft a complete
                 updated version — addressing the gaps above plus your notes. Saving takes you straight to
                 the full document, ready to print/save as PDF or download as an editable Word file.
@@ -377,7 +377,7 @@ export default function DocumentReviewForm({ canManage }: { canManage: boolean }
                     </>
                   )}
                   {regenerated.policy.relatedLegislation.length > 0 && (
-                    <p className="mt-3 text-xs text-ink/50">
+                    <p className="mt-3 text-xs text-ink/70">
                       <span className="font-medium">Related legislation/areas:</span>{" "}
                       {regenerated.policy.relatedLegislation.join("; ")}
                     </p>

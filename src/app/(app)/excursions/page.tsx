@@ -24,7 +24,7 @@ export default async function ExcursionsPage({
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Excursions</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Plan excursions with linked risk assessments, permission slips, and attendee lists.
       </p>
 
@@ -38,19 +38,19 @@ export default async function ExcursionsPage({
             <input name="destination" type="text" required placeholder="Destination address or name" className={inputClass} />
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-ink/60">Date</label>
-                <input name="excursion_date" type="date" required className={inputClass} />
+                <label className="block text-xs font-medium text-ink/70">Date</label>
+                <input aria-label="Date" name="excursion_date" type="date" required className={inputClass} />
               </div>
               <input name="transport_method" type="text" placeholder="Transport (e.g. bus, walking)" className={`${inputClass} mt-5`} />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-ink/60">Departure time</label>
-                <input name="departure_time" type="time" className={inputClass} />
+                <label className="block text-xs font-medium text-ink/70">Departure time</label>
+                <input aria-label="Departure time" name="departure_time" type="time" className={inputClass} />
               </div>
               <div>
-                <label className="block text-xs font-medium text-ink/60">Return time</label>
-                <input name="return_time" type="time" className={inputClass} />
+                <label className="block text-xs font-medium text-ink/70">Return time</label>
+                <input aria-label="Return time" name="return_time" type="time" className={inputClass} />
               </div>
             </div>
             <input name="supervisor_ratio" type="text" placeholder="Supervisor ratio (e.g. 1:4)" className={inputClass} />
@@ -71,7 +71,7 @@ export default async function ExcursionsPage({
                 <Link href={`/excursions/${e.id}`} className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-coral-light/30 transition-colors">
                   <div>
                     <p className="text-sm font-semibold text-ink">{e.title}</p>
-                    <p className="text-xs text-ink/50">
+                    <p className="text-xs text-ink/70">
                       {new Date(e.excursion_date + "T12:00:00").toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" })}
                       {e.destination && ` · ${e.destination}`}
                     </p>
@@ -95,7 +95,7 @@ export default async function ExcursionsPage({
       {past.length > 0 && (
         <div className={`mt-4 ${cardClass}`}>
           <div className="border-b border-coral-light px-4 py-3">
-            <h2 className="font-display text-sm font-semibold text-ink/50">Past excursions</h2>
+            <h2 className="font-display text-sm font-semibold text-ink/70">Past excursions</h2>
           </div>
           <ul className="divide-y divide-coral-light">
             {past.slice(0, 10).map((e) => (
@@ -103,7 +103,7 @@ export default async function ExcursionsPage({
                 <Link href={`/excursions/${e.id}`} className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-coral-light/30 transition-colors">
                   <div>
                     <p className="text-sm text-ink/70">{e.title}</p>
-                    <p className="text-xs text-ink/40">
+                    <p className="text-xs text-ink/70">
                       {new Date(e.excursion_date + "T12:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" })}
                     </p>
                   </div>
@@ -116,7 +116,7 @@ export default async function ExcursionsPage({
       )}
 
       {excursions.length === 0 && (
-        <p className="mt-8 text-center text-sm text-ink/40">No excursions yet. Plan one above.</p>
+        <p className="mt-8 text-center text-sm text-ink/70">No excursions yet. Plan one above.</p>
       )}
     </div>
   );

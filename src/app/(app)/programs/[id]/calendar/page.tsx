@@ -113,7 +113,7 @@ export default async function ProgramCalendarPage({ params }: { params: Promise<
                       return (
                         <th
                           key={date}
-                          className="border-2 border-sage/50 bg-coral px-3 py-2 text-left text-white print:border-black print:bg-white print:text-black"
+                          className="border-2 border-sage/50 bg-coral-dark px-3 py-2 text-left text-white print:border-black print:bg-white print:text-black"
                         >
                           <span className="block font-display text-base font-semibold">{weekday}</span>
                           <span className="block text-xs opacity-90 print:opacity-100">{dateLabel}</span>
@@ -133,13 +133,13 @@ export default async function ProgramCalendarPage({ params }: { params: Promise<
                         return (
                           <td key={date} className="border-2 border-sage/30 px-3 py-2 align-top print:border-black">
                             {dayEntries.length === 0 ? (
-                              <span className="text-xs text-ink/20 print:text-black/20">—</span>
+                              <span className="text-xs text-ink/70 print:text-black/20">—</span>
                             ) : (
                               <ul className="space-y-1.5">
                                 {dayEntries.map((e) => (
                                   <li key={e.id}>
                                     <p className="text-sm font-medium text-ink print:text-black">{e.title}</p>
-                                    {e.notes && <p className="text-xs text-ink/60 print:text-black/80">{e.notes}</p>}
+                                    {e.notes && <p className="text-xs text-ink/70 print:text-black/80">{e.notes}</p>}
                                   </li>
                                 ))}
                               </ul>
@@ -159,13 +159,13 @@ export default async function ProgramCalendarPage({ params }: { params: Promise<
                         return (
                           <td key={date} className="border-2 border-sage/30 px-3 py-2 align-top print:border-black">
                             {dayEntries.length === 0 ? (
-                              <span className="text-xs text-ink/20 print:text-black/20">—</span>
+                              <span className="text-xs text-ink/70 print:text-black/20">—</span>
                             ) : (
                               <ul className="space-y-1.5">
                                 {dayEntries.map((e) => (
                                   <li key={e.id}>
                                     <p className="text-sm font-medium text-ink print:text-black">{e.title}</p>
-                                    {e.notes && <p className="text-xs text-ink/60 print:text-black/80">{e.notes}</p>}
+                                    {e.notes && <p className="text-xs text-ink/70 print:text-black/80">{e.notes}</p>}
                                   </li>
                                 ))}
                               </ul>
@@ -190,7 +190,7 @@ export default async function ProgramCalendarPage({ params }: { params: Promise<
               </div>
             )}
 
-            <p className="mt-6 text-center text-xs text-ink/40 print:text-black">
+            <p className="mt-6 text-center text-xs text-ink/70 print:text-black">
               Displayed for families — questions? Ask your child&rsquo;s educator.
             </p>
           </div>

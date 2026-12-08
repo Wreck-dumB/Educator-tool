@@ -39,7 +39,7 @@ export default async function ConversationPage({
       {/* Message thread */}
       <div className={`mt-4 ${cardClass}`}>
         {messages.length === 0 ? (
-          <p className="px-4 py-6 text-center text-sm text-ink/50">
+          <p className="px-4 py-6 text-center text-sm text-ink/70">
             No messages yet. Send the first one below.
           </p>
         ) : (
@@ -51,14 +51,14 @@ export default async function ConversationPage({
               >
                 <div className="flex items-start justify-between gap-3">
                   <p className="text-sm text-ink/80">{m.body}</p>
-                  <p className="shrink-0 text-xs text-ink/40">
+                  <p className="shrink-0 text-xs text-ink/70">
                     {new Date(m.created_at).toLocaleTimeString("en-AU", {
                       hour: "numeric",
                       minute: "2-digit",
                     })}
                   </p>
                 </div>
-                <p className="mt-0.5 text-xs text-ink/40">
+                <p className="mt-0.5 text-xs text-ink/70">
                   {m.is_mine ? "You" : "Parent"} ·{" "}
                   {new Date(m.created_at).toLocaleDateString("en-AU", {
                     day: "numeric",
@@ -87,7 +87,7 @@ export default async function ConversationPage({
         />
         <button
           type="submit"
-          className="rounded-full bg-coral px-5 py-2 text-sm font-semibold text-white hover:bg-coral-dark transition-colors"
+          className="rounded-full bg-coral-dark px-5 py-2 text-sm font-semibold text-white hover:bg-coral-deep transition-colors"
         >
           Send
         </button>

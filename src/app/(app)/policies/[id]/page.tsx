@@ -41,7 +41,7 @@ export default async function PolicyDetailPage({
       <div className="mt-4 print:mt-0">
         <p className="text-xs font-medium uppercase tracking-wide text-sage-dark print:text-black">{policy.category}</p>
         <h1 className="font-display text-2xl font-semibold text-coral-dark print:text-black">{policy.title}</h1>
-        <p className="mt-1 text-sm text-ink/60 print:text-black">
+        <p className="mt-1 text-sm text-ink/70 print:text-black">
           Drafted {new Date(policy.created_at).toLocaleDateString()}
         </p>
 
@@ -104,18 +104,18 @@ export default async function PolicyDetailPage({
           <form action={notifyFamiliesOfPolicyChange} className="mt-2 space-y-2">
             <input type="hidden" name="id" value={policy.id} />
             <textarea name="change_summary" required rows={2} placeholder="What is changing and how it affects families" className={inputClass} />
-            <label className="block text-xs text-ink/60">Change takes effect (at least 14 days away)
+            <label className="block text-xs text-ink/70">Change takes effect (at least 14 days away)
               <input type="date" name="change_effective_from" required className={inputClass} />
             </label>
             <label className="flex items-center gap-2 text-xs text-ink/70">
               <input type="checkbox" name="urgent_safety" /> Urgent change needed for children&apos;s safety (less than 14 days allowed)
             </label>
-            <button className="rounded-full bg-coral px-4 py-1.5 text-xs font-semibold text-white">Notify all families</button>
+            <button className="rounded-full bg-coral-dark px-4 py-1.5 text-xs font-semibold text-white">Notify all families</button>
           </form>
         </details>
         <details className="mt-4 print:hidden">
-          <summary className="cursor-pointer text-xs text-ink/40">What was originally described</summary>
-          <p className="mt-1 text-xs text-ink/50">{policy.your_input}</p>
+          <summary className="cursor-pointer text-xs text-ink/70">What was originally described</summary>
+          <p className="mt-1 text-xs text-ink/70">{policy.your_input}</p>
         </details>
 
         <div className="mt-10 break-inside-avoid border-t border-ink/20 pt-4 text-sm text-ink/80 print:text-black">
@@ -140,19 +140,19 @@ export default async function PolicyDetailPage({
           <div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-6">
             <div>
               <p className="border-b border-ink/40 pb-6"></p>
-              <p className="mt-1 text-xs text-ink/50 print:text-black">Approved by (name)</p>
+              <p className="mt-1 text-xs text-ink/70 print:text-black">Approved by (name)</p>
             </div>
             <div>
               <p className="border-b border-ink/40 pb-6"></p>
-              <p className="mt-1 text-xs text-ink/50 print:text-black">Position / role</p>
+              <p className="mt-1 text-xs text-ink/70 print:text-black">Position / role</p>
             </div>
             <div>
               <p className="border-b border-ink/40 pb-6"></p>
-              <p className="mt-1 text-xs text-ink/50 print:text-black">Signature</p>
+              <p className="mt-1 text-xs text-ink/70 print:text-black">Signature</p>
             </div>
             <div>
               <p className="border-b border-ink/40 pb-6"></p>
-              <p className="mt-1 text-xs text-ink/50 print:text-black">Date / next review date</p>
+              <p className="mt-1 text-xs text-ink/70 print:text-black">Date / next review date</p>
             </div>
           </div>
         </div>

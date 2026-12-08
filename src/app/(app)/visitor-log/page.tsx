@@ -34,7 +34,7 @@ export default async function VisitorLogPage({
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Visitor log</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Required under NQS QA2 and WHS policy. Record every person who enters the service
         — contractors, inspectors, student placements, volunteers, and parent observers.
       </p>
@@ -78,11 +78,11 @@ export default async function VisitorLogPage({
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-ink">Full name</label>
-              <input type="text" name="visitor_name" required placeholder="Jane Smith" className={inputClass} />
+              <input aria-label="Full name" type="text" name="visitor_name" required placeholder="Jane Smith" className={inputClass} />
             </div>
             <div>
               <label className="block text-sm font-medium text-ink">Visitor type</label>
-              <select name="visitor_type" required className={inputClass}>
+              <select aria-label="Visitor type" name="visitor_type" required className={inputClass}>
                 {Object.entries(VISITOR_TYPE_LABELS).map(([v, l]) => (
                   <option key={v} value={v}>{l}</option>
                 ))}
@@ -93,32 +93,32 @@ export default async function VisitorLogPage({
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-ink">Organisation</label>
-              <input type="text" name="organisation" placeholder="Company / school (optional)" className={inputClass} />
+              <input aria-label="Organisation" type="text" name="organisation" placeholder="Company / school (optional)" className={inputClass} />
             </div>
             <div>
               <label className="block text-sm font-medium text-ink">Purpose of visit</label>
-              <input type="text" name="purpose_of_visit" required placeholder="e.g. Plumbing repair" className={inputClass} />
+              <input aria-label="Purpose of visit" type="text" name="purpose_of_visit" required placeholder="e.g. Plumbing repair" className={inputClass} />
             </div>
           </div>
 
           <div className="grid grid-cols-3 gap-4">
             <div>
               <label className="block text-sm font-medium text-ink">ID checked?</label>
-              <select name="id_checked" className={inputClass}>
+              <select aria-label="ID checked?" name="id_checked" className={inputClass}>
                 <option value="yes">Yes</option>
                 <option value="no">No</option>
               </select>
             </div>
             <div>
               <label className="block text-sm font-medium text-ink">WWCC checked?</label>
-              <select name="wwcc_checked" className={inputClass}>
+              <select aria-label="WWCC checked?" name="wwcc_checked" className={inputClass}>
                 <option value="yes">Yes</option>
                 <option value="no">No</option>
               </select>
             </div>
             <div>
               <label className="block text-sm font-medium text-ink">Supervised?</label>
-              <select name="supervised" className={inputClass}>
+              <select aria-label="Supervised?" name="supervised" className={inputClass}>
                 <option value="yes">Yes</option>
                 <option value="no">No – unsupervised</option>
               </select>
@@ -128,22 +128,22 @@ export default async function VisitorLogPage({
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-ink">Address (volunteers &amp; students)</label>
-              <input type="text" name="address" placeholder="Required by Reg 149 for volunteers and students" className={inputClass} />
+              <input aria-label="Address (volunteers &amp; students)" type="text" name="address" placeholder="Required by Reg 149 for volunteers and students" className={inputClass} />
             </div>
             <div>
               <label className="block text-sm font-medium text-ink">Date of birth (volunteers &amp; students)</label>
-              <input type="date" name="date_of_birth" className={inputClass} />
+              <input aria-label="Date of birth (volunteers &amp; students)" type="date" name="date_of_birth" className={inputClass} />
             </div>
           </div>
 
           <div>
             <label className="block text-sm font-medium text-ink">WWCC number</label>
-            <input type="text" name="wwcc_number" placeholder="WWC1234567A (if applicable)" className={inputClass} />
+            <input aria-label="WWCC number" type="text" name="wwcc_number" placeholder="WWC1234567A (if applicable)" className={inputClass} />
           </div>
 
           <div>
             <label className="block text-sm font-medium text-ink">Notes</label>
-            <input type="text" name="notes" placeholder="Any relevant notes (optional)" className={inputClass} />
+            <input aria-label="Notes" type="text" name="notes" placeholder="Any relevant notes (optional)" className={inputClass} />
           </div>
 
           <div className="flex justify-end">
@@ -156,7 +156,7 @@ export default async function VisitorLogPage({
       <div className="mt-8">
         <h2 className="mb-3 text-lg font-semibold text-ink">Visitor history</h2>
         {pastLogs.length === 0 ? (
-          <p className="text-sm text-ink/50">No past visitors recorded.</p>
+          <p className="text-sm text-ink/70">No past visitors recorded.</p>
         ) : (
           <div className="space-y-2">
             {pastLogs.map((v) => (
@@ -167,7 +167,7 @@ export default async function VisitorLogPage({
                       {v.visitor_name}
                       {v.organisation ? ` · ${v.organisation}` : ""}
                     </p>
-                    <p className="text-xs text-ink/60">
+                    <p className="text-xs text-ink/70">
                       {VISITOR_TYPE_LABELS[v.visitor_type] ?? v.visitor_type}
                       {" · "}
                       {new Date(v.signed_in_at).toLocaleDateString("en-AU")}
@@ -177,7 +177,7 @@ export default async function VisitorLogPage({
                         ? ` – ${new Date(v.signed_out_at).toLocaleTimeString("en-AU", { timeStyle: "short" })}`
                         : ""}
                     </p>
-                    <p className="text-xs text-ink/50">{v.purpose_of_visit}</p>
+                    <p className="text-xs text-ink/70">{v.purpose_of_visit}</p>
                     <div className="mt-1 flex flex-wrap gap-1.5">
                       {v.wwcc_checked && (
                         <span className="rounded-full bg-sage-light px-2 py-0.5 text-xs font-medium text-sage-dark">
@@ -198,7 +198,7 @@ export default async function VisitorLogPage({
                   </div>
                   {isDirector && (
                     <form action={deleteVisitorLog.bind(null, v.id)}>
-                      <button type="submit" className="text-xs text-ink/30 hover:text-coral-dark">
+                      <button type="submit" className="text-xs text-ink/70 hover:text-coral-dark">
                         Delete
                       </button>
                     </form>

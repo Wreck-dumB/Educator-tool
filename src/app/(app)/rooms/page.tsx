@@ -40,7 +40,7 @@ export default async function RoomsPage({
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Rooms</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Organise children into rooms or groups. Attendance is grouped by room and ratios are
         calculated from each child&apos;s age.
       </p>
@@ -52,6 +52,7 @@ export default async function RoomsPage({
         <h2 className="font-display text-sm font-semibold text-ink">Add a room</h2>
         <form action={createRoom} className="mt-3 flex gap-2">
           <input
+            aria-label="New room name"
             name="name"
             type="text"
             required
@@ -66,7 +67,7 @@ export default async function RoomsPage({
 
       {/* Room list */}
       {rooms.length === 0 ? (
-        <p className="mt-4 text-sm text-ink/50">No rooms yet — add one above.</p>
+        <p className="mt-4 text-sm text-ink/70">No rooms yet — add one above.</p>
       ) : (
         <div className="mt-4 space-y-4">
           {rooms.map((room) => {
@@ -78,6 +79,7 @@ export default async function RoomsPage({
                   <form action={renameRoom} className="flex flex-1 items-center gap-2">
                     <input type="hidden" name="id" value={room.id} />
                     <input
+                      aria-label={`Rename ${room.name}`}
                       name="name"
                       type="text"
                       defaultValue={room.name}
@@ -105,7 +107,7 @@ export default async function RoomsPage({
                 {/* Children in this room */}
                 <ul className="divide-y divide-coral-light/50">
                   {roomChildren.length === 0 && (
-                    <li className="px-4 py-3 text-sm text-ink/40">No children assigned yet</li>
+                    <li className="px-4 py-3 text-sm text-ink/70">No children assigned yet</li>
                   )}
                   {roomChildren.map((child) => {
                     const incCount = recentIncidentCountByChild.get(child.id) ?? 0;
@@ -126,13 +128,13 @@ export default async function RoomsPage({
                           )}
                         </div>
                         <div className="flex items-center gap-3">
-                          <Link href={`/children/${child.id}/support`} className="text-xs text-ink/40 hover:text-coral-dark">
+                          <Link href={`/children/${child.id}/support`} className="text-xs text-ink/70 hover:text-coral-dark">
                             Support
                           </Link>
                           <form action={assignChildToRoom}>
                             <input type="hidden" name="child_id" value={child.id} />
                             <input type="hidden" name="room_id" value="" />
-                            <button type="submit" className="text-xs text-ink/40 hover:text-coral-dark">
+                            <button type="submit" className="text-xs text-ink/70 hover:text-coral-dark">
                               Remove
                             </button>
                           </form>
@@ -159,7 +161,7 @@ export default async function RoomsPage({
                           </option>
                         ))}
                       </select>
-                      <button type="submit" className="shrink-0 rounded-full bg-sage px-3 py-1.5 text-xs font-semibold text-white hover:bg-sage-dark">
+                      <button type="submit" className="shrink-0 rounded-full bg-sage-dark px-3 py-1.5 text-xs font-semibold text-white hover:bg-sage-deep">
                         Add
                       </button>
                     </form>
@@ -175,10 +177,10 @@ export default async function RoomsPage({
       {unassigned.length > 0 && (
         <div className={`mt-4 ${cardClass}`}>
           <div className="border-b border-coral-light px-4 py-3">
-            <h2 className="font-display text-sm font-semibold text-ink/50">
+            <h2 className="font-display text-sm font-semibold text-ink/70">
               Unassigned ({unassigned.length})
             </h2>
-            <p className="text-xs text-ink/40">These children will appear in an &ldquo;Unassigned&rdquo; group on the attendance register.</p>
+            <p className="text-xs text-ink/70">These children will appear in an &ldquo;Unassigned&rdquo; group on the attendance register.</p>
           </div>
           <ul className="divide-y divide-coral-light/50">
             {unassigned.map((child) => (

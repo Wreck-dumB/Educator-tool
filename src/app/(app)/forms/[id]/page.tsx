@@ -51,7 +51,7 @@ export default async function FormTemplateDetailPage({
             </span>
           )}
         </div>
-        <p className="mt-1 text-sm text-ink/60 print:text-black">
+        <p className="mt-1 text-sm text-ink/70 print:text-black">
           Drafted {new Date(template.created_at).toLocaleDateString()}
         </p>
 
@@ -92,15 +92,15 @@ export default async function FormTemplateDetailPage({
             <div className="grid grid-cols-2 gap-x-8 gap-y-6">
               <div>
                 <p className="border-b border-ink/40 pb-6"></p>
-                <p className="mt-1 text-xs text-ink/50 print:text-black">Name</p>
+                <p className="mt-1 text-xs text-ink/70 print:text-black">Name</p>
               </div>
               <div>
                 <p className="border-b border-ink/40 pb-6"></p>
-                <p className="mt-1 text-xs text-ink/50 print:text-black">Signature</p>
+                <p className="mt-1 text-xs text-ink/70 print:text-black">Signature</p>
               </div>
               <div>
                 <p className="border-b border-ink/40 pb-6"></p>
-                <p className="mt-1 text-xs text-ink/50 print:text-black">Date</p>
+                <p className="mt-1 text-xs text-ink/70 print:text-black">Date</p>
               </div>
             </div>
           </div>
@@ -111,14 +111,14 @@ export default async function FormTemplateDetailPage({
             {template.is_finalised ? (
               <form action={revertFormToDraft}>
                 <input type="hidden" name="id" value={template.id} />
-                <button type="submit" className="text-sm font-medium text-ink/50 hover:underline">
+                <button type="submit" className="text-sm font-medium text-ink/70 hover:underline">
                   Revert to draft
                 </button>
               </form>
             ) : (
               <form action={finaliseFormTemplate}>
                 <input type="hidden" name="id" value={template.id} />
-                <button type="submit" className="rounded-full bg-sage px-4 py-1.5 text-sm font-semibold text-white hover:bg-sage-dark">
+                <button type="submit" className="rounded-full bg-sage-dark px-4 py-1.5 text-sm font-semibold text-white hover:bg-sage-deep">
                   Mark as final
                 </button>
               </form>
@@ -135,7 +135,7 @@ export default async function FormTemplateDetailPage({
         {/* Educator reflection notes — screen only, never printed */}
         {(template.suggested_additions.length > 0 || template.your_input) && (
           <div className="mt-8 border-t-2 border-dashed border-ink/10 pt-6 print:hidden">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-ink/30">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-ink/70">
               Educator notes — not printed
             </p>
 
@@ -153,8 +153,8 @@ export default async function FormTemplateDetailPage({
             )}
 
             <details className="mt-3">
-              <summary className="cursor-pointer text-xs text-ink/40">What was originally described</summary>
-              <p className="mt-1 text-xs text-ink/50">{template.your_input}</p>
+              <summary className="cursor-pointer text-xs text-ink/70">What was originally described</summary>
+              <p className="mt-1 text-xs text-ink/70">{template.your_input}</p>
             </details>
           </div>
         )}

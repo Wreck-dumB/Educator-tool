@@ -57,7 +57,7 @@ export default function BehaviourSupportForm({ childId, childName }: { childId: 
         <button
           type="submit"
           disabled={isPending || !situation.trim()}
-          className="rounded-full bg-coral px-5 py-2 text-sm font-semibold text-white hover:bg-coral-dark transition-colors disabled:opacity-50"
+          className="rounded-full bg-coral-dark px-5 py-2 text-sm font-semibold text-white hover:bg-coral-deep transition-colors disabled:opacity-50"
         >
           {isPending ? "Getting strategies…" : "Get support strategies"}
         </button>
@@ -121,7 +121,7 @@ export default function BehaviourSupportForm({ childId, childName }: { childId: 
             </ul>
           </section>
 
-          <p className="text-xs text-ink/40">
+          <p className="text-xs text-ink/70">
             AI-generated — review before acting. This is a starting point for your professional judgement, not a clinical assessment.
           </p>
         </div>

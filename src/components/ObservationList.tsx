@@ -52,7 +52,7 @@ export default async function ObservationList({
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-sm font-medium text-ink">{o.child_name}</p>
-                  <p className="shrink-0 text-xs text-ink/40">
+                  <p className="shrink-0 text-xs text-ink/70">
                     {new Date(o.observed_at).toLocaleDateString()}
                   </p>
                 </div>

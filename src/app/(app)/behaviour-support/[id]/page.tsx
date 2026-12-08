@@ -56,7 +56,7 @@ export default async function BSPDetailPage({
         <div>
           <Link
             href="/behaviour-support"
-            className="text-xs font-medium text-ink/40 hover:text-coral-dark"
+            className="text-xs font-medium text-ink/70 hover:text-coral-dark"
           >
             ← All plans
           </Link>
@@ -69,7 +69,7 @@ export default async function BSPDetailPage({
             >
               {STATUS_LABELS[plan.status]}
             </span>
-            <span className="text-xs text-ink/40">
+            <span className="text-xs text-ink/70">
               Created{" "}
               {new Date(plan.created_at).toLocaleDateString("en-AU", {
                 day: "numeric",
@@ -79,7 +79,7 @@ export default async function BSPDetailPage({
             </span>
             {plan.review_date && (
               <span
-                className={`text-xs font-medium ${isOverdue ? "text-coral-dark" : "text-ink/40"}`}
+                className={`text-xs font-medium ${isOverdue ? "text-coral-dark" : "text-ink/70"}`}
               >
                 {isOverdue ? "⚠️ Review overdue" : "Review"}{" "}
                 {new Date(plan.review_date).toLocaleDateString("en-AU", {
@@ -95,7 +95,7 @@ export default async function BSPDetailPage({
           <input type="hidden" name="id" value={plan.id} />
           <ConfirmDeleteButton
             message="Delete this plan? This cannot be undone."
-            className="shrink-0 rounded-xl border border-coral-light px-3 py-1.5 text-xs font-medium text-ink/40 hover:border-coral-dark hover:text-coral-dark"
+            className="shrink-0 rounded-xl border border-coral-light px-3 py-1.5 text-xs font-medium text-ink/70 hover:border-coral-dark hover:text-coral-dark"
           />
         </form>
       </div>
@@ -115,7 +115,7 @@ export default async function BSPDetailPage({
                   <div className="min-w-0 flex-1 space-y-2">
                     {r.home_context && (
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-widest text-ink/40">
+                        <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">
                           Home context
                         </p>
                         <p className="mt-0.5 whitespace-pre-wrap text-sm text-ink/80">
@@ -125,7 +125,7 @@ export default async function BSPDetailPage({
                     )}
                     {r.family_strategies && (
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-widest text-ink/40">
+                        <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">
                           Family strategies
                         </p>
                         <p className="mt-0.5 whitespace-pre-wrap text-sm text-ink/80">
@@ -140,12 +140,12 @@ export default async function BSPDetailPage({
                         ✓ Acknowledged
                       </span>
                     ) : (
-                      <span className="rounded-full bg-ink/5 px-2.5 py-0.5 text-xs text-ink/40">
+                      <span className="rounded-full bg-ink/5 px-2.5 py-0.5 text-xs text-ink/70">
                         Not yet acknowledged
                       </span>
                     )}
                     {r.acknowledged_at && (
-                      <p className="mt-1 text-xs text-ink/30">
+                      <p className="mt-1 text-xs text-ink/70">
                         {new Date(r.acknowledged_at).toLocaleDateString("en-AU", {
                           day: "numeric",
                           month: "short",

@@ -46,27 +46,27 @@ export default async function AttendancePage({ searchParams }: Props) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="font-display text-3xl font-semibold text-coral-dark">Roll Call</h1>
-          <p className="mt-1 text-sm text-ink/60">
+          <p className="mt-1 text-sm text-ink/70">
             Daily sign-in / sign-out register — who is on premises right now
           </p>
         </div>
         <PrintButton
           label="🖨 Print evacuation list"
-          className="rounded-full border border-ink/20 px-4 py-1.5 text-sm font-medium text-ink/60 hover:bg-ink/5 print:hidden"
+          className="rounded-full border border-ink/20 px-4 py-1.5 text-sm font-medium text-ink/70 hover:bg-ink/5 print:hidden"
         />
       </div>
 
       {/* CCS weekly session data (Director keys it into the Provider Entry Point) */}
       <details className={`mt-4 p-4 text-sm ${cardClass} print:hidden`}>
         <summary className="cursor-pointer font-semibold text-ink">Weekly session report data (CCS)</summary>
-        <p className="mt-1 text-xs text-ink/50">
+        <p className="mt-1 text-xs text-ink/70">
           Session reports are due within 14 days after the end of each week. Download the week&apos;s sign-in and
           sign-out times and absences, then enter them in the Provider Entry Point or your CCS software.
         </p>
         <form action="/api/session-report-export" method="get" className="mt-2 flex flex-wrap items-end gap-2">
-          <label className="text-xs text-ink/60">From<input type="date" name="from" required className="block rounded-lg border border-coral-light px-2 py-1" /></label>
-          <label className="text-xs text-ink/60">To<input type="date" name="to" required className="block rounded-lg border border-coral-light px-2 py-1" /></label>
-          <button className="rounded-full bg-coral px-4 py-1.5 text-xs font-semibold text-white">Download CSV</button>
+          <label className="text-xs text-ink/70">From<input type="date" name="from" required className="block rounded-lg border border-coral-light px-2 py-1" /></label>
+          <label className="text-xs text-ink/70">To<input type="date" name="to" required className="block rounded-lg border border-coral-light px-2 py-1" /></label>
+          <button className="rounded-full bg-coral-dark px-4 py-1.5 text-xs font-semibold text-white">Download CSV</button>
         </form>
       </details>
 
@@ -85,7 +85,7 @@ export default async function AttendancePage({ searchParams }: Props) {
           />
           <button
             type="submit"
-            className="rounded-full bg-coral px-4 py-1.5 text-sm font-semibold text-white hover:bg-coral-dark"
+            className="rounded-full bg-coral-dark px-4 py-1.5 text-sm font-semibold text-white hover:bg-coral-deep"
           >
             Go
           </button>
@@ -99,7 +99,7 @@ export default async function AttendancePage({ searchParams }: Props) {
 
       {/* Print header (hidden on screen) */}
       <div className="hidden print:block mt-4">
-        <p className="text-sm text-ink/60">Date: {date}</p>
+        <p className="text-sm text-ink/70">Date: {date}</p>
       </div>
 
       {/* Register */}
@@ -107,7 +107,7 @@ export default async function AttendancePage({ searchParams }: Props) {
         <AttendanceRegister children={children} records={records} rooms={rooms} staffCounts={staffCounts} date={date} jurisdiction={jurisdiction} />
       </div>
 
-      <p className="mt-6 text-xs text-ink/30 print:hidden">
+      <p className="mt-6 text-xs text-ink/70 print:hidden">
         Tip: click <strong>Sign In</strong> as each child arrives, <strong>Sign Out</strong> when they leave.
         Use <strong>Print evacuation list</strong> for drills — it shows only children currently on premises.
       </p>

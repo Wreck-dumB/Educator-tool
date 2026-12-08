@@ -66,9 +66,9 @@ const NAPPY_LABELS: Record<string, string> = {
 const WELLBEING_LABELS: Record<number, { label: string; colour: string }> = {
   1: { label: "Unsettled", colour: "bg-coral-light text-coral-dark" },
   2: { label: "Okay", colour: "bg-amber-light text-amber-dark" },
-  3: { label: "Good", colour: "bg-ink/5 text-ink/60" },
+  3: { label: "Good", colour: "bg-ink/5 text-ink/70" },
   4: { label: "Happy", colour: "bg-sage-light text-sage-dark" },
-  5: { label: "Great day!", colour: "bg-sage text-white" },
+  5: { label: "Great day!", colour: "bg-sage-dark text-white" },
 };
 
 export default async function ParentDiaryPage({
@@ -94,7 +94,7 @@ export default async function ParentDiaryPage({
     return (
       <div>
         <h1 className="font-display text-3xl font-semibold text-coral-dark">Daily Diary</h1>
-        <p className={`mt-6 p-5 text-sm text-ink/50 ${cardClass}`}>
+        <p className={`mt-6 p-5 text-sm text-ink/70 ${cardClass}`}>
           No children are linked to your account yet.
         </p>
       </div>
@@ -175,7 +175,7 @@ export default async function ParentDiaryPage({
   return (
     <div>
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Daily Diary</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         What happened at the service today — activities, meals, sleep, nappy changes.
       </p>
 
@@ -189,8 +189,8 @@ export default async function ParentDiaryPage({
                 href={`/parent/diary?child=${c.id}&date=${selectedDate}`}
                 className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
                   c.id === selectedChild.id
-                    ? "bg-coral text-white"
-                    : "border border-coral-light text-ink/60 hover:bg-coral-light"
+                    ? "bg-coral-dark text-white"
+                    : "border border-coral-light text-ink/70 hover:bg-coral-light"
                 }`}
               >
                 {c.first_name}
@@ -209,19 +209,19 @@ export default async function ParentDiaryPage({
           />
           <button
             type="submit"
-            className="rounded-xl bg-coral px-3 py-1.5 text-sm font-semibold text-white hover:bg-coral-dark"
+            className="rounded-xl bg-coral-dark px-3 py-1.5 text-sm font-semibold text-white hover:bg-coral-deep"
           >
             Go
           </button>
         </form>
       </div>
 
-      <p className="mt-4 text-sm font-semibold text-ink/50">
+      <p className="mt-4 text-sm font-semibold text-ink/70">
         {displayDate} · {selectedChild.first_name}
       </p>
 
       {!hasAny ? (
-        <p className={`mt-4 p-5 text-sm text-ink/50 ${cardClass}`}>
+        <p className={`mt-4 p-5 text-sm text-ink/70 ${cardClass}`}>
           No diary entries recorded yet for this day. Your educator will update this throughout the
           day.
         </p>
@@ -251,20 +251,20 @@ export default async function ParentDiaryPage({
                 </div>
                 {attendance.wellbeing_level && (
                   <div className="mt-2 flex items-center gap-2">
-                    <span className="text-xs text-ink/50">Wellbeing:</span>
+                    <span className="text-xs text-ink/70">Wellbeing:</span>
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                        WELLBEING_LABELS[attendance.wellbeing_level]?.colour ?? "bg-ink/5 text-ink/60"
+                        WELLBEING_LABELS[attendance.wellbeing_level]?.colour ?? "bg-ink/5 text-ink/70"
                       }`}
                     >
                       {WELLBEING_LABELS[attendance.wellbeing_level]?.label ?? `${attendance.wellbeing_level}/5`}
                     </span>
                     {attendance.wellbeing_note && (
-                      <span className="text-xs text-ink/50">{attendance.wellbeing_note}</span>
+                      <span className="text-xs text-ink/70">{attendance.wellbeing_note}</span>
                     )}
                   </div>
                 )}
-                <div className="mt-2 flex gap-4 text-xs text-ink/40">
+                <div className="mt-2 flex gap-4 text-xs text-ink/70">
                   {nappy.length > 0 && (
                     <span>🧷 {nappy.length} nappy change{nappy.length !== 1 ? "s" : ""}</span>
                   )}
@@ -308,7 +308,7 @@ export default async function ParentDiaryPage({
                         />
                       )}
                       <div className="min-w-0 flex-1">
-                        <p className="text-xs text-ink/40">
+                        <p className="text-xs text-ink/70">
                           {new Date(o.observed_at).toLocaleTimeString("en-AU", {
                             hour: "numeric",
                             minute: "2-digit",
@@ -377,11 +377,11 @@ export default async function ParentDiaryPage({
                           ? ` – ${formatTimeFromTimeStr(s.sleep_end)}`
                           : " (still resting)"}
                         {duration && (
-                          <span className="ml-2 text-ink/40">({duration})</span>
+                          <span className="ml-2 text-ink/70">({duration})</span>
                         )}
                       </p>
                       {s.notes && (
-                        <p className="mt-0.5 text-sm text-ink/60">{s.notes}</p>
+                        <p className="mt-0.5 text-sm text-ink/70">{s.notes}</p>
                       )}
                     </li>
                   );
@@ -401,12 +401,12 @@ export default async function ParentDiaryPage({
                   <li key={f.id} className="px-4 py-3">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-widest text-ink/40">
+                        <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">
                           {MEAL_LABELS[f.meal_type] ?? f.meal_type}
                         </p>
                         <p className="mt-0.5 text-sm font-medium text-ink">{f.food_offered}</p>
                         {f.notes && (
-                          <p className="mt-0.5 text-sm text-ink/60">{f.notes}</p>
+                          <p className="mt-0.5 text-sm text-ink/70">{f.notes}</p>
                         )}
                       </div>
                       <span
@@ -415,7 +415,7 @@ export default async function ParentDiaryPage({
                             ? "bg-sage-light text-sage-dark"
                             : f.amount_eaten === "none"
                             ? "bg-coral-light text-coral-dark"
-                            : "bg-ink/5 text-ink/60"
+                            : "bg-ink/5 text-ink/70"
                         }`}
                       >
                         {AMOUNT_LABELS[f.amount_eaten] ?? f.amount_eaten}
@@ -444,10 +444,10 @@ export default async function ParentDiaryPage({
                         {formatTimeFromTimeStr(n.changed_at)}
                       </p>
                       {n.notes && (
-                        <p className="mt-0.5 text-sm text-ink/60">{n.notes}</p>
+                        <p className="mt-0.5 text-sm text-ink/70">{n.notes}</p>
                       )}
                     </div>
-                    <span className="shrink-0 rounded-full bg-ink/5 px-2.5 py-0.5 text-xs font-semibold text-ink/60">
+                    <span className="shrink-0 rounded-full bg-ink/5 px-2.5 py-0.5 text-xs font-semibold text-ink/70">
                       {NAPPY_LABELS[n.nappy_type] ?? n.nappy_type}
                     </span>
                   </li>
@@ -463,7 +463,7 @@ export default async function ParentDiaryPage({
                 <h2 className="font-display text-sm font-semibold text-ink">
                   Physical Activity 🏃
                 </h2>
-                <p className="mt-0.5 text-xs text-ink/40">
+                <p className="mt-0.5 text-xs text-ink/70">
                   {physicalActivity.reduce((s, l) => s + l.duration_minutes, 0)} min total today
                 </p>
               </div>
@@ -486,7 +486,7 @@ export default async function ParentDiaryPage({
                       </div>
                     )}
                     {log.notes && (
-                      <p className="mt-0.5 text-sm text-ink/60">{log.notes}</p>
+                      <p className="mt-0.5 text-sm text-ink/70">{log.notes}</p>
                     )}
                   </li>
                 ))}
@@ -510,7 +510,7 @@ export default async function ParentDiaryPage({
                     </p>
                     <p className="mt-0.5 text-sm font-medium text-ink/70">{log.food_focus}</p>
                     {log.notes && (
-                      <p className="mt-0.5 text-sm text-ink/60">{log.notes}</p>
+                      <p className="mt-0.5 text-sm text-ink/70">{log.notes}</p>
                     )}
                   </li>
                 ))}

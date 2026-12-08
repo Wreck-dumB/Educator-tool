@@ -2,7 +2,7 @@ import type { Hazard } from "@/lib/types/database.types";
 import { getRiskRatingBadgeClass } from "@/lib/icons";
 
 export default function HazardTable({ hazards }: { hazards: Hazard[] }) {
-  if (hazards.length === 0) return <p className="text-sm text-ink/50">No hazards identified.</p>;
+  if (hazards.length === 0) return <p className="text-sm text-ink/70">No hazards identified.</p>;
   return (
     <div className="space-y-3">
       {hazards.map((h, idx) => (
@@ -13,7 +13,7 @@ export default function HazardTable({ hazards }: { hazards: Hazard[] }) {
               {h.risk_rating}
             </span>
           </div>
-          <p className="mt-0.5 text-xs text-ink/50">
+          <p className="mt-0.5 text-xs text-ink/70">
             Who could be harmed: {h.who_could_be_harmed} &middot; Likelihood: {h.likelihood.replace("_", " ")} &middot; Consequence: {h.consequence}
           </p>
           {h.control_measures.length > 0 && (

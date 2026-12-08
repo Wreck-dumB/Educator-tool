@@ -35,8 +35,8 @@ export default function AttendanceExport() {
   return (
     <div className="mt-1 flex flex-wrap items-end gap-3">
       <div>
-        <label className="mb-1 block text-xs text-ink/60">From</label>
-        <input
+        <label className="mb-1 block text-xs text-ink/70">From</label>
+        <input aria-label="From"
           type="date"
           value={from}
           onChange={(e) => setFrom(e.target.value)}
@@ -45,8 +45,8 @@ export default function AttendanceExport() {
         />
       </div>
       <div>
-        <label className="mb-1 block text-xs text-ink/60">To</label>
-        <input
+        <label className="mb-1 block text-xs text-ink/70">To</label>
+        <input aria-label="To"
           type="date"
           value={to}
           onChange={(e) => setTo(e.target.value)}

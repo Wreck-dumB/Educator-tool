@@ -23,7 +23,7 @@ export default function WithdrawConsentButton() {
       <button
         type="button"
         onClick={() => setConfirming(true)}
-        className="text-xs font-medium text-ink/50 underline hover:text-coral-dark"
+        className="text-xs font-medium text-ink/70 underline hover:text-coral-dark"
       >
         Withdraw my photo/media consent
       </button>
@@ -49,7 +49,7 @@ export default function WithdrawConsentButton() {
               else setDone(true);
             })
           }
-          className="rounded-full bg-coral px-4 py-1.5 text-xs font-semibold text-white hover:bg-coral-dark disabled:opacity-50"
+          className="rounded-full bg-coral-dark px-4 py-1.5 text-xs font-semibold text-white hover:bg-coral-deep disabled:opacity-50"
         >
           {pending ? "Recording…" : "Yes, withdraw consent"}
         </button>
@@ -57,7 +57,7 @@ export default function WithdrawConsentButton() {
           type="button"
           onClick={() => setConfirming(false)}
           disabled={pending}
-          className="rounded-full border border-ink/20 px-4 py-1.5 text-xs font-medium text-ink/60 hover:bg-ink/5"
+          className="rounded-full border border-ink/20 px-4 py-1.5 text-xs font-medium text-ink/70 hover:bg-ink/5"
         >
           Cancel
         </button>

@@ -26,7 +26,7 @@ export default async function LibraryReviewPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-semibold text-ink">Community library review</h1>
-        <p className="mt-1 text-sm text-ink/60">
+        <p className="mt-1 text-sm text-ink/70">
           Activities that passed automated copyright/personal-information review and are waiting on
           your approval before becoming visible to every other service. The AI&apos;s own note is shown
           under each one — it&apos;s a first pass, not a substitute for actually reading the content.
@@ -37,7 +37,7 @@ export default async function LibraryReviewPage() {
       </div>
 
       {submissions.length === 0 ? (
-        <p className="rounded-2xl border border-ink/10 bg-white p-6 text-sm text-ink/60">
+        <p className="rounded-2xl border border-ink/10 bg-white p-6 text-sm text-ink/70">
           Nothing waiting on review right now.
         </p>
       ) : (
@@ -47,7 +47,7 @@ export default async function LibraryReviewPage() {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <h2 className="font-semibold text-ink">{s.title}</h2>
-                  <p className="mt-0.5 text-xs text-ink/50">
+                  <p className="mt-0.5 text-xs text-ink/70">
                     From {serviceByOwner.get(s.origin_owner_user_id) ?? "unknown service"} (
                     {emailByUserId.get(s.origin_owner_user_id) ?? "—"}) · submitted {fmtDate(s.submitted_at)}
                   </p>
@@ -92,7 +92,7 @@ export default async function LibraryReviewPage() {
                   <input type="hidden" name="id" value={s.id} />
                   <button
                     type="submit"
-                    className="rounded-lg bg-sage px-4 py-1.5 text-sm font-medium text-white hover:bg-sage-dark"
+                    className="rounded-lg bg-sage-dark px-4 py-1.5 text-sm font-medium text-white hover:bg-sage-deep"
                   >
                     Approve
                   </button>

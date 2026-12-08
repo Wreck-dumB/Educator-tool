@@ -30,7 +30,7 @@ function daysUntil(dateStr: string | null): number | null {
 
 function expiryBadge(days: number | null) {
   if (days === null) return null;
-  if (days < 0) return { label: `Expired ${Math.abs(days)}d ago`, cls: "bg-coral text-white" };
+  if (days < 0) return { label: `Expired ${Math.abs(days)}d ago`, cls: "bg-coral-dark text-white" };
   if (days <= 30) return { label: `${days}d`, cls: "bg-amber-200 text-amber-800" };
   if (days <= 90) return { label: `${days}d`, cls: "bg-amber-100 text-amber-700" };
   return { label: `${days}d`, cls: "bg-sage-light text-sage-dark" };
@@ -96,7 +96,7 @@ export default async function CompliancePage({
     const due = new Date(start + "T00:00:00");
     due.setDate(due.getDate() + req.withinDays);
     const dueStr = due.toLocaleDateString("en-CA");
-    if (dueStr < today) return { cls: "bg-coral text-white", text: recs.length ? "Expired / unverified" : "Missing" };
+    if (dueStr < today) return { cls: "bg-coral-dark text-white", text: recs.length ? "Expired / unverified" : "Missing" };
     return { cls: "bg-amber-100 text-amber-800", text: `Due ${due.toLocaleDateString("en-AU")}` };
   }
 
@@ -117,7 +117,7 @@ export default async function CompliancePage({
   return (
     <div className="mx-auto max-w-3xl">
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Staff Compliance</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Track WWCC, First Aid, Anaphylaxis, and other mandatory certifications.
       </p>
 
@@ -134,7 +134,7 @@ export default async function CompliancePage({
               return (
                 <li key={r.id} className="flex items-center justify-between gap-3 text-sm">
                   <span className="font-medium text-ink">{nameById.get(r.staff_user_id) ?? "Unknown"}</span>
-                  <span className="text-ink/60">{r.label}</span>
+                  <span className="text-ink/70">{r.label}</span>
                   {badge && <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold ${badge.cls}`}>{badge.label}</span>}
                 </li>
               );
@@ -147,13 +147,13 @@ export default async function CompliancePage({
       {canManage && staffList.length > 0 && (
         <div className={`mt-6 overflow-x-auto ${cardClass}`}>
           <p className="px-4 pt-3 text-sm font-semibold text-ink">Mandatory checks and training</p>
-          <p className="px-4 text-xs text-ink/50">
+          <p className="px-4 text-xs text-ink/70">
             Everyone working at the service, including volunteers, students and management. Child safety training is
             done through ACECQA-approved modules and renewed every 2 years.
           </p>
           <table className="mt-2 w-full text-xs">
             <thead>
-              <tr className="text-left text-ink/50">
+              <tr className="text-left text-ink/70">
                 <th className="px-4 py-2">Staff</th>
                 {REQUIRED.map((r) => <th key={r.type} className="px-2 py-2">{r.label}</th>)}
               </tr>
@@ -186,16 +186,16 @@ export default async function CompliancePage({
           <form action={addComplianceRecord} className="flex flex-col gap-3 border-t border-coral-light px-4 py-4">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1 block text-xs font-medium text-ink/60">Staff member</label>
-                <select name="staff_user_id" required className={inputClass}>
+                <label className="mb-1 block text-xs font-medium text-ink/70">Staff member</label>
+                <select aria-label="Staff member" name="staff_user_id" required className={inputClass}>
                   {staffList.map((s) => (
                     <option key={s.user_id} value={s.user_id}>{s.display_name}</option>
                   ))}
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-ink/60">Type</label>
-                <select name="compliance_type" required className={inputClass}>
+                <label className="mb-1 block text-xs font-medium text-ink/70">Type</label>
+                <select aria-label="Type" name="compliance_type" required className={inputClass}>
                   {Object.entries(TYPE_LABELS).map(([v, l]) => (
                     <option key={v} value={v}>{l}</option>
                   ))}
@@ -203,21 +203,21 @@ export default async function CompliancePage({
               </div>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-ink/60">Certificate label / description</label>
-              <input type="text" name="label" required placeholder="e.g. HLTAID012 First Aid" className={inputClass} />
+              <label className="mb-1 block text-xs font-medium text-ink/70">Certificate label / description</label>
+              <input aria-label="Certificate label / description" type="text" name="label" required placeholder="e.g. HLTAID012 First Aid" className={inputClass} />
             </div>
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <label className="mb-1 block text-xs font-medium text-ink/60">Reference / number</label>
-                <input type="text" name="reference_number" placeholder="Optional" className={inputClass} />
+                <label className="mb-1 block text-xs font-medium text-ink/70">Reference / number</label>
+                <input aria-label="Reference / number" type="text" name="reference_number" placeholder="Optional" className={inputClass} />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-ink/60">Issued date</label>
-                <input type="date" name="issued_date" className={inputClass} />
+                <label className="mb-1 block text-xs font-medium text-ink/70">Issued date</label>
+                <input aria-label="Issued date" type="date" name="issued_date" className={inputClass} />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-ink/60">Expiry date</label>
-                <input type="date" name="expiry_date" className={inputClass} />
+                <label className="mb-1 block text-xs font-medium text-ink/70">Expiry date</label>
+                <input aria-label="Expiry date" type="date" name="expiry_date" className={inputClass} />
               </div>
             </div>
             <label className="flex items-start gap-2 text-xs text-ink/70">
@@ -226,8 +226,8 @@ export default async function CompliancePage({
             </label>
             <input type="text" name="verification_method" placeholder="How verified (e.g. Service NSW employer verification, ref no.)" className={inputClass} />
             <div>
-              <label className="mb-1 block text-xs font-medium text-ink/60">Notes (optional)</label>
-              <input type="text" name="notes" placeholder="Provider, renewal reminder, etc." className={inputClass} />
+              <label className="mb-1 block text-xs font-medium text-ink/70">Notes (optional)</label>
+              <input aria-label="Notes (optional)" type="text" name="notes" placeholder="Provider, renewal reminder, etc." className={inputClass} />
             </div>
             <button type="submit" className={primaryButtonClass}>Save record</button>
           </form>
@@ -237,7 +237,7 @@ export default async function CompliancePage({
       {/* Records by staff member */}
       <div className="mt-6 flex flex-col gap-4">
         {staffList.length === 0 && (
-          <p className={`p-5 text-sm text-ink/50 ${cardClass}`}>No staff members found. Add staff via the Staff page.</p>
+          <p className={`p-5 text-sm text-ink/70 ${cardClass}`}>No staff members found. Add staff via the Staff page.</p>
         )}
         {staffList.map((s) => {
           const recs = byStaff.get(s.user_id) ?? [];
@@ -250,12 +250,12 @@ export default async function CompliancePage({
               <div className={`flex items-center justify-between border-b border-coral-light px-4 py-3 ${hasIssues ? "bg-amber-50" : ""}`}>
                 <div>
                   <p className="font-display text-sm font-semibold text-ink">{s.display_name}</p>
-                  <p className="text-xs capitalize text-ink/40">{s.role}</p>
+                  <p className="text-xs capitalize text-ink/70">{s.role}</p>
                 </div>
-                <span className="text-xs text-ink/40">{recs.length} record{recs.length !== 1 ? "s" : ""}</span>
+                <span className="text-xs text-ink/70">{recs.length} record{recs.length !== 1 ? "s" : ""}</span>
               </div>
               {recs.length === 0 ? (
-                <p className="px-4 py-3 text-sm text-ink/40">No compliance records yet.</p>
+                <p className="px-4 py-3 text-sm text-ink/70">No compliance records yet.</p>
               ) : (
                 <ul className="divide-y divide-coral-light">
                   {recs.map((r) => {
@@ -265,17 +265,17 @@ export default async function CompliancePage({
                       <li key={r.id} className="flex items-start justify-between gap-3 px-4 py-3">
                         <div className="min-w-0">
                           <p className="flex items-center gap-2 text-sm font-medium text-ink">
-                            <span className="shrink-0 rounded bg-ink/5 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-ink/50">
+                            <span className="shrink-0 rounded bg-ink/5 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-ink/70">
                               {TYPE_LABELS[r.compliance_type]?.split(" ")[0]}
                             </span>
                             {r.label}
                           </p>
-                          <div className="mt-0.5 flex flex-wrap gap-3 text-xs text-ink/40">
+                          <div className="mt-0.5 flex flex-wrap gap-3 text-xs text-ink/70">
                             {r.reference_number && <span>#{r.reference_number}</span>}
                             {r.issued_date && <span>Issued {new Date(r.issued_date + "T00:00:00").toLocaleDateString("en-AU")}</span>}
                             {r.expiry_date && <span>Expires {new Date(r.expiry_date + "T00:00:00").toLocaleDateString("en-AU")}</span>}
                           </div>
-                          {r.notes && <p className="mt-0.5 text-xs text-ink/50">{r.notes}</p>}
+                          {r.notes && <p className="mt-0.5 text-xs text-ink/70">{r.notes}</p>}
                           {r.compliance_type === "wwcc" && (
                             <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
                               {r.verified_at ? (
@@ -283,10 +283,10 @@ export default async function CompliancePage({
                                   Verified {new Date(r.verified_at).toLocaleDateString("en-AU")}{r.verification_method ? ` · ${r.verification_method}` : ""}
                                 </span>
                               ) : (
-                                <span className="rounded-full bg-coral px-2 py-0.5 font-semibold text-white">Not verified</span>
+                                <span className="rounded-full bg-coral-dark px-2 py-0.5 font-semibold text-white">Not verified</span>
                               )}
                               {r.wwcc_status && r.wwcc_status !== "current" && (
-                                <span className="rounded-full bg-coral px-2 py-0.5 font-semibold uppercase text-white">{r.wwcc_status.replace("_", " ")}</span>
+                                <span className="rounded-full bg-coral-dark px-2 py-0.5 font-semibold uppercase text-white">{r.wwcc_status.replace("_", " ")}</span>
                               )}
                               {canManage && !r.verified_at && (
                                 <form action={verifyWwcc} className="flex items-center gap-1">
@@ -316,7 +316,7 @@ export default async function CompliancePage({
                           {badge && <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${badge.cls}`}>{badge.label}</span>}
                           {canManage && (
                             <form action={async () => { "use server"; await deleteComplianceRecord(r.id); }}>
-                              <button type="submit" className="text-xs text-ink/30 hover:text-coral-dark">Delete</button>
+                              <button type="submit" className="text-xs text-ink/70 hover:text-coral-dark">Delete</button>
                             </form>
                           )}
                         </div>

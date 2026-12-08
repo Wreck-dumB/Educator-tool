@@ -34,14 +34,14 @@ export default async function BehaviourSupportPage() {
           <h1 className="font-display text-3xl font-semibold text-coral-dark">
             Behaviour Support Plans
           </h1>
-          <p className="mt-1 text-sm text-ink/60">
+          <p className="mt-1 text-sm text-ink/70">
             Collaborative plans created with families to support consistent approaches at the service
             and at home.
           </p>
         </div>
         <Link
           href="/behaviour-support/new"
-          className="shrink-0 rounded-xl bg-coral px-4 py-2 text-sm font-semibold text-white hover:bg-coral-dark"
+          className="shrink-0 rounded-xl bg-coral-dark px-4 py-2 text-sm font-semibold text-white hover:bg-coral-deep"
         >
           + New plan
         </Link>
@@ -49,10 +49,10 @@ export default async function BehaviourSupportPage() {
 
       {plans.length === 0 ? (
         <div className={`mt-6 p-8 text-center ${cardClass}`}>
-          <p className="text-sm text-ink/50">No behaviour support plans yet.</p>
+          <p className="text-sm text-ink/70">No behaviour support plans yet.</p>
           <Link
             href="/behaviour-support/new"
-            className="mt-3 inline-block rounded-xl bg-coral px-4 py-2 text-sm font-semibold text-white hover:bg-coral-dark"
+            className="mt-3 inline-block rounded-xl bg-coral-dark px-4 py-2 text-sm font-semibold text-white hover:bg-coral-deep"
           >
             Create the first plan
           </Link>
@@ -68,7 +68,7 @@ export default async function BehaviourSupportPage() {
             .filter((g) => g.items.length > 0)
             .map((group) => (
               <div key={group.label}>
-                <h2 className="mb-2 text-xs font-semibold uppercase tracking-widest text-ink/40">
+                <h2 className="mb-2 text-xs font-semibold uppercase tracking-widest text-ink/70">
                   {group.label}
                 </h2>
                 <ul className="space-y-2">
@@ -87,7 +87,7 @@ export default async function BehaviourSupportPage() {
                             <p className="font-display text-base font-semibold text-ink">
                               🧒 {plan.child_first_name}
                             </p>
-                            <p className="mt-0.5 line-clamp-2 text-sm text-ink/60">
+                            <p className="mt-0.5 line-clamp-2 text-sm text-ink/70">
                               {plan.behaviour_description}
                             </p>
                             <div className="mt-2 flex flex-wrap gap-2 text-xs">
@@ -96,7 +96,7 @@ export default async function BehaviourSupportPage() {
                                   className={`rounded-full px-2 py-0.5 font-medium ${
                                     isOverdue
                                       ? "bg-coral-light text-coral-dark"
-                                      : "bg-ink/5 text-ink/50"
+                                      : "bg-ink/5 text-ink/70"
                                   }`}
                                 >
                                   {isOverdue ? "Review overdue" : "Review"}{" "}
@@ -107,7 +107,7 @@ export default async function BehaviourSupportPage() {
                                   })}
                                 </span>
                               )}
-                              <span className="text-ink/30">
+                              <span className="text-ink/70">
                                 Created{" "}
                                 {new Date(plan.created_at).toLocaleDateString("en-AU", {
                                   day: "numeric",

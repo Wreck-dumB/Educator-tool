@@ -410,7 +410,7 @@ const PosterCanvas = forwardRef<PosterCanvasHandle, Props>(function PosterCanvas
     <div className="relative">
       {!ready && (
         <div
-          className="absolute inset-0 flex items-center justify-center bg-white/80 text-sm text-ink/50 z-10 rounded-2xl"
+          className="absolute inset-0 flex items-center justify-center bg-white/80 text-sm text-ink/70 z-10 rounded-2xl"
           style={{ width: CANVAS_W, height: CANVAS_H }}
         >
           Loading canvas…

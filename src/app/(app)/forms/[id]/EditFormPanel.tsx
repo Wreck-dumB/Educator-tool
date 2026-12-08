@@ -63,7 +63,7 @@ export default function EditFormPanel({
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="text-sm text-ink/40 hover:text-ink/70"
+          className="text-sm text-ink/70 hover:text-ink/70"
         >
           Cancel
         </button>
@@ -129,7 +129,7 @@ export default function EditFormPanel({
         <div>
           <label htmlFor="ef_fields" className="block text-sm font-medium text-ink/70">
             Fields to complete
-            <span className="ml-1 text-xs font-normal text-ink/40">(one per line)</span>
+            <span className="ml-1 text-xs font-normal text-ink/70">(one per line)</span>
           </label>
           <textarea
             id="ef_fields"
@@ -174,7 +174,7 @@ export default function EditFormPanel({
             Cancel
           </button>
         </div>
-        <p className="text-xs text-ink/40">Saving will revert this form to Draft status.</p>
+        <p className="text-xs text-ink/70">Saving will revert this form to Draft status.</p>
       </form>
     </div>
   );

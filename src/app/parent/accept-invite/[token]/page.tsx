@@ -62,7 +62,7 @@ export default async function AcceptChildInvitePage({
           You&apos;ve been invited to link your account to <strong>{preview.child_first_name}</strong>
           &apos;s DR. SparkPlay profile.
         </p>
-        <p className="mt-4 text-sm text-ink/50">Log in or sign up to accept this invite.</p>
+        <p className="mt-4 text-sm text-ink/70">Log in or sign up to accept this invite.</p>
         <div className="mt-4 flex gap-3">
           <Link href={`/login?next=${encodeURIComponent(nextPath)}`} className={primaryButtonClass}>
             Log in

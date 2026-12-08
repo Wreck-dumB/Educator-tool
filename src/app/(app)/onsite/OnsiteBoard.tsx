@@ -129,7 +129,7 @@ export default function OnsiteBoard({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-2xl font-bold text-ink">On Site Now</h1>
-          <p className="text-sm text-ink/50">
+          <p className="text-sm text-ink/70">
             {new Date(today + "T00:00:00").toLocaleDateString("en-AU", {
               weekday: "long",
               day: "numeric",
@@ -138,17 +138,17 @@ export default function OnsiteBoard({
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-xs text-ink/30">Refreshed {lastRefresh}</span>
+          <span className="text-xs text-ink/70">Refreshed {lastRefresh}</span>
           <button
             type="button"
             onClick={refresh}
-            className="rounded-full border border-coral-light px-3 py-1.5 text-xs font-medium text-ink/50 hover:bg-coral-light transition-colors"
+            className="rounded-full border border-coral-light px-3 py-1.5 text-xs font-medium text-ink/70 hover:bg-coral-light transition-colors"
           >
             Refresh
           </button>
           <Link
             href="/signin"
-            className="rounded-full bg-coral px-4 py-1.5 text-xs font-semibold text-white hover:bg-coral-dark transition-colors"
+            className="rounded-full bg-coral-dark px-4 py-1.5 text-xs font-semibold text-white hover:bg-coral-deep transition-colors"
           >
             Sign In / Out
           </Link>
@@ -159,11 +159,11 @@ export default function OnsiteBoard({
       <div className="flex flex-wrap gap-3">
         <div className="flex-1 rounded-2xl border border-coral-light bg-coral-light/30 px-4 py-3 text-center">
           <p className="font-display text-3xl font-bold text-coral-dark">{children.length}</p>
-          <p className="text-xs font-semibold text-coral-dark/60 uppercase tracking-widest">Children</p>
+          <p className="text-xs font-semibold text-coral-dark uppercase tracking-widest">Children</p>
         </div>
         <div className="flex-1 rounded-2xl border border-sage-light bg-sage-light/30 px-4 py-3 text-center">
           <p className="font-display text-3xl font-bold text-sage-dark">{staff.length}</p>
-          <p className="text-xs font-semibold text-sage-dark/60 uppercase tracking-widest">Staff</p>
+          <p className="text-xs font-semibold text-sage-dark uppercase tracking-widest">Staff</p>
         </div>
         <div className="flex-1 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-center">
           <p className="font-display text-3xl font-bold text-amber-700">{visitors.length}</p>
@@ -203,7 +203,7 @@ export default function OnsiteBoard({
                   )}
                   {c.additional_needs && (
                     <p className="mt-1 text-sm text-ink/80">
-                      <span className="font-semibold text-ink/60">Notes: </span>{c.additional_needs}
+                      <span className="font-semibold text-ink/70">Notes: </span>{c.additional_needs}
                     </p>
                   )}
                 </div>
@@ -223,7 +223,7 @@ export default function OnsiteBoard({
           </p>
           <div className="flex flex-col gap-1.5">
             {children.length === 0 && (
-              <p className="text-sm text-ink/30 py-2">None signed in</p>
+              <p className="text-sm text-ink/70 py-2">None signed in</p>
             )}
             {children.map((c) => (
               <button
@@ -253,10 +253,10 @@ export default function OnsiteBoard({
                     )}
                   </p>
                   {c.room_name && (
-                    <p className="text-xs text-ink/40">{c.room_name}</p>
+                    <p className="text-xs text-ink/70">{c.room_name}</p>
                   )}
                 </div>
-                <span className="text-xs text-ink/30">{formatTime(c.signed_in_at)}</span>
+                <span className="text-xs text-ink/70">{formatTime(c.signed_in_at)}</span>
               </button>
             ))}
           </div>
@@ -269,7 +269,7 @@ export default function OnsiteBoard({
           </p>
           <div className="flex flex-col gap-1.5">
             {staff.length === 0 && (
-              <p className="text-sm text-ink/30 py-2">No staff signed in</p>
+              <p className="text-sm text-ink/70 py-2">No staff signed in</p>
             )}
             {staff.map((s) => (
               <button
@@ -287,9 +287,9 @@ export default function OnsiteBoard({
               >
                 <div>
                   <p className="text-sm font-semibold text-ink">{s.display_name}</p>
-                  <p className="text-xs capitalize text-ink/40">{s.role}</p>
+                  <p className="text-xs capitalize text-ink/70">{s.role}</p>
                 </div>
-                <span className="text-xs text-ink/30">{formatTime(s.signed_in_at)}</span>
+                <span className="text-xs text-ink/70">{formatTime(s.signed_in_at)}</span>
               </button>
             ))}
           </div>
@@ -302,7 +302,7 @@ export default function OnsiteBoard({
           </p>
           <div className="flex flex-col gap-1.5">
             {visitors.length === 0 && (
-              <p className="text-sm text-ink/30 py-2">No visitors</p>
+              <p className="text-sm text-ink/70 py-2">No visitors</p>
             )}
             {visitors.map((v) => (
               <button
@@ -323,10 +323,10 @@ export default function OnsiteBoard({
                 <div>
                   <p className="text-sm font-semibold text-ink">{v.name}</p>
                   {v.company && (
-                    <p className="text-xs text-ink/40">{v.company}</p>
+                    <p className="text-xs text-ink/70">{v.company}</p>
                   )}
                 </div>
-                <span className="text-xs text-ink/30">{formatTime(v.signed_in_at)}</span>
+                <span className="text-xs text-ink/70">{formatTime(v.signed_in_at)}</span>
               </button>
             ))}
           </div>
@@ -343,13 +343,13 @@ export default function OnsiteBoard({
           <span className="font-display font-semibold text-ink">
             Supervision Ratios
           </span>
-          <span className="text-xs text-ink/40">{showRatios ? "▲ Hide" : "▼ View"}</span>
+          <span className="text-xs text-ink/70">{showRatios ? "▲ Hide" : "▼ View"}</span>
         </button>
 
         {showRatios && (
           <div className="mt-2 flex flex-col gap-3">
             {ratioRooms.length === 0 && (
-              <p className="text-sm text-ink/40 text-center py-4">No children currently signed in.</p>
+              <p className="text-sm text-ink/70 text-center py-4">No children currently signed in.</p>
             )}
             {ratioRooms.map((room) => {
               const required = requiredEducators(room.children, RATIO_TIERS);
@@ -377,8 +377,8 @@ export default function OnsiteBoard({
                         inRatio
                           ? borderline
                             ? "bg-amber-200 text-amber-800"
-                            : "bg-sage text-white"
-                          : "bg-coral text-white"
+                            : "bg-sage-dark text-white"
+                          : "bg-coral-dark text-white"
                       }`}
                     >
                       {inRatio ? (borderline ? "Minimal" : "In Ratio") : "Under Ratio"}
@@ -388,12 +388,12 @@ export default function OnsiteBoard({
                   {/* Staff count */}
                   <div className="flex items-center gap-4 mb-3 text-sm">
                     <div>
-                      <span className="text-ink/50 text-xs uppercase tracking-widest">Required</span>
+                      <span className="text-ink/70 text-xs uppercase tracking-widest">Required</span>
                       <p className="font-bold text-ink text-lg leading-tight">{required} educator{required !== 1 ? "s" : ""}</p>
                     </div>
                     <div className="h-8 w-px bg-ink/10" />
                     <div>
-                      <span className="text-ink/50 text-xs uppercase tracking-widest">
+                      <span className="text-ink/70 text-xs uppercase tracking-widest">
                         {room.manual_staff_count > 0 ? "In this room" : "On site"}
                       </span>
                       <p className={`font-bold text-lg leading-tight ${inRatio ? "text-sage-dark" : "text-coral-dark"}`}>
@@ -416,7 +416,7 @@ export default function OnsiteBoard({
                           className="flex items-center justify-between rounded-lg bg-white/70 px-3 py-1.5 text-sm"
                         >
                           <span className="font-medium text-ink">{c.first_name}</span>
-                          <div className="flex items-center gap-2 text-xs text-ink/50">
+                          <div className="flex items-center gap-2 text-xs text-ink/70">
                             <span>{ageLabel}</span>
                             <span className="rounded bg-ink/5 px-1.5 py-0.5 font-medium">
                               1:{tier.ratio}
@@ -428,7 +428,7 @@ export default function OnsiteBoard({
                   </div>
 
                   {room.manual_staff_count === 0 && (
-                    <p className="mt-2 text-[11px] text-ink/30">
+                    <p className="mt-2 text-[11px] text-ink/70">
                       No manual room count set — showing total signed-in staff. Update room counts in Attendance for per-room accuracy.
                     </p>
                   )}
@@ -437,7 +437,7 @@ export default function OnsiteBoard({
             })}
 
             {/* Ratio legend */}
-            <div className="rounded-xl border border-ink/10 bg-white px-4 py-3 text-xs text-ink/50">
+            <div className="rounded-xl border border-ink/10 bg-white px-4 py-3 text-xs text-ink/70">
               <p className="font-semibold mb-1 text-ink/70">Australian NQF ratio tiers</p>
               <div className="flex flex-wrap gap-3">
                 {RATIO_TIERS.map((t) => (
@@ -446,7 +446,7 @@ export default function OnsiteBoard({
                   </span>
                 ))}
               </div>
-              <p className="mt-2 text-[10px] text-ink/30">
+              <p className="mt-2 text-[10px] text-ink/70">
                 Reference only — verify current ratios with your state regulatory authority.
               </p>
             </div>
@@ -468,13 +468,13 @@ export default function OnsiteBoard({
               <>
                 <p className="text-xs font-semibold uppercase tracking-widest text-coral-dark mb-1">Child</p>
                 <h2 className="font-display text-2xl font-bold text-ink">{modal.name}</h2>
-                {modal.room && <p className="mt-1 text-sm text-ink/60">{modal.room}</p>}
+                {modal.room && <p className="mt-1 text-sm text-ink/70">{modal.room}</p>}
                 {modal.dob && (
-                  <p className="mt-1 text-sm text-ink/60">
+                  <p className="mt-1 text-sm text-ink/70">
                     DOB: {new Date(modal.dob).toLocaleDateString("en-AU")} ({ageInMonths(modal.dob)} months)
                   </p>
                 )}
-                <p className="mt-1 text-sm text-ink/60">Signed in at {formatTime(modal.signedIn)}</p>
+                <p className="mt-1 text-sm text-ink/70">Signed in at {formatTime(modal.signedIn)}</p>
                 {(modal.isAnaphylaxisRisk || modal.medicalConditions || modal.dietaryRestrictions || modal.additionalNeeds) && (
                   <div className="mt-3 flex flex-col gap-1.5">
                     {modal.isAnaphylaxisRisk && (
@@ -496,7 +496,7 @@ export default function OnsiteBoard({
                     )}
                     {modal.additionalNeeds && (
                       <div className="rounded-lg bg-ink/5 px-3 py-2">
-                        <p className="text-xs font-semibold text-ink/60">Additional needs / notes</p>
+                        <p className="text-xs font-semibold text-ink/70">Additional needs / notes</p>
                         <p className="text-sm text-ink">{modal.additionalNeeds}</p>
                       </div>
                     )}
@@ -508,20 +508,20 @@ export default function OnsiteBoard({
               <>
                 <p className="text-xs font-semibold uppercase tracking-widest text-sage-dark mb-1">Staff</p>
                 <h2 className="font-display text-2xl font-bold text-ink">{modal.name}</h2>
-                <p className="mt-1 text-sm capitalize text-ink/60">{modal.role}</p>
-                <p className="mt-2 text-sm text-ink/60">Signed in at {formatTime(modal.signedIn)}</p>
+                <p className="mt-1 text-sm capitalize text-ink/70">{modal.role}</p>
+                <p className="mt-2 text-sm text-ink/70">Signed in at {formatTime(modal.signedIn)}</p>
               </>
             )}
             {modal.type === "visitor" && (
               <>
                 <p className="text-xs font-semibold uppercase tracking-widest text-amber-700 mb-1">Visitor</p>
                 <h2 className="font-display text-2xl font-bold text-ink">{modal.name}</h2>
-                {modal.company && <p className="mt-1 text-sm text-ink/60">{modal.company}</p>}
+                {modal.company && <p className="mt-1 text-sm text-ink/70">{modal.company}</p>}
                 <div className="mt-2 rounded-xl bg-amber-50 px-3 py-2">
                   <p className="text-xs font-semibold text-amber-700 mb-0.5">Reason for visit</p>
                   <p className="text-sm text-ink">{modal.reason}</p>
                 </div>
-                <p className="mt-2 text-sm text-ink/60">Signed in at {formatTime(modal.signedIn)}</p>
+                <p className="mt-2 text-sm text-ink/70">Signed in at {formatTime(modal.signedIn)}</p>
                 <button
                   type="button"
                   onClick={() => handleSignOutVisitor(modal.id)}
@@ -535,7 +535,7 @@ export default function OnsiteBoard({
             <button
               type="button"
               onClick={() => setModal(null)}
-              className="mt-4 w-full rounded-full border border-ink/10 py-2 text-sm text-ink/50 hover:bg-ink/5 transition-colors"
+              className="mt-4 w-full rounded-full border border-ink/10 py-2 text-sm text-ink/70 hover:bg-ink/5 transition-colors"
             >
               Close
             </button>

@@ -42,7 +42,7 @@ export default async function TransitionsPage({
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
         <h1 className="font-display text-2xl font-bold text-ink">Transition Statements</h1>
-        <p className="mt-1 text-sm text-ink/50">
+        <p className="mt-1 text-sm text-ink/70">
           AI-assisted, strengths-based transition statements for children moving to school, a new
           room, or another service. Drafts are editable; finalise when ready to share.
         </p>
@@ -58,7 +58,7 @@ export default async function TransitionsPage({
         >
           <div className="flex-1 min-w-[180px]">
             <label className="block text-sm font-medium text-ink/70 mb-1">Child</label>
-            <select
+            <select aria-label="Child"
               name="child"
               required
               defaultValue={preselectedChildId ?? ""}
@@ -72,7 +72,7 @@ export default async function TransitionsPage({
           </div>
           <div className="flex-1 min-w-[180px]">
             <label className="block text-sm font-medium text-ink/70 mb-1">Transition type</label>
-            <select
+            <select aria-label="Transition type"
               name="type"
               defaultValue={preselectedType ?? "to_school"}
               className="mt-1 block w-full rounded-xl border border-coral-light bg-white px-3 py-2 shadow-sm focus:border-coral focus:outline-none focus:ring-1 focus:ring-coral text-sm"
@@ -92,7 +92,7 @@ export default async function TransitionsPage({
       <div className={cardClass + " p-5"}>
         <h2 className="font-display text-base font-semibold text-ink mb-4">Saved statements</h2>
         {statements.length === 0 ? (
-          <p className="text-sm text-ink/40">No transition statements yet.</p>
+          <p className="text-sm text-ink/70">No transition statements yet.</p>
         ) : (
           <ul className="divide-y divide-coral-light/50">
             {statements.map((s) => (
@@ -101,16 +101,16 @@ export default async function TransitionsPage({
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-ink">
                       {s.child_first_name}
-                      <span className="ml-2 text-xs font-normal text-ink/40">
+                      <span className="ml-2 text-xs font-normal text-ink/70">
                         {TYPE_LABELS[s.transition_type] ?? s.transition_type}
                       </span>
                     </p>
                     {s.draft_text ? (
-                      <p className="mt-1 text-xs text-ink/60 line-clamp-2">{s.draft_text}</p>
+                      <p className="mt-1 text-xs text-ink/70 line-clamp-2">{s.draft_text}</p>
                     ) : (
-                      <p className="mt-1 text-xs text-ink/30 italic">No text yet</p>
+                      <p className="mt-1 text-xs text-ink/70 italic">No text yet</p>
                     )}
-                    <p className="mt-1 text-xs text-ink/30">
+                    <p className="mt-1 text-xs text-ink/70">
                       {s.finalized_at ? (
                         <span className="text-sage-dark font-medium">
                           Finalised {new Date(s.finalized_at).toLocaleDateString("en-AU")}

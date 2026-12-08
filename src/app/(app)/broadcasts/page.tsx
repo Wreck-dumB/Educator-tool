@@ -59,7 +59,7 @@ export default async function BroadcastsPage({
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
         <h1 className="font-display text-2xl font-bold text-ink">Broadcasts</h1>
-        <p className="mt-1 text-sm text-ink/50">
+        <p className="mt-1 text-sm text-ink/70">
           Send a message to all linked parents at once. Appears in their parent portal notifications.
           {uniqueParentCount > 0 && (
             <span className="ml-1 font-medium text-sage-dark">{uniqueParentCount} parent{uniqueParentCount !== 1 ? "s" : ""} will receive this.</span>
@@ -76,14 +76,14 @@ export default async function BroadcastsPage({
               No linked parents yet. Invite families via the Children page first.
             </p>
           )}
-          <p className="mb-3 text-xs text-ink/50">
+          <p className="mb-3 text-xs text-ink/70">
             Template:{" "}
             <a href="/broadcasts?template=infectious" className="font-semibold text-coral-dark underline">Infectious disease notice (Reg 88)</a>
           </p>
           <form action={sendBroadcast} className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-ink/70 mb-1">Subject / title</label>
-              <input
+              <input aria-label="Subject / title"
                 type="text"
                 name="title"
                 required
@@ -94,7 +94,7 @@ export default async function BroadcastsPage({
             </div>
             <div>
               <label className="block text-sm font-medium text-ink/70 mb-1">Message</label>
-              <textarea
+              <textarea aria-label="Message"
                 name="body"
                 required
                 rows={5}
@@ -117,7 +117,7 @@ export default async function BroadcastsPage({
       <div className={cardClass + " p-5"}>
         <h2 className="font-display text-base font-semibold text-ink mb-4">Sent broadcasts</h2>
         {(broadcasts ?? []).length === 0 ? (
-          <p className="text-sm text-ink/40">No broadcasts sent yet.</p>
+          <p className="text-sm text-ink/70">No broadcasts sent yet.</p>
         ) : (
           <ul className="divide-y divide-coral-light/50">
             {(broadcasts ?? []).map((b) => (
@@ -126,7 +126,7 @@ export default async function BroadcastsPage({
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold text-ink">{b.title}</p>
                     <p className="mt-1 text-sm text-ink/70 line-clamp-3">{b.body}</p>
-                    <p className="mt-1 text-xs text-ink/40">
+                    <p className="mt-1 text-xs text-ink/70">
                       {new Date(b.created_at).toLocaleString("en-AU")}
                     </p>
                     <TranslatePanel

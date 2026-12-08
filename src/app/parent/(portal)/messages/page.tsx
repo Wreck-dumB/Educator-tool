@@ -8,10 +8,10 @@ export default async function ParentMessagesPage() {
   return (
     <div>
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Messages</h1>
-      <p className="mt-1 text-sm text-ink/60">Your direct line to your child&apos;s educator.</p>
+      <p className="mt-1 text-sm text-ink/70">Your direct line to your child&apos;s educator.</p>
 
       {conversations.length === 0 ? (
-        <p className={`mt-6 p-5 text-sm text-ink/50 ${cardClass}`}>
+        <p className={`mt-6 p-5 text-sm text-ink/70 ${cardClass}`}>
           No conversations yet.
         </p>
       ) : (
@@ -24,12 +24,12 @@ export default async function ParentMessagesPage() {
               >
                 <div>
                   <p className="font-medium text-ink">{conv.child_first_name}</p>
-                  <p className="text-xs text-ink/50">
+                  <p className="text-xs text-ink/70">
                     {new Date(conv.created_at).toLocaleDateString("en-AU")}
                   </p>
                 </div>
                 {conv.unread_count > 0 && (
-                  <span className="shrink-0 rounded-full bg-coral px-2.5 py-0.5 text-xs font-bold text-white">
+                  <span className="shrink-0 rounded-full bg-coral-dark px-2.5 py-0.5 text-xs font-bold text-white">
                     {conv.unread_count}
                   </span>
                 )}

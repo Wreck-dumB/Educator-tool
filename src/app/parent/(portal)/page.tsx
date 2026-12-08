@@ -19,6 +19,8 @@ const NOTIF_ICONS: Record<string, string> = {
   incident_update: "⚠️",
 };
 
+const VISIBLE_UPDATES = 3;
+
 export default async function ParentDashboardPage() {
   const supabase = await createClient();
   const {
@@ -50,6 +52,52 @@ export default async function ParentDashboardPage() {
     }))
     .filter((group) => group.ideas.length > 0);
 
+  // A busy week can bring many updates; keep the newest few on top so the
+  // children's cards stay near the top of the screen.
+  const renderUpdate = (n: NonNullable<typeof notifications>[number]) => {
+    const isUnread = !n.read_at;
+    const content = (
+      <div
+        className={`flex items-start gap-3 rounded-2xl border p-4 transition-colors ${
+          isUnread ? "border-coral-light bg-coral-light/20" : "border-coral-light/40 bg-white"
+        }`}
+      >
+        <span className="mt-0.5 text-xl leading-none" aria-hidden>
+          {NOTIF_ICONS[n.type] ?? "🔔"}
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className={`text-sm font-semibold ${isUnread ? "text-ink" : "text-ink/70"}`}>
+            {isUnread && <span className="sr-only">New: </span>}
+            {n.title}
+          </p>
+          {n.body && <p className="mt-0.5 text-xs text-ink/70">{n.body}</p>}
+          <p className="mt-1 text-[11px] text-ink/70">
+            {new Date(n.created_at).toLocaleDateString("en-AU", {
+              timeZone: "Australia/Sydney",
+              weekday: "short",
+              day: "numeric",
+              month: "short",
+              hour: "numeric",
+              minute: "2-digit",
+            })}
+          </p>
+        </div>
+        {n.href && <span className="shrink-0 text-xs font-medium text-coral-dark">View →</span>}
+      </div>
+    );
+    return (
+      <li key={n.id}>
+        {n.href ? (
+          <Link href={n.href} className="block">
+            {content}
+          </Link>
+        ) : (
+          content
+        )}
+      </li>
+    );
+  };
+
   return (
     <div className="space-y-6">
       {/* SparkPlay at Home: play ideas from educators, the first thing families see */}
@@ -59,7 +107,7 @@ export default async function ParentDashboardPage() {
           Simple play ideas from your child&apos;s educators, based on what they&apos;ve been loving and learning.
         </p>
         {ideasByChild.length === 0 ? (
-          <p className="mt-4 text-sm text-ink/60">
+          <p className="mt-4 text-sm text-ink/70">
             No ideas yet. When your child&apos;s educators send one, it will appear here.
           </p>
         ) : (
@@ -92,7 +140,7 @@ export default async function ParentDashboardPage() {
                             <input type="hidden" name="action" value="dismiss" />
                             <button
                               type="submit"
-                              className="rounded-full px-3 py-1 text-xs font-medium text-ink/50 hover:text-coral-dark"
+                              className="rounded-full px-3 py-1 text-xs font-medium text-ink/70 hover:text-coral-dark"
                             >
                               Not for us
                             </button>
@@ -115,7 +163,7 @@ export default async function ParentDashboardPage() {
             <h2 className="font-display text-lg font-semibold text-ink">
               Updates
               {unread.length > 0 && (
-                <span className="ml-2 inline-flex items-center rounded-full bg-coral px-2 py-0.5 text-xs font-bold text-white">
+                <span className="ml-2 inline-flex items-center rounded-full bg-coral-dark px-2 py-0.5 text-xs font-bold text-white">
                   {unread.length} new
                 </span>
               )}
@@ -124,7 +172,7 @@ export default async function ParentDashboardPage() {
               <form action={markAllNotificationsRead}>
                 <button
                   type="submit"
-                  className="text-xs font-medium text-ink/40 hover:text-coral-dark"
+                  className="text-xs font-medium text-ink/70 hover:text-coral-dark"
                 >
                   Mark all read
                 </button>
@@ -133,64 +181,31 @@ export default async function ParentDashboardPage() {
           </div>
 
           <ul className="space-y-2">
-            {(notifications ?? []).map((n) => {
-              const isUnread = !n.read_at;
-              const inner = (
-                <li
-                  key={n.id}
-                  className={`flex items-start gap-3 rounded-2xl border p-4 transition-colors ${
-                    isUnread
-                      ? "border-coral-light bg-coral-light/20"
-                      : "border-coral-light/40 bg-white"
-                  }`}
-                >
-                  <span className="mt-0.5 text-xl leading-none" aria-hidden>
-                    {NOTIF_ICONS[n.type] ?? "🔔"}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className={`text-sm font-semibold ${isUnread ? "text-ink" : "text-ink/70"}`}>
-                      {n.title}
-                    </p>
-                    {n.body && (
-                      <p className="mt-0.5 text-xs text-ink/50">{n.body}</p>
-                    )}
-                    <p className="mt-1 text-[10px] text-ink/30">
-                      {new Date(n.created_at).toLocaleDateString("en-AU", {
-                        weekday: "short",
-                        day: "numeric",
-                        month: "short",
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })}
-                    </p>
-                  </div>
-                  {n.href && (
-                    <span className="shrink-0 text-xs font-medium text-coral-dark">View →</span>
-                  )}
-                </li>
-              );
-
-              return n.href ? (
-                <Link key={n.id} href={n.href}>
-                  {inner}
-                </Link>
-              ) : (
-                inner
-              );
-            })}
+            {(notifications ?? []).slice(0, VISIBLE_UPDATES).map(renderUpdate)}
           </ul>
+          {(notifications ?? []).length > VISIBLE_UPDATES && (
+            <details className="mt-2">
+              <summary className="cursor-pointer text-xs font-medium text-coral-dark">
+                Show {(notifications ?? []).length - VISIBLE_UPDATES} older update
+                {(notifications ?? []).length - VISIBLE_UPDATES === 1 ? "" : "s"}
+              </summary>
+              <ul className="mt-2 space-y-2">
+                {(notifications ?? []).slice(VISIBLE_UPDATES).map(renderUpdate)}
+              </ul>
+            </details>
+          )}
         </div>
       )}
 
       {/* Children */}
       <div>
         <h1 className="font-display text-3xl font-semibold text-coral-dark">Your children</h1>
-        <p className="mt-1 text-sm text-ink/60">
+        <p className="mt-1 text-sm text-ink/70">
           Linked profiles for the children your account has been invited to.
         </p>
 
         {children.length === 0 ? (
-          <p className={`mt-4 p-5 text-sm text-ink/50 ${cardClass}`}>
+          <p className={`mt-4 p-5 text-sm text-ink/70 ${cardClass}`}>
             No children are linked to your account yet. Ask your child&apos;s educator for an invite
             link to get started.
           </p>
@@ -204,7 +219,7 @@ export default async function ParentDashboardPage() {
                       🧒 {child.first_name}
                     </p>
                     {child.current_interests && (
-                      <p className="mt-1 text-sm text-ink/60">
+                      <p className="mt-1 text-sm text-ink/70">
                         Interests: {child.current_interests}
                       </p>
                     )}

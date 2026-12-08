@@ -12,7 +12,7 @@ export default async function WorksheetsPage() {
   return (
     <div className="mx-auto max-w-3xl">
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Printable Sheets</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Choose an activity to generate the right printable — activity worksheets, drawing frames,
         writing lines, name-tracing sheets, or educator instruction cards. The template type is
         auto-detected from the activity; change it if needed.

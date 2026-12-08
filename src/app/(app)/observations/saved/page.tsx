@@ -78,7 +78,7 @@ export default async function ObservationSavedPage({
         </div>
         <div>
           <h1 className="font-display text-2xl font-semibold text-coral-dark">Observation saved</h1>
-          <p className="text-sm text-ink/60">
+          <p className="text-sm text-ink/70">
             {obsIds.length > 1 ? `Logged for ${obsIds.length} children.` : "Logged and ready to share."}
           </p>
         </div>
@@ -102,7 +102,7 @@ export default async function ObservationSavedPage({
                 <div className="flex items-center justify-between px-4 py-3">
                   <div>
                     <p className="text-sm font-medium text-ink">Share with parent</p>
-                    <p className="text-xs text-ink/50">
+                    <p className="text-xs text-ink/70">
                       {obs.shared_with_parent_at ? "Already shared" : "Send to linked parents"}
                     </p>
                   </div>
@@ -128,17 +128,17 @@ export default async function ObservationSavedPage({
                 <details className="group px-4 py-3">
                   <summary className="cursor-pointer list-none text-sm font-medium text-ink">
                     Update {child.first_name}&apos;s interests
-                    <span className="ml-2 text-xs text-ink/40 group-open:hidden">
+                    <span className="ml-2 text-xs text-ink/70 group-open:hidden">
                       {child.current_interests ? "(currently set)" : "(not set)"}
                     </span>
                   </summary>
                   <form action={updateChildInterests} className="mt-3">
                     <input type="hidden" name="child_id" value={child.id} />
                     <input type="hidden" name="return_to" value={savedUrl} />
-                    <label className="mb-1 block text-xs font-medium text-ink/60">
+                    <label className="mb-1 block text-xs font-medium text-ink/70">
                       Current interests — shown to AI when generating activities
                     </label>
-                    <textarea
+                    <textarea aria-label="Current interests — shown to AI when generating activities"
                       name="interests"
                       rows={3}
                       defaultValue={child.current_interests ?? ""}
@@ -165,8 +165,8 @@ export default async function ObservationSavedPage({
                       <input type="hidden" name="title" value={activityTitle} />
                       <input type="hidden" name="eylf_codes" value={activityEylfCodesJson} />
                       <div>
-                        <label className="mb-1 block text-xs font-medium text-ink/60">Program</label>
-                        <select name="program_id" className={inputClass}>
+                        <label className="mb-1 block text-xs font-medium text-ink/70">Program</label>
+                        <select aria-label="Program" name="program_id" className={inputClass}>
                           {programs.map((p) => (
                             <option key={p.id} value={p.id}>
                               {p.title} ({new Date(p.start_date).toLocaleDateString("en-AU", { day: "numeric", month: "short" })} –{" "}
@@ -176,8 +176,8 @@ export default async function ObservationSavedPage({
                         </select>
                       </div>
                       <div>
-                        <label className="mb-1 block text-xs font-medium text-ink/60">Day</label>
-                        <input type="date" name="day_date" defaultValue={today} className={inputClass} />
+                        <label className="mb-1 block text-xs font-medium text-ink/70">Day</label>
+                        <input aria-label="Day" type="date" name="day_date" defaultValue={today} className={inputClass} />
                       </div>
                       <button
                         type="submit"
@@ -191,9 +191,9 @@ export default async function ObservationSavedPage({
 
                 {activityId && activityTitle && (!programs || programs.length === 0) && (
                   <div className="px-4 py-3">
-                    <p className="text-sm text-ink/50">
+                    <p className="text-sm text-ink/70">
                       Want to add this activity to a program?{" "}
-                      <Link href="/programs" className="text-coral-dark hover:underline">
+                      <Link href="/programs" className="text-coral-dark underline hover:text-coral-deep">
                         Create a program first →
                       </Link>
                     </p>
@@ -203,7 +203,7 @@ export default async function ObservationSavedPage({
                 {/* SparkPlay Learning: turn this observation into a play idea for home */}
                 <div className="px-4 py-3">
                   <p className="text-sm font-medium text-ink">Suggest for home</p>
-                  <p className="mb-2 text-xs text-ink/50">
+                  <p className="mb-2 text-xs text-ink/70">
                     Turn this into a play idea {child.first_name}&apos;s family can try at home.
                   </p>
                   <SuggestForHomeButton childId={child.id} childName={child.first_name} observationId={obs.id} />
@@ -213,7 +213,7 @@ export default async function ObservationSavedPage({
                 <details className="group px-4 py-3">
                   <summary className="cursor-pointer list-none text-sm font-medium text-ink">
                     Note a follow-up for {child.first_name}
-                    <span className="ml-2 text-xs text-ink/40 group-open:hidden">What to explore next</span>
+                    <span className="ml-2 text-xs text-ink/70 group-open:hidden">What to explore next</span>
                   </summary>
                   <form action={addFollowUp} className="mt-3">
                     <input type="hidden" name="child_id" value={child.id} />
@@ -242,11 +242,11 @@ export default async function ObservationSavedPage({
       <div className="mt-6 flex items-center justify-between">
         <Link
           href={fromUrl}
-          className="rounded-full bg-coral px-5 py-2.5 text-sm font-semibold text-white hover:bg-coral-dark transition-colors"
+          className="rounded-full bg-coral-dark px-5 py-2.5 text-sm font-semibold text-white hover:bg-coral-deep transition-colors"
         >
           Done
         </Link>
-        <Link href="/observations" className="text-sm text-ink/50 hover:text-coral-dark">
+        <Link href="/observations" className="text-sm text-ink/70 hover:text-coral-dark">
           View all observations →
         </Link>
       </div>

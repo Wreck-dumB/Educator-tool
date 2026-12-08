@@ -9,15 +9,18 @@
   --color-ink: #2d2a26;
 
   --color-coral: #e8825a;
-  --color-coral-dark: #d9683f;
+  --color-coral-dark: #a2532c;
+  /* Hover/pressed shade for coral-dark buttons. */
+  --color-coral-deep: #8a4525;
   --color-coral-light: #fbe7dd;
 
   --color-sage: #7c9a72;
-  --color-sage-dark: #5f7d56;
+  --color-sage-dark: #586f4f;
+  --color-sage-deep: #47593f;
   --color-sage-light: #e8efe3;
 
   --color-amber: #e8a23d;
-  --color-amber-dark: #cb8526;
+  --color-amber-dark: #986121;
   --color-amber-light: #fbf1dc;
 }
 
@@ -32,9 +35,11 @@
   --color-ink: var(--color-ink);
   --color-coral: var(--color-coral);
   --color-coral-dark: var(--color-coral-dark);
+  --color-coral-deep: var(--color-coral-deep);
   --color-coral-light: var(--color-coral-light);
   --color-sage: var(--color-sage);
   --color-sage-dark: var(--color-sage-dark);
+  --color-sage-deep: var(--color-sage-deep);
   --color-sage-light: var(--color-sage-light);
   --color-amber: var(--color-amber);
   --color-amber-dark: var(--color-amber-dark);
@@ -64,5 +69,15 @@ h1, h2, h3, .font-display {
   * {
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
+  }
+}
+
+/* iPhones zoom the page when you tap a field whose text is under 16px. Pinch
+   zoom must stay available, so give fields 16px text on small screens. */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
   }
 }

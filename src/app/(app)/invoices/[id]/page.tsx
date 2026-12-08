@@ -62,18 +62,18 @@ export default async function InvoiceDetailPage({
     <div className="mx-auto max-w-2xl">
       {/* Toolbar (hidden on print) */}
       <div className="mb-6 flex flex-wrap items-center gap-3 print:hidden">
-        <Link href="/invoices" className="text-sm font-medium text-ink/50 hover:text-coral-dark">← Invoices</Link>
+        <Link href="/invoices" className="text-sm font-medium text-ink/70 hover:text-coral-dark">← Invoices</Link>
         <PrintButton />
         {inv.status !== "paid" && inv.status !== "cancelled" && (
           <form action={async () => { "use server"; await markInvoicePaid(id); }}>
-            <button type="submit" className="rounded-xl bg-sage px-4 py-2 text-sm font-semibold text-white hover:opacity-90">
+            <button type="submit" className="rounded-xl bg-sage-dark px-4 py-2 text-sm font-semibold text-white hover:opacity-90">
               Mark as paid
             </button>
           </form>
         )}
         {inv.status === "draft" && (
           <form action={async () => { "use server"; await updateInvoiceStatus(id, "sent"); }}>
-            <button type="submit" className="rounded-xl bg-coral px-4 py-2 text-sm font-semibold text-white hover:bg-coral-dark">
+            <button type="submit" className="rounded-xl bg-coral-dark px-4 py-2 text-sm font-semibold text-white hover:bg-coral-deep">
               Mark as sent
             </button>
           </form>
@@ -87,28 +87,28 @@ export default async function InvoiceDetailPage({
           <div>
             <p className="font-display text-2xl font-bold text-coral-dark">{serviceName}</p>
             {isOverdue && (
-              <span className="mt-1 inline-block rounded-full bg-coral px-3 py-0.5 text-xs font-bold text-white">
+              <span className="mt-1 inline-block rounded-full bg-coral-dark px-3 py-0.5 text-xs font-bold text-white">
                 OVERDUE
               </span>
             )}
           </div>
           <div className="text-right">
             <p className="font-display text-xl font-bold text-ink">INVOICE</p>
-            <p className="mt-0.5 text-sm text-ink/60">{inv.invoice_number}</p>
+            <p className="mt-0.5 text-sm text-ink/70">{inv.invoice_number}</p>
           </div>
         </div>
 
         {/* Meta row */}
         <div className="mt-6 grid grid-cols-2 gap-6 border-t border-coral-light pt-6">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-ink/40">Bill to</p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">Bill to</p>
             <p className="mt-1 font-medium text-ink">{inv.bill_to_name}</p>
-            {inv.bill_to_email && <p className="text-sm text-ink/60">{inv.bill_to_email}</p>}
+            {inv.bill_to_email && <p className="text-sm text-ink/70">{inv.bill_to_email}</p>}
           </div>
           <div className="text-right">
             <div className="space-y-1 text-sm">
               <div className="flex justify-end gap-4">
-                <span className="text-ink/50">Period</span>
+                <span className="text-ink/70">Period</span>
                 <span className="font-medium text-ink">
                   {new Date(inv.period_start + "T00:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "short" })}–
                   {new Date(inv.period_end + "T00:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" })}
@@ -116,7 +116,7 @@ export default async function InvoiceDetailPage({
               </div>
               {inv.due_date && (
                 <div className="flex justify-end gap-4">
-                  <span className="text-ink/50">Due</span>
+                  <span className="text-ink/70">Due</span>
                   <span className={`font-medium ${isOverdue ? "text-coral-dark" : "text-ink"}`}>
                     {new Date(inv.due_date + "T00:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" })}
                   </span>
@@ -124,7 +124,7 @@ export default async function InvoiceDetailPage({
               )}
               {inv.paid_at && (
                 <div className="flex justify-end gap-4">
-                  <span className="text-ink/50">Paid</span>
+                  <span className="text-ink/70">Paid</span>
                   <span className="font-medium text-sage-dark">
                     {new Date(inv.paid_at).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric", timeZone: "Australia/Sydney" })}
                   </span>
@@ -139,23 +139,23 @@ export default async function InvoiceDetailPage({
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b-2 border-coral-light">
-                <th className="pb-2 text-left text-xs font-semibold uppercase tracking-widest text-ink/40">Description</th>
-                <th className="pb-2 text-right text-xs font-semibold uppercase tracking-widest text-ink/40">Qty</th>
-                <th className="pb-2 text-right text-xs font-semibold uppercase tracking-widest text-ink/40">Unit price</th>
-                <th className="pb-2 text-right text-xs font-semibold uppercase tracking-widest text-ink/40">Amount</th>
+                <th className="pb-2 text-left text-xs font-semibold uppercase tracking-widest text-ink/70">Description</th>
+                <th className="pb-2 text-right text-xs font-semibold uppercase tracking-widest text-ink/70">Qty</th>
+                <th className="pb-2 text-right text-xs font-semibold uppercase tracking-widest text-ink/70">Unit price</th>
+                <th className="pb-2 text-right text-xs font-semibold uppercase tracking-widest text-ink/70">Amount</th>
               </tr>
             </thead>
             <tbody>
               {items.length === 0 ? (
                 <tr>
-                  <td colSpan={4} className="py-4 text-center text-ink/40">No line items</td>
+                  <td colSpan={4} className="py-4 text-center text-ink/70">No line items</td>
                 </tr>
               ) : (
                 items.map((li) => (
                   <tr key={li.id} className="border-b border-coral-light/50">
                     <td className="py-2.5 text-ink">{li.description}</td>
-                    <td className="py-2.5 text-right text-ink/60">{li.quantity % 1 === 0 ? li.quantity : li.quantity.toFixed(2)}</td>
-                    <td className="py-2.5 text-right text-ink/60">{formatCents(li.unit_price_cents)}</td>
+                    <td className="py-2.5 text-right text-ink/70">{li.quantity % 1 === 0 ? li.quantity : li.quantity.toFixed(2)}</td>
+                    <td className="py-2.5 text-right text-ink/70">{formatCents(li.unit_price_cents)}</td>
                     <td className="py-2.5 text-right font-medium text-ink">{formatCents(li.quantity * li.unit_price_cents)}</td>
                   </tr>
                 ))
@@ -177,13 +177,13 @@ export default async function InvoiceDetailPage({
         {/* Notes */}
         {inv.notes && (
           <div className="mt-6 rounded-xl bg-cream p-4">
-            <p className="text-xs font-semibold uppercase tracking-widest text-ink/40">Notes</p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">Notes</p>
             <p className="mt-1 text-sm text-ink/70">{inv.notes}</p>
           </div>
         )}
 
         {/* Footer */}
-        <p className="mt-8 text-center text-xs text-ink/30">
+        <p className="mt-8 text-center text-xs text-ink/70">
           Generated by DR. SparkPlay · {new Date().toLocaleDateString("en-AU", { timeZone: "Australia/Sydney" })}
         </p>
       </div>

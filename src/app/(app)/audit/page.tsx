@@ -34,13 +34,13 @@ export default async function AuditLogPage() {
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Audit log</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Record of who accessed sensitive records and when. Director-only. Entries are permanent and
         cannot be edited or deleted. Retained for 7 years.
       </p>
 
       {entries.length === 0 && (
-        <p className="mt-8 text-center text-sm text-ink/40">No audit entries yet.</p>
+        <p className="mt-8 text-center text-sm text-ink/70">No audit entries yet.</p>
       )}
 
       {entries.length > 0 && (
@@ -48,16 +48,16 @@ export default async function AuditLogPage() {
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-ink/10 bg-ink/5">
-                <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-ink/50">
+                <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-ink/70">
                   When
                 </th>
-                <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-ink/50">
+                <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-ink/70">
                   Action
                 </th>
-                <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-ink/50 hidden sm:table-cell">
+                <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-ink/70 hidden sm:table-cell">
                   Target
                 </th>
-                <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-ink/50 hidden md:table-cell">
+                <th className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-ink/70 hidden md:table-cell">
                   Staff member
                 </th>
               </tr>
@@ -65,16 +65,16 @@ export default async function AuditLogPage() {
             <tbody className="divide-y divide-ink/5">
               {entries.map((entry) => (
                 <tr key={entry.id} className="hover:bg-ink/3">
-                  <td className="px-4 py-2.5 text-xs text-ink/50 whitespace-nowrap">
+                  <td className="px-4 py-2.5 text-xs text-ink/70 whitespace-nowrap">
                     {fmt(entry.created_at)}
                   </td>
                   <td className="px-4 py-2.5 text-xs font-medium text-ink">
                     {ACTION_LABELS[entry.action] ?? entry.action}
                   </td>
-                  <td className="px-4 py-2.5 text-xs text-ink/60 hidden sm:table-cell">
+                  <td className="px-4 py-2.5 text-xs text-ink/70 hidden sm:table-cell">
                     {entry.target_label ?? entry.target_type ?? "—"}
                   </td>
-                  <td className="px-4 py-2.5 text-xs text-ink/50 hidden md:table-cell font-mono">
+                  <td className="px-4 py-2.5 text-xs text-ink/70 hidden md:table-cell font-mono">
                     {entry.actor_user_id.slice(0, 8)}&hellip;
                   </td>
                 </tr>
@@ -84,7 +84,7 @@ export default async function AuditLogPage() {
         </div>
       )}
 
-      <p className="mt-4 text-xs text-ink/30">
+      <p className="mt-4 text-xs text-ink/70">
         Showing last {entries.length} entries. Staff IDs are shown rather than names to remain accurate
         even if a staff member&apos;s display name changes.
       </p>

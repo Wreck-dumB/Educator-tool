@@ -10,7 +10,7 @@ export default function AcceptTermsPage() {
       <div className="text-center mb-6">
         <span className="font-display text-2xl font-semibold text-coral-dark">DR. SparkPlay</span>
         <h1 className="mt-2 text-xl font-semibold text-ink">Before you continue</h1>
-        <p className="mt-1 text-sm text-ink/60">Please read and accept the following to use the app.</p>
+        <p className="mt-1 text-sm text-ink/70">Please read and accept the following to use the app.</p>
       </div>
 
       <div className="rounded-2xl border border-ink/10 bg-white p-5 space-y-4 text-sm text-ink/80">
@@ -41,7 +41,7 @@ export default function AcceptTermsPage() {
           You are responsible for managing access to your service&apos;s DR. SparkPlay account.
         </Item>
 
-        <div className="border-t border-ink/10 pt-4 text-ink/60">
+        <div className="border-t border-ink/10 pt-4 text-ink/70">
           By continuing you agree to DR. SparkPlay&apos;s{" "}
           <Link href="/terms" target="_blank" className="text-coral-dark underline">Terms of Service</Link>
           {" "}and{" "}
@@ -53,13 +53,13 @@ export default function AcceptTermsPage() {
       <form action={acceptTerms} className="mt-5">
         <button
           type="submit"
-          className="w-full rounded-2xl bg-coral px-6 py-3 font-semibold text-white hover:bg-coral-dark focus:outline-none focus:ring-2 focus:ring-coral focus:ring-offset-2"
+          className="w-full rounded-2xl bg-coral-dark px-6 py-3 font-semibold text-white hover:bg-coral-deep focus:outline-none focus:ring-2 focus:ring-coral focus:ring-offset-2"
         >
           I understand and accept
         </button>
       </form>
 
-      <p className="mt-4 text-center text-xs text-ink/40">
+      <p className="mt-4 text-center text-xs text-ink/70">
         Questions?{" "}
         <a href="mailto:support@drsparkplay.com.au" className="underline hover:text-coral-dark">
           support@drsparkplay.com.au
@@ -73,7 +73,7 @@ function Item({ heading, children }: { heading: string; children: React.ReactNod
   return (
     <div>
       <p className="font-semibold text-ink">{heading}</p>
-      <p className="mt-1 text-ink/60">{children}</p>
+      <p className="mt-1 text-ink/70">{children}</p>
     </div>
   );
 }

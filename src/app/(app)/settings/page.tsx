@@ -37,7 +37,7 @@ export default async function SettingsPage() {
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="font-display text-2xl font-bold text-ink mb-1">Service Settings</h1>
-      <p className="text-sm text-ink/50 mb-6">
+      <p className="text-sm text-ink/70 mb-6">
         Customise how your centre appears on the kiosk and in the app.
       </p>
       <SettingsClient
@@ -59,7 +59,7 @@ export default async function SettingsPage() {
       {myProfile?.media_consent_at && !myProfile.media_consent_withdrawn_at && (
         <div className={`mt-6 p-5 ${cardClass}`}>
           <h2 className="font-display text-sm font-semibold text-ink">Your photo &amp; media consent</h2>
-          <p className="mt-1 text-sm text-ink/60">
+          <p className="mt-1 text-sm text-ink/70">
             You accepted photo/media consent on {new Date(myProfile.media_consent_at).toLocaleDateString("en-AU")}.
           </p>
           <div className="mt-3">
@@ -70,7 +70,7 @@ export default async function SettingsPage() {
       {myProfile?.media_consent_withdrawn_at && (
         <div className={`mt-6 p-5 ${cardClass}`}>
           <h2 className="font-display text-sm font-semibold text-ink">Your photo &amp; media consent</h2>
-          <p className="mt-1 text-sm text-ink/60">
+          <p className="mt-1 text-sm text-ink/70">
             You withdrew consent on {new Date(myProfile.media_consent_withdrawn_at).toLocaleDateString("en-AU")}.
           </p>
         </div>

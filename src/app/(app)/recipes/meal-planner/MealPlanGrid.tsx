@@ -177,7 +177,7 @@ export default function MealPlanGrid({ planId, weekStartDate, weekDates, slots, 
             <button
               type="button"
               onClick={() => window.print()}
-              className="rounded-full border border-coral-light px-4 py-1.5 text-sm font-medium text-ink/60 hover:bg-coral-light/50"
+              className="rounded-full border border-coral-light px-4 py-1.5 text-sm font-medium text-ink/70 hover:bg-coral-light/50"
             >
               Print
             </button>
@@ -191,10 +191,10 @@ export default function MealPlanGrid({ planId, weekStartDate, weekDates, slots, 
           </div>
         </div>
         {enrolledCount > 0 && (
-          <p className="mb-4 text-sm text-ink/50">{enrolledCount} enrolled children this week.</p>
+          <p className="mb-4 text-sm text-ink/70">{enrolledCount} enrolled children this week.</p>
         )}
         {shoppingByDay.length === 0 ? (
-          <p className="text-sm text-ink/50">No meals planned yet — fill the grid first.</p>
+          <p className="text-sm text-ink/70">No meals planned yet — fill the grid first.</p>
         ) : (
           <div className="space-y-6">
             {shoppingByDay.map(({ date, dayLabel, slots: daySlots }) => (
@@ -216,7 +216,7 @@ export default function MealPlanGrid({ planId, weekStartDate, weekDates, slots, 
                           ))}
                         </ul>
                       ) : (
-                        <p className="mt-0.5 pl-4 text-xs text-ink/40 italic">No ingredient list — custom or unsaved recipe</p>
+                        <p className="mt-0.5 pl-4 text-xs text-ink/70 italic">No ingredient list — custom or unsaved recipe</p>
                       )}
                     </div>
                   ))}
@@ -256,11 +256,11 @@ export default function MealPlanGrid({ planId, weekStartDate, weekDates, slots, 
         <table className="w-full min-w-[640px] border-collapse text-sm">
           <thead>
             <tr className="bg-coral-light/40">
-              <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-widest text-ink/50 w-32">Meal</th>
+              <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-widest text-ink/70 w-32">Meal</th>
               {weekDates.map((date, i) => (
                 <th key={date} className="px-3 py-2 text-left text-xs font-semibold text-ink">
                   {DAY_LABELS[i]}{" "}
-                  <span className="font-normal text-ink/40">
+                  <span className="font-normal text-ink/70">
                     {new Date(date + "T00:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "short" })}
                   </span>
                 </th>
@@ -270,7 +270,7 @@ export default function MealPlanGrid({ planId, weekStartDate, weekDates, slots, 
           <tbody>
             {MEAL_TYPES.map(({ key, label }) => (
               <tr key={key} className="border-t border-coral-light/50 hover:bg-coral-light/10">
-                <td className="px-3 py-2 text-xs font-semibold text-ink/60 whitespace-nowrap">{label}</td>
+                <td className="px-3 py-2 text-xs font-semibold text-ink/70 whitespace-nowrap">{label}</td>
                 {weekDates.map((date) => {
                   const slot = getSlot(date, key);
                   return (
@@ -291,7 +291,7 @@ export default function MealPlanGrid({ planId, weekStartDate, weekDates, slots, 
                             <button
                               type="button"
                               onClick={() => handleClear(date, key, slot.id)}
-                              className="shrink-0 text-[10px] text-ink/30 hover:text-coral-dark leading-none mt-0.5"
+                              className="shrink-0 text-[10px] text-ink/70 hover:text-coral-dark leading-none mt-0.5"
                               title="Clear"
                             >
                               ×
@@ -302,7 +302,7 @@ export default function MealPlanGrid({ planId, weekStartDate, weekDates, slots, 
                         <select
                           defaultValue=""
                           onChange={(e) => { if (e.target.value) handleRecipeChange(date, key, e.target.value); }}
-                          className="w-full rounded-lg border border-coral-light/60 bg-white px-1.5 py-1 text-xs text-ink/50 focus:border-coral focus:outline-none"
+                          className="w-full rounded-lg border border-coral-light/60 bg-white px-1.5 py-1 text-xs text-ink/70 focus:border-coral focus:outline-none"
                         >
                           <option value="" disabled>Pick recipe…</option>
                           {recipes.map((r) => (
@@ -318,7 +318,7 @@ export default function MealPlanGrid({ planId, weekStartDate, weekDates, slots, 
           </tbody>
         </table>
       </div>
-      <p className="mt-2 text-xs text-ink/40">
+      <p className="mt-2 text-xs text-ink/70">
         Select from your saved recipes, or use &ldquo;AI fill&rdquo; to auto-plan empty slots taking all enrolled children&apos;s dietary needs into account.
       </p>
     </div>

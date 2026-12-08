@@ -57,7 +57,7 @@ export default function AnnualLeaveCalendarDownload({
       <button
         type="button"
         onClick={handleFilled}
-        className="rounded-full bg-coral px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-coral-dark"
+        className="rounded-full bg-coral-dark px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-coral-deep"
       >
         Download filled calendar ({year})
       </button>

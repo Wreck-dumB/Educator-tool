@@ -19,8 +19,11 @@ export async function sendMaterialAlertNow(): Promise<{ notificationsCreated: nu
   // Clear dedup so the function doesn't skip due to the 3-day cooldown
   await supabase.from("material_order_alerts").delete().eq("owner_user_id", ownerUserId);
 
-  // Run the alert function
-  const { data, error } = await supabase.rpc("process_material_order_alerts");
+  // Run the alert function. It is not callable with a user's session (it
+  // touches every centre), so it runs on the server's own connection; each
+  // centre's 3-day cooldown keeps other centres from being re-alerted.
+  const { createAdminClient } = await import("@/lib/supabase/admin");
+  const { data, error } = await createAdminClient().rpc("process_material_order_alerts");
   if (error) return { error: error.message };
 
   const count = (data as { notifications_created?: number })?.notifications_created ?? 0;

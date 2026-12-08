@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
+import { getMyStaffRole } from "@/lib/supabase/staff";
 
 function csvRow(cells: (string | number | null | undefined)[]): string {
   return cells
@@ -29,6 +30,9 @@ export async function GET(request: Request) {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
+  // Everyone's hours over a period is a timesheet: managers only.
+  const role = await getMyStaffRole();
+  if (role !== "director" && role !== "2ic") return NextResponse.json({ error: "Director or 2IC only" }, { status: 403 });
 
   const ownerUserId = await getMyServiceOwnerId();
   if (!ownerUserId) return NextResponse.json({ error: "No active service" }, { status: 403 });

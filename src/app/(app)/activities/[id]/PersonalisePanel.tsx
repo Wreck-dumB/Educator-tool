@@ -123,7 +123,7 @@ export default function PersonalisePanel({ activityId, children }: Props) {
         <button
           type="button"
           onClick={() => { setOpen(false); reset(); }}
-          className="text-sm text-ink/40 hover:text-ink"
+          className="text-sm text-ink/70 hover:text-ink"
         >
           Close
         </button>
@@ -136,7 +136,7 @@ export default function PersonalisePanel({ activityId, children }: Props) {
             {children.length > 0 && (
               <div>
                 <label htmlFor="ps-child" className="block text-sm font-medium text-ink/70">
-                  Focus child <span className="text-ink/40">(optional — fills in name & context below)</span>
+                  Focus child <span className="text-ink/70">(optional — fills in name & context below)</span>
                 </label>
                 <select
                   id="ps-child"
@@ -166,7 +166,7 @@ export default function PersonalisePanel({ activityId, children }: Props) {
                 placeholder="e.g. Mia, Jack, Priya"
                 className={inputClass}
               />
-              <p className="mt-1 text-xs text-ink/40">
+              <p className="mt-1 text-xs text-ink/70">
                 Separate multiple names with commas to print one worksheet per child — the same adaptation applies to all of them.
               </p>
             </div>
@@ -183,14 +183,14 @@ export default function PersonalisePanel({ activityId, children }: Props) {
                 placeholder="e.g. uses a wheelchair, sensory sensitivity to loud noise, still developing pincer grasp, English as a second language"
                 className={inputClass}
               />
-              <p className="mt-1 text-xs text-ink/40">
+              <p className="mt-1 text-xs text-ink/70">
                 Any physical, sensory, developmental, language, or family context that should shape how the steps are adapted.
               </p>
             </div>
 
             <div>
               <label htmlFor="ps-interests" className="block text-sm font-medium text-ink/70">
-                Current interests <span className="text-ink/40">(optional)</span>
+                Current interests <span className="text-ink/70">(optional)</span>
               </label>
               <input
                 id="ps-interests"
@@ -210,11 +210,11 @@ export default function PersonalisePanel({ activityId, children }: Props) {
               type="button"
               onClick={handlePersonalise}
               disabled={loading || (!childId && !childName.trim() && !additionalNeeds.trim())}
-              className="w-full rounded-full bg-coral py-2.5 text-sm font-semibold text-white transition-colors hover:bg-coral-dark disabled:opacity-50"
+              className="w-full rounded-full bg-coral-dark py-2.5 text-sm font-semibold text-white transition-colors hover:bg-coral-deep disabled:opacity-50"
             >
               {loading ? "Personalising…" : "Personalise this activity →"}
             </button>
-            <p className="text-center text-xs text-ink/40">
+            <p className="text-center text-xs text-ink/70">
               Enter a name, needs, or select a child profile above to enable.
             </p>
           </div>
@@ -225,7 +225,7 @@ export default function PersonalisePanel({ activityId, children }: Props) {
               <div>
                 <h3 className="font-display text-lg font-semibold text-ink">{result.title}</h3>
                 {childNames.length > 0 && (
-                  <p className="text-sm text-ink/50">Adapted for {childNames.join(", ")}</p>
+                  <p className="text-sm text-ink/70">Adapted for {childNames.join(", ")}</p>
                 )}
               </div>
               <button
@@ -262,7 +262,7 @@ export default function PersonalisePanel({ activityId, children }: Props) {
                   {getGroupIcon(result.groupSizeFit)} {result.groupSizeFit.replace("_", " ")}
                 </span>
               )}
-              {result.durationMinutes && <span className="text-xs text-ink/50">{result.durationMinutes} min</span>}
+              {result.durationMinutes && <span className="text-xs text-ink/70">{result.durationMinutes} min</span>}
             </div>
 
             {result.steps.length > 0 && (

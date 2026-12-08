@@ -52,12 +52,12 @@ export default function SuggestForHomeButton({
         type="button"
         onClick={suggest}
         disabled={busy}
-        className="rounded-full bg-coral px-4 py-2 text-sm font-semibold text-white hover:bg-coral-dark disabled:opacity-60"
+        className="rounded-full bg-coral-dark px-4 py-2 text-sm font-semibold text-white hover:bg-coral-deep disabled:opacity-60"
       >
         {busy ? "Writing an idea…" : `✨ Suggest a play idea for ${childName}'s family`}
       </button>
       {showSupportNeedsOption && (
-        <label className="mt-2 flex items-center gap-2 text-xs text-ink/60">
+        <label className="mt-2 flex items-center gap-2 text-xs text-ink/70">
           <input
             type="checkbox"
             checked={includeSupportNeeds}
@@ -67,7 +67,7 @@ export default function SuggestForHomeButton({
         </label>
       )}
       {error && <p className="mt-2 text-xs text-coral-dark">{error}</p>}
-      <p className="mt-1 text-[11px] text-ink/40">You&apos;ll check and edit it before anything is sent. Uses 1 credit.</p>
+      <p className="mt-1 text-[11px] text-ink/70">You&apos;ll check and edit it before anything is sent. Uses 1 credit.</p>
     </div>
   );
 }

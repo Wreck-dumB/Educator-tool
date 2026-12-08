@@ -17,10 +17,10 @@ export const STATUS_LABELS: Record<BSPStatus, string> = {
 };
 
 export const STATUS_COLOURS: Record<BSPStatus, string> = {
-  draft: "bg-ink/5 text-ink/60",
+  draft: "bg-ink/5 text-ink/70",
   active: "bg-sage-light text-sage-dark",
   under_review: "bg-amber-light text-amber-dark",
-  archived: "bg-ink/5 text-ink/40",
+  archived: "bg-ink/5 text-ink/70",
 };
 
 export const FREQUENCY_LABELS: Record<BehaviourFrequency, string> = {

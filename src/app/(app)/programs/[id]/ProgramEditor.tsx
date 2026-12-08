@@ -371,7 +371,7 @@ export default function ProgramEditor({ programId, startDate, endDate, status, i
           <table className="w-full min-w-[720px] border-collapse text-sm">
             <thead>
               <tr className="bg-coral-light/40">
-                <th className="w-40 px-3 py-2 text-left text-xs font-semibold uppercase tracking-widest text-ink/50">Block of the day</th>
+                <th className="w-40 px-3 py-2 text-left text-xs font-semibold uppercase tracking-widest text-ink/70">Block of the day</th>
                 {columns.map((date) => (
                   <th key={date} className="px-3 py-2 text-left text-xs font-semibold text-ink">
                     {formatDay(date)}
@@ -381,7 +381,7 @@ export default function ProgramEditor({ programId, startDate, endDate, status, i
             </thead>
             <tbody>
               <tr className="border-t border-coral-light/50">
-                <td className="px-3 py-2 align-top text-xs font-semibold text-ink/60">Unsorted</td>
+                <td className="px-3 py-2 align-top text-xs font-semibold text-ink/70">Unsorted</td>
                 {columns.map((date) => (
                   <td key={date} className="px-2 py-1.5 align-top">
                     <EntryCell
@@ -433,7 +433,7 @@ export default function ProgramEditor({ programId, startDate, endDate, status, i
           {draggingBlock ? <BlockRowPreview label={draggingBlock.label} /> : null}
         </DragOverlay>
       </DndContext>
-      <p className="mt-2 text-xs text-ink/40">
+      <p className="mt-2 text-xs text-ink/70">
         Drag the ⠿ handle to reorder — activities within a block, or whole blocks up and down the day. The dropdown and arrows still work too.
       </p>
     </div>
@@ -471,7 +471,7 @@ function SortableBlockRow({
             type="button"
             {...attributes}
             {...listeners}
-            className="mt-0.5 shrink-0 cursor-grab touch-none text-xs text-ink/30 hover:text-coral-dark active:cursor-grabbing"
+            className="mt-0.5 shrink-0 cursor-grab touch-none text-xs text-ink/70 hover:text-coral-dark active:cursor-grabbing"
             title="Drag to reorder this block"
           >
             ⠿
@@ -483,8 +483,8 @@ function SortableBlockRow({
               className="w-full rounded-lg border border-transparent bg-transparent px-1 py-0.5 text-xs font-semibold text-ink/70 hover:border-coral-light focus:border-coral focus:bg-white focus:outline-none"
             />
             <div className="mt-1 flex gap-1">
-              <button type="button" onClick={() => onReorder(index, "up")} className="text-[10px] text-ink/30 hover:text-coral-dark" title="Move block up">▲</button>
-              <button type="button" onClick={() => onReorder(index, "down")} className="text-[10px] text-ink/30 hover:text-coral-dark" title="Move block down">▼</button>
+              <button type="button" onClick={() => onReorder(index, "up")} className="text-[10px] text-ink/70 hover:text-coral-dark" title="Move block up">▲</button>
+              <button type="button" onClick={() => onReorder(index, "down")} className="text-[10px] text-ink/70 hover:text-coral-dark" title="Move block down">▼</button>
             </div>
           </div>
         </div>
@@ -606,7 +606,7 @@ function SortableEntryCard({
           type="button"
           {...attributes}
           {...listeners}
-          className="mt-0.5 shrink-0 cursor-grab touch-none text-xs text-ink/30 hover:text-coral-dark active:cursor-grabbing"
+          className="mt-0.5 shrink-0 cursor-grab touch-none text-xs text-ink/70 hover:text-coral-dark active:cursor-grabbing"
           title="Drag to reorder or move to another block"
         >
           ⠿
@@ -623,7 +623,7 @@ function SortableEntryCard({
             rows={1}
             placeholder="Notes…"
             onBlur={(e) => onTextCommit(entry, "notes", e.target.value)}
-            className="mt-0.5 w-full resize-none rounded-md border-none bg-transparent p-0.5 text-[11px] text-ink/60 placeholder:text-ink/30 focus:outline-none focus:ring-1 focus:ring-coral"
+            className="mt-0.5 w-full resize-none rounded-md border-none bg-transparent p-0.5 text-[11px] text-ink/70 placeholder:text-ink/70 focus:outline-none focus:ring-1 focus:ring-coral"
           />
 
           {entry.activity_id ? (
@@ -639,7 +639,7 @@ function SortableEntryCard({
               <button
                 type="button"
                 onClick={() => onActivityLink(entry, "")}
-                className="shrink-0 text-[10px] text-ink/30 hover:text-coral-dark"
+                className="shrink-0 text-[10px] text-ink/70 hover:text-coral-dark"
                 title="Unlink from this activity"
               >
                 unlink
@@ -651,7 +651,7 @@ function SortableEntryCard({
                 <select
                   defaultValue=""
                   onChange={(e) => { if (e.target.value) onActivityLink(entry, e.target.value); }}
-                  className="w-full rounded-md border border-coral-light/60 bg-white px-1 py-0.5 text-[10px] text-ink/60"
+                  className="w-full rounded-md border border-coral-light/60 bg-white px-1 py-0.5 text-[10px] text-ink/70"
                 >
                   <option value="" disabled>Link to a saved activity…</option>
                   {activities.map((a) => (
@@ -664,7 +664,7 @@ function SortableEntryCard({
                 rows={2}
                 placeholder="Quick directions (one step per line)…"
                 onBlur={(e) => onStepsCommit(entry, e.target.value)}
-                className="w-full resize-none rounded-md border border-coral-light/60 bg-white p-1 text-[10px] text-ink/60 placeholder:text-ink/30 focus:outline-none focus:ring-1 focus:ring-coral"
+                className="w-full resize-none rounded-md border border-coral-light/60 bg-white p-1 text-[10px] text-ink/70 placeholder:text-ink/70 focus:outline-none focus:ring-1 focus:ring-coral"
               />
             </div>
           )}
@@ -673,16 +673,16 @@ function SortableEntryCard({
             <select
               value={entry.block_key ?? UNSORTED_KEY}
               onChange={(e) => onBlockChange(entry, e.target.value)}
-              className="min-w-0 flex-1 rounded-md border border-coral-light/60 bg-white px-1 py-0.5 text-[10px] text-ink/60"
+              className="min-w-0 flex-1 rounded-md border border-coral-light/60 bg-white px-1 py-0.5 text-[10px] text-ink/70"
             >
               <option value={UNSORTED_KEY}>Unsorted</option>
               {blocks.map((b) => (
                 <option key={b.key} value={b.key}>{b.label}</option>
               ))}
             </select>
-            <button type="button" disabled={idx === 0} onClick={() => onReorder(entry, "up")} className="shrink-0 text-[10px] text-ink/30 hover:text-coral-dark disabled:opacity-20" title="Move up">▲</button>
-            <button type="button" disabled={isLast} onClick={() => onReorder(entry, "down")} className="shrink-0 text-[10px] text-ink/30 hover:text-coral-dark disabled:opacity-20" title="Move down">▼</button>
-            <button type="button" onClick={() => onDelete(entry)} className="shrink-0 text-[10px] text-ink/30 hover:text-coral-dark" title="Remove">✕</button>
+            <button type="button" disabled={idx === 0} onClick={() => onReorder(entry, "up")} className="shrink-0 text-[10px] text-ink/70 hover:text-coral-dark disabled:opacity-20" title="Move up">▲</button>
+            <button type="button" disabled={isLast} onClick={() => onReorder(entry, "down")} className="shrink-0 text-[10px] text-ink/70 hover:text-coral-dark disabled:opacity-20" title="Move down">▼</button>
+            <button type="button" onClick={() => onDelete(entry)} className="shrink-0 text-[10px] text-ink/70 hover:text-coral-dark" title="Remove">✕</button>
           </div>
         </div>
       </div>
@@ -736,7 +736,7 @@ function AddEntryButton({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="w-full rounded-lg border border-dashed border-coral-light/70 px-2 py-1.5 text-[10px] font-medium text-ink/40 hover:border-coral hover:text-coral-dark"
+        className="w-full rounded-lg border border-dashed border-coral-light/70 px-2 py-1.5 text-[10px] font-medium text-ink/70 hover:border-coral hover:text-coral-dark"
       >
         + Add
       </button>
@@ -749,7 +749,7 @@ function AddEntryButton({
         <select
           value={activityId}
           onChange={(e) => handleActivityPick(e.target.value)}
-          className="w-full rounded-md border border-coral-light/60 bg-white px-1 py-0.5 text-[10px] text-ink/60"
+          className="w-full rounded-md border border-coral-light/60 bg-white px-1 py-0.5 text-[10px] text-ink/70"
         >
           <option value="">Write freehand instead…</option>
           {activities.map((a) => (
@@ -770,17 +770,17 @@ function AddEntryButton({
         onChange={(e) => setNotes(e.target.value)}
         rows={1}
         placeholder="Notes — flexible options, choices for the day…"
-        className="mt-0.5 w-full resize-none rounded-md border-none bg-transparent p-0.5 text-[11px] text-ink/60 placeholder:text-ink/30 focus:outline-none focus:ring-1 focus:ring-coral"
+        className="mt-0.5 w-full resize-none rounded-md border-none bg-transparent p-0.5 text-[11px] text-ink/70 placeholder:text-ink/70 focus:outline-none focus:ring-1 focus:ring-coral"
       />
       <div className="mt-1 flex items-center justify-end gap-2">
-        <button type="button" onClick={reset} className="text-[10px] text-ink/40 hover:text-coral-dark">
+        <button type="button" onClick={reset} className="text-[10px] text-ink/70 hover:text-coral-dark">
           Cancel
         </button>
         <button
           type="button"
           onClick={handleSubmit}
           disabled={saving || !title.trim()}
-          className="rounded-full bg-coral px-2.5 py-0.5 text-[10px] font-semibold text-white disabled:opacity-50"
+          className="rounded-full bg-coral-dark px-2.5 py-0.5 text-[10px] font-semibold text-white disabled:opacity-50"
         >
           {saving ? "Adding…" : "Add"}
         </button>

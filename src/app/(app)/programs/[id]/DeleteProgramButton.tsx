@@ -34,7 +34,7 @@ export default function DeleteProgramButton({ programId, title }: { programId: s
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="text-xs font-medium text-ink/40 hover:text-coral-dark"
+        className="text-xs font-medium text-ink/70 hover:text-coral-dark"
       >
         Delete this program…
       </button>
@@ -44,7 +44,7 @@ export default function DeleteProgramButton({ programId, title }: { programId: s
   return (
     <div className="rounded-xl border-2 border-coral-light bg-coral-light/20 p-4">
       <p className="text-sm font-semibold text-coral-dark">Permanently delete &ldquo;{title}&rdquo;?</p>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         This removes the program and every activity in it for good — there&rsquo;s no undo. Type the program title
         below to confirm.
       </p>
@@ -62,7 +62,7 @@ export default function DeleteProgramButton({ programId, title }: { programId: s
           type="button"
           onClick={handleDelete}
           disabled={typed !== title || pending}
-          className="rounded-full bg-coral px-4 py-1.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-full bg-coral-dark px-4 py-1.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
         >
           {pending ? "Deleting…" : "Permanently delete"}
         </button>
@@ -73,7 +73,7 @@ export default function DeleteProgramButton({ programId, title }: { programId: s
             setTyped("");
             setError(null);
           }}
-          className="text-sm text-ink/50 hover:text-ink"
+          className="text-sm text-ink/70 hover:text-ink"
         >
           Cancel
         </button>

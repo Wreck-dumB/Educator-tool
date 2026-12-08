@@ -258,7 +258,7 @@ export default function FAQPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href="mailto:support@drsparkplay.com.au"
-              className="rounded-full bg-coral px-8 py-3 text-base font-semibold text-white shadow-lg hover:bg-coral-dark transition-colors"
+              className="rounded-full bg-coral-dark px-8 py-3 text-base font-semibold text-white shadow-lg hover:bg-coral-deep transition-colors"
             >
               Email us
             </a>
@@ -274,7 +274,7 @@ export default function FAQPage() {
 
       {/* Footer */}
       <footer className="border-t border-ink/10 px-4 py-8 md:px-10">
-        <div className="max-w-6xl mx-auto text-center text-sm text-ink/60">
+        <div className="max-w-6xl mx-auto text-center text-sm text-ink/70">
           <p>DR. SparkPlay © 2026 — Built for Australian educators.</p>
         </div>
       </footer>

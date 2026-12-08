@@ -97,7 +97,7 @@ export default function FormBuilderForm() {
           placeholder="e.g. We're taking the 3-5 room to the local library on the 14th, walking, returning by lunchtime. Need parent consent and an emergency contact number on the day..."
           className={inputClass}
         />
-        <p className="mt-1 text-xs text-ink/50">
+        <p className="mt-1 text-xs text-ink/70">
           The more specific you are, the better the draft — and the more useful the gap-check below
           will be.
         </p>
@@ -128,7 +128,7 @@ export default function FormBuilderForm() {
             </>
           )}
           {draft.requiresSignature && (
-            <p className="mt-2 text-xs text-ink/50">Includes a signature block.</p>
+            <p className="mt-2 text-xs text-ink/70">Includes a signature block.</p>
           )}
 
           <div className="mt-4 flex gap-3">
@@ -142,7 +142,7 @@ export default function FormBuilderForm() {
 
           {draft.suggestedAdditions.length > 0 && (
             <div className="mt-6 border-t-2 border-dashed border-ink/10 pt-5">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-ink/30">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-ink/70">
                 Educator notes — not saved with the form
               </p>
               <div className="rounded-xl bg-amber-light p-4">

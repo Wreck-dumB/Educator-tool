@@ -46,48 +46,48 @@ export default async function ChildEnrolmentSection({ child }: { child: ChildPro
       {/* Profile / health update form */}
       <div className={`p-5 ${cardClass}`}>
         <h3 className="font-display text-sm font-semibold text-ink">Propose a profile/health update</h3>
-        <p className="mt-1 text-xs text-ink/50">
+        <p className="mt-1 text-xs text-ink/70">
           Pre-filled with what&apos;s currently on file — change what needs updating and submit.
         </p>
         <form action={submitEnrolmentUpdate} className="mt-4 space-y-4">
           <input type="hidden" name="child_id" value={child.id} />
           <div>
             <label className="block text-sm font-medium text-ink/70">First name</label>
-            <input name="first_name" type="text" required defaultValue={child.first_name} className={inputClass} />
+            <input aria-label="First name" name="first_name" type="text" required defaultValue={child.first_name} className={inputClass} />
           </div>
           <div>
             <label className="block text-sm font-medium text-ink/70">Date of birth</label>
-            <input name="date_of_birth" type="date" defaultValue={child.date_of_birth ?? ""} className={inputClass} />
+            <input aria-label="Date of birth" name="date_of_birth" type="date" defaultValue={child.date_of_birth ?? ""} className={inputClass} />
           </div>
           <div>
             <label className="block text-sm font-medium text-ink/70">Current interests</label>
-            <input name="current_interests" type="text" defaultValue={child.current_interests ?? ""} className={inputClass} />
+            <input aria-label="Current interests" name="current_interests" type="text" defaultValue={child.current_interests ?? ""} className={inputClass} />
           </div>
           <div>
             <label className="block text-sm font-medium text-ink/70">Additional needs</label>
-            <textarea name="additional_needs" rows={2} defaultValue={child.additional_needs ?? ""} className={inputClass} />
+            <textarea aria-label="Additional needs" name="additional_needs" rows={2} defaultValue={child.additional_needs ?? ""} className={inputClass} />
           </div>
           <div>
             <label className="block text-sm font-medium text-ink/70">Home address</label>
-            <input name="address" type="text" defaultValue={child.address ?? ""} className={inputClass} />
+            <input aria-label="Home address" name="address" type="text" defaultValue={child.address ?? ""} className={inputClass} />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-sm font-medium text-ink/70">Doctor / medical practice</label>
-              <input name="medical_practice_name" type="text" defaultValue={child.medical_practice_name ?? ""} className={inputClass} />
+              <input aria-label="Doctor / medical practice" name="medical_practice_name" type="text" defaultValue={child.medical_practice_name ?? ""} className={inputClass} />
             </div>
             <div>
               <label className="block text-sm font-medium text-ink/70">Practice phone</label>
-              <input name="medical_practice_phone" type="text" defaultValue={child.medical_practice_phone ?? ""} className={inputClass} />
+              <input aria-label="Practice phone" name="medical_practice_phone" type="text" defaultValue={child.medical_practice_phone ?? ""} className={inputClass} />
             </div>
           </div>
           <div>
             <label className="block text-sm font-medium text-ink/70">Medicare number</label>
-            <input name="medicare_number" type="text" defaultValue={child.medicare_number ?? ""} className={inputClass} />
+            <input aria-label="Medicare number" name="medicare_number" type="text" defaultValue={child.medicare_number ?? ""} className={inputClass} />
           </div>
           <div>
             <label className="block text-sm font-medium text-ink/70">Medical conditions / specific healthcare needs</label>
-            <textarea name="medical_conditions" rows={2} defaultValue={child.medical_conditions ?? ""} className={inputClass} />
+            <textarea aria-label="Medical conditions / specific healthcare needs" name="medical_conditions" rows={2} defaultValue={child.medical_conditions ?? ""} className={inputClass} />
           </div>
           <label className="flex items-center gap-2 text-sm text-ink/70">
             <input type="checkbox" name="is_anaphylaxis_risk" defaultChecked={child.is_anaphylaxis_risk} className="h-4 w-4 rounded border-coral-light" />
@@ -95,13 +95,13 @@ export default async function ChildEnrolmentSection({ child }: { child: ChildPro
           </label>
           <div>
             <label className="block text-sm font-medium text-ink/70">Medical management / risk minimisation plan</label>
-            <textarea name="medical_management_plan" rows={2} defaultValue={child.medical_management_plan ?? ""} className={inputClass} />
+            <textarea aria-label="Medical management / risk minimisation plan" name="medical_management_plan" rows={2} defaultValue={child.medical_management_plan ?? ""} className={inputClass} />
           </div>
           <div>
             <label className="block text-sm font-medium text-ink/70">Dietary restrictions</label>
-            <input name="dietary_restrictions" type="text" defaultValue={child.dietary_restrictions ?? ""} className={inputClass} />
+            <input aria-label="Dietary restrictions" name="dietary_restrictions" type="text" defaultValue={child.dietary_restrictions ?? ""} className={inputClass} />
           </div>
-          <p className="text-xs text-ink/40">
+          <p className="text-xs text-ink/70">
             Note: immunisation status isn&apos;t set here — upload your AIR immunisation history
             statement below and the service will confirm it on file.
           </p>
@@ -113,20 +113,20 @@ export default async function ChildEnrolmentSection({ child }: { child: ChildPro
 
       {submissions.length > 0 && (
         <div className="space-y-2">
-          <h3 className="text-sm font-semibold text-ink/50">Your submitted updates</h3>
+          <h3 className="text-sm font-semibold text-ink/70">Your submitted updates</h3>
           {submissions.map((s) => (
             <div key={s.id} className={`p-4 ${cardClass}`}>
               <div className="flex items-center justify-between gap-2">
                 <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS_BADGE[s.status]}`}>
                   {STATUS_TEXT[s.status]}
                 </span>
-                <span className="text-xs text-ink/40">{new Date(s.created_at).toLocaleDateString("en-AU")}</span>
+                <span className="text-xs text-ink/70">{new Date(s.created_at).toLocaleDateString("en-AU")}</span>
               </div>
-              {s.rejection_reason && <p className="mt-2 text-xs text-ink/60">Reason: {s.rejection_reason}</p>}
+              {s.rejection_reason && <p className="mt-2 text-xs text-ink/70">Reason: {s.rejection_reason}</p>}
               {s.status === "pending" && (
                 <form action={deleteOwnPendingEnrolmentSubmission} className="mt-2">
                   <input type="hidden" name="submission_id" value={s.id} />
-                  <button type="submit" className="text-xs text-ink/30 hover:text-coral-dark">Cancel</button>
+                  <button type="submit" className="text-xs text-ink/70 hover:text-coral-dark">Cancel</button>
                 </form>
               )}
             </div>
@@ -137,19 +137,19 @@ export default async function ChildEnrolmentSection({ child }: { child: ChildPro
       {/* Documents */}
       <div className={`p-5 ${cardClass}`}>
         <h3 className="font-display text-sm font-semibold text-ink">Upload a document</h3>
-        <p className="mt-1 text-xs text-ink/50">
+        <p className="mt-1 text-xs text-ink/70">
           Immunisation statement, medical management plan, court orders, or other enrolment
           paperwork. PDF, JPEG, PNG, WebP, or HEIC, up to 5&nbsp;MB.
         </p>
         <form action={uploadEnrolmentDocument} className="mt-3 space-y-3">
           <input type="hidden" name="child_id" value={child.id} />
-          <select name="document_type" required className={inputClass}>
+          <select aria-label="Document type" name="document_type" required className={inputClass}>
             {Object.entries(DOCUMENT_TYPE_LABELS).map(([value, label]) => (
               <option key={value} value={value}>{label}</option>
             ))}
           </select>
-          <input name="file" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,image/heic" required className={inputClass} />
-          <input name="notes" type="text" placeholder="Notes (optional)" className={inputClass} />
+          <input aria-label="Document file" name="file" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,image/heic" required className={inputClass} />
+          <input aria-label="Notes (optional)" name="notes" type="text" placeholder="Notes (optional)" className={inputClass} />
           <SubmitButton pendingText="Uploading…" className={secondaryButtonClass}>
             Upload for review
           </SubmitButton>
@@ -158,23 +158,23 @@ export default async function ChildEnrolmentSection({ child }: { child: ChildPro
 
       {documents.length > 0 && (
         <div className="space-y-2">
-          <h3 className="text-sm font-semibold text-ink/50">Your uploaded documents</h3>
+          <h3 className="text-sm font-semibold text-ink/70">Your uploaded documents</h3>
           {documents.map((d) => (
             <div key={d.id} className={`p-4 ${cardClass}`}>
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <p className="text-sm text-ink/80">{DOCUMENT_TYPE_LABELS[d.document_type] ?? d.document_type}</p>
-                  <p className="text-xs text-ink/40">{d.original_filename}</p>
+                  <p className="text-xs text-ink/70">{d.original_filename}</p>
                 </div>
                 <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS_BADGE[d.status]}`}>
                   {STATUS_TEXT[d.status]}
                 </span>
               </div>
-              {d.rejection_reason && <p className="mt-2 text-xs text-ink/60">Reason: {d.rejection_reason}</p>}
+              {d.rejection_reason && <p className="mt-2 text-xs text-ink/70">Reason: {d.rejection_reason}</p>}
               {d.status === "pending" && (
                 <form action={deleteOwnPendingEnrolmentDocument} className="mt-2">
                   <input type="hidden" name="document_id" value={d.id} />
-                  <button type="submit" className="text-xs text-ink/30 hover:text-coral-dark">Cancel</button>
+                  <button type="submit" className="text-xs text-ink/70 hover:text-coral-dark">Cancel</button>
                 </form>
               )}
             </div>
@@ -185,7 +185,7 @@ export default async function ChildEnrolmentSection({ child }: { child: ChildPro
       {/* Emergency / authorised-pickup contacts */}
       <div className={`p-5 ${cardClass}`}>
         <h3 className="font-display text-sm font-semibold text-ink">Emergency &amp; authorised-pickup contacts</h3>
-        <p className="mt-1 text-xs text-ink/50">
+        <p className="mt-1 text-xs text-ink/70">
           To change or remove an existing contact, ask the service directly — the current list isn&apos;t
           shown here. You can propose a new contact below.
         </p>
@@ -219,7 +219,7 @@ export default async function ChildEnrolmentSection({ child }: { child: ChildPro
 
       {contactSubmissions.length > 0 && (
         <div className="space-y-2">
-          <h3 className="text-sm font-semibold text-ink/50">Your submitted contact changes</h3>
+          <h3 className="text-sm font-semibold text-ink/70">Your submitted contact changes</h3>
           {contactSubmissions.map((cs) => (
             <div key={cs.id} className={`p-4 ${cardClass}`}>
               <div className="flex items-center justify-between gap-2">
@@ -231,11 +231,11 @@ export default async function ChildEnrolmentSection({ child }: { child: ChildPro
                   {STATUS_TEXT[cs.status]}
                 </span>
               </div>
-              {cs.rejection_reason && <p className="mt-2 text-xs text-ink/60">Reason: {cs.rejection_reason}</p>}
+              {cs.rejection_reason && <p className="mt-2 text-xs text-ink/70">Reason: {cs.rejection_reason}</p>}
               {cs.status === "pending" && (
                 <form action={deleteOwnPendingContactSubmission} className="mt-2">
                   <input type="hidden" name="submission_id" value={cs.id} />
-                  <button type="submit" className="text-xs text-ink/30 hover:text-coral-dark">Cancel</button>
+                  <button type="submit" className="text-xs text-ink/70 hover:text-coral-dark">Cancel</button>
                 </form>
               )}
             </div>

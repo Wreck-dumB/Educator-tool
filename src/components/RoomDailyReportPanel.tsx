@@ -48,7 +48,7 @@ export default function RoomDailyReportPanel({ roomId, roomName }: { roomId: str
   if (!report) {
     return (
       <div className="space-y-4">
-        <p className="text-sm text-ink/60">
+        <p className="text-sm text-ink/70">
           Generate a summary of today in {roomName} — attendance, observations, learning themes, and
           a closing note suitable for sharing with families or the director.
         </p>
@@ -59,7 +59,7 @@ export default function RoomDailyReportPanel({ roomId, roomName }: { roomId: str
           type="button"
           onClick={handleGenerate}
           disabled={isPending}
-          className="rounded-full bg-coral px-5 py-2 text-sm font-semibold text-white hover:bg-coral-dark transition-colors disabled:opacity-50"
+          className="rounded-full bg-coral-dark px-5 py-2 text-sm font-semibold text-white hover:bg-coral-deep transition-colors disabled:opacity-50"
         >
           {isPending ? "Generating…" : "Generate today's report"}
         </button>
@@ -84,14 +84,14 @@ export default function RoomDailyReportPanel({ roomId, roomName }: { roomId: str
           <button
             type="button"
             onClick={handlePrint}
-            className="rounded-full border border-coral-light px-3 py-1.5 text-xs font-semibold text-ink/60 hover:border-coral transition-colors"
+            className="rounded-full border border-coral-light px-3 py-1.5 text-xs font-semibold text-ink/70 hover:border-coral transition-colors"
           >
             Print
           </button>
           <button
             type="button"
             onClick={() => setReport(null)}
-            className="rounded-full border border-coral-light px-3 py-1.5 text-xs font-semibold text-ink/60 hover:border-coral transition-colors"
+            className="rounded-full border border-coral-light px-3 py-1.5 text-xs font-semibold text-ink/70 hover:border-coral transition-colors"
           >
             Regenerate
           </button>
@@ -106,12 +106,12 @@ export default function RoomDailyReportPanel({ roomId, roomName }: { roomId: str
 
       <div className="rounded-2xl border border-coral-light bg-white p-5 shadow-sm space-y-5 print:border-0 print:shadow-none print:p-0">
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-ink/40">Attendance</h3>
+          <h3 className="text-xs font-semibold uppercase tracking-widest text-ink/70">Attendance</h3>
           <p className="mt-1 text-sm text-ink/80">{report.attendance_summary}</p>
         </div>
 
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-ink/40">Highlights</h3>
+          <h3 className="text-xs font-semibold uppercase tracking-widest text-ink/70">Highlights</h3>
           <ul className="mt-2 space-y-1.5">
             {report.highlights.map((h, i) => (
               <li key={i} className="flex gap-2 text-sm text-ink/80">
@@ -123,18 +123,18 @@ export default function RoomDailyReportPanel({ roomId, roomName }: { roomId: str
         </div>
 
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-ink/40">Learning &amp; development</h3>
+          <h3 className="text-xs font-semibold uppercase tracking-widest text-ink/70">Learning &amp; development</h3>
           <p className="mt-1 text-sm text-ink/80">{report.learning_and_development}</p>
         </div>
 
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-ink/40">Care &amp; wellbeing</h3>
+          <h3 className="text-xs font-semibold uppercase tracking-widest text-ink/70">Care &amp; wellbeing</h3>
           <p className="mt-1 text-sm text-ink/80">{report.care_and_wellbeing}</p>
         </div>
 
         {report.suggestions_for_tomorrow.length > 0 && (
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-ink/40">Tomorrow</h3>
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-ink/70">Tomorrow</h3>
             <ul className="mt-2 space-y-1.5">
               {report.suggestions_for_tomorrow.map((s, i) => (
                 <li key={i} className="flex gap-2 text-sm text-ink/80">
@@ -151,7 +151,7 @@ export default function RoomDailyReportPanel({ roomId, roomName }: { roomId: str
         </div>
       </div>
 
-      <p className="text-xs text-ink/40 print:hidden">
+      <p className="text-xs text-ink/70 print:hidden">
         AI-generated from today&apos;s attendance, observations, and incident data. Review before sharing.
       </p>
     </div>

@@ -57,12 +57,12 @@ export default function CcsCalculator() {
         <div className="flex flex-col gap-4">
           <div>
             <label className="mb-1 block text-sm font-medium text-ink">Care type</label>
-            <select value={careType} onChange={(e) => setCareType(e.target.value)} className={inputClass}>
+            <select aria-label="Care type" value={careType} onChange={(e) => setCareType(e.target.value)} className={inputClass}>
               {Object.entries(CARE_TYPE_LABELS).map(([v, l]) => (
                 <option key={v} value={v}>{l}</option>
               ))}
             </select>
-            <p className="mt-1 text-xs text-ink/40">
+            <p className="mt-1 text-xs text-ink/70">
               Hourly Rate Cap: <span className="font-semibold">{fmt(rateCap)}/hr</span>
             </p>
           </div>
@@ -70,7 +70,7 @@ export default function CcsCalculator() {
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="mb-1 block text-sm font-medium text-ink">Session fee ($)</label>
-              <input
+              <input aria-label="Session fee ($)"
                 type="number"
                 min="0"
                 step="0.01"
@@ -82,7 +82,7 @@ export default function CcsCalculator() {
             </div>
             <div>
               <label className="mb-1 block text-sm font-medium text-ink">Session hours</label>
-              <input
+              <input aria-label="Session hours"
                 type="number"
                 min="1"
                 max="24"
@@ -98,7 +98,7 @@ export default function CcsCalculator() {
             <label className="mb-1 block text-sm font-medium text-ink">
               Family&apos;s CCS percentage (%)
             </label>
-            <input
+            <input aria-label="Family&apos;s CCS percentage (%)"
               type="number"
               min="0"
               max="100"
@@ -108,7 +108,7 @@ export default function CcsCalculator() {
               onChange={(e) => setCcsPercent(e.target.value)}
               className={inputClass}
             />
-            <p className="mt-1 text-xs text-ink/40">
+            <p className="mt-1 text-xs text-ink/70">
               Found in the family&apos;s CCS entitlement notice from myGov / Services Australia.
             </p>
           </div>
@@ -116,7 +116,7 @@ export default function CcsCalculator() {
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="mb-1 block text-sm font-medium text-ink">Days per week</label>
-              <input
+              <input aria-label="Days per week"
                 type="number"
                 min="1"
                 max="7"
@@ -128,7 +128,7 @@ export default function CcsCalculator() {
             </div>
             <div>
               <label className="mb-1 block text-sm font-medium text-ink">Weeks per year</label>
-              <input
+              <input aria-label="Weeks per year"
                 type="number"
                 min="1"
                 max="52"
@@ -169,7 +169,7 @@ export default function CcsCalculator() {
       )}
 
       <div className="rounded-2xl border border-ink/10 bg-ink/5 px-4 py-3">
-        <p className="text-xs text-ink/50">
+        <p className="text-xs text-ink/70">
           <strong>Disclaimer:</strong> These figures are estimates for planning purposes only. Actual CCS is
           calculated by Services Australia based on the family&apos;s assessed income, activity test result, and
           the official Hourly Rate Cap in force at the time. Rate caps shown are approximate for 2024–25 and are
@@ -185,7 +185,7 @@ function Row({ label, value, highlight, sub }: { label: string; value: string; h
     <div className={`flex items-start justify-between gap-4 px-4 py-3 ${highlight ? "bg-coral-light/30" : ""}`}>
       <div>
         <p className={`text-sm ${highlight ? "font-semibold text-coral-dark" : "text-ink/70"}`}>{label}</p>
-        {sub && <p className="text-xs text-ink/40">{sub}</p>}
+        {sub && <p className="text-xs text-ink/70">{sub}</p>}
       </div>
       <p className={`shrink-0 text-sm font-bold ${highlight ? "text-coral-dark" : "text-ink"}`}>{value}</p>
     </div>

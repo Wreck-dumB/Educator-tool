@@ -19,7 +19,7 @@ export default async function LoginPage({
             ✨
           </span>
           <h1 className="font-display mt-2 text-2xl font-semibold text-coral-dark">DR. SparkPlay</h1>
-          <p className="mt-1 text-sm text-ink/60">Log in to your account</p>
+          <p className="mt-1 text-sm text-ink/70">Log in to your account</p>
         </div>
 
         {error && (
@@ -49,13 +49,13 @@ export default async function LoginPage({
           </div>
           <button
             type="submit"
-            className="w-full rounded-full bg-coral px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-coral-dark"
+            className="w-full rounded-full bg-coral-dark px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-coral-deep"
           >
             Log in
           </button>
         </form>
 
-        <p className="text-center text-sm text-ink/60">
+        <p className="text-center text-sm text-ink/70">
           Don&apos;t have an account?{" "}
           <Link href="/signup" className="font-medium text-coral-dark hover:underline">
             Sign up

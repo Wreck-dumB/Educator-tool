@@ -145,14 +145,14 @@ export default function FollowUpPanel({
             type="button"
             onClick={handleSave}
             disabled={state === "saving"}
-            className="rounded-full bg-sage px-4 py-1.5 text-xs font-semibold text-white hover:bg-sage-dark"
+            className="rounded-full bg-sage-dark px-4 py-1.5 text-xs font-semibold text-white hover:bg-sage-deep"
           >
             {state === "saving" ? "Saving…" : "Save to library"}
           </button>
           <button
             type="button"
             onClick={() => { setSuggestion(null); setState("idle"); }}
-            className="rounded-full border border-ink/20 px-3 py-1.5 text-xs text-ink/50 hover:text-ink/70"
+            className="rounded-full border border-ink/20 px-3 py-1.5 text-xs text-ink/70 hover:text-ink/70"
           >
             Discard
           </button>

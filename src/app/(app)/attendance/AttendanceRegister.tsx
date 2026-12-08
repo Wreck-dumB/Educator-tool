@@ -52,7 +52,7 @@ function StatusBadge({ status }: { status: "not_marked" | "absent" | "signed_in"
   if (status === "signed_in")
     return <span className="inline-flex items-center gap-1 rounded-full bg-sage-light px-2.5 py-0.5 text-xs font-semibold text-sage-dark">● On premises</span>;
   if (status === "signed_out")
-    return <span className="inline-flex items-center gap-1 rounded-full bg-ink/10 px-2.5 py-0.5 text-xs font-semibold text-ink/50">○ Signed out</span>;
+    return <span className="inline-flex items-center gap-1 rounded-full bg-ink/10 px-2.5 py-0.5 text-xs font-semibold text-ink/70">○ Signed out</span>;
   if (status === "absent")
     return <span className="inline-flex items-center gap-1 rounded-full bg-coral-light px-2.5 py-0.5 text-xs font-semibold text-coral-dark">✕ Absent</span>;
   return <span className="inline-flex items-center gap-1 rounded-full bg-amber-light px-2.5 py-0.5 text-xs font-semibold text-amber-dark">– Not marked</span>;
@@ -90,12 +90,12 @@ function ChildRow({
           <p className="text-sm font-medium text-ink">{child.first_name}</p>
           <div className="flex items-center gap-2">
             <StatusBadge status={status} />
-            <span className="text-[10px] text-ink/30">{tier.label} · 1:{tier.ratio}</span>
+            <span className="text-[10px] text-ink/70">{tier.label} · 1:{tier.ratio}</span>
           </div>
         </div>
 
         <div className="flex flex-col gap-0.5">
-          <div className="flex gap-4 text-xs text-ink/40">
+          <div className="flex gap-4 text-xs text-ink/70">
             {record?.signed_in_at && (
               <span>In {fmt(record.signed_in_at)}{record.signed_in_by ? ` · ${record.signed_in_by}` : ""}</span>
             )}
@@ -128,7 +128,7 @@ function ChildRow({
                 );
               })}
               {record?.wellbeing_note && (
-                <span className="ml-1 text-xs text-ink/40 italic">{record.wellbeing_note}</span>
+                <span className="ml-1 text-xs text-ink/70 italic">{record.wellbeing_note}</span>
               )}
             </div>
           )}
@@ -137,7 +137,7 @@ function ChildRow({
         <div className="flex shrink-0 items-center gap-2">
           {(status === "not_marked" || status === "absent") && (
             <button type="button" disabled={pending} onClick={() => run(signIn)}
-              className="rounded-full bg-sage px-3 py-1 text-xs font-semibold text-white hover:bg-sage-dark disabled:opacity-50">
+              className="rounded-full bg-sage-dark px-3 py-1 text-xs font-semibold text-white hover:bg-sage-deep disabled:opacity-50">
               Sign In
             </button>
           )}
@@ -161,7 +161,7 @@ function ChildRow({
           )}
           {status !== "not_marked" && (
             <button type="button" disabled={pending} onClick={() => run(undoAttendance)}
-              className="text-xs text-ink/30 hover:text-ink/60 disabled:opacity-50">
+              className="text-xs text-ink/70 hover:text-ink/70 disabled:opacity-50">
               Undo
             </button>
           )}
@@ -224,7 +224,7 @@ function RoomSection({
         <div className="flex flex-wrap items-start justify-between gap-y-2">
           <div>
             <h2 className="font-display text-base font-semibold text-ink">{title}</h2>
-            <p className="mt-0.5 text-xs text-ink/50">
+            <p className="mt-0.5 text-xs text-ink/70">
               {signedIn.length} on premises
               {absent.length > 0 && ` · ${absent.length} absent`}
               {notMarked.length > 0 && ` · ${notMarked.length} not marked`}
@@ -235,12 +235,12 @@ function RoomSection({
           <div className="flex items-center gap-3">
             {roomId && (
               <div className="flex items-center gap-1.5 text-sm">
-                <span className="text-xs font-medium text-ink/50">Staff:</span>
+                <span className="text-xs font-medium text-ink/70">Staff:</span>
                 <button
                   type="button"
                   disabled={pending || staffCount <= 0}
                   onClick={() => adjustStaff(-1)}
-                  className="flex h-7 w-7 items-center justify-center rounded-full border border-ink/20 text-sm font-bold text-ink/60 hover:bg-ink/5 disabled:opacity-30"
+                  className="flex h-7 w-7 items-center justify-center rounded-full border border-ink/20 text-sm font-bold text-ink/70 hover:bg-ink/5 disabled:opacity-30"
                   aria-label="Remove staff"
                 >
                   −
@@ -250,7 +250,7 @@ function RoomSection({
                   type="button"
                   disabled={pending}
                   onClick={() => adjustStaff(1)}
-                  className="flex h-7 w-7 items-center justify-center rounded-full border border-ink/20 text-sm font-bold text-ink/60 hover:bg-ink/5 disabled:opacity-30"
+                  className="flex h-7 w-7 items-center justify-center rounded-full border border-ink/20 text-sm font-bold text-ink/70 hover:bg-ink/5 disabled:opacity-30"
                   aria-label="Add staff"
                 >
                   +
@@ -260,10 +260,10 @@ function RoomSection({
 
             <div className={`rounded-xl px-3 py-1.5 text-center text-xs font-semibold ${
               noChildren
-                ? "bg-ink/5 text-ink/40"
+                ? "bg-ink/5 text-ink/70"
                 : atRatio
-                  ? "bg-sage text-white"
-                  : "bg-coral text-white"
+                  ? "bg-sage-dark text-white"
+                  : "bg-coral-dark text-white"
             }`}>
               {noChildren ? (
                 "No children in"
@@ -284,7 +284,7 @@ function RoomSection({
         {breakdown.length > 0 && (
           <div className="mt-2 flex flex-wrap gap-x-3 gap-y-0.5">
             {breakdown.map((b) => (
-              <span key={b.label} className="text-[10px] text-ink/40">
+              <span key={b.label} className="text-[10px] text-ink/70">
                 {b.count} × {b.label} (1:{b.ratio})
               </span>
             ))}
@@ -293,7 +293,7 @@ function RoomSection({
             )}
           </div>
         )}
-        <p className="mt-1.5 text-[10px] text-ink/30">
+        <p className="mt-1.5 text-[10px] text-ink/70">
           Reference only — verify current ratios with your state regulatory authority.
         </p>
       </div>
@@ -314,7 +314,7 @@ function RoomSection({
       )}
 
       {children.length === 0 && (
-        <p className="border-t border-ink/5 px-4 py-3 text-xs text-ink/40">
+        <p className="border-t border-ink/5 px-4 py-3 text-xs text-ink/70">
           No children assigned —{" "}
           <a href="/rooms" className="font-medium text-coral-dark hover:underline">manage rooms</a>
         </p>
@@ -372,12 +372,12 @@ export default function AttendanceRegister({ children, records, rooms, staffCoun
             {totalNotMarked} not marked
           </span>
         )}
-        <span className="ml-auto text-sm font-medium text-ink/40">{children.length} enrolled</span>
+        <span className="ml-auto text-sm font-medium text-ink/70">{children.length} enrolled</span>
       </div>
 
       {/* No children at all */}
       {children.length === 0 && (
-        <p className="rounded-2xl border border-coral-light bg-white px-5 py-8 text-center text-sm text-ink/50">
+        <p className="rounded-2xl border border-coral-light bg-white px-5 py-8 text-center text-sm text-ink/70">
           No children enrolled yet —{" "}
           <Link href="/children" className="font-medium text-coral-dark hover:underline">add children</Link>
         </p>
@@ -433,7 +433,7 @@ export default function AttendanceRegister({ children, records, rooms, staffCoun
       {totalOnPremises > 0 && (
         <div className="hidden print:block">
           <h2 className="mt-8 text-lg font-bold">Emergency Evacuation Roll — {date}</h2>
-          <p className="text-sm text-ink/60">Children currently on premises ({totalOnPremises})</p>
+          <p className="text-sm text-ink/70">Children currently on premises ({totalOnPremises})</p>
           {rooms.map((room) => {
             const roomChildren = byRoom.get(room.id) ?? [];
             const signedInHere = roomChildren.filter((c) => recordMap.get(c.id)?.status === "signed_in");

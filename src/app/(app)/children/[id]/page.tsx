@@ -151,7 +151,7 @@ export default async function ChildDetailPage({
           >
             Enrolment updates →
             {pendingEnrolmentReviewCount > 0 && (
-              <span className="ml-1.5 rounded-full bg-coral px-1.5 py-0.5 text-[10px] font-bold text-white">
+              <span className="ml-1.5 rounded-full bg-coral-dark px-1.5 py-0.5 text-[10px] font-bold text-white">
                 {pendingEnrolmentReviewCount}
               </span>
             )}
@@ -214,7 +214,7 @@ export default async function ChildDetailPage({
               placeholder="e.g. uses a wheelchair, sensory sensitivity to loud noise, recent family change at home"
               className={inputClass}
             />
-            <p className="mt-1 text-xs text-ink/50">
+            <p className="mt-1 text-xs text-ink/70">
               Any physical, emotional, disability, neurodiversity, family, environmental, or legal
               needs/constraints worth the generator knowing about, to adapt activities respectfully.
             </p>
@@ -236,6 +236,7 @@ export default async function ChildDetailPage({
             <form action={assignChildToRoom} className="mt-1 flex gap-2">
               <input type="hidden" name="child_id" value={child.id} />
               <select
+                aria-label="Room"
                 name="room_id"
                 defaultValue={child.room_id ?? ""}
                 className={`${inputClass} mt-0 flex-1`}
@@ -245,7 +246,7 @@ export default async function ChildDetailPage({
                   <option key={r.id} value={r.id}>{r.name}</option>
                 ))}
               </select>
-              <button type="submit" className="mt-1 shrink-0 rounded-full bg-sage px-3 py-2 text-xs font-semibold text-white hover:bg-sage-dark">
+              <button type="submit" className="mt-1 shrink-0 rounded-full bg-sage-dark px-3 py-2 text-xs font-semibold text-white hover:bg-sage-deep">
                 Save
               </button>
             </form>
@@ -255,7 +256,7 @@ export default async function ChildDetailPage({
         {/* Data retention notice */}
         {(() => {
           if (!child.date_of_birth) return (
-            <p className="mt-3 text-xs text-ink/40 border-t border-ink/10 pt-3">
+            <p className="mt-3 text-xs text-ink/70 border-t border-ink/10 pt-3">
               <strong>Record retention:</strong> Incident reports must be kept confidential until
               the child turns 25 (Regulation 87). Add a date of birth to calculate the exact date.
             </p>
@@ -264,7 +265,7 @@ export default async function ChildDetailPage({
           retainUntil.setFullYear(retainUntil.getFullYear() + 25);
           const isPast = retainUntil < new Date();
           return (
-            <p className={`mt-3 text-xs border-t border-ink/10 pt-3 ${isPast ? "text-amber-700 font-medium" : "text-ink/40"}`}>
+            <p className={`mt-3 text-xs border-t border-ink/10 pt-3 ${isPast ? "text-amber-700 font-medium" : "text-ink/70"}`}>
               <strong>Incident record retention:</strong> Regulation 87 requires records to be kept
               confidential until{" "}
               <strong>{retainUntil.toLocaleDateString("en-AU")}</strong>
@@ -278,7 +279,7 @@ export default async function ChildDetailPage({
         <h2 className="font-display text-sm font-semibold text-ink print:text-black">
           Enrolment &amp; emergency information
         </h2>
-        <p className="mt-1 text-xs text-ink/50 print:hidden">
+        <p className="mt-1 text-xs text-ink/70 print:hidden">
           The fields the National Regulations require services to keep on file (Reg 161&ndash;162) &mdash;
           kept here so it&apos;s on hand in an emergency, not buried in a paper file.
         </p>
@@ -331,15 +332,15 @@ export default async function ChildDetailPage({
           <div className="grid gap-3 sm:grid-cols-3">
             <div>
               <label className="block text-sm font-medium text-ink/70">Language(s) at home</label>
-              <input name="home_language" defaultValue={child.home_language ?? ""} className={inputClass} />
+              <input aria-label="Language(s) at home" name="home_language" defaultValue={child.home_language ?? ""} className={inputClass} />
             </div>
             <div>
               <label className="block text-sm font-medium text-ink/70">Cultural background</label>
-              <input name="cultural_background" defaultValue={child.cultural_background ?? ""} className={inputClass} />
+              <input aria-label="Cultural background" name="cultural_background" defaultValue={child.cultural_background ?? ""} className={inputClass} />
             </div>
             <div>
               <label className="block text-sm font-medium text-ink/70">Aboriginal / Torres Strait Islander</label>
-              <select name="atsi_status" defaultValue={child.atsi_status ?? "not_stated"} className={inputClass}>
+              <select aria-label="Aboriginal / Torres Strait Islander" name="atsi_status" defaultValue={child.atsi_status ?? "not_stated"} className={inputClass}>
                 <option value="not_stated">Not stated</option>
                 <option value="aboriginal">Aboriginal</option>
                 <option value="torres_strait_islander">Torres Strait Islander</option>
@@ -363,11 +364,11 @@ export default async function ChildDetailPage({
           </div>
           <div className="rounded-xl border border-coral-light p-3">
             <p className="text-sm font-medium text-ink/80">Complying written arrangement (Child Care Subsidy)</p>
-            <p className="text-xs text-ink/50">The family&apos;s confirmation of the care arrangement, needed before CCS can be paid.</p>
+            <p className="text-xs text-ink/70">The family&apos;s confirmation of the care arrangement, needed before CCS can be paid.</p>
             <div className="mt-2 grid gap-2 sm:grid-cols-3">
-              <input type="date" name="cwa_confirmed_on" defaultValue={child.cwa_confirmed_at ? child.cwa_confirmed_at.slice(0, 10) : ""} className={inputClass} />
-              <input name="cwa_confirmed_by_name" placeholder="Confirmed by (parent)" defaultValue={child.cwa_confirmed_by_name ?? ""} className={inputClass} />
-              <input name="cwa_reference" placeholder="Enrolment ID / reference" defaultValue={child.cwa_reference ?? ""} className={inputClass} />
+              <input aria-label="Arrangement confirmed on" type="date" name="cwa_confirmed_on" defaultValue={child.cwa_confirmed_at ? child.cwa_confirmed_at.slice(0, 10) : ""} className={inputClass} />
+              <input aria-label="Confirmed by (parent)" name="cwa_confirmed_by_name" placeholder="Confirmed by (parent)" defaultValue={child.cwa_confirmed_by_name ?? ""} className={inputClass} />
+              <input aria-label="Enrolment ID or reference" name="cwa_reference" placeholder="Enrolment ID / reference" defaultValue={child.cwa_reference ?? ""} className={inputClass} />
             </div>
           </div>
           <div>
@@ -457,7 +458,7 @@ export default async function ChildDetailPage({
                 <span className="rounded-full bg-coral/15 px-2 py-0.5 text-xs font-semibold text-coral-dark">Action required</span>
               )}
               {child.immunisation_status === "overdue" && (
-                <span className="rounded-full bg-coral px-2 py-0.5 text-xs font-semibold text-white">Overdue</span>
+                <span className="rounded-full bg-coral-dark px-2 py-0.5 text-xs font-semibold text-white">Overdue</span>
               )}
               {child.immunisation_status === "up_to_date" && (
                 <span className="rounded-full bg-sage-dark/20 px-2 py-0.5 text-xs font-semibold text-sage-dark">Up to date</span>
@@ -465,7 +466,7 @@ export default async function ChildDetailPage({
             </>
           )}
         </div>
-        <p className="text-xs text-ink/50 mb-4">
+        <p className="text-xs text-ink/70 mb-4">
           Under the NSW Public Health Act 2010, a director must not enrol a child without one of: a vaccination
           certificate (AIR Immunisation History Statement showing fully vaccinated for age), a medical exemption
           certificate, or an approved catch-up schedule certificate — enrolling without one risks a $5,500
@@ -487,7 +488,7 @@ export default async function ChildDetailPage({
           <input type="hidden" name="child_id" value={child.id} />
           <div>
             <label className="block text-sm font-medium text-ink/70 mb-1">Current status</label>
-            <select name="immunisation_status" defaultValue={child.immunisation_status ?? "not_sighted"} className={inputClass}>
+            <select aria-label="Current status" name="immunisation_status" defaultValue={child.immunisation_status ?? "not_sighted"} className={inputClass}>
               <option value="not_sighted">Not yet sighted</option>
               <option value="up_to_date">Up to date — AIR statement sighted</option>
               <option value="approved_catch_up">Approved catch-up schedule in progress</option>
@@ -497,7 +498,7 @@ export default async function ChildDetailPage({
           </div>
           <div>
             <label className="block text-sm font-medium text-ink/70 mb-1">Date statement last sighted</label>
-            <input
+            <input aria-label="Date statement last sighted"
               type="date"
               name="immunisation_checked_date"
               defaultValue={child.immunisation_checked_date ?? ""}
@@ -506,7 +507,7 @@ export default async function ChildDetailPage({
           </div>
           <div>
             <label className="block text-sm font-medium text-ink/70 mb-1">Notes (optional)</label>
-            <input
+            <input aria-label="Notes (optional)"
               type="text"
               name="immunisation_notes"
               defaultValue={child.immunisation_notes ?? ""}
@@ -528,7 +529,7 @@ export default async function ChildDetailPage({
             <input type="hidden" name="child_id" value={child.id} />
             <div>
               <label className="block text-xs font-medium text-ink/70 mb-1">Exemption category</label>
-              <select
+              <select aria-label="Exemption category"
                 name="enrolment_proof_exemption_category"
                 defaultValue={child.enrolment_proof_exemption_category ?? ""}
                 className={inputClass}
@@ -545,7 +546,7 @@ export default async function ChildDetailPage({
               <label className="block text-xs font-medium text-ink/70 mb-1">
                 Proof must still be provided by (defaults to 12 weeks)
               </label>
-              <input
+              <input aria-label="Proof must still be provided by (defaults to 12 weeks)"
                 type="date"
                 name="enrolment_proof_exemption_deadline"
                 defaultValue={
@@ -570,14 +571,14 @@ export default async function ChildDetailPage({
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="text-sm font-medium text-ink print:text-black">
-                    {contact.full_name} {contact.relationship && <span className="text-ink/50">({contact.relationship})</span>}
+                    {contact.full_name} {contact.relationship && <span className="text-ink/70">({contact.relationship})</span>}
                     {contact.is_not_authorised_to_collect && (
-                      <span className="ml-2 rounded-full bg-coral px-2 py-0.5 text-xs font-bold text-white">
+                      <span className="ml-2 rounded-full bg-coral-dark px-2 py-0.5 text-xs font-bold text-white">
                         NOT authorised to collect
                       </span>
                     )}
                   </p>
-                  <p className="text-xs text-ink/60 print:text-black">
+                  <p className="text-xs text-ink/70 print:text-black">
                     {[contact.phone, contact.email, contact.address].filter(Boolean).join(" · ")}
                   </p>
                   {contact.restriction_notes && (
@@ -597,7 +598,7 @@ export default async function ChildDetailPage({
                   </div>
                   {canManage && (
                     <details className="mt-2 print:hidden">
-                      <summary className="cursor-pointer text-xs text-ink/40 hover:text-coral-dark">
+                      <summary className="cursor-pointer text-xs text-ink/70 hover:text-coral-dark">
                         Court order / pickup restriction
                       </summary>
                       <form action={setContactRestriction} className="mt-2 space-y-2">
@@ -673,7 +674,7 @@ export default async function ChildDetailPage({
         <div className={`mt-6 print:hidden ${cardClass}`}>
           <div className="border-b border-coral-light px-4 py-3">
             <h2 className="font-display text-sm font-semibold text-ink">Enrolment status</h2>
-            <p className="mt-0.5 text-xs text-ink/50">
+            <p className="mt-0.5 text-xs text-ink/70">
               Record when {child.first_name} left the service. Family portal access ends automatically 14
               days later. Records must be kept: 3 years after the child last attended (Reg 183), 7 years for
               attendance and subsidy records (Family Assistance Law), and incident records until the child turns
@@ -686,7 +687,7 @@ export default async function ChildDetailPage({
               <label className="block text-sm font-medium text-ink/70">
                 Enrolment ended (leave blank if currently enrolled)
               </label>
-              <input
+              <input aria-label="Enrolment ended (leave blank if currently enrolled)"
                 type="date"
                 name="enrolment_ended_at"
                 defaultValue={child.enrolment_ended_at ? child.enrolment_ended_at.substring(0, 10) : ""}
@@ -701,7 +702,7 @@ export default async function ChildDetailPage({
               const now = new Date();
               const pastRetention = now > retentionDate;
               return (
-                <p className={`mt-2 text-xs ${pastRetention ? "font-semibold text-coral-dark" : "text-ink/50"}`}>
+                <p className={`mt-2 text-xs ${pastRetention ? "font-semibold text-coral-dark" : "text-ink/70"}`}>
                   {pastRetention
                     ? `Retention period expired ${retentionDate.toLocaleDateString("en-AU")} — data may now be de-identified or archived.`
                     : `Minimum retention until: ${retentionDate.toLocaleDateString("en-AU")}`}
@@ -712,7 +713,7 @@ export default async function ChildDetailPage({
               Save enrolment status
             </button>
           </form>
-          <div className="border-t border-coral-light px-4 py-3 text-xs text-ink/60">
+          <div className="border-t border-coral-light px-4 py-3 text-xs text-ink/70">
             <p>
               Absences this financial year: <strong className={absenceCount > 42 ? "text-coral-dark" : "text-ink"}>{absenceCount}</strong> of 42
               allowed before families must give evidence for CCS (from {fyStart}).
@@ -734,7 +735,7 @@ export default async function ChildDetailPage({
       <div className={`mt-6 print:hidden ${cardClass}`}>
         <div className="border-b border-coral-light px-4 py-3">
           <h2 className="font-display text-sm font-semibold text-ink">Enrolled days</h2>
-          <p className="mt-0.5 text-xs text-ink/50">Which days {child.first_name} normally attends — used by the Day Plan to build the daily roster.</p>
+          <p className="mt-0.5 text-xs text-ink/70">Which days {child.first_name} normally attends — used by the Day Plan to build the daily roster.</p>
         </div>
         <form action={setAttendanceDays} className="px-4 py-4">
           <input type="hidden" name="child_id" value={child.id} />
@@ -745,6 +746,7 @@ export default async function ChildDetailPage({
                 <div key={day} className="flex items-center justify-between gap-3">
                   <span className="w-28 text-sm text-ink/80">{day}</span>
                   <select
+                    aria-label={`${day} session`}
                     name={`day_${i}`}
                     defaultValue={existing?.session_type ?? ""}
                     className="flex-1 rounded-lg border border-coral-light bg-white px-2 py-1.5 text-xs text-ink focus:border-coral focus:outline-none"
@@ -769,7 +771,7 @@ export default async function ChildDetailPage({
           <h2 className="font-display text-sm font-semibold text-ink">Family access</h2>
         </div>
         <div className="px-4 py-4">
-          <p className="text-sm text-ink/60">
+          <p className="text-sm text-ink/70">
             Invite {child.first_name}&apos;s family to a linked view where they can see what you
             explicitly choose to share, message you, and upload documents. You can remove a
             family&apos;s access at any time (e.g. if they leave the centre) — it only revokes
@@ -796,13 +798,13 @@ export default async function ChildDetailPage({
                   <div className="min-w-0">
                     <p className="truncate text-sm text-ink/80">{invite.invited_email}</p>
                     {invite.status === "pending" && (
-                      <p className="truncate text-xs text-ink/40">
+                      <p className="truncate text-xs text-ink/70">
                         {siteUrl}/parent/accept-invite/{invite.token}
                       </p>
                     )}
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
-                    <span className="text-xs font-medium text-ink/50">
+                    <span className="text-xs font-medium text-ink/70">
                       {INVITE_STATUS_LABELS[invite.status] ?? invite.status}
                     </span>
                     {invite.status === "pending" && (
@@ -834,7 +836,7 @@ export default async function ChildDetailPage({
       <div className="mt-6 print:hidden">
         {observations.length === 0 ? (
           <div className={`p-5 ${cardClass}`}>
-            <p className="text-sm text-ink/50">
+            <p className="text-sm text-ink/70">
               Logged observations for {child.first_name} will appear here once you start saving
               them from generated activities.
             </p>
@@ -854,10 +856,10 @@ export default async function ChildDetailPage({
       {/* Milestone observations */}
       <div className={`mt-6 p-5 ${cardClass} print:hidden`}>
         <h2 className="font-display text-lg font-semibold text-ink mb-1">Milestone observations</h2>
-        <p className="text-xs text-ink/50 mb-4">
+        <p className="text-xs text-ink/70 mb-4">
           Record developmental milestones you&apos;ve observed for {child.first_name}. Supports transition
           statement writing and family communication.{" "}
-          <a href="/transitions" className="text-coral-dark hover:underline">
+          <a href="/transitions" className="text-coral-dark underline hover:text-coral-deep">
             Write a transition statement →
           </a>
         </p>
@@ -870,7 +872,7 @@ export default async function ChildDetailPage({
 
       <div className="mt-6 rounded-2xl border border-coral-light bg-coral-light/20 p-4 print:hidden">
         <h2 className="font-display text-sm font-semibold text-coral-dark">Permanently delete</h2>
-        <p className="mt-1 text-xs text-ink/60">
+        <p className="mt-1 text-xs text-ink/70">
           If {child.first_name} has left the centre, use <strong>Enrolment status</strong> above
           instead — that keeps the records you&apos;re legally required to retain. Only permanently
           delete a profile created by mistake. This erases {child.first_name}&apos;s observations,

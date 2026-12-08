@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { mediaConsentExpired } from "@/lib/dates";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { acceptMediaConsent } from "./actions";
@@ -26,7 +27,7 @@ export default async function AcceptMediaConsentPage({
     .maybeSingle();
 
   // Already given (and less than 12 months old) — don't show the gate again.
-  const expired = profile?.media_consent_at && Date.now() - new Date(profile.media_consent_at).getTime() > 365 * 86400000;
+  const expired = mediaConsentExpired(profile?.media_consent_at);
   if (profile?.media_consent_at && !expired) {
     redirect(toFamily || profile.role === "parent" ? "/parent" : "/dashboard");
   }
@@ -38,7 +39,7 @@ export default async function AcceptMediaConsentPage({
       <div className="text-center mb-6">
         <span className="font-display text-2xl font-semibold text-coral-dark">DR. SparkPlay</span>
         <h1 className="mt-2 text-xl font-semibold text-ink">Photo &amp; media consent</h1>
-        <p className="mt-1 text-sm text-ink/60">
+        <p className="mt-1 text-sm text-ink/70">
           {expired
             ? "It's been a year since you gave consent. Please read it again and confirm it's still OK."
             : "Please read and accept the following to use the app."}
@@ -86,7 +87,7 @@ export default async function AcceptMediaConsentPage({
           </>
         )}
 
-        <div className="border-t border-ink/10 pt-4 text-ink/60">
+        <div className="border-t border-ink/10 pt-4 text-ink/70">
           Media consent version 1.0. This consent is required to use DR. SparkPlay. See our{" "}
           <a href="/privacy" target="_blank" className="text-coral-dark underline">Privacy Policy</a>{" "}
           for how personal information is handled.
@@ -97,13 +98,13 @@ export default async function AcceptMediaConsentPage({
         {toFamily && <input type="hidden" name="next" value="/parent" />}
         <button
           type="submit"
-          className="w-full rounded-2xl bg-coral px-6 py-3 font-semibold text-white hover:bg-coral-dark focus:outline-none focus:ring-2 focus:ring-coral focus:ring-offset-2"
+          className="w-full rounded-2xl bg-coral-dark px-6 py-3 font-semibold text-white hover:bg-coral-deep focus:outline-none focus:ring-2 focus:ring-coral focus:ring-offset-2"
         >
           I understand and accept
         </button>
       </form>
 
-      <p className="mt-4 text-center text-xs text-ink/40">
+      <p className="mt-4 text-center text-xs text-ink/70">
         Questions?{" "}
         <a href="mailto:support@drsparkplay.com.au" className="underline hover:text-coral-dark">
           support@drsparkplay.com.au
@@ -117,7 +118,7 @@ function Item({ heading, children }: { heading: string; children: React.ReactNod
   return (
     <div>
       <p className="font-semibold text-ink">{heading}</p>
-      <p className="mt-1 text-ink/60">{children}</p>
+      <p className="mt-1 text-ink/70">{children}</p>
     </div>
   );
 }

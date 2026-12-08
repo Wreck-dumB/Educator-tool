@@ -29,11 +29,11 @@ export default function ReadySheetClient({ entry, initialNames, initialThemeId }
         <Link href="/worksheets/ready" className="text-sm font-medium text-coral-dark hover:underline">
           ← Ready-to-print library
         </Link>
-        <span className="hidden text-sm text-ink/40 sm:inline">No credits used</span>
+        <span className="hidden text-sm text-ink/70 sm:inline">No credits used</span>
         <button
           type="button"
           onClick={() => window.print()}
-          className="rounded-full bg-coral px-4 py-1.5 text-sm font-semibold text-white hover:bg-coral-dark"
+          className="rounded-full bg-coral-dark px-4 py-1.5 text-sm font-semibold text-white hover:bg-coral-deep"
         >
           🖨 Print {pages.length > 1 ? `${pages.length} sheets` : ""}
         </button>
@@ -63,7 +63,7 @@ export default function ReadySheetClient({ entry, initialNames, initialThemeId }
                     key={t.id}
                     type="button"
                     onClick={() => setThemeId(t.id)}
-                    className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${t.id === themeId ? "border-coral bg-coral text-white" : "border-coral-light bg-white text-coral-dark hover:bg-coral-light"}`}
+                    className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${t.id === themeId ? "border-coral bg-coral-dark text-white" : "border-coral-light bg-white text-coral-dark hover:bg-coral-light"}`}
                   >
                     {t.items[0].emoji} {t.label}
                   </button>
@@ -71,7 +71,7 @@ export default function ReadySheetClient({ entry, initialNames, initialThemeId }
               </div>
             </div>
           )}
-          <p className="text-xs text-ink/50">
+          <p className="text-xs text-ink/70">
             <strong>Skills:</strong> {entry.skills.join(", ")} · <strong>Age:</strong> {entry.age} · <strong>EYLF:</strong> {entry.eylf.join(", ")}
           </p>
         </div>

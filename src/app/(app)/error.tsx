@@ -17,10 +17,10 @@ export default function AppError({ error, reset }: { error: Error & { digest?: s
     <div className="mx-auto max-w-md py-16 text-center">
       <div className="mb-4 text-5xl">⚠️</div>
       <h1 className="font-display text-2xl font-semibold text-coral-dark">This page hit a problem</h1>
-      <p className="mt-2 text-sm text-ink/60">
+      <p className="mt-2 text-sm text-ink/70">
         Nothing you saved before this was lost. Try again, or pick another tool from the menu.
       </p>
-      {error.digest && <p className="mt-2 text-xs text-ink/30">Reference: {error.digest}</p>}
+      {error.digest && <p className="mt-2 text-xs text-ink/70">Reference: {error.digest}</p>}
       <div className="mt-6 flex justify-center gap-3">
         <button
           onClick={reset}
@@ -28,7 +28,7 @@ export default function AppError({ error, reset }: { error: Error & { digest?: s
         >
           Try again
         </button>
-        <Link href="/dashboard" className="rounded-full bg-coral px-5 py-2 text-sm font-semibold text-white hover:bg-coral-dark">
+        <Link href="/dashboard" className="rounded-full bg-coral-dark px-5 py-2 text-sm font-semibold text-white hover:bg-coral-deep">
           Dashboard
         </Link>
       </div>

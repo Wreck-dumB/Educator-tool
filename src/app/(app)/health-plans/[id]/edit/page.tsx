@@ -37,8 +37,8 @@ export default async function EditHealthPlanPage({ params }: { params: Promise<{
         <form action={updateHealthPlan} className="space-y-3">
           <input type="hidden" name="id" value={plan.id} />
           <div>
-            <label className="block text-xs font-medium text-ink/60">Plan type</label>
-            <select name="plan_type" required defaultValue={plan.plan_type} className={inputClass}>
+            <label className="block text-xs font-medium text-ink/70">Plan type</label>
+            <select aria-label="Plan type" name="plan_type" required defaultValue={plan.plan_type} className={inputClass}>
               {PLAN_TYPES.map((t) => <option key={t} value={t}>{PLAN_TYPE_LABELS[t]}</option>)}
             </select>
           </div>
@@ -48,8 +48,8 @@ export default async function EditHealthPlanPage({ params }: { params: Promise<{
           <textarea name="emergency_steps" rows={3} required defaultValue={plan.emergency_steps} placeholder="Emergency steps" className={inputClass} />
           <input name="emergency_medication" type="text" defaultValue={plan.emergency_medication ?? ""} placeholder="Emergency medication" className={inputClass} />
           <div>
-            <label className="block text-xs font-medium text-ink/60">Review / expiry date</label>
-            <input name="review_date" type="date" defaultValue={plan.review_date ?? ""} className={inputClass} />
+            <label className="block text-xs font-medium text-ink/70">Review / expiry date</label>
+            <input aria-label="Review / expiry date" name="review_date" type="date" defaultValue={plan.review_date ?? ""} className={inputClass} />
           </div>
           <button type="submit" className={`w-full ${primaryButtonClass}`}>Save changes</button>
         </form>

@@ -17,7 +17,7 @@ export default async function ParentSignupPage({
             👋
           </span>
           <h1 className="font-display mt-2 text-2xl font-semibold text-coral-dark">DR. SparkPlay for families</h1>
-          <p className="mt-1 text-sm text-ink/60">Create your family account</p>
+          <p className="mt-1 text-sm text-ink/70">Create your family account</p>
         </div>
 
         {error && <p className="rounded-xl bg-coral-light px-3 py-2 text-sm text-coral-dark">{error}</p>}
@@ -50,17 +50,17 @@ export default async function ParentSignupPage({
               autoComplete="new-password"
               className={inputClass}
             />
-            <p className="mt-1 text-xs text-ink/50">At least 8 characters.</p>
+            <p className="mt-1 text-xs text-ink/70">At least 8 characters.</p>
           </div>
           <button
             type="submit"
-            className="w-full rounded-full bg-coral px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-coral-dark"
+            className="w-full rounded-full bg-coral-dark px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-coral-deep"
           >
             Sign up
           </button>
         </form>
 
-        <p className="text-center text-sm text-ink/60">
+        <p className="text-center text-sm text-ink/70">
           Already have an account?{" "}
           <Link
             href={next ? `/login?next=${encodeURIComponent(next)}` : "/login"}

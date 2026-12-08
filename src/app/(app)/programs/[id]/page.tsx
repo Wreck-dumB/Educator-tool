@@ -73,7 +73,7 @@ export default async function ProgramDetailPage({
 
       <div className="mt-4 print:mt-0">
         <h1 className="font-display text-2xl font-semibold text-coral-dark print:text-black">{program.title}</h1>
-        <p className="mt-1 text-sm text-ink/60 print:text-black">
+        <p className="mt-1 text-sm text-ink/70 print:text-black">
           {new Date(program.start_date).toLocaleDateString()} – {new Date(program.end_date).toLocaleDateString()}
         </p>
 
@@ -151,7 +151,7 @@ export default async function ProgramDetailPage({
             }, {}),
           ).map(([day, entries]) => (
             <div key={day} className="break-inside-avoid">
-              <p className="text-xs font-semibold uppercase tracking-wide text-ink/50 print:text-black">
+              <p className="text-xs font-semibold uppercase tracking-wide text-ink/70 print:text-black">
                 {new Date(day).toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" })}
               </p>
               {entries.map((e) => (
@@ -186,7 +186,7 @@ export default async function ProgramDetailPage({
           ))}
         </div>
 
-        <div className="mt-10 border-t border-ink/20 pt-4 text-sm text-ink/60 print:text-black">
+        <div className="mt-10 border-t border-ink/20 pt-4 text-sm text-ink/70 print:text-black">
           <p>Displayed for families on: ______________________</p>
         </div>
 

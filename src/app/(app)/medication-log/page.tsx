@@ -51,7 +51,7 @@ export default async function MedicationLogPage({
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Medication log</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Required under ECSNR Regulation 93. Record every medication administration including
         dose, route, parent authorisation and a witness where possible.
       </p>
@@ -65,7 +65,7 @@ export default async function MedicationLogPage({
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-ink">Child</label>
-              <select name="child_id" required className={inputClass}>
+              <select aria-label="Child" name="child_id" required className={inputClass}>
                 <option value="">Select child…</option>
                 {children.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -76,7 +76,7 @@ export default async function MedicationLogPage({
             </div>
             <div>
               <label className="block text-sm font-medium text-ink">Date & time</label>
-              <input
+              <input aria-label="Date & time"
                 type="datetime-local"
                 name="administered_at"
                 defaultValue={nowLocal}
@@ -89,18 +89,18 @@ export default async function MedicationLogPage({
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-ink">Medication name</label>
-              <input type="text" name="medication_name" required placeholder="e.g. Panadol" className={inputClass} />
+              <input aria-label="Medication name" type="text" name="medication_name" required placeholder="e.g. Panadol" className={inputClass} />
             </div>
             <div>
               <label className="block text-sm font-medium text-ink">Dose</label>
-              <input type="text" name="dose" required placeholder="e.g. 5ml" className={inputClass} />
+              <input aria-label="Dose" type="text" name="dose" required placeholder="e.g. 5ml" className={inputClass} />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-ink">Route</label>
-              <select name="route" required className={inputClass}>
+              <select aria-label="Route" name="route" required className={inputClass}>
                 {Object.entries(ROUTE_LABELS).map(([v, l]) => (
                   <option key={v} value={v}>{l}</option>
                 ))}
@@ -108,7 +108,7 @@ export default async function MedicationLogPage({
             </div>
             <div>
               <label className="block text-sm font-medium text-ink">Reason</label>
-              <input type="text" name="reason" placeholder="e.g. fever" className={inputClass} />
+              <input aria-label="Reason" type="text" name="reason" placeholder="e.g. fever" className={inputClass} />
             </div>
           </div>
 
@@ -117,14 +117,14 @@ export default async function MedicationLogPage({
             <div className="mt-2 grid grid-cols-3 gap-4">
               <div>
                 <label className="block text-sm font-medium text-ink">Authorised?</label>
-                <select name="parent_authorised" className={inputClass}>
+                <select aria-label="Authorised?" name="parent_authorised" className={inputClass}>
                   <option value="yes">Yes</option>
                   <option value="no">No</option>
                 </select>
               </div>
               <div>
                 <label className="block text-sm font-medium text-ink">Method</label>
-                <select name="authorisation_method" className={inputClass}>
+                <select aria-label="Method" name="authorisation_method" className={inputClass}>
                   <option value="">—</option>
                   {Object.entries(AUTH_LABELS).map(([v, l]) => (
                     <option key={v} value={v}>{l}</option>
@@ -133,7 +133,7 @@ export default async function MedicationLogPage({
               </div>
               <div>
                 <label className="block text-sm font-medium text-ink">Authorised by</label>
-                <input type="text" name="authorised_by_name" placeholder="Parent/guardian name" className={inputClass} />
+                <input aria-label="Authorised by" type="text" name="authorised_by_name" placeholder="Parent/guardian name" className={inputClass} />
               </div>
             </div>
           </fieldset>
@@ -141,7 +141,7 @@ export default async function MedicationLogPage({
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-ink">Witness</label>
-              <select name="witnessed_by_user_id" className={inputClass}>
+              <select aria-label="Witness" name="witnessed_by_user_id" className={inputClass}>
                 <option value="">No witness</option>
                 {staffMembers.map((s) => (
                   <option key={s.user_id} value={s.user_id}>{s.displayName}</option>
@@ -150,25 +150,25 @@ export default async function MedicationLogPage({
             </div>
             <div>
               <label className="block text-sm font-medium text-ink">Next dose due</label>
-              <input type="datetime-local" name="next_dose_due" className={inputClass} />
+              <input aria-label="Next dose due" type="datetime-local" name="next_dose_due" className={inputClass} />
             </div>
           </div>
 
           <div>
             <label className="block text-sm font-medium text-ink">Observations after administration</label>
-            <textarea name="observations_after" rows={2} className={inputClass} placeholder="Child's reaction, any side effects…" />
+            <textarea aria-label="Observations after administration" name="observations_after" rows={2} className={inputClass} placeholder="Child's reaction, any side effects…" />
           </div>
 
           {/* ─── Sign-off (Reg 93 requirement) ────────────────────────── */}
           <fieldset className="rounded-xl border-2 border-coral bg-coral-light/20 p-4 space-y-3">
             <legend className="px-1 text-sm font-semibold text-coral-dark">Staff sign-off (required)</legend>
-            <p className="text-xs text-ink/60">
+            <p className="text-xs text-ink/70">
               Under Regulation 93, the person administering medication must sign the record.
               Your signature is tied to your authenticated account and timestamped.
             </p>
             <div>
               <label className="block text-xs font-medium text-ink/70 mb-1">Full name (type to sign)</label>
-              <input
+              <input aria-label="Full name (type to sign)"
                 type="text"
                 name="administering_typed_name"
                 required
@@ -201,7 +201,7 @@ export default async function MedicationLogPage({
       <div className="mt-8">
         <h2 className="mb-3 text-lg font-semibold text-ink">Administration history</h2>
         {logs.length === 0 ? (
-          <p className="text-sm text-ink/50">No records yet.</p>
+          <p className="text-sm text-ink/70">No records yet.</p>
         ) : (
           <div className="space-y-3">
             {logs.map((log) => {
@@ -217,7 +217,7 @@ export default async function MedicationLogPage({
                       <p className="font-medium text-ink">
                         {log.medication_name} · {log.dose} · {ROUTE_LABELS[log.route] ?? log.route}
                       </p>
-                      <p className="mt-0.5 text-sm text-ink/60">
+                      <p className="mt-0.5 text-sm text-ink/70">
                         {child?.first_name ?? "Unknown child"} ·{" "}
                         {new Date(log.administered_at).toLocaleString("en-AU", {
                           dateStyle: "short",
@@ -255,7 +255,7 @@ export default async function MedicationLogPage({
                         </p>
                       )}
                       {log.next_dose_due && (
-                        <p className="mt-1 text-xs text-ink/50">
+                        <p className="mt-1 text-xs text-ink/70">
                           Next dose:{" "}
                           {new Date(log.next_dose_due).toLocaleString("en-AU", {
                             dateStyle: "short",
@@ -291,7 +291,7 @@ export default async function MedicationLogPage({
                                 defaultValue={witness.displayName}
                                 className="w-full rounded-xl border border-coral-light px-3 py-1.5 text-xs focus:border-coral focus:outline-none"
                               />
-                              <button type="submit" className="rounded-xl bg-coral px-3 py-1.5 text-xs font-semibold text-white hover:bg-coral-dark">
+                              <button type="submit" className="rounded-xl bg-coral-dark px-3 py-1.5 text-xs font-semibold text-white hover:bg-coral-deep">
                                 Countersign as witness
                               </button>
                             </form>
@@ -303,7 +303,7 @@ export default async function MedicationLogPage({
                     </div>
                     {isDirector && (
                       <form action={deleteMedicationLog.bind(null, log.id)}>
-                        <button type="submit" className="text-xs text-ink/30 hover:text-coral-dark">
+                        <button type="submit" className="text-xs text-ink/70 hover:text-coral-dark">
                           Delete
                         </button>
                       </form>

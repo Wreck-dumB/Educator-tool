@@ -15,11 +15,11 @@ function todayAEST() {
 }
 
 const STATUS_META: Record<string, { label: string; cls: string }> = {
-  draft:     { label: "Draft",     cls: "bg-ink/5 text-ink/50" },
+  draft:     { label: "Draft",     cls: "bg-ink/5 text-ink/70" },
   sent:      { label: "Sent",      cls: "bg-blue-100 text-blue-700" },
   paid:      { label: "Paid",      cls: "bg-sage-light text-sage-dark" },
-  overdue:   { label: "Overdue",   cls: "bg-coral text-white" },
-  cancelled: { label: "Cancelled", cls: "bg-ink/10 text-ink/50" },
+  overdue:   { label: "Overdue",   cls: "bg-coral-dark text-white" },
+  cancelled: { label: "Cancelled", cls: "bg-ink/10 text-ink/70" },
 };
 
 function formatCents(cents: number) {
@@ -89,7 +89,7 @@ export default async function InvoicesPage({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-3xl font-semibold text-coral-dark">Invoices</h1>
-          <p className="mt-1 text-sm text-ink/60">Create and track fee invoices for families.</p>
+          <p className="mt-1 text-sm text-ink/70">Create and track fee invoices for families.</p>
         </div>
         {canManage && (
           <Link href="/invoices?add=1" className={`${primaryButtonClass} no-underline`}>
@@ -109,12 +109,12 @@ export default async function InvoicesPage({
           <form action={createInvoice} className="flex flex-col gap-4 p-5">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="mb-1 block text-xs font-medium text-ink/60">Invoice # *</label>
-                <input type="text" name="invoice_number" defaultValue={nextNum} required className={inputClass} />
+                <label className="mb-1 block text-xs font-medium text-ink/70">Invoice # *</label>
+                <input aria-label="Invoice #" type="text" name="invoice_number" defaultValue={nextNum} required className={inputClass} />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-ink/60">Child</label>
-                <select name="child_id" className={inputClass}>
+                <label className="mb-1 block text-xs font-medium text-ink/70">Child</label>
+                <select aria-label="Child" name="child_id" className={inputClass}>
                   <option value="">— select child —</option>
                   {children.map((c) => (
                     <option key={c.id} value={c.id}>{c.first_name}</option>
@@ -123,31 +123,31 @@ export default async function InvoicesPage({
               </div>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-ink/60">Bill to (name) *</label>
-              <input type="text" name="bill_to_name" required className={inputClass} />
+              <label className="mb-1 block text-xs font-medium text-ink/70">Bill to (name) *</label>
+              <input aria-label="Bill to (name)" type="text" name="bill_to_name" required className={inputClass} />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-ink/60">Bill to (email)</label>
-              <input type="email" name="bill_to_email" className={inputClass} />
+              <label className="mb-1 block text-xs font-medium text-ink/70">Bill to (email)</label>
+              <input aria-label="Bill to (email)" type="email" name="bill_to_email" className={inputClass} />
             </div>
             <div className="grid grid-cols-3 gap-4">
               <div>
-                <label className="mb-1 block text-xs font-medium text-ink/60">Period start *</label>
-                <input type="date" name="period_start" required className={inputClass} />
+                <label className="mb-1 block text-xs font-medium text-ink/70">Period start *</label>
+                <input aria-label="Period start" type="date" name="period_start" required className={inputClass} />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-ink/60">Period end *</label>
-                <input type="date" name="period_end" required className={inputClass} />
+                <label className="mb-1 block text-xs font-medium text-ink/70">Period end *</label>
+                <input aria-label="Period end" type="date" name="period_end" required className={inputClass} />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-ink/60">Due date</label>
-                <input type="date" name="due_date" className={inputClass} />
+                <label className="mb-1 block text-xs font-medium text-ink/70">Due date</label>
+                <input aria-label="Due date" type="date" name="due_date" className={inputClass} />
               </div>
             </div>
 
             {/* Line items */}
             <div>
-              <p className="mb-2 text-xs font-semibold text-ink/60">Line items</p>
+              <p className="mb-2 text-xs font-semibold text-ink/70">Line items</p>
               <div className="flex flex-col gap-2">
                 {[0, 1, 2, 3].map((i) => (
                   <div key={i} className="grid grid-cols-12 gap-2">
@@ -156,18 +156,18 @@ export default async function InvoicesPage({
                     <input type="text" name="unit_price" placeholder="0.00" className={`col-span-3 ${inputClass}`} />
                   </div>
                 ))}
-                <p className="text-xs text-ink/30">Description · Qty · Unit price ($)</p>
+                <p className="text-xs text-ink/70">Description · Qty · Unit price ($)</p>
               </div>
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-ink/60">Notes</label>
-              <input type="text" name="notes" placeholder="Payment instructions, account details, etc." className={inputClass} />
+              <label className="mb-1 block text-xs font-medium text-ink/70">Notes</label>
+              <input aria-label="Notes" type="text" name="notes" placeholder="Payment instructions, account details, etc." className={inputClass} />
             </div>
 
             <div className="flex gap-3">
               <button type="submit" className={primaryButtonClass}>Create invoice</button>
-              <Link href="/invoices" className="rounded-xl border border-coral-light px-4 py-2 text-sm font-semibold text-ink/60 hover:bg-coral-light">
+              <Link href="/invoices" className="rounded-xl border border-coral-light px-4 py-2 text-sm font-semibold text-ink/70 hover:bg-coral-light">
                 Cancel
               </Link>
             </div>
@@ -184,7 +184,7 @@ export default async function InvoicesPage({
             className={`-mb-px rounded-t-lg border border-b-0 px-4 py-2 text-sm font-semibold transition-colors ${
               statusFilter === t.key
                 ? "border-coral-light bg-white text-coral-dark"
-                : "border-transparent text-ink/40 hover:text-coral-dark"
+                : "border-transparent text-ink/70 hover:text-coral-dark"
             }`}
           >
             {t.label}
@@ -194,12 +194,12 @@ export default async function InvoicesPage({
 
       {/* Invoice list */}
       {invoices.length === 0 ? (
-        <p className={`mt-6 p-5 text-sm text-ink/50 ${cardClass}`}>No invoices here yet.</p>
+        <p className={`mt-6 p-5 text-sm text-ink/70 ${cardClass}`}>No invoices here yet.</p>
       ) : (
         <div className={`mt-4 ${cardClass}`}>
           <ul className="divide-y divide-coral-light">
             {invoices.map((inv) => {
-              const meta = STATUS_META[inv.status] ?? { label: inv.status, cls: "bg-ink/5 text-ink/50" };
+              const meta = STATUS_META[inv.status] ?? { label: inv.status, cls: "bg-ink/5 text-ink/70" };
               const total = totalByInvoice.get(inv.id) ?? 0;
               const isOverdue = inv.status === "sent" && inv.due_date && inv.due_date < today;
               return (
@@ -209,14 +209,14 @@ export default async function InvoicesPage({
                       <p className="text-sm font-semibold text-ink">
                         {inv.invoice_number} · {inv.bill_to_name}
                       </p>
-                      <p className="text-xs text-ink/50">
+                      <p className="text-xs text-ink/70">
                         {inv.child_id && childNameById.get(inv.child_id)
                           ? `${childNameById.get(inv.child_id)} · `
                           : ""}
                         {new Date(inv.period_start + "T00:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "short" })}–{new Date(inv.period_end + "T00:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" })}
                       </p>
                       {inv.due_date && (
-                        <p className={`text-xs ${isOverdue ? "font-semibold text-coral-dark" : "text-ink/40"}`}>
+                        <p className={`text-xs ${isOverdue ? "font-semibold text-coral-dark" : "text-ink/70"}`}>
                           Due {new Date(inv.due_date + "T00:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "short" })}
                           {isOverdue ? " — OVERDUE" : ""}
                         </p>

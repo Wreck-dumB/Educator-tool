@@ -19,7 +19,7 @@ export default async function LibraryPage({ searchParams }: Props) {
   return (
     <div className="mx-auto max-w-3xl">
       <h1 className="font-display text-2xl font-semibold text-coral-dark">Community Library</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Activities other DR. SparkPlay educators have shared, reviewed for copyright and personal
         information and approved by the platform admin. Find something close before generating a
         fresh one from scratch.
@@ -51,16 +51,16 @@ export default async function LibraryPage({ searchParams }: Props) {
         </div>
         <button
           type="submit"
-          className="mt-3 rounded-full bg-coral px-4 py-1.5 text-sm font-semibold text-white hover:bg-coral-dark"
+          className="mt-3 rounded-full bg-coral-dark px-4 py-1.5 text-sm font-semibold text-white hover:bg-coral-deep"
         >
           Search
         </button>
       </form>
 
       {results.length === 0 ? (
-        <p className="mt-8 rounded-2xl border border-ink/10 bg-white p-6 text-center text-sm text-ink/50">
+        <p className="mt-8 rounded-2xl border border-ink/10 bg-white p-6 text-center text-sm text-ink/70">
           Nothing matches yet — try different filters, or{" "}
-          <a href="/generate" className="text-coral-dark hover:underline">generate something new</a>.
+          <a href="/generate" className="text-coral-dark underline hover:text-coral-deep">generate something new</a>.
         </p>
       ) : (
         <div className="mt-6 space-y-4">
@@ -77,8 +77,8 @@ export default async function LibraryPage({ searchParams }: Props) {
               {a.summary && <p className="mt-1 text-sm text-ink/70">{a.summary}</p>}
 
               <div className="mt-3 flex flex-wrap items-center gap-2">
-                {a.duration_minutes && <span className="text-xs text-ink/50">{a.duration_minutes} min</span>}
-                {a.age_range && <span className="text-xs text-ink/50">&middot; {a.age_range}</span>}
+                {a.duration_minutes && <span className="text-xs text-ink/70">{a.duration_minutes} min</span>}
+                {a.age_range && <span className="text-xs text-ink/70">&middot; {a.age_range}</span>}
               </div>
 
               <div className="mt-3 flex flex-wrap gap-1.5">

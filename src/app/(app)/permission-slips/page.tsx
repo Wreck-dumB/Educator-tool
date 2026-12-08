@@ -20,7 +20,7 @@ const SLIP_TYPE_LABELS: Record<string, string> = {
 };
 
 const STATUS_COLOURS: Record<string, string> = {
-  draft: "bg-ink/5 text-ink/50",
+  draft: "bg-ink/5 text-ink/70",
   sent: "bg-coral-light text-coral-dark",
   closed: "bg-sage-light text-sage-dark",
 };
@@ -44,7 +44,7 @@ export default async function PermissionSlipsPage({
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Permission slips</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Digital sign-off for families — no more lost paper slips. Parents sign by typing their name
         and confirming from their linked account.
       </p>
@@ -57,8 +57,8 @@ export default async function PermissionSlipsPage({
           href="/permission-slips?status=open"
           className={`flex-1 rounded-lg py-1.5 text-center text-sm font-semibold transition-colors ${
             statusFilter !== "closed"
-              ? "bg-coral text-white"
-              : "text-ink/50 hover:text-ink/70"
+              ? "bg-coral-dark text-white"
+              : "text-ink/70 hover:text-ink/70"
           }`}
         >
           Open ({openCount})
@@ -67,8 +67,8 @@ export default async function PermissionSlipsPage({
           href="/permission-slips?status=closed"
           className={`flex-1 rounded-lg py-1.5 text-center text-sm font-semibold transition-colors ${
             statusFilter === "closed"
-              ? "bg-coral text-white"
-              : "text-ink/50 hover:text-ink/70"
+              ? "bg-coral-dark text-white"
+              : "text-ink/70 hover:text-ink/70"
           }`}
         >
           Closed ({closedCount})
@@ -78,7 +78,7 @@ export default async function PermissionSlipsPage({
       {/* Slip list */}
       <div className="mt-4 space-y-4">
         {slips.length === 0 && (
-          <p className="py-6 text-center text-sm text-ink/50">
+          <p className="py-6 text-center text-sm text-ink/70">
             {statusFilter === "closed" ? "No closed slips." : "No open slips."}
           </p>
         )}
@@ -96,11 +96,11 @@ export default async function PermissionSlipsPage({
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="font-display font-semibold text-ink">{slip.title}</h3>
                     <span
-                      className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${STATUS_COLOURS[slip.status] ?? "bg-ink/5 text-ink/50"}`}
+                      className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${STATUS_COLOURS[slip.status] ?? "bg-ink/5 text-ink/70"}`}
                     >
                       {slip.status.charAt(0).toUpperCase() + slip.status.slice(1)}
                     </span>
-                    <span className="shrink-0 rounded-full bg-ink/5 px-2.5 py-0.5 text-xs text-ink/50">
+                    <span className="shrink-0 rounded-full bg-ink/5 px-2.5 py-0.5 text-xs text-ink/70">
                       {SLIP_TYPE_LABELS[slip.slip_type] ?? slip.slip_type}
                     </span>
                   </div>
@@ -129,9 +129,9 @@ export default async function PermissionSlipsPage({
 
               {/* Body text preview */}
               <div className="px-4 py-3">
-                <p className="text-sm text-ink/60 line-clamp-2">{slip.currentVersionText}</p>
+                <p className="text-sm text-ink/70 line-clamp-2">{slip.currentVersionText}</p>
                 {slip.current_version > 1 && (
-                  <p className="mt-1 text-xs text-ink/40">Version {slip.current_version}</p>
+                  <p className="mt-1 text-xs text-ink/70">Version {slip.current_version}</p>
                 )}
               </div>
 
@@ -151,7 +151,7 @@ export default async function PermissionSlipsPage({
                           <span className="text-xs font-medium text-sage-dark">
                             ✓ {t.signature.signer_typed_name}
                           </span>
-                          <p className="text-xs text-ink/40">
+                          <p className="text-xs text-ink/70">
                             {new Date(t.signature.signed_at).toLocaleDateString("en-AU")}
                             {outdated && " · ⚠ outdated version — re-send needed"}
                           </p>
@@ -190,7 +190,7 @@ export default async function PermissionSlipsPage({
                         <input type="hidden" name="slip_id" value={slip.id} />
                         <div>
                           <label className="block text-xs font-medium text-ink/70">Updated text</label>
-                          <textarea
+                          <textarea aria-label="Updated text"
                             name="body_text"
                             rows={4}
                             required
@@ -218,7 +218,7 @@ export default async function PermissionSlipsPage({
                             ))}
                           </div>
                         </div>
-                        <button type="submit" className="rounded-full bg-coral px-4 py-1.5 text-xs font-semibold text-white hover:bg-coral-dark transition-colors">
+                        <button type="submit" className="rounded-full bg-coral-dark px-4 py-1.5 text-xs font-semibold text-white hover:bg-coral-deep transition-colors">
                           Send updated version
                         </button>
                       </form>
@@ -242,7 +242,7 @@ export default async function PermissionSlipsPage({
       </div>
 
       {/* E-signature legal notice */}
-      <div className="mt-6 rounded-2xl border border-ink/10 bg-white/60 px-4 py-3 text-xs text-ink/50">
+      <div className="mt-6 rounded-2xl border border-ink/10 bg-white/60 px-4 py-3 text-xs text-ink/70">
         <p>
           <strong className="text-ink/70">About these e-signatures:</strong>{" "}
           Parent signatures (typed name + confirmation) satisfy the{" "}
@@ -265,7 +265,7 @@ export default async function PermissionSlipsPage({
         <form action={createPermissionSlip} className="mt-4 space-y-4">
           <div>
             <label className="block text-sm font-medium text-ink/70">Type</label>
-            <select name="slip_type" required defaultValue="excursion_consent" className={inputClass}>
+            <select aria-label="Type" name="slip_type" required defaultValue="excursion_consent" className={inputClass}>
               {Object.entries(SLIP_TYPE_LABELS).map(([value, label]) => (
                 <option key={value} value={value}>
                   {label}
@@ -275,7 +275,7 @@ export default async function PermissionSlipsPage({
           </div>
           <div>
             <label className="block text-sm font-medium text-ink/70">Title</label>
-            <input
+            <input aria-label="Title"
               name="title"
               type="text"
               required
@@ -287,8 +287,8 @@ export default async function PermissionSlipsPage({
             <label className="block text-sm font-medium text-ink/70">
               What families are consenting to
             </label>
-            <textarea name="body_text" rows={4} required className={inputClass} />
-            <p className="mt-1 text-xs text-ink/50">
+            <textarea aria-label="What families are consenting to" name="body_text" rows={4} required className={inputClass} />
+            <p className="mt-1 text-xs text-ink/70">
               Tip: draft this wording in{" "}
               <Link href="/forms" className="underline">
                 Forms
@@ -300,7 +300,7 @@ export default async function PermissionSlipsPage({
             <p className="text-sm font-medium text-ink/70">Send to</p>
             <div className="mt-1 max-h-40 space-y-1 overflow-y-auto rounded-xl border border-coral-light p-2">
               {children.length === 0 && (
-                <p className="p-2 text-sm text-ink/50">Add a child profile first.</p>
+                <p className="p-2 text-sm text-ink/70">Add a child profile first.</p>
               )}
               {children.map((c) => (
                 <label key={c.id} className="flex items-center gap-2 text-sm text-ink/80">

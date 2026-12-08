@@ -55,10 +55,10 @@ export default async function NqsSelfAssessmentPage() {
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
         <h1 className="font-display text-2xl font-bold text-ink">NQS Self-Assessment</h1>
-        <p className="mt-1 text-sm text-ink/50">
+        <p className="mt-1 text-sm text-ink/70">
           Rate your service against each NQS Standard. Ratings are saved automatically.
           {" "}
-          <Link href="/qip" className="text-coral-dark hover:underline">
+          <Link href="/qip" className="text-coral-dark underline hover:text-coral-deep">
             View your QIP →
           </Link>
         </p>
@@ -72,7 +72,7 @@ export default async function NqsSelfAssessmentPage() {
       {/* Summary counts */}
       <div className="grid grid-cols-4 gap-3">
         {[
-          { label: "Unrated", count: ratingCounts.unrated, cls: "bg-ink/5 text-ink/50" },
+          { label: "Unrated", count: ratingCounts.unrated, cls: "bg-ink/5 text-ink/70" },
           { label: "Working Towards", count: ratingCounts.working_towards, cls: "bg-amber-50 text-amber-700" },
           { label: "Meeting", count: ratingCounts.meeting, cls: "bg-blue-50 text-blue-700" },
           { label: "Exceeding", count: ratingCounts.exceeding, cls: "bg-sage-light text-sage-dark" },
@@ -120,7 +120,7 @@ export default async function NqsSelfAssessmentPage() {
               <h2 className="font-display text-base font-semibold text-ink">
                 Quality Area {qa}: {QA_DESCRIPTIONS[qa] ?? ""}
               </h2>
-              <span className="text-xs text-ink/40">
+              <span className="text-xs text-ink/70">
                 {qaRated}/{qaStandards.length} rated
               </span>
             </div>
@@ -144,7 +144,7 @@ export default async function NqsSelfAssessmentPage() {
         );
       })}
 
-      <p className="text-xs text-ink/30 pb-4">
+      <p className="text-xs text-ink/70 pb-4">
         NQS structure: 7 Quality Areas, 15 Standards (current NQS, effective 1 Feb 2018 revision).
         Ratings are not submitted to ACECQA — this is a working document to support your QIP.
       </p>

@@ -32,7 +32,7 @@ export default async function RiskAssessmentDetailPage({
 
       <div className="mt-4 print:mt-0">
         <h1 className="font-display text-2xl font-semibold text-coral-dark print:text-black">{assessment.title}</h1>
-        <p className="mt-1 text-sm text-ink/60 print:text-black">
+        <p className="mt-1 text-sm text-ink/70 print:text-black">
           Generated {new Date(assessment.created_at).toLocaleDateString()}
           {assessment.activity_title && <> &middot; for activity &ldquo;{assessment.activity_title}&rdquo;</>}
         </p>
@@ -59,7 +59,7 @@ export default async function RiskAssessmentDetailPage({
 
         <table className="mt-6 w-full border-collapse text-sm">
           <thead>
-            <tr className="border-b-2 border-ink/20 text-left text-xs uppercase tracking-wide text-ink/50 print:text-black">
+            <tr className="border-b-2 border-ink/20 text-left text-xs uppercase tracking-wide text-ink/70 print:text-black">
               <th className="py-2 pr-2">Hazard</th>
               <th className="py-2 pr-2">Who could be harmed</th>
               <th className="py-2 pr-2">Likelihood</th>
@@ -97,19 +97,19 @@ export default async function RiskAssessmentDetailPage({
           <div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-6">
             <div>
               <p className="border-b border-ink/40 pb-6"></p>
-              <p className="mt-1 text-xs text-ink/50 print:text-black">Reviewed by (name)</p>
+              <p className="mt-1 text-xs text-ink/70 print:text-black">Reviewed by (name)</p>
             </div>
             <div>
               <p className="border-b border-ink/40 pb-6"></p>
-              <p className="mt-1 text-xs text-ink/50 print:text-black">Position / role</p>
+              <p className="mt-1 text-xs text-ink/70 print:text-black">Position / role</p>
             </div>
             <div>
               <p className="border-b border-ink/40 pb-6"></p>
-              <p className="mt-1 text-xs text-ink/50 print:text-black">Signature</p>
+              <p className="mt-1 text-xs text-ink/70 print:text-black">Signature</p>
             </div>
             <div>
               <p className="border-b border-ink/40 pb-6"></p>
-              <p className="mt-1 text-xs text-ink/50 print:text-black">Date / next review date</p>
+              <p className="mt-1 text-xs text-ink/70 print:text-black">Date / next review date</p>
             </div>
           </div>
         </div>

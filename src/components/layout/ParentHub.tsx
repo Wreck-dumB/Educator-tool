@@ -22,7 +22,7 @@ export default function ParentHub({
   return (
     <div>
       <h1 className="font-display text-3xl font-semibold text-coral-dark">{title}</h1>
-      <p className="mt-1 text-sm text-ink/60">{intro}</p>
+      <p className="mt-1 text-sm text-ink/70">{intro}</p>
       <ul className="mt-6 grid gap-3 sm:grid-cols-2">
         {links.map((l) => (
           <li key={l.href}>
@@ -35,7 +35,7 @@ export default function ParentHub({
               </span>
               <span>
                 <span className="block font-display text-lg font-semibold text-ink">{l.label}</span>
-                <span className="mt-0.5 block text-sm text-ink/60">{l.description}</span>
+                <span className="mt-0.5 block text-sm text-ink/70">{l.description}</span>
               </span>
             </Link>
           </li>

@@ -45,14 +45,14 @@ export default async function SearchPage({
         />
         <button
           type="submit"
-          className="rounded-xl bg-coral px-4 py-2 text-sm font-semibold text-white hover:bg-coral-dark transition-colors"
+          className="rounded-xl bg-coral-dark px-4 py-2 text-sm font-semibold text-white hover:bg-coral-deep transition-colors"
         >
           Search
         </button>
       </form>
 
       {q && (
-        <p className="mt-3 text-sm text-ink/50">
+        <p className="mt-3 text-sm text-ink/70">
           {totalCount === 0
             ? `No results for "${q}"`
             : `${totalCount} result${totalCount === 1 ? "" : "s"} for "${q}"`}
@@ -64,7 +64,7 @@ export default async function SearchPage({
           {/* Children */}
           {results.children.length > 0 && (
             <section>
-              <h2 className="mb-2 text-xs font-semibold uppercase tracking-widest text-ink/40">
+              <h2 className="mb-2 text-xs font-semibold uppercase tracking-widest text-ink/70">
                 Children
               </h2>
               <div className={cardClass}>
@@ -90,7 +90,7 @@ export default async function SearchPage({
           {/* Activities */}
           {results.activities.length > 0 && (
             <section>
-              <h2 className="mb-2 text-xs font-semibold uppercase tracking-widest text-ink/40">
+              <h2 className="mb-2 text-xs font-semibold uppercase tracking-widest text-ink/70">
                 Activities
               </h2>
               <div className={cardClass}>
@@ -104,7 +104,7 @@ export default async function SearchPage({
                         <p className="text-sm font-medium text-ink hover:text-coral-dark">
                           {a.title}
                         </p>
-                        <p className="mt-0.5 text-xs text-ink/50">{excerpt(a.summary, q)}</p>
+                        <p className="mt-0.5 text-xs text-ink/70">{excerpt(a.summary, q)}</p>
                       </Link>
                     </li>
                   ))}
@@ -116,7 +116,7 @@ export default async function SearchPage({
           {/* Observations */}
           {results.observations.length > 0 && (
             <section>
-              <h2 className="mb-2 text-xs font-semibold uppercase tracking-widest text-ink/40">
+              <h2 className="mb-2 text-xs font-semibold uppercase tracking-widest text-ink/70">
                 Observations
               </h2>
               <div className={cardClass}>
@@ -129,7 +129,7 @@ export default async function SearchPage({
                       >
                         <div className="flex items-center justify-between gap-2">
                           <p className="text-xs font-semibold text-coral-dark">{o.childName}</p>
-                          <p className="text-xs text-ink/40">
+                          <p className="text-xs text-ink/70">
                             {new Date(o.date).toLocaleDateString("en-AU")}
                           </p>
                         </div>
@@ -145,7 +145,7 @@ export default async function SearchPage({
           {/* Policies */}
           {results.policies.length > 0 && (
             <section>
-              <h2 className="mb-2 text-xs font-semibold uppercase tracking-widest text-ink/40">
+              <h2 className="mb-2 text-xs font-semibold uppercase tracking-widest text-ink/70">
                 Policies
               </h2>
               <div className={cardClass}>
@@ -168,7 +168,7 @@ export default async function SearchPage({
           {/* Form templates */}
           {results.forms.length > 0 && (
             <section>
-              <h2 className="mb-2 text-xs font-semibold uppercase tracking-widest text-ink/40">
+              <h2 className="mb-2 text-xs font-semibold uppercase tracking-widest text-ink/70">
                 Document templates
               </h2>
               <div className={cardClass}>
@@ -191,7 +191,7 @@ export default async function SearchPage({
       )}
 
       {!q && (
-        <div className="mt-8 text-center text-sm text-ink/40">
+        <div className="mt-8 text-center text-sm text-ink/70">
           Search across children, observations, activities, policies, and document templates.
         </div>
       )}

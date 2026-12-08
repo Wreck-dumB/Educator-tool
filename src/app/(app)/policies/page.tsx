@@ -15,7 +15,7 @@ export default async function PoliciesPage() {
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Policy builder</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Describe your service&apos;s situation for any policy area required under the Education and Care
         Services National Regulations (incident/injury, medical conditions, excursions, sleep &amp; rest,
         enrolment, and more) — get a drafted policy back, plus a gap-check of anything your description
@@ -38,7 +38,7 @@ export default async function PoliciesPage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-2 text-xs text-ink/50">
+            <p className="mt-2 text-xs text-ink/70">
               Matched by policy name. When you change a policy, use &quot;Notify families&quot; on it: families need 14
               days&apos; notice of changes that affect them, including fees (Reg 172).
             </p>
@@ -53,7 +53,7 @@ export default async function PoliciesPage() {
       )}
 
       <div className="mt-6 space-y-4">
-        {policies.length === 0 && <p className="text-sm text-ink/50">No policies drafted yet.</p>}
+        {policies.length === 0 && <p className="text-sm text-ink/70">No policies drafted yet.</p>}
         {policies.map((p) => (
           <Link key={p.id} href={`/policies/${p.id}`} className={`block p-4 ${cardClass} transition-colors hover:border-coral`}>
             <div className="flex items-center justify-between gap-2">
@@ -62,7 +62,7 @@ export default async function PoliciesPage() {
                 {p.category}
               </span>
             </div>
-            <p className="mt-1 text-xs text-ink/50">
+            <p className="mt-1 text-xs text-ink/70">
               {p.reviewed_at ? (
                 <span className="text-sage-dark">Reviewed {new Date(p.reviewed_at).toLocaleDateString()}</span>
               ) : (

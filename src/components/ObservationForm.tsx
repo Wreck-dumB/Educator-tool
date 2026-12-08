@@ -300,15 +300,15 @@ export default function ObservationForm({
               onClick={() => setObsType(type)}
               className={`rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
                 obsType === type
-                  ? "border-coral bg-coral text-white"
-                  : "border-coral-light text-ink/60 hover:border-coral hover:text-ink"
+                  ? "border-coral bg-coral-dark text-white"
+                  : "border-coral-light text-ink/70 hover:border-coral hover:text-ink"
               }`}
             >
               {OBSERVATION_TYPES[type].short}
             </button>
           ))}
         </div>
-        <p className="mt-1.5 text-xs text-ink/40">{typeConfig.description}</p>
+        <p className="mt-1.5 text-xs text-ink/70">{typeConfig.description}</p>
         <input type="hidden" name="observation_type" value={obsType} />
       </div>
 
@@ -327,12 +327,12 @@ export default function ObservationForm({
           className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left text-sm transition-colors ${
             selectedIds.size > 0
               ? "border-coral text-ink"
-              : "border-coral-light text-ink/40"
+              : "border-coral-light text-ink/70"
           } hover:border-coral focus:border-coral focus:outline-none`}
         >
           <span className="truncate">{selectionLabel}</span>
           <svg
-            className={`h-4 w-4 shrink-0 text-ink/40 transition-transform ${dropdownOpen ? "rotate-180" : ""}`}
+            className={`h-4 w-4 shrink-0 text-ink/70 transition-transform ${dropdownOpen ? "rotate-180" : ""}`}
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -389,7 +389,7 @@ export default function ObservationForm({
                 );
               })}
               {filteredChildren.length === 0 && (
-                <p className="px-3 py-2 text-sm text-ink/40">No children match</p>
+                <p className="px-3 py-2 text-sm text-ink/70">No children match</p>
               )}
             </div>
 
@@ -398,7 +398,7 @@ export default function ObservationForm({
               <button
                 type="button"
                 onClick={() => { setDropdownOpen(false); setChildSearch(""); }}
-                className="w-full rounded-lg bg-coral px-3 py-1.5 text-sm font-semibold text-white hover:bg-coral-dark"
+                className="w-full rounded-lg bg-coral-dark px-3 py-1.5 text-sm font-semibold text-white hover:bg-coral-deep"
               >
                 Done{selectedIds.size > 0 ? ` (${selectedIds.size} selected)` : ""}
               </button>
@@ -425,7 +425,7 @@ export default function ObservationForm({
         <div>
           <label className="block text-sm font-medium text-ink/70">
             {typeConfig.titleLabel}
-            <span className="ml-1 font-normal text-ink/40">(optional)</span>
+            <span className="ml-1 font-normal text-ink/70">(optional)</span>
           </label>
           <input
             type="text"
@@ -474,7 +474,7 @@ export default function ObservationForm({
           <p className="mt-1 text-xs text-coral-dark">{expandError}</p>
         )}
         {noteText.trim().length < 10 && (
-          <p className="mt-1 text-xs text-ink/30">Start typing your observation — AI expand appears once you have 10+ characters</p>
+          <p className="mt-1 text-xs text-ink/70">Start typing your observation — AI expand appears once you have 10+ characters</p>
         )}
       </div>
 
@@ -483,7 +483,7 @@ export default function ObservationForm({
         <div>
           <label className="block text-sm font-medium text-ink/70">
             {typeConfig.contextLabel}
-            <span className="ml-1 font-normal text-ink/40">(optional)</span>
+            <span className="ml-1 font-normal text-ink/70">(optional)</span>
           </label>
           <textarea
             name="observation_context"
@@ -501,7 +501,7 @@ export default function ObservationForm({
           {typeConfig.photoRecommended ? (
             <span className="font-normal text-sage-dark">(recommended for this format)</span>
           ) : (
-            <span className="font-normal text-ink/40">(optional)</span>
+            <span className="font-normal text-ink/70">(optional)</span>
           )}
         </p>
         {!photosAllowed ? (
@@ -537,7 +537,7 @@ export default function ObservationForm({
             </button>
           </div>
         ) : (
-          <label className="mt-2 flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-coral-light px-4 py-3 text-sm text-ink/50 hover:border-coral hover:text-ink/70">
+          <label className="mt-2 flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-coral-light px-4 py-3 text-sm text-ink/70 hover:border-coral hover:text-ink/70">
             <span className="text-xl" aria-hidden>
               📷
             </span>

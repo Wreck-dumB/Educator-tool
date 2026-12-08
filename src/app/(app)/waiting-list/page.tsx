@@ -17,9 +17,9 @@ const STATUS_META: Record<string, { label: string; cls: string; next?: string[] 
   enquiry:   { label: "Enquiry",    cls: "bg-amber-100 text-amber-700", next: ["waitlisted", "declined", "withdrawn"] },
   waitlisted: { label: "Waitlisted", cls: "bg-blue-100 text-blue-700",  next: ["offered", "declined", "withdrawn"] },
   offered:    { label: "Offered",    cls: "bg-sage-light text-sage-dark", next: ["enrolled", "declined", "withdrawn"] },
-  enrolled:   { label: "Enrolled",   cls: "bg-sage text-white",           next: ["withdrawn"] },
+  enrolled:   { label: "Enrolled",   cls: "bg-sage-dark text-white",           next: ["withdrawn"] },
   declined:   { label: "Declined",   cls: "bg-coral-light text-coral-dark", next: ["enquiry"] },
-  withdrawn:  { label: "Withdrawn",  cls: "bg-ink/10 text-ink/50",         next: ["enquiry"] },
+  withdrawn:  { label: "Withdrawn",  cls: "bg-ink/10 text-ink/70",         next: ["enquiry"] },
 };
 
 const SESSION_LABELS: Record<string, string> = {
@@ -93,7 +93,7 @@ export default async function WaitingListPage({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-3xl font-semibold text-coral-dark">Waiting List</h1>
-          <p className="mt-1 text-sm text-ink/60">Track enquiries from new families through to enrolment.</p>
+          <p className="mt-1 text-sm text-ink/70">Track enquiries from new families through to enrolment.</p>
         </div>
         <a
           href="/waiting-list?add=1"
@@ -114,42 +114,42 @@ export default async function WaitingListPage({
           <form action={addEnquiry} className="flex flex-col gap-4 p-5">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="mb-1 block text-xs font-medium text-ink/60">Child&apos;s first name *</label>
-                <input type="text" name="child_first_name" required className={inputClass} />
+                <label className="mb-1 block text-xs font-medium text-ink/70">Child&apos;s first name *</label>
+                <input aria-label="Child&apos;s first name" type="text" name="child_first_name" required className={inputClass} />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-ink/60">Date of birth</label>
-                <input type="date" name="child_date_of_birth" className={inputClass} />
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="mb-1 block text-xs font-medium text-ink/60">Parent / guardian name *</label>
-                <input type="text" name="parent_name" required className={inputClass} />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-medium text-ink/60">Phone</label>
-                <input type="tel" name="parent_phone" className={inputClass} />
+                <label className="mb-1 block text-xs font-medium text-ink/70">Date of birth</label>
+                <input aria-label="Date of birth" type="date" name="child_date_of_birth" className={inputClass} />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="mb-1 block text-xs font-medium text-ink/60">Email</label>
-                <input type="email" name="parent_email" className={inputClass} />
+                <label className="mb-1 block text-xs font-medium text-ink/70">Parent / guardian name *</label>
+                <input aria-label="Parent / guardian name" type="text" name="parent_name" required className={inputClass} />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-ink/60">Enquiry date</label>
-                <input type="date" name="enquiry_date" defaultValue={today} className={inputClass} />
+                <label className="mb-1 block text-xs font-medium text-ink/70">Phone</label>
+                <input aria-label="Phone" type="tel" name="parent_phone" className={inputClass} />
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="mb-1 block text-xs font-medium text-ink/70">Email</label>
+                <input aria-label="Email" type="email" name="parent_email" className={inputClass} />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-medium text-ink/70">Enquiry date</label>
+                <input aria-label="Enquiry date" type="date" name="enquiry_date" defaultValue={today} className={inputClass} />
               </div>
             </div>
             <div className="grid grid-cols-3 gap-4">
               <div>
-                <label className="mb-1 block text-xs font-medium text-ink/60">Preferred start</label>
-                <input type="date" name="preferred_start_date" className={inputClass} />
+                <label className="mb-1 block text-xs font-medium text-ink/70">Preferred start</label>
+                <input aria-label="Preferred start" type="date" name="preferred_start_date" className={inputClass} />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-ink/60">Session</label>
-                <select name="session_preference" className={inputClass}>
+                <label className="mb-1 block text-xs font-medium text-ink/70">Session</label>
+                <select aria-label="Session" name="session_preference" className={inputClass}>
                   <option value="flexible">Flexible</option>
                   <option value="full_day">Full day</option>
                   <option value="morning">Morning</option>
@@ -157,8 +157,8 @@ export default async function WaitingListPage({
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-ink/60">Room interest</label>
-                <select name="room_id" className={inputClass}>
+                <label className="mb-1 block text-xs font-medium text-ink/70">Room interest</label>
+                <select aria-label="Room interest" name="room_id" className={inputClass}>
                   <option value="">Any room</option>
                   {(rooms ?? []).map((r) => (
                     <option key={r.id} value={r.id}>{r.name}</option>
@@ -167,12 +167,12 @@ export default async function WaitingListPage({
               </div>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-ink/60">Notes</label>
-              <input type="text" name="notes" placeholder="Allergies, siblings, referral source, etc." className={inputClass} />
+              <label className="mb-1 block text-xs font-medium text-ink/70">Notes</label>
+              <input aria-label="Notes" type="text" name="notes" placeholder="Allergies, siblings, referral source, etc." className={inputClass} />
             </div>
             <div className="flex gap-3">
               <button type="submit" className={primaryButtonClass}>Save enquiry</button>
-              <a href="/waiting-list" className="rounded-xl border border-coral-light px-4 py-2 text-sm font-semibold text-ink/60 hover:bg-coral-light">
+              <a href="/waiting-list" className="rounded-xl border border-coral-light px-4 py-2 text-sm font-semibold text-ink/70 hover:bg-coral-light">
                 Cancel
               </a>
             </div>
@@ -189,7 +189,7 @@ export default async function WaitingListPage({
             className={`-mb-px rounded-t-lg border border-b-0 px-4 py-2 text-sm font-semibold transition-colors ${
               statusFilter === t.key
                 ? "border-coral-light bg-white text-coral-dark"
-                : "border-transparent text-ink/40 hover:text-coral-dark"
+                : "border-transparent text-ink/70 hover:text-coral-dark"
             }`}
           >
             {t.label}
@@ -199,13 +199,13 @@ export default async function WaitingListPage({
 
       {/* List */}
       {!enquiries || enquiries.length === 0 ? (
-        <p className={`mt-6 p-5 text-sm text-ink/50 ${cardClass}`}>
+        <p className={`mt-6 p-5 text-sm text-ink/70 ${cardClass}`}>
           {statusFilter === "active" ? "No active enquiries." : "Nothing here yet."}
         </p>
       ) : (
         <div className="mt-4 flex flex-col gap-3">
           {enquiries.map((e) => {
-            const meta = STATUS_META[e.status] ?? { label: e.status, cls: "bg-ink/5 text-ink/50" };
+            const meta = STATUS_META[e.status] ?? { label: e.status, cls: "bg-ink/5 text-ink/70" };
             const ageMonths = e.child_date_of_birth
               // eslint-disable-next-line react-hooks/purity
               ? Math.floor((Date.now() - new Date(e.child_date_of_birth).getTime()) / (1000 * 60 * 60 * 24 * 30.5))
@@ -217,7 +217,7 @@ export default async function WaitingListPage({
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="font-semibold text-ink">{e.child_first_name}</p>
                       {ageMonths !== null && (
-                        <span className="text-xs text-ink/40">
+                        <span className="text-xs text-ink/70">
                           {ageMonths >= 12
                             ? `${Math.floor(ageMonths / 12)}y ${ageMonths % 12}m`
                             : `${ageMonths}m`}
@@ -228,11 +228,11 @@ export default async function WaitingListPage({
                       </span>
                     </div>
                     <p className="mt-0.5 text-sm text-ink/70">{e.parent_name}</p>
-                    <div className="mt-0.5 flex flex-wrap gap-3 text-xs text-ink/40">
+                    <div className="mt-0.5 flex flex-wrap gap-3 text-xs text-ink/70">
                       {e.parent_phone && <span>{e.parent_phone}</span>}
                       {e.parent_email && <span>{e.parent_email}</span>}
                     </div>
-                    <div className="mt-1 flex flex-wrap gap-3 text-xs text-ink/50">
+                    <div className="mt-1 flex flex-wrap gap-3 text-xs text-ink/70">
                       {e.preferred_start_date && (
                         <span>Start: {new Date(e.preferred_start_date + "T00:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" })}</span>
                       )}
@@ -242,7 +242,7 @@ export default async function WaitingListPage({
                       <span>{SESSION_LABELS[e.session_preference] ?? e.session_preference}</span>
                       <span>Enquired: {new Date(e.enquiry_date + "T00:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "short" })}</span>
                     </div>
-                    {e.notes && <p className="mt-1 text-xs text-ink/50 italic">{e.notes}</p>}
+                    {e.notes && <p className="mt-1 text-xs text-ink/70 italic">{e.notes}</p>}
                   </div>
 
                   {/* Status actions */}
@@ -259,7 +259,7 @@ export default async function WaitingListPage({
                         >
                           <button
                             type="submit"
-                            className="rounded-xl border border-coral-light px-3 py-1 text-xs font-semibold text-ink/60 hover:bg-coral-light"
+                            className="rounded-xl border border-coral-light px-3 py-1 text-xs font-semibold text-ink/70 hover:bg-coral-light"
                           >
                             → {nextMeta?.label ?? nextStatus}
                           </button>
@@ -273,7 +273,7 @@ export default async function WaitingListPage({
                           await deleteEnquiry(e.id);
                         }}
                       >
-                        <button type="submit" className="rounded-xl px-2 py-1 text-xs text-ink/20 hover:text-coral-dark">
+                        <button type="submit" className="rounded-xl px-2 py-1 text-xs text-ink/70 hover:text-coral-dark">
                           Delete
                         </button>
                       </form>

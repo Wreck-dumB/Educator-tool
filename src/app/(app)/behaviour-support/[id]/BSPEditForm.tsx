@@ -110,10 +110,10 @@ export function BSPEditForm({
         <h2 className="font-display text-sm font-semibold text-ink">Plan status</h2>
         <div className="mt-2 grid gap-3 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
               Status
             </label>
-            <select
+            <select aria-label="Status"
               value={status}
               onChange={(e) =>
                 setStatus(
@@ -130,10 +130,10 @@ export function BSPEditForm({
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
               Review date
             </label>
-            <input
+            <input aria-label="Review date"
               type="date"
               value={reviewDate}
               onChange={(e) => setReviewDate(e.target.value)}
@@ -143,10 +143,10 @@ export function BSPEditForm({
         </div>
         {(plan.status === "under_review" || status === "under_review") && (
           <div className="mt-3">
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
               Review notes
             </label>
-            <textarea
+            <textarea aria-label="Review notes"
               value={reviewNotes}
               onChange={(e) => setReviewNotes(e.target.value)}
               rows={3}
@@ -164,10 +164,10 @@ export function BSPEditForm({
         </h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
               Strengths
             </label>
-            <textarea
+            <textarea aria-label="Strengths"
               value={strengths}
               onChange={(e) => setStrengths(e.target.value)}
               rows={3}
@@ -175,10 +175,10 @@ export function BSPEditForm({
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
               Current interests
             </label>
-            <textarea
+            <textarea aria-label="Current interests"
               value={interests}
               onChange={(e) => setInterests(e.target.value)}
               rows={3}
@@ -193,10 +193,10 @@ export function BSPEditForm({
         <h2 className="font-display text-sm font-semibold text-ink">Behaviour details</h2>
         <div className="mt-3 space-y-3">
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
               Behaviour description
             </label>
-            <textarea
+            <textarea aria-label="Behaviour description"
               value={behaviourDesc}
               onChange={(e) => setBehaviourDesc(e.target.value)}
               rows={3}
@@ -205,10 +205,10 @@ export function BSPEditForm({
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+              <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
                 Known triggers
               </label>
-              <textarea
+              <textarea aria-label="Known triggers"
                 value={triggers}
                 onChange={(e) => setTriggers(e.target.value)}
                 rows={2}
@@ -216,10 +216,10 @@ export function BSPEditForm({
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+              <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
                 Frequency
               </label>
-              <select
+              <select aria-label="Frequency"
                 value={frequency}
                 onChange={(e) =>
                   setFrequency(
@@ -241,10 +241,10 @@ export function BSPEditForm({
             </div>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
               Hypothesised function
             </label>
-            <textarea
+            <textarea aria-label="Hypothesised function"
               value={behaviourFunction}
               onChange={(e) => setBehaviourFunction(e.target.value)}
               rows={2}
@@ -262,7 +262,7 @@ export function BSPEditForm({
             type="button"
             onClick={handleRegenerate}
             disabled={generating}
-            className="shrink-0 rounded-xl bg-sage px-3 py-1.5 text-xs font-semibold text-white hover:bg-sage-dark disabled:opacity-50"
+            className="shrink-0 rounded-xl bg-sage-dark px-3 py-1.5 text-xs font-semibold text-white hover:bg-sage-deep disabled:opacity-50"
           >
             {generating ? "Regenerating…" : "✨ Regenerate"}
           </button>
@@ -273,10 +273,10 @@ export function BSPEditForm({
 
         <div className="mt-3 space-y-3">
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
               Educator strategies
             </label>
-            <textarea
+            <textarea aria-label="Educator strategies"
               value={educatorStrategies}
               onChange={(e) => setEducatorStrategies(e.target.value)}
               rows={6}
@@ -285,9 +285,9 @@ export function BSPEditForm({
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
               Suggested family strategies{" "}
-              <span className="font-normal normal-case text-ink/40">
+              <span className="font-normal normal-case text-ink/70">
                 (visible to parents)
               </span>
             </label>
@@ -300,10 +300,10 @@ export function BSPEditForm({
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
               Environment adjustments
             </label>
-            <textarea
+            <textarea aria-label="Environment adjustments"
               value={environmentAdjustments}
               onChange={(e) => setEnvironmentAdjustments(e.target.value)}
               rows={3}
@@ -334,7 +334,7 @@ export function BSPEditForm({
         <button
           type="button"
           onClick={handleSave}
-          className="rounded-xl bg-coral px-5 py-2.5 text-sm font-semibold text-white hover:bg-coral-dark"
+          className="rounded-xl bg-coral-dark px-5 py-2.5 text-sm font-semibold text-white hover:bg-coral-deep"
         >
           Save changes
         </button>

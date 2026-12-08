@@ -73,7 +73,7 @@ function pillClass(active: boolean) {
   return `rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
     active
       ? "border-coral bg-coral-light text-coral-dark"
-      : "border-coral-light/60 text-ink/60 hover:bg-coral-light/40 hover:text-ink"
+      : "border-coral-light/60 text-ink/70 hover:bg-coral-light/40 hover:text-ink"
   }`;
 }
 
@@ -554,11 +554,11 @@ function BrainBreakCard({ b, onLaunch }: { b: RawBrainBreak; onLaunch: () => voi
             <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide ${card.badge}`}>
               {b.type === "cognitive" ? "pop quiz" : b.type === "mindfulness" ? "breathing" : b.type}
             </span>
-            <span className="text-xs text-ink/40">~{b.duration_minutes} min</span>
+            <span className="text-xs text-ink/70">~{b.duration_minutes} min</span>
           </div>
         </div>
 
-        <p className="mt-2 text-sm text-ink/60">{b.screen_intro}</p>
+        <p className="mt-2 text-sm text-ink/70">{b.screen_intro}</p>
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {impact && (
@@ -567,12 +567,12 @@ function BrainBreakCard({ b, onLaunch }: { b: RawBrainBreak; onLaunch: () => voi
             </span>
           )}
           {meta.map((m) => (
-            <span key={m} className="text-xs text-ink/40">{m}</span>
+            <span key={m} className="text-xs text-ink/70">{m}</span>
           ))}
         </div>
 
         {b.eylf_connection && (
-          <p className="mt-3 text-[11px] text-ink/30">{b.eylf_connection}</p>
+          <p className="mt-3 text-[11px] text-ink/70">{b.eylf_connection}</p>
         )}
       </div>
 
@@ -628,7 +628,7 @@ export default function BrainBreaksClient() {
       <div className="mx-auto max-w-2xl">
         <div>
           <h1 className="font-display text-3xl font-semibold text-coral-dark">Brain Breaks</h1>
-          <p className="mt-2 text-sm text-ink/60">
+          <p className="mt-2 text-sm text-ink/70">
             Interactive, on-screen games that reset the room&rsquo;s energy and switch thinking modes.
             Pick your group and the vibe, then launch the activity straight onto the screen &mdash; no paper, no prep.
           </p>
@@ -660,14 +660,14 @@ export default function BrainBreaksClient() {
                   className={`rounded-xl border px-4 py-3 text-left transition-colors ${
                     roomEnergy === re.value
                       ? "border-coral bg-coral-light text-coral-dark"
-                      : "border-coral-light/60 text-ink/60 hover:bg-coral-light/40"
+                      : "border-coral-light/60 text-ink/70 hover:bg-coral-light/40"
                   }`}
                 >
                   <div className="flex items-center gap-2">
                     <span className="text-lg" aria-hidden>{re.icon}</span>
                     <span className="font-semibold text-sm">{re.label}</span>
                   </div>
-                  <p className="mt-1 text-xs text-ink/50">{re.desc}</p>
+                  <p className="mt-1 text-xs text-ink/70">{re.desc}</p>
                 </button>
               ))}
             </div>
@@ -702,7 +702,7 @@ export default function BrainBreaksClient() {
             type="button"
             onClick={generate}
             disabled={loading}
-            className="mt-6 w-full rounded-full bg-coral px-6 py-3 font-bold text-white shadow-sm transition-opacity hover:opacity-90 disabled:opacity-60 text-base"
+            className="mt-6 w-full rounded-full bg-coral-dark px-6 py-3 font-bold text-white shadow-sm transition-opacity hover:opacity-90 disabled:opacity-60 text-base"
           >
             {loading ? "Generating…" : "Generate brain breaks"}
           </button>
@@ -737,7 +737,7 @@ export default function BrainBreaksClient() {
         {!loading && results.length > 0 && (
           <div className="mt-6 space-y-4">
             <div className="flex items-center justify-between">
-              <p className="text-sm font-semibold text-ink/50">{results.length} brain break{results.length !== 1 ? "s" : ""} ready</p>
+              <p className="text-sm font-semibold text-ink/70">{results.length} brain break{results.length !== 1 ? "s" : ""} ready</p>
               <button
                 type="button"
                 onClick={generate}

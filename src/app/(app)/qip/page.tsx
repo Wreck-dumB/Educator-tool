@@ -71,7 +71,7 @@ export default async function QipPage() {
       <div className="flex items-center justify-between gap-3 print:hidden">
         <div>
           <h1 className="font-display text-3xl font-semibold text-coral-dark">Quality Improvement Plan</h1>
-          <p className="mt-1 text-sm text-ink/60">
+          <p className="mt-1 text-sm text-ink/70">
             Generate strength and improvement entries against the National Quality Standard&apos;s 7
             quality areas, then track progress over time. This is a working draft for your service to
             review and own — not a finished, certified self-assessment.
@@ -112,7 +112,7 @@ export default async function QipPage() {
             </div>
             <Link
               href="/qip/checkin"
-              className="shrink-0 rounded-full bg-amber-400 px-4 py-2 text-xs font-bold text-white hover:bg-amber-500"
+              className="shrink-0 rounded-full bg-amber-700 px-4 py-2 text-xs font-bold text-white hover:bg-amber-800"
             >
               Start check-in →
             </Link>
@@ -122,7 +122,7 @@ export default async function QipPage() {
         {/* Last 7 days mini strip */}
         {recentCheckins && recentCheckins.length > 0 && (
           <div className="mt-2 flex items-center gap-1.5 px-1">
-            <span className="text-[10px] text-ink/40">Last 7 days:</span>
+            <span className="text-[10px] text-ink/70">Last 7 days:</span>
             {recentCheckins.map((r) => {
               const flagged = r.flagged_areas as number[];
               return (
@@ -181,21 +181,21 @@ export default async function QipPage() {
               </h2>
 
               {areaItems.length === 0 ? (
-                <p className="mt-2 text-sm text-ink/40 print:hidden">No items yet for this quality area.</p>
+                <p className="mt-2 text-sm text-ink/70 print:hidden">No items yet for this quality area.</p>
               ) : (
                 <ul className="mt-3 divide-y divide-coral-light">
                   {areaItems.map((item) => (
                     <li key={item.id} className="py-3">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="text-xs font-medium uppercase tracking-wide text-ink/40 print:text-black">
+                          <p className="text-xs font-medium uppercase tracking-wide text-ink/70 print:text-black">
                             {item.item_type === "strength" ? "Strength" : "Improvement"}
                             {item.standard_code && ` · ${item.standard_code} ${standardTitleByCode.get(item.standard_code) ?? ""}`}
                             {item.priority && ` · ${item.priority} priority`}
                           </p>
                           <p className="mt-0.5 text-sm text-ink/80 print:text-black">{item.description}</p>
                           {item.item_type === "improvement" && (
-                            <div className="mt-1 space-y-0.5 text-xs text-ink/60 print:text-black">
+                            <div className="mt-1 space-y-0.5 text-xs text-ink/70 print:text-black">
                               {item.success_measure && <p>How we&apos;ll know: {item.success_measure}</p>}
                               {item.timeframe && <p>Timeframe: {item.timeframe}</p>}
                               {item.steps.length > 0 && (

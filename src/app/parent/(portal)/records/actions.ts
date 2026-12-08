@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { sendEmail } from "@/lib/email";
+import { sendEmail, escapeHtml } from "@/lib/email";
 
 export async function requestRecords(formData: FormData) {
   const supabase = await createClient();
@@ -31,7 +31,7 @@ export async function requestRecords(formData: FormData) {
       await sendEmail({
         to: dir.user.email,
         subject: "A family has asked for their child's records",
-        html: `<p>A parent has requested records for ${child.first_name}. Open <strong>Administration → Record Requests</strong> in DR. SparkPlay to respond.</p>`,
+        html: `<p>A parent has requested records for ${escapeHtml(child.first_name)}. Open <strong>Compliance &amp; Quality → Record Requests</strong> in DR. SparkPlay to respond.</p>`,
       });
     }
   } catch (err) {

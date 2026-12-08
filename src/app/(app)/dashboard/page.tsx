@@ -83,7 +83,7 @@ export default async function DashboardPage() {
     <div className="mx-auto max-w-2xl">
       <div className="mb-6">
         <h1 className="font-display text-3xl font-semibold text-coral-dark">{greeting()}</h1>
-        <p className="mt-1 text-sm text-ink/60">{new Date().toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long" })}</p>
+        <p className="mt-1 text-sm text-ink/70">{new Date().toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long" })}</p>
       </div>
 
       {ownerUserId && (
@@ -103,7 +103,7 @@ export default async function DashboardPage() {
               n.type === "birthday_reminder"
                 ? { border: "border-pink-300", bg: "bg-pink-50", icon: "🎂", textHead: "text-pink-900", textBody: "text-pink-800", btn: "bg-pink-400 hover:bg-pink-500", dismiss: "border-pink-400 text-pink-700 hover:bg-pink-100" }
                 : n.type === "immunisation_overdue"
-                ? { border: "border-coral/60", bg: "bg-coral/10", icon: "💉", textHead: "text-coral-dark", textBody: "text-coral-dark/80", btn: "bg-coral hover:bg-coral-dark", dismiss: "border-coral/60 text-coral-dark hover:bg-coral/10" }
+                ? { border: "border-coral/60", bg: "bg-coral/10", icon: "💉", textHead: "text-coral-dark", textBody: "text-coral-dark", btn: "bg-coral hover:bg-coral-dark", dismiss: "border-coral/60 text-coral-dark hover:bg-coral/10" }
                 : n.type === "broadcast_message"
                 ? { border: "border-sage", bg: "bg-sage-light", icon: "📢", textHead: "text-sage-dark", textBody: "text-sage-dark/80", btn: "bg-sage hover:bg-sage-dark", dismiss: "border-sage text-sage-dark hover:bg-sage-light" }
                 : { border: "border-amber-300", bg: "bg-amber-50", icon: "🛒", textHead: "text-amber-900", textBody: "text-amber-800", btn: "bg-amber-400 hover:bg-amber-500", dismiss: "border-amber-400 text-amber-700 hover:bg-amber-100" };
@@ -135,13 +135,13 @@ export default async function DashboardPage() {
       {/* Attendance summary */}
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
         <Link href="/attendance" className={`${cardClass} p-4 hover:border-coral transition-colors`}>
-          <p className="text-xs font-semibold uppercase tracking-wide text-ink/40">On premises</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-ink/70">On premises</p>
           <p className="mt-1 font-display text-4xl font-bold text-coral-dark">{signedIn.length}</p>
-          <p className="text-xs text-ink/50">of {children.length} enrolled</p>
+          <p className="text-xs text-ink/70">of {children.length} enrolled</p>
         </Link>
 
         <Link href="/attendance" className={`${cardClass} p-4 hover:border-coral transition-colors`}>
-          <p className="text-xs font-semibold uppercase tracking-wide text-ink/40">Ratio</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-ink/70">Ratio</p>
           <p className={`mt-1 font-display text-4xl font-bold ${inRatio ? "text-sage-dark" : "text-coral-dark"}`}>
             {totalStaff}/{totalRequired}
           </p>
@@ -151,12 +151,12 @@ export default async function DashboardPage() {
         </Link>
 
         <Link href="/observations" className={`${cardClass} p-4 hover:border-coral transition-colors sm:block hidden`}>
-          <p className="text-xs font-semibold uppercase tracking-wide text-ink/40">Obs this week</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-ink/70">Obs this week</p>
           <p className="mt-1 font-display text-4xl font-bold text-coral-dark">{obsThisWeek.length}</p>
-          <p className="text-xs text-ink/50">across {(() => { const n = new Set(obsThisWeek.map((o) => o.child_id)).size; return `${n} ${n === 1 ? "child" : "children"}`; })()}</p>
+          <p className="text-xs text-ink/70">across {(() => { const n = new Set(obsThisWeek.map((o) => o.child_id)).size; return `${n} ${n === 1 ? "child" : "children"}`; })()}</p>
         </Link>
       </div>
-      <p className="mt-1 text-[10px] text-ink/30">
+      <p className="mt-1 text-[10px] text-ink/70">
         Ratio figures are for reference only — verify current ratios with your state regulatory authority.
       </p>
 
@@ -177,7 +177,7 @@ export default async function DashboardPage() {
                 <div key={room.id} className="flex items-center justify-between text-sm">
                   <span className="font-medium text-ink">{room.name}</span>
                   <div className="flex items-center gap-3">
-                    <span className="text-ink/50">{roomChildren.length} {roomChildren.length === 1 ? "child" : "children"}</span>
+                    <span className="text-ink/70">{roomChildren.length} {roomChildren.length === 1 ? "child" : "children"}</span>
                     <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${ok ? "bg-sage-light text-sage-dark" : "bg-coral-light text-coral-dark"}`}>
                       {staffCount}/{req} staff
                     </span>
@@ -203,8 +203,8 @@ export default async function DashboardPage() {
               return (
                 <li key={p.id} className="flex items-center gap-2 text-sm">
                   <span className="font-medium text-ink">{p.child_first_name}</span>
-                  <span className="text-ink/60">— {p.plan_name}</span>
-                  <span className={`ml-auto rounded-full px-2 py-0.5 text-xs font-semibold ${days < 0 ? "bg-coral text-white" : "bg-amber-light text-amber-dark"}`}>
+                  <span className="text-ink/70">— {p.plan_name}</span>
+                  <span className={`ml-auto rounded-full px-2 py-0.5 text-xs font-semibold ${days < 0 ? "bg-coral-dark text-white" : "bg-amber-light text-amber-dark"}`}>
                     {days < 0 ? `Expired ${Math.abs(days)}d ago` : days === 0 ? "Due today" : `${days}d`}
                   </span>
                 </li>
@@ -227,13 +227,13 @@ export default async function DashboardPage() {
                   {!a.acknowledged_at && (
                     <span className="h-2 w-2 rounded-full bg-sage shrink-0" />
                   )}
-                  <span className={`font-medium ${a.acknowledged_at ? "text-ink/50" : "text-ink"}`}>
+                  <span className={`font-medium ${a.acknowledged_at ? "text-ink/70" : "text-ink"}`}>
                     {childNameById.get(a.child_id) ?? "Unknown child"}
                   </span>
-                  <span className="text-ink/50">
+                  <span className="text-ink/70">
                     {new Date(a.absence_date + "T00:00:00").toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" })}
                   </span>
-                  {a.reason && <span className="text-ink/40">· {a.reason}</span>}
+                  {a.reason && <span className="text-ink/70">· {a.reason}</span>}
                 </div>
                 {!a.acknowledged_at && (
                   <form action={async () => {
@@ -261,7 +261,7 @@ export default async function DashboardPage() {
             <h2 className="font-display text-sm font-semibold text-coral-dark">Behaviour frequency alert</h2>
             <Link href="/incident-reports" className="text-xs text-coral-dark hover:underline">View incidents →</Link>
           </div>
-          <p className="text-xs text-ink/60 mb-3">
+          <p className="text-xs text-ink/70 mb-3">
             These children have had an elevated number of incidents recently. Visit their support page for tailored strategies.
           </p>
           <div className="space-y-2">
@@ -269,7 +269,7 @@ export default async function DashboardPage() {
               <div key={alert.childId} className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-medium text-ink">{alert.childName}</span>
-                  <span className="text-xs text-ink/50">
+                  <span className="text-xs text-ink/70">
                     {alert.count7d > 0 && `${alert.count7d} in 7d`}
                     {alert.count7d > 0 && alert.count30d > alert.count7d && " · "}
                     {alert.count30d > alert.count7d && `${alert.count30d} in 30d`}
@@ -277,7 +277,7 @@ export default async function DashboardPage() {
                 </div>
                 <Link
                   href={`/children/${alert.childId}/support`}
-                  className="shrink-0 rounded-full bg-coral px-3 py-1 text-xs font-semibold text-white hover:bg-coral-dark transition-colors"
+                  className="shrink-0 rounded-full bg-coral-dark px-3 py-1 text-xs font-semibold text-white hover:bg-coral-deep transition-colors"
                 >
                   Support →
                 </Link>
@@ -344,7 +344,7 @@ export default async function DashboardPage() {
               <li key={o.id} className="px-4 py-3">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-sm font-medium text-ink">{o.child_name}</p>
-                  <p className="shrink-0 text-xs text-ink/40">{new Date(o.observed_at).toLocaleDateString()}</p>
+                  <p className="shrink-0 text-xs text-ink/70">{new Date(o.observed_at).toLocaleDateString()}</p>
                 </div>
                 <p className="mt-0.5 line-clamp-2 text-sm text-ink/70">{o.note_text}</p>
               </li>

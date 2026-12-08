@@ -67,7 +67,7 @@ export function getEnergyBadgeClass(level: string | null): string {
     case "high":
       return "bg-coral-light text-coral-dark";
     default:
-      return "bg-cream-dark text-ink/60";
+      return "bg-cream-dark text-ink/70";
   }
 }
 
@@ -87,7 +87,7 @@ export function getRiskRatingBadgeClass(rating: string): string {
     case "extreme":
       return "bg-red-600 text-white";
     default:
-      return "bg-cream-dark text-ink/60";
+      return "bg-cream-dark text-ink/70";
   }
 }
 

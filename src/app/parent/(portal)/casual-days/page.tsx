@@ -47,7 +47,7 @@ export default async function ParentCasualDaysPage({
   return (
     <div>
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Request a Casual Day</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Ask the service if your child can attend on a day they&apos;re not regularly enrolled. The educator will approve or decline.
       </p>
 
@@ -59,7 +59,7 @@ export default async function ParentCasualDaysPage({
       )}
 
       {children.length === 0 ? (
-        <p className={`mt-6 p-5 text-sm text-ink/50 ${cardClass}`}>No children linked yet.</p>
+        <p className={`mt-6 p-5 text-sm text-ink/70 ${cardClass}`}>No children linked yet.</p>
       ) : (
         <form action={submitCasualDayRequest} className={`mt-6 flex flex-col gap-4 p-5 ${cardClass}`}>
           {children.length === 1 ? (
@@ -67,7 +67,7 @@ export default async function ParentCasualDaysPage({
           ) : (
             <div>
               <label className="mb-1 block text-sm font-medium text-ink">Child</label>
-              <select name="child_id" required className={inputClass}>
+              <select aria-label="Child" name="child_id" required className={inputClass}>
                 {children.map((c) => (
                   <option key={c.id} value={c.id}>{c.first_name}</option>
                 ))}
@@ -77,12 +77,12 @@ export default async function ParentCasualDaysPage({
 
           <div>
             <label className="mb-1 block text-sm font-medium text-ink">Date requested</label>
-            <input type="date" name="requested_date" required min={today} className={inputClass} />
+            <input aria-label="Date requested" type="date" name="requested_date" required min={today} className={inputClass} />
           </div>
 
           <div>
             <label className="mb-1 block text-sm font-medium text-ink">Session</label>
-            <select name="session_type" className={inputClass}>
+            <select aria-label="Session" name="session_type" className={inputClass}>
               <option value="full_day">Full day</option>
               <option value="morning">Morning session</option>
               <option value="afternoon">Afternoon session</option>
@@ -91,7 +91,7 @@ export default async function ParentCasualDaysPage({
 
           <div>
             <label className="mb-1 block text-sm font-medium text-ink">Notes (optional)</label>
-            <input type="text" name="notes" placeholder="Any extra information for the educator" className={inputClass} />
+            <input aria-label="Notes (optional)" type="text" name="notes" placeholder="Any extra information for the educator" className={inputClass} />
           </div>
 
           <button type="submit" className={primaryButtonClass}>Send request</button>
@@ -105,7 +105,7 @@ export default async function ParentCasualDaysPage({
           </div>
           <ul className="divide-y divide-coral-light">
             {requests.map((r) => {
-              const badge = STATUS_LABELS[r.status] ?? { label: r.status, cls: "bg-ink/5 text-ink/50" };
+              const badge = STATUS_LABELS[r.status] ?? { label: r.status, cls: "bg-ink/5 text-ink/70" };
               return (
                 <li key={r.id} className="px-4 py-3">
                   <div className="flex items-start justify-between gap-3">
@@ -116,8 +116,8 @@ export default async function ParentCasualDaysPage({
                           weekday: "short", day: "numeric", month: "short",
                         })}
                       </p>
-                      <p className="text-xs text-ink/40">{SESSION_LABELS[r.session_type] ?? r.session_type}</p>
-                      {r.notes && <p className="mt-0.5 text-xs text-ink/50">{r.notes}</p>}
+                      <p className="text-xs text-ink/70">{SESSION_LABELS[r.session_type] ?? r.session_type}</p>
+                      {r.notes && <p className="mt-0.5 text-xs text-ink/70">{r.notes}</p>}
                       {r.response_note && (
                         <p className="mt-1 text-xs font-medium text-ink/70">Educator: &ldquo;{r.response_note}&rdquo;</p>
                       )}

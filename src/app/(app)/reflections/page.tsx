@@ -29,7 +29,7 @@ export default async function ReflectionsPage() {
     <div className="space-y-8">
       <div>
         <h1 className="font-display text-2xl font-semibold text-ink">Reflective Practice</h1>
-        <p className="mt-1 text-sm text-ink/60">
+        <p className="mt-1 text-sm text-ink/70">
           Describe a situation and get tailored reflective questions to support your professional growth.
         </p>
       </div>
@@ -54,7 +54,7 @@ export default async function ReflectionsPage() {
                   <span className="rounded-full bg-coral-light px-2.5 py-0.5 text-xs font-medium text-coral-dark">
                     {TYPE_LABELS[r.reflection_type] ?? r.reflection_type}
                   </span>
-                  <span className="text-xs text-ink/40">
+                  <span className="text-xs text-ink/70">
                     {new Date(r.created_at).toLocaleDateString("en-AU", {
                       day: "numeric",
                       month: "long",
@@ -69,10 +69,10 @@ export default async function ReflectionsPage() {
                   <div className="mt-4 space-y-3">
                     {(r.ai_questions as string[]).map((q, i) => (
                       <div key={i} className="border-t border-coral-light pt-3">
-                        <p className="text-xs font-medium text-ink/60">{q}</p>
+                        <p className="text-xs font-medium text-ink/70">{q}</p>
                         <p className="mt-1 text-sm text-ink">
                           {(r.responses as string[])[i] || (
-                            <span className="text-ink/30 italic">No answer recorded</span>
+                            <span className="text-ink/70 italic">No answer recorded</span>
                           )}
                         </p>
                       </div>
@@ -93,7 +93,7 @@ export default async function ReflectionsPage() {
       )}
 
       {reflections.length === 0 && (
-        <p className="text-center text-sm text-ink/40">
+        <p className="text-center text-sm text-ink/70">
           Your reflections will appear here after you save your first one.
         </p>
       )}

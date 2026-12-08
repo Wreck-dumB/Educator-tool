@@ -44,7 +44,7 @@ export default function AuslanDictionary() {
           <label className="block text-sm font-medium text-ink/70">
             What do you want to sign, teach, or learn?
           </label>
-          <input
+          <input aria-label="What do you want to sign, teach, or learn?"
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -58,8 +58,8 @@ export default function AuslanDictionary() {
               onClick={() => setCategory(null)}
               className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                 category === null
-                  ? "bg-coral text-white"
-                  : "border border-coral-light/60 text-ink/60 hover:bg-coral-light/40"
+                  ? "bg-coral-dark text-white"
+                  : "border border-coral-light/60 text-ink/70 hover:bg-coral-light/40"
               }`}
             >
               All
@@ -71,8 +71,8 @@ export default function AuslanDictionary() {
                 onClick={() => setCategory(category === c ? null : c)}
                 className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                   category === c
-                    ? "bg-coral text-white"
-                    : "border border-coral-light/60 text-ink/60 hover:bg-coral-light/40"
+                    ? "bg-coral-dark text-white"
+                    : "border border-coral-light/60 text-ink/70 hover:bg-coral-light/40"
                 }`}
               >
                 {c}
@@ -97,7 +97,7 @@ export default function AuslanDictionary() {
                 onClick={() => setCardSize(s)}
                 className={`rounded-full px-3 py-1 font-medium transition-colors ${
                   cardSize === s
-                    ? "bg-sage text-white"
+                    ? "bg-sage-dark text-white"
                     : "border border-sage text-sage-dark hover:bg-sage-light"
                 }`}
               >
@@ -125,7 +125,7 @@ export default function AuslanDictionary() {
         {/* Results */}
         {results.length === 0 ? (
           <div className="mt-6 rounded-2xl border border-coral-light bg-white p-6 text-center shadow-sm">
-            <p className="text-sm text-ink/60">
+            <p className="text-sm text-ink/70">
               No match for &ldquo;{query}&rdquo; in DR. SparkPlay&apos;s word list yet.
             </p>
             <a
@@ -169,7 +169,7 @@ export default function AuslanDictionary() {
               >
                 {sign.word}
               </p>
-              <p className={`mt-1 uppercase tracking-widest text-ink/40 ${cardSize === "large" ? "text-xs" : "text-[8px]"}`}>
+              <p className={`mt-1 uppercase tracking-widest text-ink/70 ${cardSize === "large" ? "text-xs" : "text-[8px]"}`}>
                 We are learning this sign in Auslan
               </p>
               <div className={`flex items-center gap-2 ${cardSize === "large" ? "mt-3" : "mt-2"}`}>
@@ -177,14 +177,14 @@ export default function AuslanDictionary() {
                   value={signbankSearchUrl(sign.word.replace(/\s*\(.*\)$/, ""))}
                   sizePx={cardSize === "large" ? 76 : 48}
                 />
-                <p className={`text-left text-ink/50 ${cardSize === "large" ? "text-[10px] max-w-[9rem]" : "text-[7px] max-w-[5rem]"}`}>
+                <p className={`text-left text-ink/70 ${cardSize === "large" ? "text-[10px] max-w-[9rem]" : "text-[7px] max-w-[5rem]"}`}>
                   Scan with your phone to watch how to make this sign with your hands
                 </p>
               </div>
             </div>
           ))}
         </div>
-        <p className="mt-4 text-center text-[10px] text-ink/40">
+        <p className="mt-4 text-center text-[10px] text-ink/70">
           Printed from DR. SparkPlay · Sign demonstrations at Auslan Signbank (auslan.org.au) · Auslan has regional
           dialect variants — confirm the sign used in your community.
         </p>
@@ -214,8 +214,8 @@ function SignCard({
         aria-label={selected ? `Remove ${sign.word} from print set` : `Add ${sign.word} to print set`}
         className={`absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full border text-xs transition-colors ${
           selected
-            ? "border-sage bg-sage text-white"
-            : "border-coral-light text-ink/30 hover:border-sage hover:text-sage-dark"
+            ? "border-sage bg-sage-dark text-white"
+            : "border-coral-light text-ink/70 hover:border-sage hover:text-sage-dark"
         }`}
       >
         {selected ? "✓" : "+"}
@@ -225,8 +225,8 @@ function SignCard({
         {sign.emoji}
       </span>
       <p className="font-display mt-2 font-semibold text-ink">{sign.word}</p>
-      <p className="text-[10px] uppercase tracking-wider text-ink/40">{sign.category}</p>
-      {sign.tip && <p className="mt-2 text-xs text-ink/60">{sign.tip}</p>}
+      <p className="text-[10px] uppercase tracking-wider text-ink/70">{sign.category}</p>
+      {sign.tip && <p className="mt-2 text-xs text-ink/70">{sign.tip}</p>}
 
       <a
         href={signbankSearchUrl(sign.word.replace(/\s*\(.*\)$/, ""))}

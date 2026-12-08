@@ -83,7 +83,7 @@ export default async function PdHoursPage({
       <div className="flex items-start justify-between">
         <div>
           <h1 className="font-display text-2xl font-bold text-ink">Professional Development Hours</h1>
-          <p className="mt-1 text-sm text-ink/50">
+          <p className="mt-1 text-sm text-ink/70">
             Track training and PD completed by staff. NQS Element 4.2.
           </p>
         </div>
@@ -106,17 +106,17 @@ export default async function PdHoursPage({
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <div className={cardClass + " p-4 text-center"}>
           <p className="text-2xl font-bold text-coral-dark">{myHours.toFixed(1)}</p>
-          <p className="text-xs text-ink/50">My hours ({selectedYear})</p>
+          <p className="text-xs text-ink/70">My hours ({selectedYear})</p>
         </div>
         {canViewAll && (
           <div className={cardClass + " p-4 text-center"}>
             <p className="text-2xl font-bold text-sage-dark">{totalHours.toFixed(1)}</p>
-            <p className="text-xs text-ink/50">All staff hours ({selectedYear})</p>
+            <p className="text-xs text-ink/70">All staff hours ({selectedYear})</p>
           </div>
         )}
         <div className={cardClass + " p-4 text-center"}>
           <p className="text-2xl font-bold text-ink">{(entries ?? []).length}</p>
-          <p className="text-xs text-ink/50">{canViewAll ? "Total entries" : "My entries"}</p>
+          <p className="text-xs text-ink/70">{canViewAll ? "Total entries" : "My entries"}</p>
         </div>
       </div>
 
@@ -128,23 +128,23 @@ export default async function PdHoursPage({
           <div className="grid grid-cols-2 gap-3">
             <div className="col-span-2">
               <label className="block text-sm font-medium text-ink/70 mb-1">Course / Training name</label>
-              <input type="text" name="course_name" required placeholder="e.g. Anaphylaxis Management" className={inputClass} />
+              <input aria-label="Course / Training name" type="text" name="course_name" required placeholder="e.g. Anaphylaxis Management" className={inputClass} />
             </div>
             <div>
               <label className="block text-sm font-medium text-ink/70 mb-1">Provider (optional)</label>
-              <input type="text" name="provider" placeholder="e.g. St John Ambulance" className={inputClass} />
+              <input aria-label="Provider (optional)" type="text" name="provider" placeholder="e.g. St John Ambulance" className={inputClass} />
             </div>
             <div>
               <label className="block text-sm font-medium text-ink/70 mb-1">Date completed</label>
-              <input type="date" name="completed_date" required max={today} className={inputClass} />
+              <input aria-label="Date completed" type="date" name="completed_date" required max={today} className={inputClass} />
             </div>
             <div>
               <label className="block text-sm font-medium text-ink/70 mb-1">Hours</label>
-              <input type="number" name="hours" required min="0.5" max="100" step="0.5" placeholder="e.g. 4" className={inputClass} />
+              <input aria-label="Hours" type="number" name="hours" required min="0.5" max="100" step="0.5" placeholder="e.g. 4" className={inputClass} />
             </div>
             <div>
               <label className="block text-sm font-medium text-ink/70 mb-1">PD type</label>
-              <select name="pd_type" className={inputClass}>
+              <select aria-label="PD type" name="pd_type" className={inputClass}>
                 {Object.entries(PD_TYPE_LABELS).map(([val, label]) => (
                   <option key={val} value={val}>{label}</option>
                 ))}
@@ -152,7 +152,7 @@ export default async function PdHoursPage({
             </div>
             <div className="col-span-2">
               <label className="block text-sm font-medium text-ink/70 mb-1">Notes (optional)</label>
-              <input type="text" name="notes" placeholder="e.g. Certificate attached to compliance folder" className={inputClass} />
+              <input aria-label="Notes (optional)" type="text" name="notes" placeholder="e.g. Certificate attached to compliance folder" className={inputClass} />
             </div>
           </div>
           <button type="submit" className={primaryButtonClass}>Save entry</button>
@@ -164,7 +164,7 @@ export default async function PdHoursPage({
         // Director view: grouped by staff member
         byStaff.size === 0 ? (
           <div className={cardClass + " p-5"}>
-            <p className="text-sm text-ink/40">No PD hours logged for {selectedYear}.</p>
+            <p className="text-sm text-ink/70">No PD hours logged for {selectedYear}.</p>
           </div>
         ) : (
           Array.from(byStaff.entries()).map(([staffId, staffEntries]) => {
@@ -187,7 +187,7 @@ export default async function PdHoursPage({
         <div className={cardClass + " p-5"}>
           <h2 className="font-display text-base font-semibold text-ink mb-4">My entries — {selectedYear}</h2>
           {myEntries.length === 0 ? (
-            <p className="text-sm text-ink/40">No entries yet for {selectedYear}.</p>
+            <p className="text-sm text-ink/70">No entries yet for {selectedYear}.</p>
           ) : (
             <EntryList entries={myEntries} currentUserId={user.id} canViewAll={false} />
           )}
@@ -217,12 +217,12 @@ function EntryList({
                 {PD_TYPE_LABELS[e.pd_type] ?? e.pd_type}
               </span>
             </div>
-            <p className="text-xs text-ink/50 mt-0.5">
+            <p className="text-xs text-ink/70 mt-0.5">
               {new Date(e.completed_date).toLocaleDateString("en-AU")}
               {e.provider && ` · ${e.provider}`}
               {" · "}<span className="font-medium">{e.hours} hr{e.hours !== 1 ? "s" : ""}</span>
             </p>
-            {e.notes && <p className="text-xs text-ink/50 mt-0.5 italic">{e.notes}</p>}
+            {e.notes && <p className="text-xs text-ink/70 mt-0.5 italic">{e.notes}</p>}
           </div>
           {(canViewAll || e.staff_user_id === currentUserId) && (
             <form action={deletePdEntry.bind(null, e.id)}>

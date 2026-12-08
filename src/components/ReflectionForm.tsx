@@ -99,7 +99,7 @@ export default function ReflectionForm({ ownerUserId, onSaved }: Props) {
             className={`rounded-full border px-3 py-1 text-sm transition-colors ${
               type === t
                 ? "border-coral bg-coral-light text-coral-dark"
-                : "border-coral-light text-ink/60 hover:border-coral"
+                : "border-coral-light text-ink/70 hover:border-coral"
             }`}
           >
             {TYPE_LABELS[t]}
@@ -113,7 +113,7 @@ export default function ReflectionForm({ ownerUserId, onSaved }: Props) {
             <label className="block text-sm font-medium text-ink/70">
               What happened? Describe the situation briefly.
             </label>
-            <textarea
+            <textarea aria-label="What happened? Describe the situation briefly."
               value={context}
               onChange={(e) => setContext(e.target.value)}
               rows={4}
@@ -129,7 +129,7 @@ export default function ReflectionForm({ ownerUserId, onSaved }: Props) {
             type="button"
             onClick={handleGenerateQuestions}
             disabled={isPending || context.trim().length < 10}
-            className="rounded-full bg-coral px-5 py-2 text-sm font-semibold text-white hover:bg-coral-dark transition-colors disabled:opacity-50"
+            className="rounded-full bg-coral-dark px-5 py-2 text-sm font-semibold text-white hover:bg-coral-deep transition-colors disabled:opacity-50"
           >
             {isPending ? "Generating questions…" : "Get reflection questions"}
           </button>
@@ -158,7 +158,7 @@ export default function ReflectionForm({ ownerUserId, onSaved }: Props) {
 
             <div>
               <label className="block text-sm font-medium text-ink/80">
-                Key learning or takeaway <span className="font-normal text-ink/40">(optional)</span>
+                Key learning or takeaway <span className="font-normal text-ink/70">(optional)</span>
               </label>
               <textarea
                 value={keyLearning}
@@ -178,7 +178,7 @@ export default function ReflectionForm({ ownerUserId, onSaved }: Props) {
             <button
               type="button"
               onClick={() => setStep("context")}
-              className="rounded-full border border-coral-light px-4 py-2 text-sm text-ink/60 hover:border-coral transition-colors"
+              className="rounded-full border border-coral-light px-4 py-2 text-sm text-ink/70 hover:border-coral transition-colors"
             >
               Back
             </button>
@@ -186,7 +186,7 @@ export default function ReflectionForm({ ownerUserId, onSaved }: Props) {
               type="button"
               onClick={handleSave}
               disabled={isPending}
-              className="rounded-full bg-sage px-5 py-2 text-sm font-semibold text-white hover:bg-sage-dark transition-colors disabled:opacity-50"
+              className="rounded-full bg-sage-dark px-5 py-2 text-sm font-semibold text-white hover:bg-sage-deep transition-colors disabled:opacity-50"
             >
               {isPending ? "Saving…" : "Save reflection"}
             </button>

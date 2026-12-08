@@ -50,7 +50,7 @@ export default async function NoticeboardPage({ searchParams }: { searchParams: 
         <h1 className="font-display text-3xl font-semibold text-coral-dark">Compliance noticeboard</h1>
         <PrintButton />
       </div>
-      <p className="mt-1 text-sm text-ink/60 print:hidden">
+      <p className="mt-1 text-sm text-ink/70 print:hidden">
         Regulation 173 information to display where families can see it. Print it, or leave it open on the entry
         kiosk. It updates as people take charge.
       </p>
@@ -62,15 +62,15 @@ export default async function NoticeboardPage({ searchParams }: { searchParams: 
       <div className={`mt-6 p-6 ${cardClass} print:border-0 print:shadow-none`}>
         <h2 className="font-display text-2xl font-semibold text-ink">{s?.display_name || s?.name}</h2>
         <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
-          <div><dt className="text-ink/50">Service approval number</dt><dd className="font-medium">{s?.service_approval_number || "— add in Service Settings"}</dd></div>
-          <div><dt className="text-ink/50">Provider approval number</dt><dd className="font-medium">{s?.approved_provider_number || "— add in Service Settings"}</dd></div>
-          <div><dt className="text-ink/50">Nominated supervisor</dt><dd className="font-medium">{s?.nominated_supervisor_name || "—"}{s?.nominated_supervisor_phone ? ` · ${s.nominated_supervisor_phone}` : ""}</dd></div>
-          <div><dt className="text-ink/50">Responsible Person in charge now</dt><dd className="font-medium">{current?.staff_name ?? "Not recorded"}</dd></div>
-          <div><dt className="text-ink/50">Educational leader</dt><dd className="font-medium">{edLeader?.name ?? "Not designated (Staff page)"}</dd></div>
-          <div><dt className="text-ink/50">Regulatory authority</dt><dd className="font-medium">{REGULATORS[s?.jurisdiction ?? ""] ?? "Set your state in Service Settings"}</dd><dd className="text-xs text-ink/50">Add their phone number before printing (check their website).</dd></div>
-          <div className="sm:col-span-2"><dt className="text-ink/50">Complaints</dt><dd className="font-medium">Speak to the Responsible Person in charge or the nominated supervisor, or contact the regulatory authority above.</dd></div>
+          <div><dt className="text-ink/70">Service approval number</dt><dd className="font-medium">{s?.service_approval_number || "— add in Service Settings"}</dd></div>
+          <div><dt className="text-ink/70">Provider approval number</dt><dd className="font-medium">{s?.approved_provider_number || "— add in Service Settings"}</dd></div>
+          <div><dt className="text-ink/70">Nominated supervisor</dt><dd className="font-medium">{s?.nominated_supervisor_name || "—"}{s?.nominated_supervisor_phone ? ` · ${s.nominated_supervisor_phone}` : ""}</dd></div>
+          <div><dt className="text-ink/70">Responsible Person in charge now</dt><dd className="font-medium">{current?.staff_name ?? "Not recorded"}</dd></div>
+          <div><dt className="text-ink/70">Educational leader</dt><dd className="font-medium">{edLeader?.name ?? "Not designated (Staff page)"}</dd></div>
+          <div><dt className="text-ink/70">Regulatory authority</dt><dd className="font-medium">{REGULATORS[s?.jurisdiction ?? ""] ?? "Set your state in Service Settings"}</dd><dd className="text-xs text-ink/70">Add their phone number before printing (check their website).</dd></div>
+          <div className="sm:col-span-2"><dt className="text-ink/70">Complaints</dt><dd className="font-medium">Speak to the Responsible Person in charge or the nominated supervisor, or contact the regulatory authority above.</dd></div>
         </dl>
-        <p className="mt-4 text-xs text-ink/50">
+        <p className="mt-4 text-xs text-ink/70">
           Also display: the service&apos;s current quality rating certificate, any conditions on the service approval,
           emergency evacuation floor plans near each exit, and notice of any infectious disease at the service.
         </p>
@@ -80,11 +80,11 @@ export default async function NoticeboardPage({ searchParams }: { searchParams: 
         <h2 className="text-lg font-semibold text-ink">Who was in charge (Reg 150 record)</h2>
         <div className={`mt-2 ${cardClass}`}>
           <ul className="divide-y divide-coral-light text-sm">
-            {(log ?? []).length === 0 && <li className="px-4 py-3 text-ink/40">No records yet.</li>}
+            {(log ?? []).length === 0 && <li className="px-4 py-3 text-ink/70">No records yet.</li>}
             {(log ?? []).map((r) => (
               <li key={r.id} className="flex justify-between gap-3 px-4 py-2">
                 <span className="font-medium text-ink">{r.staff_name}</span>
-                <span className="text-xs text-ink/50">
+                <span className="text-xs text-ink/70">
                   {fmtDateTime(r.started_at)} – {r.ended_at ? `${fmtDateTime(r.ended_at)} (${r.ended_reason})` : "now"}
                 </span>
               </li>
@@ -95,17 +95,17 @@ export default async function NoticeboardPage({ searchParams }: { searchParams: 
 
       <section className="mt-8 print:hidden">
         <h2 className="text-lg font-semibold text-ink">Compliance history (Reg 167)</h2>
-        <p className="text-xs text-ink/50">
+        <p className="text-xs text-ink/70">
           Amendments to the service approval, conditions, notices, directions and ratings. Must be available to anyone
           who asks.
         </p>
         <div className="mt-2 space-y-2">
-          {(history ?? []).length === 0 && <p className="text-sm text-ink/40">Nothing recorded.</p>}
+          {(history ?? []).length === 0 && <p className="text-sm text-ink/70">Nothing recorded.</p>}
           {(history ?? []).map((h) => (
             <div key={h.id} className={`${cardClass} px-4 py-3 text-sm`}>
               <p className="font-medium text-ink">{fmtDate(h.event_date)} · {EVENT_TYPES[h.event_type] ?? h.event_type}</p>
               <p className="text-ink/70">{h.summary}</p>
-              <p className="text-xs text-ink/50">
+              <p className="text-xs text-ink/70">
                 {h.issued_by ? `Issued by ${h.issued_by}` : ""}{h.reference ? ` · ref ${h.reference}` : ""}
                 {h.resolved_on ? ` · resolved ${fmtDate(h.resolved_on)}` : ""}
               </p>
@@ -116,16 +116,16 @@ export default async function NoticeboardPage({ searchParams }: { searchParams: 
           <details className={`mt-3 ${cardClass}`}>
             <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-ink">+ Add an entry</summary>
             <form action={addComplianceHistory} className="grid gap-3 border-t border-coral-light p-4 sm:grid-cols-2">
-              <label className="text-xs text-ink/60">Date<input type="date" name="event_date" required className={inputClass} /></label>
-              <label className="text-xs text-ink/60">Type
+              <label className="text-xs text-ink/70">Date<input type="date" name="event_date" required className={inputClass} /></label>
+              <label className="text-xs text-ink/70">Type
                 <select name="event_type" className={inputClass}>
                   {Object.entries(EVENT_TYPES).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                 </select>
               </label>
-              <label className="text-xs text-ink/60 sm:col-span-2">Summary<input name="summary" required className={inputClass} /></label>
-              <label className="text-xs text-ink/60">Issued by<input name="issued_by" className={inputClass} /></label>
-              <label className="text-xs text-ink/60">Reference<input name="reference" className={inputClass} /></label>
-              <label className="text-xs text-ink/60">Resolved on<input type="date" name="resolved_on" className={inputClass} /></label>
+              <label className="text-xs text-ink/70 sm:col-span-2">Summary<input name="summary" required className={inputClass} /></label>
+              <label className="text-xs text-ink/70">Issued by<input name="issued_by" className={inputClass} /></label>
+              <label className="text-xs text-ink/70">Reference<input name="reference" className={inputClass} /></label>
+              <label className="text-xs text-ink/70">Resolved on<input type="date" name="resolved_on" className={inputClass} /></label>
               <button className={`${primaryButtonClass} sm:col-span-2`}>Save entry</button>
             </form>
           </details>

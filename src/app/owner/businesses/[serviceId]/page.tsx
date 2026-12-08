@@ -48,7 +48,7 @@ export default async function OwnerCentrePage({
           ← All businesses
         </Link>
         <h1 className="mt-2 text-2xl font-semibold text-ink">{service.displayName || service.name}</h1>
-        <p className="mt-1 text-sm text-ink/60">
+        <p className="mt-1 text-sm text-ink/70">
           Read-only operational view for support/debugging. Child records are deliberately not shown
           here — use the demo mode to test anything involving child data.
         </p>
@@ -68,7 +68,7 @@ export default async function OwnerCentrePage({
 
       <Section title={`Staff (${staff.length})`}>
         {staff.length === 0 ? (
-          <p className="text-ink/40">No staff.</p>
+          <p className="text-ink/70">No staff.</p>
         ) : (
           staff.map((s) => (
             <p key={s.id}>
@@ -81,7 +81,7 @@ export default async function OwnerCentrePage({
 
       <Section title={`Rooms (${rooms.length})`}>
         {rooms.length === 0 ? (
-          <p className="text-ink/40">No rooms.</p>
+          <p className="text-ink/70">No rooms.</p>
         ) : (
           rooms.map((r) => (
             <p key={r.id}>
@@ -94,7 +94,7 @@ export default async function OwnerCentrePage({
 
       <Section title={`Recent programs (${programs.length})`}>
         {programs.length === 0 ? (
-          <p className="text-ink/40">No programs.</p>
+          <p className="text-ink/70">No programs.</p>
         ) : (
           programs.map((p) => (
             <p key={p.id}>
@@ -106,7 +106,7 @@ export default async function OwnerCentrePage({
 
       <Section title={`Recent activities / worksheets (${activities.length})`}>
         {activities.length === 0 ? (
-          <p className="text-ink/40">No activities.</p>
+          <p className="text-ink/70">No activities.</p>
         ) : (
           activities.map((a) => (
             <p key={a.id}>
@@ -119,7 +119,7 @@ export default async function OwnerCentrePage({
 
       <Section title={`Policies (${policies.length})`}>
         {policies.length === 0 ? (
-          <p className="text-ink/40">No policies.</p>
+          <p className="text-ink/70">No policies.</p>
         ) : (
           policies.map((p) => (
             <p key={p.id}>
@@ -131,7 +131,7 @@ export default async function OwnerCentrePage({
 
       <Section title={`Safe work procedures (${safeWorkProcedures.length})`}>
         {safeWorkProcedures.length === 0 ? (
-          <p className="text-ink/40">None.</p>
+          <p className="text-ink/70">None.</p>
         ) : (
           safeWorkProcedures.map((s) => (
             <p key={s.id}>
@@ -143,7 +143,7 @@ export default async function OwnerCentrePage({
 
       <Section title={`Risk assessments (${riskAssessments.length})`}>
         {riskAssessments.length === 0 ? (
-          <p className="text-ink/40">None.</p>
+          <p className="text-ink/70">None.</p>
         ) : (
           riskAssessments.map((r) => (
             <p key={r.id}>
@@ -155,7 +155,7 @@ export default async function OwnerCentrePage({
 
       <Section title={`Staff compliance (${staffCompliance.length})`}>
         {staffCompliance.length === 0 ? (
-          <p className="text-ink/40">None.</p>
+          <p className="text-ink/70">None.</p>
         ) : (
           staffCompliance.map((c) => (
             <p key={c.id}>

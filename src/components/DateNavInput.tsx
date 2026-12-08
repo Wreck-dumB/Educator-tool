@@ -3,6 +3,7 @@
 export default function DateNavInput({ date, path, max, className, extraParams }: { date: string; path: string; max?: string; className?: string; extraParams?: string }) {
   return (
     <input
+      aria-label="Choose date"
       type="date"
       defaultValue={date}
       max={max}

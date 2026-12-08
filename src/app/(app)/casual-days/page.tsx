@@ -67,7 +67,7 @@ export default async function CasualDaysPage({
   return (
     <div>
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Casual Day Requests</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Parents request extra attendance days here. Approve or decline below.
       </p>
 
@@ -82,7 +82,7 @@ export default async function CasualDaysPage({
             className={`-mb-px rounded-t-lg border border-b-0 px-4 py-2 text-sm font-semibold transition-colors ${
               tab === t.key
                 ? "border-coral-light bg-white text-coral-dark"
-                : "border-transparent text-ink/40 hover:text-coral-dark"
+                : "border-transparent text-ink/70 hover:text-coral-dark"
             }`}
           >
             {t.label}
@@ -93,7 +93,7 @@ export default async function CasualDaysPage({
       {tab === "pending" && (
         <>
           {pending.length === 0 ? (
-            <p className={`mt-6 p-5 text-sm text-ink/50 ${cardClass}`}>
+            <p className={`mt-6 p-5 text-sm text-ink/70 ${cardClass}`}>
               No pending casual day requests.
             </p>
           ) : (
@@ -105,7 +105,7 @@ export default async function CasualDaysPage({
                       <p className="font-semibold text-ink">
                         {childNameById.get(r.child_id) ?? "Unknown child"}
                       </p>
-                      <p className="text-sm text-ink/60">
+                      <p className="text-sm text-ink/70">
                         {new Date(r.requested_date + "T00:00:00").toLocaleDateString("en-AU", {
                           weekday: "long",
                           day: "numeric",
@@ -113,7 +113,7 @@ export default async function CasualDaysPage({
                         })}{" "}
                         · {SESSION_LABELS[r.session_type] ?? r.session_type}
                       </p>
-                      <p className="text-xs text-ink/40">
+                      <p className="text-xs text-ink/70">
                         From: {parentNameById.get(r.parent_user_id) ?? "Parent"}
                       </p>
                       {r.notes && (
@@ -127,10 +127,10 @@ export default async function CasualDaysPage({
                   <form action={respondToCasualDayRequest} className="mt-4 flex flex-col gap-3">
                     <input type="hidden" name="id" value={r.id} />
                     <div>
-                      <label className="mb-1 block text-xs font-medium text-ink/60">
+                      <label className="mb-1 block text-xs font-medium text-ink/70">
                         Response note (optional)
                       </label>
-                      <input
+                      <input aria-label="Response note (optional)"
                         type="text"
                         name="response_note"
                         placeholder="e.g. Great, we have a spot available"
@@ -142,7 +142,7 @@ export default async function CasualDaysPage({
                         type="submit"
                         name="status"
                         value="approved"
-                        className="flex-1 rounded-xl bg-sage px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
+                        className="flex-1 rounded-xl bg-sage-dark px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
                       >
                         Approve
                       </button>
@@ -166,7 +166,7 @@ export default async function CasualDaysPage({
       {tab === "history" && (
         <>
           {historical.length === 0 ? (
-            <p className={`mt-6 p-5 text-sm text-ink/50 ${cardClass}`}>No past requests yet.</p>
+            <p className={`mt-6 p-5 text-sm text-ink/70 ${cardClass}`}>No past requests yet.</p>
           ) : (
             <div className={`mt-4 ${cardClass}`}>
               <ul className="divide-y divide-coral-light">
@@ -182,12 +182,12 @@ export default async function CasualDaysPage({
                             month: "short",
                           })}
                         </p>
-                        <p className="text-xs text-ink/40">
+                        <p className="text-xs text-ink/70">
                           {SESSION_LABELS[r.session_type] ?? r.session_type} ·{" "}
                           {parentNameById.get(r.parent_user_id) ?? "Parent"}
                         </p>
                         {r.response_note && (
-                          <p className="mt-0.5 text-xs text-ink/60">Note: {r.response_note}</p>
+                          <p className="mt-0.5 text-xs text-ink/70">Note: {r.response_note}</p>
                         )}
                       </div>
                       <span

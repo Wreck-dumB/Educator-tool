@@ -55,7 +55,7 @@ export default async function ComplaintsPage({
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Complaints &amp; Concerns</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Documented complaints and concerns from families, staff, children, or the community. A
         transparent, responsive complaints process is required under NQS Quality Area 5.7 and Child
         Safe Standard 10. Every complaint logged here is date-stamped and tracked to resolution.
@@ -90,7 +90,7 @@ export default async function ComplaintsPage({
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-sm font-medium text-ink/70">Received from</label>
-                <select name="complainant_type" defaultValue="parent" className={inputClass}>
+                <select aria-label="Received from" name="complainant_type" defaultValue="parent" className={inputClass}>
                   {Object.entries(COMPLAINANT_LABELS).map(([value, label]) => (
                     <option key={value} value={value}>{label}</option>
                   ))}
@@ -98,7 +98,7 @@ export default async function ComplaintsPage({
               </div>
               <div>
                 <label className="block text-sm font-medium text-ink/70">Date &amp; time received</label>
-                <input
+                <input aria-label="Date &amp; time received"
                   type="datetime-local"
                   name="received_at"
                   defaultValue={new Date().toISOString().slice(0, 16)}
@@ -133,7 +133,7 @@ export default async function ComplaintsPage({
           Open ({open.length})
         </h2>
         {open.length === 0 ? (
-          <p className="mt-3 text-sm text-ink/50">No open complaints.</p>
+          <p className="mt-3 text-sm text-ink/70">No open complaints.</p>
         ) : (
           <ul className="mt-3 divide-y divide-coral-light">
             {open.map((c) => (
@@ -145,11 +145,11 @@ export default async function ComplaintsPage({
                       <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${STATUS_COLORS[c.status]}`}>
                         {STATUS_LABELS[c.status]}
                       </span>
-                      <span className="text-xs text-ink/40">
+                      <span className="text-xs text-ink/70">
                         {COMPLAINANT_LABELS[c.complainant_type] ?? c.complainant_type}
                       </span>
                     </div>
-                    <p className="mt-0.5 text-xs text-ink/50">
+                    <p className="mt-0.5 text-xs text-ink/70">
                       Received {new Date(c.received_at).toLocaleString("en-AU")}
                     </p>
                     <p className="mt-1 text-sm text-ink/80">{c.description}</p>
@@ -189,7 +189,7 @@ export default async function ComplaintsPage({
                   {myRole === "director" && (
                     <form action={deleteComplaintRecord}>
                       <input type="hidden" name="id" value={c.id} />
-                      <button type="submit" className="shrink-0 text-xs text-ink/30 hover:text-coral-dark">
+                      <button type="submit" className="shrink-0 text-xs text-ink/70 hover:text-coral-dark">
                         Remove
                       </button>
                     </form>
@@ -213,13 +213,13 @@ export default async function ComplaintsPage({
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold text-ink/70">{c.subject}</p>
-                    <p className="text-xs text-ink/40">
+                    <p className="text-xs text-ink/70">
                       {COMPLAINANT_LABELS[c.complainant_type]} · Received{" "}
                       {new Date(c.received_at).toLocaleDateString("en-AU")}
                       {c.resolved_at && ` · Resolved ${new Date(c.resolved_at).toLocaleDateString("en-AU")}`}
                     </p>
                     {c.resolution_notes && (
-                      <p className="mt-1 border-l-2 border-sage-light pl-2 text-xs text-ink/60 italic">
+                      <p className="mt-1 border-l-2 border-sage-light pl-2 text-xs text-ink/70 italic">
                         {c.resolution_notes}
                       </p>
                     )}
@@ -227,7 +227,7 @@ export default async function ComplaintsPage({
                   {myRole === "director" && (
                     <form action={deleteComplaintRecord}>
                       <input type="hidden" name="id" value={c.id} />
-                      <button type="submit" className="shrink-0 text-xs text-ink/30 hover:text-coral-dark">
+                      <button type="submit" className="shrink-0 text-xs text-ink/70 hover:text-coral-dark">
                         Remove
                       </button>
                     </form>

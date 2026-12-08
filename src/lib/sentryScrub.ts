@@ -1,4 +1,4 @@
-import type { ErrorEvent, EventHint } from "@sentry/nextjs";
+import type { ErrorEvent } from "@sentry/nextjs";
 
 // Sentry is US-hosted. Strip anything that could identify a child, family or
 // staff member before an error report leaves Australia (APP 8/11).
@@ -7,7 +7,7 @@ const scrub = (t?: string) =>
     ?.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[email]")
     .replace(/\b\d(?:[\s-]?\d){7,}\b/g, "[number]");
 
-export function scrubSentryEvent(event: ErrorEvent, _hint?: EventHint): ErrorEvent {
+export function scrubSentryEvent(event: ErrorEvent): ErrorEvent {
   if (event.request) {
     delete event.request.cookies;
     delete event.request.data;

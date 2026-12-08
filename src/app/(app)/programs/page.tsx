@@ -16,7 +16,7 @@ export default async function ProgramsPage() {
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Program planner</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Draft a fun, inclusive learning program for a date range — linked to EYLF outcomes, reusing
         your saved activities where they fit, and weaving in cultural &amp; national days. Built to
         keep program-writing fast so more time goes to the children.
@@ -36,7 +36,7 @@ export default async function ProgramsPage() {
               </span>
             ))}
           </div>
-          <p className="mt-2 text-xs text-ink/50">
+          <p className="mt-2 text-xs text-ink/70">
             These get priority when drafting a new program below.
           </p>
         </div>
@@ -45,7 +45,7 @@ export default async function ProgramsPage() {
       <ProgramPlannerClient rooms={rooms} />
 
       <div className="mt-6 space-y-4">
-        {programs.length === 0 && <p className="text-sm text-ink/50">No programs saved yet.</p>}
+        {programs.length === 0 && <p className="text-sm text-ink/70">No programs saved yet.</p>}
         {programs.map((p) => (
           <Link key={p.id} href={`/programs/${p.id}`} className={`block p-4 ${cardClass} transition-colors hover:border-coral`}>
             <div className="flex items-start justify-between gap-3">
@@ -56,7 +56,7 @@ export default async function ProgramsPage() {
                 </span>
               )}
             </div>
-            <p className="mt-1 text-xs text-ink/50">
+            <p className="mt-1 text-xs text-ink/70">
               {new Date(p.start_date).toLocaleDateString()} – {new Date(p.end_date).toLocaleDateString()}
             </p>
           </Link>

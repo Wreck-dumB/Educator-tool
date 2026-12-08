@@ -35,10 +35,10 @@ export default function SetCapacityForm({ roomId, currentCapacity }: Props) {
           className="w-16 rounded-xl border border-coral-light px-2 py-1 text-sm text-ink focus:border-coral focus:outline-none"
           autoFocus
         />
-        <button type="submit" disabled={pending} className="rounded-full bg-coral px-3 py-1 text-xs font-semibold text-white hover:bg-coral-dark disabled:opacity-50">
+        <button type="submit" disabled={pending} className="rounded-full bg-coral-dark px-3 py-1 text-xs font-semibold text-white hover:bg-coral-deep disabled:opacity-50">
           Save
         </button>
-        <button type="button" onClick={() => setEditing(false)} className="text-xs text-ink/40 hover:text-ink/60">
+        <button type="button" onClick={() => setEditing(false)} className="text-xs text-ink/70 hover:text-ink/70">
           Cancel
         </button>
       </form>
@@ -49,7 +49,7 @@ export default function SetCapacityForm({ roomId, currentCapacity }: Props) {
     <button
       type="button"
       onClick={() => setEditing(true)}
-      className="text-xs text-ink/40 hover:text-coral-dark"
+      className="text-xs text-ink/70 hover:text-coral-dark"
     >
       {currentCapacity !== null ? `Capacity: ${currentCapacity}` : "Set capacity"}
     </button>

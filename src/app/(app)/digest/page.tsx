@@ -45,7 +45,7 @@ const AMOUNT_COLOURS: Record<string, string> = {
   half: "bg-amber-light text-amber-dark",
   little: "bg-amber-light text-amber-dark",
   none: "bg-coral-light text-coral-dark",
-  na: "bg-ink/5 text-ink/50",
+  na: "bg-ink/5 text-ink/70",
 };
 
 const NAPPY_LABELS: Record<string, string> = {
@@ -96,19 +96,19 @@ export default async function DigestPage({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-3xl font-semibold text-coral-dark">Daily Digest</h1>
-          <p className="mt-1 text-sm text-ink/60">
+          <p className="mt-1 text-sm text-ink/70">
             A summary of each child&apos;s day — ready to copy and share with families.
           </p>
         </div>
         <DigestDatePicker date={date} />
       </div>
 
-      <p className="mt-4 text-sm font-semibold text-ink/60">{displayDate}</p>
+      <p className="mt-4 text-sm font-semibold text-ink/70">{displayDate}</p>
 
       {children.length === 0 && (
         <div className={`mt-6 p-6 text-center ${cardClass}`}>
-          <p className="text-sm text-ink/50">No data recorded for this date.</p>
-          <p className="mt-1 text-xs text-ink/40">
+          <p className="text-sm text-ink/70">No data recorded for this date.</p>
+          <p className="mt-1 text-xs text-ink/70">
             Log attendance, care records, or observations first.
           </p>
           <div className="mt-4 flex justify-center gap-3">
@@ -138,7 +138,7 @@ export default async function DigestPage({
                   🧒 {child.first_name}
                 </h2>
                 {attendance?.status === "absent" ? (
-                  <span className="rounded-full bg-ink/5 px-2.5 py-0.5 text-xs font-semibold text-ink/50">
+                  <span className="rounded-full bg-ink/5 px-2.5 py-0.5 text-xs font-semibold text-ink/70">
                     Absent
                   </span>
                 ) : attendance?.status === "signed_out" ? (
@@ -156,7 +156,7 @@ export default async function DigestPage({
                 {/* Attendance */}
                 {attendance && attendance.status !== "absent" && (
                   <div className="flex items-center gap-6 px-4 py-3 text-sm">
-                    <span className="text-ink/40">🕐</span>
+                    <span className="text-ink/70">🕐</span>
                     <div className="flex gap-4 text-ink/70">
                       {attendance.signed_in_at && (
                         <span>
@@ -168,7 +168,7 @@ export default async function DigestPage({
                             })}
                           </strong>
                           {attendance.signed_in_by && (
-                            <span className="text-ink/40"> · {attendance.signed_in_by}</span>
+                            <span className="text-ink/70"> · {attendance.signed_in_by}</span>
                           )}
                         </span>
                       )}
@@ -182,11 +182,11 @@ export default async function DigestPage({
                             })}
                           </strong>
                           {attendance.signed_out_by && (
-                            <span className="text-ink/40"> · {attendance.signed_out_by}</span>
+                            <span className="text-ink/70"> · {attendance.signed_out_by}</span>
                           )}
                         </span>
                       ) : (
-                        <span className="text-ink/40">Still here</span>
+                        <span className="text-ink/70">Still here</span>
                       )}
                     </div>
                   </div>
@@ -195,7 +195,7 @@ export default async function DigestPage({
                 {/* Sleep */}
                 {sleep.length > 0 && (
                   <div className="px-4 py-3">
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink/40">
+                    <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink/70">
                       😴 Sleep
                     </p>
                     <div className="space-y-1">
@@ -209,7 +209,7 @@ export default async function DigestPage({
                               {formatDuration(s.sleep_start, s.sleep_end)}
                             </span>
                           )}
-                          {s.notes && <span className="text-xs text-ink/50">{s.notes}</span>}
+                          {s.notes && <span className="text-xs text-ink/70">{s.notes}</span>}
                         </div>
                       ))}
                     </div>
@@ -219,18 +219,18 @@ export default async function DigestPage({
                 {/* Food */}
                 {food.length > 0 && (
                   <div className="px-4 py-3">
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink/40">
+                    <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink/70">
                       🍎 Meals
                     </p>
                     <div className="space-y-1">
                       {food.map((f) => (
                         <div key={f.id} className="flex items-center gap-2 text-sm">
-                          <span className="text-ink/50">
+                          <span className="text-ink/70">
                             {MEAL_ICONS[f.meal_type]} {MEAL_LABELS[f.meal_type] ?? f.meal_type}
                           </span>
                           <span className="text-ink/70">{f.food_offered}</span>
                           <span
-                            className={`rounded-full px-2 py-0.5 text-xs font-semibold ${AMOUNT_COLOURS[f.amount_eaten] ?? "bg-ink/5 text-ink/50"}`}
+                            className={`rounded-full px-2 py-0.5 text-xs font-semibold ${AMOUNT_COLOURS[f.amount_eaten] ?? "bg-ink/5 text-ink/70"}`}
                           >
                             {AMOUNT_LABELS[f.amount_eaten] ?? f.amount_eaten}
                           </span>
@@ -243,7 +243,7 @@ export default async function DigestPage({
                 {/* Nappy */}
                 {nappy.length > 0 && (
                   <div className="px-4 py-3">
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink/40">
+                    <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink/70">
                       🧷 Nappy changes ({nappy.length})
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -262,7 +262,7 @@ export default async function DigestPage({
                 {/* Observations */}
                 {observationNotes.length > 0 && (
                   <div className="px-4 py-3">
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink/40">
+                    <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink/70">
                       📚 Learning
                     </p>
                     <ul className="space-y-1.5">
@@ -298,7 +298,7 @@ export default async function DigestPage({
                     </div>
                   )}
                   {emailContacts.length === 0 && (
-                    <span className="text-xs text-ink/40">
+                    <span className="text-xs text-ink/70">
                       Add a parent contact with an email on the{" "}
                       <Link href={`/children/${child.id}`} className="underline">
                         child&apos;s profile

@@ -49,7 +49,7 @@ export default async function AccessPausedPage() {
         <form action={logout} className="pt-2">
           <button
             type="submit"
-            className="text-sm text-ink/50 hover:text-ink/80 hover:underline"
+            className="text-sm text-ink/70 hover:text-ink/80 hover:underline"
           >
             Sign out
           </button>

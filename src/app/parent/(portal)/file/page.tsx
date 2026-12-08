@@ -27,8 +27,8 @@ function ageFromDob(dob: string | null): string | null {
 function Field({ label, value }: { label: string; value: string | null | undefined }) {
   return (
     <div className="border-b border-coral-light/50 py-2">
-      <dt className="text-xs font-medium uppercase tracking-wide text-ink/40">{label}</dt>
-      <dd className={`mt-0.5 text-sm ${value ? "text-ink" : "text-ink/30"}`}>
+      <dt className="text-xs font-medium uppercase tracking-wide text-ink/70">{label}</dt>
+      <dd className={`mt-0.5 text-sm ${value ? "text-ink" : "text-ink/70"}`}>
         {value || "Not recorded"}
       </dd>
     </div>
@@ -55,7 +55,7 @@ export default async function ParentFilePage() {
       <div className="flex items-start justify-between gap-3">
         <div>
           <h1 className="font-display text-3xl font-semibold text-coral-dark">Your child&apos;s file</h1>
-          <p className="mt-1 text-sm text-ink/60">
+          <p className="mt-1 text-sm text-ink/70">
             This is the personal information the service holds about your child. Under the Australian
             Privacy Act (Australian Privacy Principle 12) you have the right to access it. If anything
             here is inaccurate or out of date, contact the service to have it corrected.
@@ -69,7 +69,7 @@ export default async function ParentFilePage() {
       </div>
 
       {children.length === 0 ? (
-        <p className={`p-5 text-sm text-ink/50 ${cardClass}`}>
+        <p className={`p-5 text-sm text-ink/70 ${cardClass}`}>
           No children are linked to your account yet. Ask your child&apos;s educator for an invite link.
         </p>
       ) : (
@@ -138,7 +138,7 @@ export default async function ParentFilePage() {
         })
       )}
 
-      <p className="text-xs text-ink/40 print:hidden">
+      <p className="text-xs text-ink/70 print:hidden">
         Note: your child&apos;s day-to-day records — observations, daily diary, messages, and shared
         documents — are available on the other tabs. This page shows the enrolment and health
         information held on file.
@@ -148,13 +148,13 @@ export default async function ParentFilePage() {
         <div className={`p-5 print:hidden ${cardClass}`}>
           <h2 className="font-display text-sm font-semibold text-ink">Photo &amp; media consent</h2>
           {myProfile.media_consent_withdrawn_at ? (
-            <p className="mt-1 text-sm text-ink/60">
+            <p className="mt-1 text-sm text-ink/70">
               You withdrew consent on {new Date(myProfile.media_consent_withdrawn_at).toLocaleDateString("en-AU")}.
               Contact the service if you have questions.
             </p>
           ) : (
             <>
-              <p className="mt-1 text-sm text-ink/60">
+              <p className="mt-1 text-sm text-ink/70">
                 You accepted photo/media consent on {new Date(myProfile.media_consent_at).toLocaleDateString("en-AU")}.
               </p>
               <div className="mt-3">

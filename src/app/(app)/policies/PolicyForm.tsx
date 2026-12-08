@@ -82,7 +82,7 @@ export default function PolicyForm() {
           placeholder="e.g. We're a 40-place long day care centre. When a child is injured, the educator who witnessed it completes a paper incident form, the nominated supervisor is notified immediately, and families are told at pickup or by phone for anything serious..."
           className={inputClass}
         />
-        <p className="mt-1 text-xs text-ink/50">
+        <p className="mt-1 text-xs text-ink/70">
           The more specific you are about how things actually work at your service, the better the
           draft — and the more useful the gap-check below will be.
         </p>
@@ -117,7 +117,7 @@ export default function PolicyForm() {
             </>
           )}
           {Array.isArray(draft.relatedLegislation) && draft.relatedLegislation.length > 0 && (
-            <p className="mt-3 text-xs text-ink/50">
+            <p className="mt-3 text-xs text-ink/70">
               <span className="font-medium">Related legislation/areas:</span> {draft.relatedLegislation.join("; ")}
             </p>
           )}

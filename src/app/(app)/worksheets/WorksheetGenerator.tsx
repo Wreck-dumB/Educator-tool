@@ -65,7 +65,7 @@ export default function WorksheetGenerator({
 
   if (activities.length === 0) {
     return (
-      <p className="mt-8 text-center text-sm text-ink/40">
+      <p className="mt-8 text-center text-sm text-ink/70">
         No saved activities yet — generate some first from the{" "}
         <a href="/generate" className="font-medium text-coral-dark hover:underline">
           Generate Activity
@@ -80,10 +80,10 @@ export default function WorksheetGenerator({
       {/* Controls */}
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="flex-1">
-          <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+          <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
             Search activities
           </label>
-          <input
+          <input aria-label="Search activities"
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -92,10 +92,10 @@ export default function WorksheetGenerator({
           />
         </div>
         <div className="sm:w-56">
-          <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+          <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
             Child name(s) (optional)
           </label>
-          <input
+          <input aria-label="Child name(s) (optional)"
             type="text"
             value={childName}
             onChange={(e) => setChildName(e.target.value)}
@@ -106,7 +106,7 @@ export default function WorksheetGenerator({
       </div>
 
       {filtered.length === 0 && (
-        <p className="mt-8 text-center text-sm text-ink/40">No activities match &quot;{search}&quot;</p>
+        <p className="mt-8 text-center text-sm text-ink/70">No activities match &quot;{search}&quot;</p>
       )}
 
       {/* Activity list */}
@@ -123,17 +123,17 @@ export default function WorksheetGenerator({
                 <p className="truncate text-sm font-semibold text-ink">{a.title}</p>
                 <div className="mt-1 flex flex-wrap items-center gap-2">
                   {a.energy_level && (
-                    <span className="text-xs text-ink/40">
+                    <span className="text-xs text-ink/70">
                       {getEnergyIcon(a.energy_level)} {a.energy_level}
                     </span>
                   )}
                   {a.group_size_fit && (
-                    <span className="text-xs text-ink/40">
+                    <span className="text-xs text-ink/70">
                       {getGroupIcon(a.group_size_fit)} {a.group_size_fit.replace("_", " ")}
                     </span>
                   )}
                   {a.duration_minutes && (
-                    <span className="text-xs text-ink/40">{a.duration_minutes} min</span>
+                    <span className="text-xs text-ink/70">{a.duration_minutes} min</span>
                   )}
                   {a.eylf_codes.slice(0, 3).map((c) => (
                     <span key={c} className="rounded-full bg-sage-light px-1.5 py-0.5 text-xs text-sage-dark">
@@ -179,7 +179,7 @@ export default function WorksheetGenerator({
                             return next;
                           })
                         }
-                        className="text-[10px] text-ink/30 hover:text-ink/60"
+                        className="text-[10px] text-ink/70 hover:text-ink/70"
                       >
                         reset
                       </button>
@@ -190,7 +190,7 @@ export default function WorksheetGenerator({
                 <button
                   type="button"
                   onClick={() => openPrintable(a)}
-                  className="shrink-0 rounded-xl bg-coral px-4 py-2 text-sm font-semibold text-white hover:bg-coral-dark"
+                  className="shrink-0 rounded-xl bg-coral-dark px-4 py-2 text-sm font-semibold text-white hover:bg-coral-deep"
                 >
                   🖨 Print
                 </button>
@@ -202,7 +202,7 @@ export default function WorksheetGenerator({
 
       {/* Template legend */}
       <div className="mt-8">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-ink/40">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-ink/70">
           Template types
         </p>
         <div className="grid gap-2 sm:grid-cols-2">
@@ -211,7 +211,7 @@ export default function WorksheetGenerator({
               <span className={`mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${TEMPLATE_COLOURS[t]}`}>
                 {TEMPLATE_LABELS[t]}
               </span>
-              <p className="text-xs text-ink/50">{TEMPLATE_DESCRIPTIONS[t]}</p>
+              <p className="text-xs text-ink/70">{TEMPLATE_DESCRIPTIONS[t]}</p>
             </div>
           ))}
         </div>

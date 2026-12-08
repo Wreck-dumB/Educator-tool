@@ -21,7 +21,7 @@ export default function ReadyMadeMatches({ text }: { text: string }) {
         {matches.map((e) => (
           <li key={e.id}>
             <a href={printableUrl(e, { theme })} target="_blank" rel="noopener" className="text-sm text-sage-dark underline-offset-2 hover:underline">
-              🖨 {e.title} <span className="text-xs text-ink/40">(age {e.age})</span>
+              🖨 {e.title} <span className="text-xs text-ink/70">(age {e.age})</span>
             </a>
           </li>
         ))}

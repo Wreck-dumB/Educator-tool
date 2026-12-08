@@ -17,7 +17,7 @@ export default function NotFoundSuggestions() {
   if (hits.length === 0) return null;
   return (
     <div className="mt-6">
-      <p className="text-sm text-ink/50">Were you looking for:</p>
+      <p className="text-sm text-ink/70">Were you looking for:</p>
       <ul className="mt-2 flex flex-wrap justify-center gap-2">
         {hits.map((i) => (
           <li key={i.href}>

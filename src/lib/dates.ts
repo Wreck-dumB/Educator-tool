@@ -9,3 +9,9 @@ export const CENTRE_TIME_ZONE = "Australia/Sydney";
 export function todayInCentre(): string {
   return new Date().toLocaleDateString("en-CA", { timeZone: CENTRE_TIME_ZONE });
 }
+
+/** Media/photo consent is re-confirmed every 12 months. */
+export function mediaConsentExpired(consentAt: string | null | undefined): boolean {
+  if (!consentAt) return false;
+  return Date.now() - new Date(consentAt).getTime() > 365 * 86400000;
+}

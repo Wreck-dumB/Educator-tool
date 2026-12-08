@@ -148,12 +148,12 @@ function ChildCard({ child, optimisticStatus, isOnline, onQueueAction, onOptimis
         </span>
       )}
       {effectiveStatus === "signed_out" && (
-        <span className="mt-1 text-xs text-ink/40">Was here · tap to re-sign in</span>
+        <span className="mt-1 text-xs text-ink/70">Was here · tap to re-sign in</span>
       )}
       {!effectiveStatus && !absent && (
-        <span className="mt-1 text-xs text-ink/40">Tap to sign in</span>
+        <span className="mt-1 text-xs text-ink/70">Tap to sign in</span>
       )}
-      {absent && <span className="mt-1 text-xs text-ink/40">Marked absent</span>}
+      {absent && <span className="mt-1 text-xs text-ink/70">Marked absent</span>}
       {failed && (
         <span role="alert" className="mt-1 text-xs font-medium text-red-600">
           {failed}
@@ -162,9 +162,9 @@ function ChildCard({ child, optimisticStatus, isOnline, onQueueAction, onOptimis
       <span
         className={`mt-auto rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest ${
           absent
-            ? "bg-ink/10 text-ink/40"
+            ? "bg-ink/10 text-ink/70"
             : signedIn
-            ? "bg-sage text-white"
+            ? "bg-sage-dark text-white"
             : "bg-coral-light text-coral-dark"
         }`}
       >
@@ -239,7 +239,7 @@ function StaffCard({ staff, currentUserId, isOnline, onQueueAction, optimisticSi
             <span className="ml-1.5 text-[10px] font-normal text-amber-600">(queued)</span>
           )}
         </span>
-        <span className="shrink-0 rounded-full bg-ink/5 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-ink/40">
+        <span className="shrink-0 rounded-full bg-ink/5 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-ink/70">
           {staff.role}
         </span>
       </div>
@@ -249,18 +249,18 @@ function StaffCard({ staff, currentUserId, isOnline, onQueueAction, optimisticSi
         </span>
       )}
       {signedOut && !effectiveSignedIn && (
-        <span className="mt-1 text-xs text-ink/40">Left {formatTime(staff.signed_out_at)}</span>
+        <span className="mt-1 text-xs text-ink/70">Left {formatTime(staff.signed_out_at)}</span>
       )}
       {!effectiveSignedIn && !signedOut && isMe && (
-        <span className="mt-1 text-xs text-ink/40">Tap to sign yourself in</span>
+        <span className="mt-1 text-xs text-ink/70">Tap to sign yourself in</span>
       )}
       {!effectiveSignedIn && !signedOut && !isMe && (
-        <span className="mt-1 text-xs text-ink/40">Not signed in</span>
+        <span className="mt-1 text-xs text-ink/70">Not signed in</span>
       )}
       {canTap && (
         <span
           className={`mt-auto rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest ${
-            effectiveSignedIn ? "bg-sage text-white" : "bg-coral-light text-coral-dark"
+            effectiveSignedIn ? "bg-sage-dark text-white" : "bg-coral-light text-coral-dark"
           }`}
         >
           {effectiveSignedIn ? "Sign Out" : "Sign In"}
@@ -317,7 +317,7 @@ function VisitorForm({ onDone, isOnline, onQueueAction }: VisitorFormProps) {
         <input type="text" placeholder="Company / organisation (optional)" value={company} onChange={(e) => setCompany(e.target.value)} className="rounded-xl border border-coral-light px-3 py-2.5 text-sm text-ink placeholder-ink/30 focus:border-coral focus:outline-none" />
         <input type="text" placeholder="Reason for visit *" value={reason} onChange={(e) => setReason(e.target.value)} required className="rounded-xl border border-coral-light px-3 py-2.5 text-sm text-ink placeholder-ink/30 focus:border-coral focus:outline-none" />
         {error && <p className="text-xs text-coral-dark">{error}</p>}
-        <button type="submit" disabled={pending || !name.trim() || !reason.trim()} className="rounded-full bg-coral py-2.5 text-sm font-semibold text-white hover:bg-coral-dark disabled:opacity-50 transition-colors">
+        <button type="submit" disabled={pending || !name.trim() || !reason.trim()} className="rounded-full bg-coral-dark py-2.5 text-sm font-semibold text-white hover:bg-coral-deep disabled:opacity-50 transition-colors">
           {pending ? "Signing in…" : "Sign In Visitor"}
         </button>
       </div>
@@ -359,9 +359,9 @@ function VisitorCard({ visitor, isOnline, onQueueAction }: VisitorCardProps) {
           <button type="button" onClick={() => setShowDetail(!showDetail)} className="font-display text-base font-semibold text-ink text-left leading-tight hover:text-coral-dark">
             {visitor.name}
           </button>
-          {visitor.company && <p className="text-xs text-ink/50 mt-0.5">{visitor.company}</p>}
+          {visitor.company && <p className="text-xs text-ink/70 mt-0.5">{visitor.company}</p>}
           {showDetail && <p className="mt-1 text-sm text-ink/70 bg-white/70 rounded-lg px-2 py-1">{visitor.reason}</p>}
-          <p className="mt-1 text-xs text-ink/50">
+          <p className="mt-1 text-xs text-ink/70">
             {signedOut
               ? `In ${formatTime(visitor.signed_in_at)} · Out ${formatTime(visitor.signed_out_at)}`
               : `In ${formatTime(visitor.signed_in_at)}`}
@@ -516,7 +516,7 @@ export default function SignInBoard({ children, staff, visitors, currentUserId, 
       <div className="flex items-center justify-between mb-4">
         <div>
           <h1 className="font-display text-2xl font-bold text-ink">Sign In / Out</h1>
-          <p className="text-sm text-ink/50">
+          <p className="text-sm text-ink/70">
             {new Date(today + "T00:00:00").toLocaleDateString("en-AU", {
               weekday: "long",
               day: "numeric",
@@ -541,7 +541,7 @@ export default function SignInBoard({ children, staff, visitors, currentUserId, 
             type="button"
             onClick={() => setTab(t.id)}
             className={`flex-1 rounded-xl py-2.5 text-sm font-semibold transition-colors ${
-              tab === t.id ? "bg-coral text-white" : "text-ink/60 hover:bg-coral-light/50 hover:text-ink"
+              tab === t.id ? "bg-coral-dark text-white" : "text-ink/70 hover:bg-coral-light/50 hover:text-ink"
             }`}
           >
             {t.label}
@@ -558,11 +558,11 @@ export default function SignInBoard({ children, staff, visitors, currentUserId, 
         {tab === "children" && (
           <div className="flex flex-col gap-4">
             {roomGroups.length === 0 ? (
-              <p className="text-center text-sm text-ink/40 py-8">No children enrolled yet.</p>
+              <p className="text-center text-sm text-ink/70 py-8">No children enrolled yet.</p>
             ) : (
               roomGroups.map((group) => (
                 <div key={group.roomId ?? "unassigned"}>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-ink/40">
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-ink/70">
                     {group.roomName}
                   </p>
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
@@ -587,7 +587,7 @@ export default function SignInBoard({ children, staff, visitors, currentUserId, 
         {tab === "staff" && (
           <div className="flex flex-col gap-3">
             {staff.length === 0 ? (
-              <p className="text-center text-sm text-ink/40 py-8">No staff members found. Add staff via Administration → Staff.</p>
+              <p className="text-center text-sm text-ink/70 py-8">No staff members found. Add staff via Team → Staff.</p>
             ) : (
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
                 {staff.map((s) => (
@@ -603,7 +603,7 @@ export default function SignInBoard({ children, staff, visitors, currentUserId, 
                 ))}
               </div>
             )}
-            <p className="text-xs text-ink/30 text-center pt-2">
+            <p className="text-xs text-ink/70 text-center pt-2">
               You can only sign yourself in. 2IC/Director can sign anyone out.
             </p>
           </div>
@@ -614,10 +614,10 @@ export default function SignInBoard({ children, staff, visitors, currentUserId, 
           <div className="flex flex-col gap-3">
             <VisitorForm onDone={refresh} isOnline={isOnline} onQueueAction={queueAction} />
             {visitors.length === 0 ? (
-              <p className="text-center text-sm text-ink/40 py-4">No visitors today.</p>
+              <p className="text-center text-sm text-ink/70 py-4">No visitors today.</p>
             ) : (
               <div className="flex flex-col gap-2">
-                <p className="text-xs font-semibold uppercase tracking-widest text-ink/40">Today&apos;s visitors</p>
+                <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">Today&apos;s visitors</p>
                 {visitors.map((v) => (
                   <VisitorCard key={v.id} visitor={v} isOnline={isOnline} onQueueAction={queueAction} />
                 ))}

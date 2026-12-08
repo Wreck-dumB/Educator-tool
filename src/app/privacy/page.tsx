@@ -12,7 +12,7 @@ export default function PrivacyPolicyPage() {
       <Link href="/login" className="text-sm text-coral-dark hover:underline">← Back</Link>
 
       <h1 className="mt-4 font-display text-4xl font-semibold text-coral-dark">Privacy Policy</h1>
-      <p className="mt-1 text-sm text-ink/50">Effective date: {EFFECTIVE_DATE} · Version 1.3</p>
+      <p className="mt-1 text-sm text-ink/70">Effective date: {EFFECTIVE_DATE} · Version 1.3</p>
 
       <p className="mt-6 text-sm text-ink/70">
         DR. SparkPlay (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) is an early childhood education tool operated as
@@ -270,7 +270,7 @@ export default function PrivacyPolicyPage() {
         </p>
       </Section>
 
-      <div className="mt-10 border-t border-ink/10 pt-6 flex gap-4 text-sm text-ink/50">
+      <div className="mt-10 border-t border-ink/10 pt-6 flex gap-4 text-sm text-ink/70">
         <Link href="/terms" className="hover:text-coral-dark hover:underline">Terms of Service</Link>
         <Link href="/login" className="hover:text-coral-dark hover:underline">Back to app</Link>
       </div>

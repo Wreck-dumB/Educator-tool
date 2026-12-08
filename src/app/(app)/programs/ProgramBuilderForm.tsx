@@ -200,7 +200,7 @@ export default function ProgramBuilderForm({ initialStartDate, initialEndDate, i
       {!draft && (
         <div className="mt-4">
           <p className="block text-sm font-medium text-ink/70">Segments of the day</p>
-          <p className="mt-0.5 text-xs text-ink/50">
+          <p className="mt-0.5 text-xs text-ink/70">
             How should the day be broken up? Every weekday in the program gets one entry per segment below.
           </p>
           <div className="mt-2 space-y-1.5">
@@ -217,7 +217,7 @@ export default function ProgramBuilderForm({ initialStartDate, initialEndDate, i
                   type="button"
                   disabled={index === 0}
                   onClick={() => handleMoveBlock(index, "up")}
-                  className="shrink-0 text-xs text-ink/30 hover:text-coral-dark disabled:opacity-20"
+                  className="shrink-0 text-xs text-ink/70 hover:text-coral-dark disabled:opacity-20"
                   title="Move up"
                 >
                   ▲
@@ -226,7 +226,7 @@ export default function ProgramBuilderForm({ initialStartDate, initialEndDate, i
                   type="button"
                   disabled={index === blocks.length - 1}
                   onClick={() => handleMoveBlock(index, "down")}
-                  className="shrink-0 text-xs text-ink/30 hover:text-coral-dark disabled:opacity-20"
+                  className="shrink-0 text-xs text-ink/70 hover:text-coral-dark disabled:opacity-20"
                   title="Move down"
                 >
                   ▼
@@ -235,7 +235,7 @@ export default function ProgramBuilderForm({ initialStartDate, initialEndDate, i
                   type="button"
                   disabled={blocks.length <= 1}
                   onClick={() => handleRemoveBlock(index)}
-                  className="shrink-0 text-xs text-ink/30 hover:text-coral-dark disabled:opacity-20"
+                  className="shrink-0 text-xs text-ink/70 hover:text-coral-dark disabled:opacity-20"
                   title="Remove segment"
                 >
                   ✕
@@ -246,7 +246,7 @@ export default function ProgramBuilderForm({ initialStartDate, initialEndDate, i
           <button
             type="button"
             onClick={handleAddBlock}
-            className="mt-2 rounded-full border border-dashed border-coral-light px-3 py-1 text-xs font-medium text-ink/50 hover:border-coral hover:text-coral-dark"
+            className="mt-2 rounded-full border border-dashed border-coral-light px-3 py-1 text-xs font-medium text-ink/70 hover:border-coral hover:text-coral-dark"
           >
             + Add segment
           </button>
@@ -283,13 +283,13 @@ export default function ProgramBuilderForm({ initialStartDate, initialEndDate, i
           <div className="space-y-3">
             {Object.entries(entriesByDay).map(([day, entries]) => (
               <div key={day} className="rounded-xl bg-cream-dark/40 p-3">
-                <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">
+                <p className="text-xs font-semibold uppercase tracking-wide text-ink/70">
                   {new Date(day).toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" })}
                 </p>
                 {entries.map((e, idx) => (
                   <div key={idx} className="mt-2">
                     {e.blockKey && blockLabelByKey.has(e.blockKey) && (
-                      <p className="text-[10px] font-semibold uppercase tracking-wider text-coral-dark/60">
+                      <p className="text-[10px] font-semibold uppercase tracking-wider text-coral-dark">
                         {blockLabelByKey.get(e.blockKey)}
                       </p>
                     )}

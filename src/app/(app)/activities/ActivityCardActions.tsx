@@ -33,7 +33,7 @@ export default function ActivityCardActions({
         onClick={handleArchive}
         disabled={archivePending || deletePending}
         title={isArchived ? "Unarchive" : "Archive (hide from list)"}
-        className="flex h-9 w-9 items-center justify-center rounded-xl border border-ink/15 text-sm text-ink/40 hover:border-ink/30 hover:text-ink/60 disabled:opacity-40"
+        className="flex h-9 w-9 items-center justify-center rounded-xl border border-ink/15 text-sm text-ink/70 hover:border-ink/30 hover:text-ink/70 disabled:opacity-40"
       >
         {archivePending ? "…" : isArchived ? "↩" : "📦"}
       </button>
@@ -42,7 +42,7 @@ export default function ActivityCardActions({
         onClick={handleDelete}
         disabled={archivePending || deletePending}
         title="Delete permanently"
-        className="flex h-9 w-9 items-center justify-center rounded-xl border border-ink/15 text-sm text-ink/40 hover:border-coral/40 hover:text-coral-dark disabled:opacity-40"
+        className="flex h-9 w-9 items-center justify-center rounded-xl border border-ink/15 text-sm text-ink/70 hover:border-coral/40 hover:text-coral-dark disabled:opacity-40"
       >
         {deletePending ? "…" : "✕"}
       </button>

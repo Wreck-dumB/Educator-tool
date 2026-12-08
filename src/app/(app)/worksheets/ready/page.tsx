@@ -11,7 +11,7 @@ export default function ReadyPrintablesPage() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="font-display text-3xl font-semibold text-coral-dark">Ready-to-print Sheets</h1>
-          <p className="mt-1 max-w-2xl text-sm text-ink/60">
+          <p className="mt-1 max-w-2xl text-sm text-ink/70">
             {PRINTABLE_LIBRARY.length} ready-made activity sheets for Kindy and school readiness: pre-writing, scissor skills,
             fine motor, early maths, thinking puzzles, letters and sounds. Add children&apos;s names and pick a picture theme,
             then print. <strong>These never use AI credits.</strong>

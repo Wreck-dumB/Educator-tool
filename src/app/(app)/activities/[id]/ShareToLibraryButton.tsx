@@ -59,7 +59,7 @@ export default function ShareToLibraryButton({ activityId, initialSubmission }: 
           Not approved for the community library
         </span>
         {submission.admin_rejection_reason && (
-          <p className="text-xs text-ink/50">{submission.admin_rejection_reason}</p>
+          <p className="text-xs text-ink/70">{submission.admin_rejection_reason}</p>
         )}
       </div>
     );

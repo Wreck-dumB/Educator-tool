@@ -57,9 +57,9 @@ export default async function OccupancyPage() {
       <div className="flex items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-3xl font-semibold text-coral-dark">Occupancy</h1>
-          <p className="mt-1 text-sm text-ink/60">Enrolled vs capacity per room, and today&apos;s attendance.</p>
+          <p className="mt-1 text-sm text-ink/70">Enrolled vs capacity per room, and today&apos;s attendance.</p>
         </div>
-        <Link href="/rooms" className="rounded-full border border-coral-light px-4 py-1.5 text-sm font-medium text-ink/60 hover:bg-coral-light transition-colors">
+        <Link href="/rooms" className="rounded-full border border-coral-light px-4 py-1.5 text-sm font-medium text-ink/70 hover:bg-coral-light transition-colors">
           Manage rooms →
         </Link>
       </div>
@@ -74,14 +74,14 @@ export default async function OccupancyPage() {
         ].map((stat) => (
           <div key={stat.label} className={`rounded-2xl border border-coral-light bg-white p-4 text-center ${cardClass}`}>
             <p className={`font-display text-3xl font-bold ${stat.color}`}>{stat.value}</p>
-            <p className="mt-0.5 text-xs font-semibold uppercase tracking-widest text-ink/40">{stat.label}</p>
+            <p className="mt-0.5 text-xs font-semibold uppercase tracking-widest text-ink/70">{stat.label}</p>
           </div>
         ))}
       </div>
 
       {rooms.length === 0 ? (
         <div className={`mt-6 p-5 ${cardClass}`}>
-          <p className="text-sm text-ink/50">No rooms set up yet.</p>
+          <p className="text-sm text-ink/70">No rooms set up yet.</p>
           <Link href="/rooms" className="mt-2 inline-block text-sm font-medium text-coral-dark hover:underline">
             Add rooms →
           </Link>
@@ -103,7 +103,7 @@ export default async function OccupancyPage() {
                   <div>
                     <h2 className="font-display text-lg font-semibold text-ink">{room.name}</h2>
                     {(room.min_age_months != null || room.max_age_months != null) && (
-                      <p className="text-xs text-ink/40">
+                      <p className="text-xs text-ink/70">
                         {room.min_age_months != null ? ageLabel(room.min_age_months) : "0m"}
                         {" – "}
                         {room.max_age_months != null ? ageLabel(room.max_age_months) : "school age"}
@@ -116,18 +116,18 @@ export default async function OccupancyPage() {
                 {/* Stats row */}
                 <div className="mt-3 flex flex-wrap gap-4 text-sm">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-widest text-ink/40">Enrolled</p>
+                    <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">Enrolled</p>
                     <p className={`text-2xl font-bold font-display ${overfull ? "text-coral-dark" : "text-ink"}`}>
-                      {enrolled.length}{cap !== null ? <span className="text-sm font-normal text-ink/40">/{cap}</span> : null}
+                      {enrolled.length}{cap !== null ? <span className="text-sm font-normal text-ink/70">/{cap}</span> : null}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-widest text-ink/40">On site</p>
+                    <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">On site</p>
                     <p className="text-2xl font-bold font-display text-sage-dark">{onSite.length}</p>
                   </div>
                   {vacancies !== null && (
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-widest text-ink/40">Vacancies</p>
+                      <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">Vacancies</p>
                       <p className={`text-2xl font-bold font-display ${vacancies === 0 ? "text-coral-dark" : "text-sage-dark"}`}>
                         {vacancies}
                       </p>
@@ -135,7 +135,7 @@ export default async function OccupancyPage() {
                   )}
                   {absent.length > 0 && (
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-widest text-ink/40">Absent</p>
+                      <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">Absent</p>
                       <p className="text-2xl font-bold font-display text-amber-600">{absent.length}</p>
                     </div>
                   )}
@@ -150,7 +150,7 @@ export default async function OccupancyPage() {
                         style={{ width: `${Math.min(100, fillPct)}%` }}
                       />
                     </div>
-                    <p className="mt-1 text-xs text-ink/40">{fillPct}% full</p>
+                    <p className="mt-1 text-xs text-ink/70">{fillPct}% full</p>
                   </div>
                 )}
 
@@ -169,7 +169,7 @@ export default async function OccupancyPage() {
                             signedInIds.has(c.id)
                               ? "bg-sage-light text-sage-dark"
                               : absentIds.has(c.id)
-                              ? "bg-ink/5 text-ink/40 line-through"
+                              ? "bg-ink/5 text-ink/70 line-through"
                               : "bg-coral-light text-coral-dark"
                           }`}
                         >
@@ -177,7 +177,7 @@ export default async function OccupancyPage() {
                         </Link>
                       ))}
                     </div>
-                    <p className="mt-1 text-[10px] text-ink/30">Green = on site · Red = not yet arrived · Strikethrough = absent</p>
+                    <p className="mt-1 text-[10px] text-ink/70">Green = on site · Red = not yet arrived · Strikethrough = absent</p>
                   </details>
                 )}
 
@@ -193,8 +193,8 @@ export default async function OccupancyPage() {
           {/* Unassigned */}
           {(enrolledByRoom.get(null)?.length ?? 0) > 0 && (
             <div className={`rounded-2xl border border-ink/10 bg-white p-4 ${cardClass}`}>
-              <h2 className="font-display text-lg font-semibold text-ink/50">Unassigned room</h2>
-              <p className="text-sm text-ink/40">{enrolledByRoom.get(null)!.length} children have no room assigned.</p>
+              <h2 className="font-display text-lg font-semibold text-ink/70">Unassigned room</h2>
+              <p className="text-sm text-ink/70">{enrolledByRoom.get(null)!.length} children have no room assigned.</p>
               <Link href="/children" className="mt-1 text-xs text-coral-dark hover:underline">
                 Assign rooms →
               </Link>

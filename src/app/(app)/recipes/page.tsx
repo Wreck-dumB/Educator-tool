@@ -39,7 +39,7 @@ export default async function RecipesPage() {
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Recipes</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Generate child-friendly recipes for snacks, meals, or cooking activities. Allergens and
         choking-hazard notes are always shown — always verify against each child&apos;s enrolment
         record before serving.
@@ -54,7 +54,7 @@ export default async function RecipesPage() {
       </div>
 
       <div className="mt-6 space-y-3">
-        {recipes.length === 0 && <p className="text-sm text-ink/50">No recipes saved yet.</p>}
+        {recipes.length === 0 && <p className="text-sm text-ink/70">No recipes saved yet.</p>}
         {recipes.map((r) => (
           <div key={r.id} className={`p-4 ${cardClass}`}>
             <div className="flex items-start justify-between gap-3">

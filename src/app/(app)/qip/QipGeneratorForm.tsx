@@ -131,7 +131,7 @@ export default function QipGeneratorForm({ qipId }: { qipId: string }) {
 
       {suggestions.length > 0 && (
         <div className="mt-4 space-y-3">
-          <p className="text-sm text-ink/60">Review and pick which to add to your plan:</p>
+          <p className="text-sm text-ink/70">Review and pick which to add to your plan:</p>
           {suggestions.map((item, idx) => (
             <label
               key={idx}
@@ -144,14 +144,14 @@ export default function QipGeneratorForm({ qipId }: { qipId: string }) {
                 className="mt-1"
               />
               <div className="min-w-0">
-                <p className="text-xs font-medium uppercase tracking-wide text-ink/40">
+                <p className="text-xs font-medium uppercase tracking-wide text-ink/70">
                   QA{item.qualityAreaNumber}
                   {item.standardCode ? ` · ${item.standardCode}` : ""} ·{" "}
                   {item.itemType === "strength" ? "Strength" : "Improvement"}
                 </p>
                 <p className="mt-0.5 text-sm text-ink/80">{item.description}</p>
                 {item.itemType === "improvement" && (
-                  <div className="mt-1 space-y-0.5 text-xs text-ink/60">
+                  <div className="mt-1 space-y-0.5 text-xs text-ink/70">
                     {item.successMeasure && <p>How we&apos;ll know: {item.successMeasure}</p>}
                     {item.timeframe && <p>Timeframe: {item.timeframe}</p>}
                     {item.steps.length > 0 && <p>Steps: {item.steps.join("; ")}</p>}

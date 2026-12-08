@@ -54,7 +54,7 @@ export default async function IncidentReportsPage({
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Incident reports</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Structured records under Regulation 87 of the Education and Care Services National
         Regulations 2011. Child incident records must be kept confidential until the child turns 25.
         Staff incident records are governed by your state WHS legislation.
@@ -81,7 +81,7 @@ export default async function IncidentReportsPage({
         <h2 className="font-display text-lg font-semibold text-ink">
           Children — incident / injury / trauma / illness
         </h2>
-        <p className="mt-0.5 text-xs text-ink/50">
+        <p className="mt-0.5 text-xs text-ink/70">
           Reg 87: complete within 24 hours · Keep confidential until the child turns 25 · Notify
           parents as soon as practicable
         </p>
@@ -93,7 +93,7 @@ export default async function IncidentReportsPage({
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-sm font-medium text-ink/70">Child</label>
-                <select name="child_id" required className={inputClass}>
+                <select aria-label="Child" name="child_id" required className={inputClass}>
                   <option value="">Select…</option>
                   {children.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -104,7 +104,7 @@ export default async function IncidentReportsPage({
               </div>
               <div>
                 <label className="block text-sm font-medium text-ink/70">Type</label>
-                <select name="record_type" required defaultValue="incident" className={inputClass}>
+                <select aria-label="Type" name="record_type" required defaultValue="incident" className={inputClass}>
                   {Object.entries(RECORD_TYPE_LABELS).map(([value, label]) => (
                     <option key={value} value={value}>
                       {label}
@@ -117,7 +117,7 @@ export default async function IncidentReportsPage({
               <label className="block text-sm font-medium text-ink/70">
                 Date and time it occurred
               </label>
-              <input name="occurred_at" type="datetime-local" required className={inputClass} />
+              <input aria-label="Date and time it occurred" name="occurred_at" type="datetime-local" required className={inputClass} />
             </div>
             <input name="location" type="text" placeholder="Location" className={inputClass} />
             <textarea
@@ -135,8 +135,8 @@ export default async function IncidentReportsPage({
             />
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs text-ink/50">Parent notified at</label>
-                <input name="parent_notified_at" type="datetime-local" className={inputClass} />
+                <label className="block text-xs text-ink/70">Parent notified at</label>
+                <input aria-label="Parent notified at" name="parent_notified_at" type="datetime-local" className={inputClass} />
               </div>
               <input
                 name="parent_notification_method"
@@ -204,7 +204,7 @@ export default async function IncidentReportsPage({
                   <label className="block text-xs text-amber-700">
                     Date and time of report (if made)
                   </label>
-                  <input
+                  <input aria-label="Date and time of report (if made)"
                     type="datetime-local"
                     name="mandatory_report_at"
                     className="mt-0.5 w-full rounded-xl border border-amber-300 bg-white px-3 py-2 text-sm text-ink focus:border-amber-500 focus:outline-none"
@@ -223,7 +223,7 @@ export default async function IncidentReportsPage({
               <p className="text-xs font-bold uppercase tracking-wide text-ink/70">
                 Regulatory authority notification (Reg 176)
               </p>
-              <p className="text-xs text-ink/60">
+              <p className="text-xs text-ink/70">
                 Reg 176 of the Education and Care Services National Regulations requires the
                 approved provider to notify the regulatory authority as soon as practicable (and
                 within 24 hours) of a{" "}
@@ -245,8 +245,8 @@ export default async function IncidentReportsPage({
               </label>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs text-ink/50">Date and time of notification</label>
-                  <input
+                  <label className="block text-xs text-ink/70">Date and time of notification</label>
+                  <input aria-label="Date and time of notification"
                     type="datetime-local"
                     name="regulatory_authority_notified_at"
                     className={`mt-0.5 ${inputClass}`}
@@ -259,7 +259,7 @@ export default async function IncidentReportsPage({
                   className={`${inputClass} mt-5`}
                 />
               </div>
-              <p className="text-xs text-ink/40">
+              <p className="text-xs text-ink/70">
                 NSW: notify the NSW Regulatory Authority via the National Quality Agenda IT System
                 (NQA ITS) or by phone on 1800 619 113. Retain a copy of all notifications.
               </p>
@@ -284,13 +284,13 @@ export default async function IncidentReportsPage({
             {/* ── Authenticated sign-off ──────────────────────────── */}
             <fieldset className="rounded-xl border-2 border-coral bg-coral-light/20 p-4 space-y-3">
               <legend className="px-1 text-sm font-semibold text-coral-dark">Your signature (required — Reg 87)</legend>
-              <p className="text-xs text-ink/60">
+              <p className="text-xs text-ink/70">
                 Tied to your logged-in account and timestamped. The free-text name above goes on the
                 printed record; this sign-off creates the auditable authentication trail.
               </p>
               <div>
                 <label className="block text-xs font-medium text-ink/70 mb-1">Full legal name (type to sign)</label>
-                <input
+                <input aria-label="Full legal name (type to sign)"
                   type="text"
                   name="submitter_typed_name"
                   required
@@ -322,7 +322,7 @@ export default async function IncidentReportsPage({
 
         <ul className="mt-4 divide-y divide-coral-light">
           {childReports.length === 0 && (
-            <p className="py-3 text-sm text-ink/50">No records yet.</p>
+            <li className="py-3 text-sm text-ink/70">No records yet.</li>
           )}
           {childReports.map((r) => {
             const child = children.find((c) => c.id === r.child_id);
@@ -355,7 +355,7 @@ export default async function IncidentReportsPage({
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-ink/50">
+                    <p className="text-xs text-ink/70">
                       {new Date(r.occurred_at).toLocaleString("en-AU")}
                     </p>
                     <p className="mt-1 text-sm text-ink/80">{r.description}</p>
@@ -367,7 +367,7 @@ export default async function IncidentReportsPage({
                         Notifiable? Start the 24-hour regulator notification →
                       </a>
                     )}
-                    <p className="mt-1 text-xs text-ink/40">
+                    <p className="mt-1 text-xs text-ink/70">
                       {r.parent_notified_at
                         ? `Parent notified ${new Date(r.parent_notified_at).toLocaleString("en-AU")} via ${r.parent_notification_method ?? "unknown"}`
                         : "Parent not yet notified"}
@@ -387,7 +387,7 @@ export default async function IncidentReportsPage({
                         <p className="text-xs text-sage-dark">
                           ✓ Director countersigned by {r.director_typed_name} ·{" "}
                           {new Date(r.director_signed_at).toLocaleString("en-AU", { dateStyle: "short", timeStyle: "short" })}
-                          {r.director_notes && <span className="text-ink/50"> — {r.director_notes}</span>}
+                          {r.director_notes && <span className="text-ink/70"> — {r.director_notes}</span>}
                         </p>
                       ) : isDirectorOrAbove ? (
                         <details className="mt-1.5">
@@ -408,7 +408,7 @@ export default async function IncidentReportsPage({
                               placeholder="Notes (optional)"
                               className="w-full rounded-xl border border-coral-light px-3 py-1.5 text-xs focus:border-coral focus:outline-none"
                             />
-                            <button type="submit" className="rounded-xl bg-coral px-3 py-1.5 text-xs font-semibold text-white hover:bg-coral-dark">
+                            <button type="submit" className="rounded-xl bg-coral-dark px-3 py-1.5 text-xs font-semibold text-white hover:bg-coral-deep">
                               Countersign as director
                             </button>
                           </form>
@@ -421,7 +421,7 @@ export default async function IncidentReportsPage({
                           ✓ Parent acknowledged by {r.parent_acknowledged_by_name} ·{" "}
                           {new Date(r.parent_acknowledged_at).toLocaleString("en-AU", { dateStyle: "short", timeStyle: "short" })}
                           {r.parent_acknowledgement_method && (
-                            <span className="text-ink/50"> ({r.parent_acknowledgement_method.replace(/_/g, " ")})</span>
+                            <span className="text-ink/70"> ({r.parent_acknowledgement_method.replace(/_/g, " ")})</span>
                           )}
                         </p>
                       ) : (
@@ -500,9 +500,9 @@ export default async function IncidentReportsPage({
             <a href="tel:131050" className="rounded-full bg-coral-light border border-coral px-3 py-1 text-xs font-bold text-coral-dark hover:bg-coral/20">
               SafeWork NSW: 13 10 50
             </a>
-            <span className="text-ink/50">Available 24/7 for notifiable incidents</span>
+            <span className="text-ink/70">Available 24/7 for notifiable incidents</span>
           </div>
-          <p className="text-ink/50">
+          <p className="text-ink/70">
             This record does not notify SafeWork NSW — you must call them directly. Preserve the
             site and any physical evidence until SafeWork NSW says it is safe to disturb.
           </p>
@@ -531,7 +531,7 @@ export default async function IncidentReportsPage({
               <label className="block text-sm font-medium text-ink/70">
                 Date and time it occurred
               </label>
-              <input name="occurred_at" type="datetime-local" required className={inputClass} />
+              <input aria-label="Date and time it occurred" name="occurred_at" type="datetime-local" required className={inputClass} />
             </div>
             <input name="location" type="text" placeholder="Location" className={inputClass} />
             <textarea
@@ -613,7 +613,7 @@ export default async function IncidentReportsPage({
               <legend className="px-1 text-sm font-semibold text-coral-dark">Your signature (required)</legend>
               <div>
                 <label className="block text-xs font-medium text-ink/70 mb-1">Full legal name (type to sign)</label>
-                <input
+                <input aria-label="Full legal name (type to sign)"
                   type="text"
                   name="submitter_typed_name"
                   required
@@ -640,7 +640,7 @@ export default async function IncidentReportsPage({
 
         <ul className="mt-4 divide-y divide-coral-light">
           {staffReports.length === 0 && (
-            <p className="py-3 text-sm text-ink/50">No reports yet.</p>
+            <p className="py-3 text-sm text-ink/70">No reports yet.</p>
           )}
           {staffReports.map((r) => (
             <li key={r.id} className="py-3">
@@ -654,7 +654,7 @@ export default async function IncidentReportsPage({
                       </span>
                     )}
                   </p>
-                  <p className="text-xs text-ink/50">
+                  <p className="text-xs text-ink/70">
                     {new Date(r.occurred_at).toLocaleString("en-AU")}
                   </p>
                   <p className="mt-1 text-sm text-ink/80">{r.description}</p>
@@ -673,7 +673,7 @@ export default async function IncidentReportsPage({
                       <p className="text-xs text-sage-dark">
                         ✓ Director countersigned by {r.director_typed_name} ·{" "}
                         {new Date(r.director_signed_at).toLocaleString("en-AU", { dateStyle: "short", timeStyle: "short" })}
-                        {r.director_notes && <span className="text-ink/50"> — {r.director_notes}</span>}
+                        {r.director_notes && <span className="text-ink/70"> — {r.director_notes}</span>}
                       </p>
                     ) : isDirectorOrAbove ? (
                       <details className="mt-1.5">
@@ -694,7 +694,7 @@ export default async function IncidentReportsPage({
                             placeholder="Notes (optional)"
                             className="w-full rounded-xl border border-coral-light px-3 py-1.5 text-xs focus:border-coral focus:outline-none"
                           />
-                          <button type="submit" className="rounded-xl bg-coral px-3 py-1.5 text-xs font-semibold text-white hover:bg-coral-dark">
+                          <button type="submit" className="rounded-xl bg-coral-dark px-3 py-1.5 text-xs font-semibold text-white hover:bg-coral-deep">
                             Countersign as director
                           </button>
                         </form>

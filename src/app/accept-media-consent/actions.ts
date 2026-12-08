@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
-import { sendEmail } from "@/lib/email";
+import { sendEmail, escapeHtml } from "@/lib/email";
 
 export async function acceptMediaConsent(formData?: FormData) {
   const supabase = await createClient();
@@ -62,8 +62,8 @@ export async function withdrawMediaConsent(): Promise<{ error?: string; success?
             <div style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px">
               <h2 style="color:#E8614A;margin-bottom:8px">Photo/media consent withdrawn</h2>
               <p style="color:#444;line-height:1.6">
-                <strong>${profile?.display_name ?? user.email ?? "A user"}</strong> has withdrawn their
-                photo/media consent on DR. SparkPlay (recorded ${new Date().toLocaleDateString("en-AU")}).
+                <strong>${escapeHtml(profile?.display_name ?? user.email ?? "A user")}</strong> has withdrawn their
+                photo/media consent on DR. SparkPlay (recorded ${new Date().toLocaleDateString("en-AU", { timeZone: "Australia/Sydney" })}).
                 Please follow up directly — this only records the request, it does not automatically
                 change anything else in the app.
               </p>

@@ -8,7 +8,7 @@ export default function AuslanPage() {
     <div className="mx-auto max-w-3xl print:max-w-none">
       <div className="print:hidden">
         <h1 className="font-display text-3xl font-semibold text-coral-dark">Auslan Dictionary</h1>
-        <p className="mt-1 text-sm text-ink/60">
+        <p className="mt-1 text-sm text-ink/70">
           Search everyday early-childhood words, watch the real Auslan sign demonstrated on video, and
           print picture cards as visual aids for your room. Every printed card includes a QR code —
           point a phone at the card on the wall and the sign&apos;s video demonstration opens.

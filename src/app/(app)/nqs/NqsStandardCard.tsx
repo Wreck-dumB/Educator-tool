@@ -65,7 +65,7 @@ export default function NqsStandardCard({
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-ink/40 font-mono">{code}</span>
+            <span className="text-xs font-bold text-ink/70 font-mono">{code}</span>
             <button
               type="button"
               onClick={() => setExpanded(!expanded)}
@@ -75,7 +75,7 @@ export default function NqsStandardCard({
             </button>
           </div>
           {expanded && (
-            <p className="mt-1 text-xs text-ink/60 leading-relaxed">{text}</p>
+            <p className="mt-1 text-xs text-ink/70 leading-relaxed">{text}</p>
           )}
         </div>
         <div className="flex items-center gap-1 shrink-0">
@@ -89,7 +89,7 @@ export default function NqsStandardCard({
               className={`px-2.5 py-1 rounded-full border text-xs font-medium transition-all ${
                 rating === opt.value
                   ? opt.color + " ring-2 ring-offset-1 ring-current"
-                  : "bg-white border-ink/15 text-ink/40 hover:border-ink/30"
+                  : "bg-white border-ink/15 text-ink/70 hover:border-ink/30"
               }`}
             >
               {opt.value === "working_towards" ? "WT" : opt.value === "meeting" ? "M" : "E"}
@@ -100,8 +100,8 @@ export default function NqsStandardCard({
 
       {rating && (
         <div className="mt-3">
-          <label className="block text-xs font-medium text-ink/50 mb-1">Evidence notes</label>
-          <textarea
+          <label className="block text-xs font-medium text-ink/70 mb-1">Evidence notes</label>
+          <textarea aria-label="Evidence notes"
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             onBlur={handleNotesBlur}
@@ -113,10 +113,10 @@ export default function NqsStandardCard({
       )}
 
       {!rating && (
-        <p className="mt-2 text-xs text-ink/30">Click WT / M / E to rate this standard</p>
+        <p className="mt-2 text-xs text-ink/70">Click WT / M / E to rate this standard</p>
       )}
 
-      {pending && <p className="mt-1 text-xs text-ink/30">Saving…</p>}
+      {pending && <p className="mt-1 text-xs text-ink/70">Saving…</p>}
 
       {ratingOption && !expanded && (
         <p className="mt-1 text-xs">

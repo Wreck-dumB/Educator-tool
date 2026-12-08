@@ -108,6 +108,7 @@ export function NewBSPForm({ children }: { children: Child[] }) {
       <div className={`${cardClass} px-4 py-4`}>
         <h2 className="font-display text-sm font-semibold text-ink">Child</h2>
         <select
+          aria-label="Child"
           value={childId}
           onChange={(e) => handleChildChange(e.target.value)}
           className="mt-2 w-full rounded-xl border border-coral-light px-3 py-2.5 text-sm text-ink focus:border-coral focus:outline-none"
@@ -121,10 +122,10 @@ export function NewBSPForm({ children }: { children: Child[] }) {
 
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
               Child&apos;s strengths
             </label>
-            <textarea
+            <textarea aria-label="Child&apos;s strengths"
               value={strengths}
               onChange={(e) => setStrengths(e.target.value)}
               rows={2}
@@ -133,10 +134,10 @@ export function NewBSPForm({ children }: { children: Child[] }) {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
               Current interests
             </label>
-            <textarea
+            <textarea aria-label="Current interests"
               value={interests}
               onChange={(e) => setInterests(e.target.value)}
               rows={2}
@@ -150,13 +151,13 @@ export function NewBSPForm({ children }: { children: Child[] }) {
       {/* Behaviour details */}
       <div className={`${cardClass} px-4 py-4`}>
         <h2 className="font-display text-sm font-semibold text-ink">Behaviour details</h2>
-        <p className="mt-0.5 text-xs text-ink/50">
+        <p className="mt-0.5 text-xs text-ink/70">
           The more detail here, the better the AI-generated strategies will be.
         </p>
 
         <div className="mt-3 space-y-3">
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
               Describe the behaviour <span className="text-coral">*</span>
             </label>
             <textarea
@@ -171,10 +172,10 @@ export function NewBSPForm({ children }: { children: Child[] }) {
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+              <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
                 Known triggers
               </label>
-              <textarea
+              <textarea aria-label="Known triggers"
                 value={triggers}
                 onChange={(e) => setTriggers(e.target.value)}
                 rows={2}
@@ -183,10 +184,10 @@ export function NewBSPForm({ children }: { children: Child[] }) {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+              <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
                 Frequency
               </label>
-              <select
+              <select aria-label="Frequency"
                 value={frequency}
                 onChange={(e) => setFrequency(e.target.value)}
                 className="w-full rounded-xl border border-coral-light px-3 py-2.5 text-sm text-ink focus:border-coral focus:outline-none"
@@ -201,10 +202,10 @@ export function NewBSPForm({ children }: { children: Child[] }) {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
               Hypothesised function
             </label>
-            <textarea
+            <textarea aria-label="Hypothesised function"
               value={behaviourFunction}
               onChange={(e) => setBehaviourFunction(e.target.value)}
               rows={2}
@@ -220,7 +221,7 @@ export function NewBSPForm({ children }: { children: Child[] }) {
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 className="font-display text-sm font-semibold text-ink">Strategies</h2>
-            <p className="mt-0.5 text-xs text-ink/50">
+            <p className="mt-0.5 text-xs text-ink/70">
               Generate AI-suggested strategies then edit before saving.
             </p>
           </div>
@@ -228,7 +229,7 @@ export function NewBSPForm({ children }: { children: Child[] }) {
             type="button"
             onClick={handleGenerate}
             disabled={generating || !canGenerate}
-            className="shrink-0 rounded-xl bg-sage px-4 py-2 text-sm font-semibold text-white hover:bg-sage-dark disabled:cursor-not-allowed disabled:opacity-50"
+            className="shrink-0 rounded-xl bg-sage-dark px-4 py-2 text-sm font-semibold text-white hover:bg-sage-deep disabled:cursor-not-allowed disabled:opacity-50"
           >
             {generating ? "Generating…" : "✨ Generate strategies"}
           </button>
@@ -237,17 +238,17 @@ export function NewBSPForm({ children }: { children: Child[] }) {
           <p className="mt-2 text-xs text-coral-dark">{generateError}</p>
         )}
         {!canGenerate && (
-          <p className="mt-1 text-xs text-ink/30">
+          <p className="mt-1 text-xs text-ink/70">
             Complete the behaviour description above to enable generation.
           </p>
         )}
 
         <div className="mt-4 space-y-3">
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
               Educator strategies — what we will do at the service
             </label>
-            <textarea
+            <textarea aria-label="Educator strategies — what we will do at the service"
               value={educatorStrategies}
               onChange={(e) => setEducatorStrategies(e.target.value)}
               rows={5}
@@ -257,9 +258,9 @@ export function NewBSPForm({ children }: { children: Child[] }) {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
               Suggested family strategies{" "}
-              <span className="font-normal normal-case text-ink/40">
+              <span className="font-normal normal-case text-ink/70">
                 (shared with parents — they can add their own)
               </span>
             </label>
@@ -273,10 +274,10 @@ export function NewBSPForm({ children }: { children: Child[] }) {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
               Environment adjustments
             </label>
-            <textarea
+            <textarea aria-label="Environment adjustments"
               value={environmentAdjustments}
               onChange={(e) => setEnvironmentAdjustments(e.target.value)}
               rows={3}
@@ -292,7 +293,7 @@ export function NewBSPForm({ children }: { children: Child[] }) {
         <h2 className="font-display text-sm font-semibold text-ink">
           External support professionals
         </h2>
-        <p className="mt-0.5 text-xs text-ink/50">
+        <p className="mt-0.5 text-xs text-ink/70">
           Recommendations from speech pathologists, OTs, NDIS providers, inclusion support, etc.
         </p>
         <textarea
@@ -308,23 +309,23 @@ export function NewBSPForm({ children }: { children: Child[] }) {
       <div className={`${cardClass} px-4 py-4`}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+            <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
               Review date
             </label>
-            <input
+            <input aria-label="Review date"
               type="date"
               value={reviewDate}
               onChange={(e) => setReviewDate(e.target.value)}
               className="rounded-xl border border-coral-light px-3 py-2 text-sm text-ink focus:border-coral focus:outline-none"
             />
-            <p className="mt-1 text-xs text-ink/40">Recommended: 4–6 weeks from today</p>
+            <p className="mt-1 text-xs text-ink/70">Recommended: 4–6 weeks from today</p>
           </div>
           <div className="flex gap-2">
             <button
               type="button"
               onClick={() => handleSubmit("draft")}
               disabled={isSaving}
-              className="rounded-xl border border-coral-light px-4 py-2 text-sm font-semibold text-ink/60 hover:bg-coral-light/20 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-xl border border-coral-light px-4 py-2 text-sm font-semibold text-ink/70 hover:bg-coral-light/20 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isSaving ? "Saving…" : "Save as draft"}
             </button>
@@ -332,13 +333,13 @@ export function NewBSPForm({ children }: { children: Child[] }) {
               type="button"
               onClick={() => handleSubmit("active")}
               disabled={isSaving || !behaviourDesc.trim() || !educatorStrategies.trim()}
-              className="rounded-xl bg-coral px-4 py-2 text-sm font-semibold text-white hover:bg-coral-dark disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-xl bg-coral-dark px-4 py-2 text-sm font-semibold text-white hover:bg-coral-deep disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isSaving ? "Saving…" : "Activate plan →"}
             </button>
           </div>
         </div>
-        <p className="mt-2 text-xs text-ink/40">
+        <p className="mt-2 text-xs text-ink/70">
           Activating makes the plan visible in the parent portal. Parents can add their home
           strategies and acknowledge the plan.
         </p>

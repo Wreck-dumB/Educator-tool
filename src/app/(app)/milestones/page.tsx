@@ -20,7 +20,7 @@ export default async function MilestonesPage() {
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Developmental milestones</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         A general guide to typical physical, language, social-emotional, and cognitive development
         from birth to 18 years — separate from the EYLF outcomes, which are curriculum dispositions
         without expected ages. Birth-to-5 sourced from Australian health-system guidance (Sydney
@@ -47,7 +47,7 @@ export default async function MilestonesPage() {
                   if (items.length === 0) return null;
                   return (
                     <div key={domain}>
-                      <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-ink/70">
                         {getMilestoneDomainIcon(domain)} {getMilestoneDomainLabel(domain)}
                       </p>
                       <ul className="mt-1 list-disc space-y-0.5 pl-4 text-sm text-ink/80">

@@ -44,7 +44,7 @@ export default async function BillingPage({
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-semibold text-ink">Billing</h1>
-        <p className="mt-1 text-sm text-ink/60">
+        <p className="mt-1 text-sm text-ink/70">
           Creating a new document uses a credit. Reviewing, maintaining, and running what you&apos;ve already made — QIP
           check-ins, reflections, logging, follow-ups — is always unlimited, on every plan.
         </p>
@@ -78,9 +78,9 @@ export default async function BillingPage({
         <div className="rounded-2xl border border-ink/10 bg-white p-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-ink/40">Current plan</p>
+              <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">Current plan</p>
               <p className="mt-1 text-xl font-semibold capitalize text-ink">{state.plan}</p>
-              <p className="mt-0.5 text-sm text-ink/50">
+              <p className="mt-0.5 text-sm text-ink/70">
                 ${PLAN_PRICE_AUD[state.plan]}/mo · renews {fmtDate(state.creditResetAt)}
                 {state.stripeSubscriptionStatus && state.stripeSubscriptionStatus !== "active"
                   ? ` · ${state.stripeSubscriptionStatus}`
@@ -93,7 +93,7 @@ export default async function BillingPage({
           <div className="mt-5">
             <div className="flex items-baseline justify-between text-sm">
               <span className="font-medium text-ink">Creation credits</span>
-              <span className="tabular-nums text-ink/60">
+              <span className="tabular-nums text-ink/70">
                 {state.creditBalance} / {state.creditMonthlyAllowance} left
               </span>
             </div>
@@ -122,13 +122,13 @@ export default async function BillingPage({
             <div key={plan} className="flex flex-col gap-3 rounded-2xl border border-ink/10 bg-white p-5">
               <div>
                 <p className="font-display text-lg font-semibold capitalize text-ink">{plan}</p>
-                <p className="text-sm text-ink/50">{blurb}</p>
+                <p className="text-sm text-ink/70">{blurb}</p>
               </div>
               <p className="text-2xl font-semibold text-ink">
                 ${PLAN_PRICE_AUD[plan]}
-                <span className="text-sm font-normal text-ink/40">/mo</span>
+                <span className="text-sm font-normal text-ink/70">/mo</span>
               </p>
-              <p className="text-xs text-ink/50">{PLAN_CREDIT_ALLOWANCE[plan]} creation credits / month</p>
+              <p className="text-xs text-ink/70">{PLAN_CREDIT_ALLOWANCE[plan]} creation credits / month</p>
               {isDirector && <ChoosePlanButton plan={plan} />}
             </div>
           ))}
@@ -137,15 +137,15 @@ export default async function BillingPage({
 
       {ledger.length > 0 && (
         <div className="rounded-2xl border border-ink/10 bg-white p-6">
-          <p className="text-xs font-semibold uppercase tracking-widest text-ink/40">Usage history</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-ink/70">Usage history</p>
           <div className="mt-3 overflow-x-auto">
             <table className="w-full text-sm">
               <tbody>
                 {ledger.map((entry) => (
                   <tr key={entry.id} className="border-b border-ink/5 last:border-0">
-                    <td className="py-2 pr-4 text-ink/50">{fmtDate(entry.createdAt)}</td>
+                    <td className="py-2 pr-4 text-ink/70">{fmtDate(entry.createdAt)}</td>
                     <td className="py-2 pr-4 text-ink">{labelForReason(entry.reason)}</td>
-                    <td className={`py-2 text-right tabular-nums ${entry.delta < 0 ? "text-ink/60" : "text-sage-dark"}`}>
+                    <td className={`py-2 text-right tabular-nums ${entry.delta < 0 ? "text-ink/70" : "text-sage-dark"}`}>
                       {entry.delta > 0 ? "+" : ""}
                       {entry.delta}
                     </td>

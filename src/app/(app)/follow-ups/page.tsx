@@ -49,7 +49,7 @@ export default async function FollowUpsPage() {
       <div className="flex items-start justify-between gap-3">
         <div>
           <h1 className="font-display text-3xl font-semibold text-coral-dark">Follow-ups</h1>
-          <p className="mt-1 text-sm text-ink/60">
+          <p className="mt-1 text-sm text-ink/70">
             Notes on what to explore next with each child — select similar ones to get a group activity.
           </p>
         </div>
@@ -65,7 +65,7 @@ export default async function FollowUpsPage() {
       {draftIdeas.length > 0 && (
         <div className={`mt-6 p-4 ${cardClass}`}>
           <h2 className="font-display text-lg font-semibold text-ink">✨ Ready to send home</h2>
-          <p className="text-xs text-ink/50">Play ideas waiting to be checked before they go to families.</p>
+          <p className="text-xs text-ink/70">Play ideas waiting to be checked before they go to families.</p>
           <ul className="mt-3 space-y-2">
             {draftIdeas.map((idea) => (
               <li key={idea.id} className="flex items-center justify-between gap-3 text-sm">
@@ -88,13 +88,13 @@ export default async function FollowUpsPage() {
       <details className={`mt-6 group ${cardClass}`}>
         <summary className="flex cursor-pointer items-center justify-between p-4">
           <span className="text-sm font-semibold text-ink">Add a follow-up note</span>
-          <span className="text-xs text-ink/40 group-open:hidden">Click to expand</span>
+          <span className="text-xs text-ink/70 group-open:hidden">Click to expand</span>
         </summary>
         <div className="border-t border-coral-light px-4 pb-4 pt-3">
           <form action={addFollowUp} className="space-y-3">
             <div>
-              <label className="mb-1 block text-xs font-medium text-ink/60">Child</label>
-              <select name="child_id" required className="w-full rounded-xl border border-coral-light bg-white px-3 py-2 text-sm text-ink focus:border-coral focus:outline-none focus:ring-1 focus:ring-coral">
+              <label className="mb-1 block text-xs font-medium text-ink/70">Child</label>
+              <select aria-label="Child" name="child_id" required className="w-full rounded-xl border border-coral-light bg-white px-3 py-2 text-sm text-ink focus:border-coral focus:outline-none focus:ring-1 focus:ring-coral">
                 <option value="">Select child…</option>
                 {(children ?? []).map((c) => (
                   <option key={c.id} value={c.id}>{c.first_name}</option>
@@ -102,8 +102,8 @@ export default async function FollowUpsPage() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-ink/60">Follow-up note</label>
-              <textarea
+              <label className="mb-1 block text-xs font-medium text-ink/70">Follow-up note</label>
+              <textarea aria-label="Follow-up note"
                 name="note"
                 rows={2}
                 required
@@ -124,14 +124,14 @@ export default async function FollowUpsPage() {
 
       {/* Open follow-ups */}
       <div className="mt-6">
-        <h2 className="mb-3 text-xs font-semibold uppercase tracking-widest text-ink/40">
+        <h2 className="mb-3 text-xs font-semibold uppercase tracking-widest text-ink/70">
           Open ({openFollowUps.length})
         </h2>
 
         {openFollowUps.length === 0 && (
           <div className={`p-6 text-center ${cardClass}`}>
-            <p className="text-sm text-ink/50">No open follow-ups yet.</p>
-            <p className="mt-1 text-xs text-ink/40">
+            <p className="text-sm text-ink/70">No open follow-ups yet.</p>
+            <p className="mt-1 text-xs text-ink/70">
               Add one above, or use the &ldquo;Note a follow-up&rdquo; option after logging an observation.
             </p>
           </div>
@@ -145,13 +145,13 @@ export default async function FollowUpsPage() {
                   <span className="rounded-full bg-coral-light px-2 py-0.5 text-xs font-semibold text-coral-dark">
                     {childMap.get(f.child_id) ?? "Child"}
                   </span>
-                  <span className="text-xs text-ink/40">
+                  <span className="text-xs text-ink/70">
                     {new Date(f.created_at).toLocaleDateString("en-AU", { day: "numeric", month: "short" })}
                   </span>
                 </div>
                 <p className="mt-1.5 text-sm text-ink/80">{f.note}</p>
                 {f.observation_id && (
-                  <p className="mt-1 text-xs text-ink/40">From an observation</p>
+                  <p className="mt-1 text-xs text-ink/70">From an observation</p>
                 )}
               </div>
               <form action={markFollowUpDone}>
@@ -179,7 +179,7 @@ export default async function FollowUpsPage() {
       {/* Done follow-ups */}
       {doneFollowUps.length > 0 && (
         <details className="mt-8">
-          <summary className="cursor-pointer text-xs font-semibold uppercase tracking-widest text-ink/40">
+          <summary className="cursor-pointer text-xs font-semibold uppercase tracking-widest text-ink/70">
             Done ({doneFollowUps.length})
           </summary>
           <div className="mt-3 space-y-2">
@@ -187,22 +187,22 @@ export default async function FollowUpsPage() {
               <div key={f.id} className={`flex items-start gap-3 p-4 opacity-60 ${cardClass}`}>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="rounded-full bg-ink/10 px-2 py-0.5 text-xs font-semibold text-ink/50">
+                    <span className="rounded-full bg-ink/10 px-2 py-0.5 text-xs font-semibold text-ink/70">
                       {childMap.get(f.child_id) ?? "Child"}
                     </span>
-                    <span className="text-xs text-ink/40">
+                    <span className="text-xs text-ink/70">
                       {f.resolved_at
                         ? new Date(f.resolved_at).toLocaleDateString("en-AU", { day: "numeric", month: "short" })
                         : "Done"}
                     </span>
                   </div>
-                  <p className="mt-1.5 text-sm text-ink/60 line-through">{f.note}</p>
+                  <p className="mt-1.5 text-sm text-ink/70 line-through">{f.note}</p>
                 </div>
                 <form action={reopenFollowUp}>
                   <input type="hidden" name="id" value={f.id} />
                   <button
                     type="submit"
-                    className="shrink-0 text-xs text-ink/30 hover:text-coral-dark transition-colors"
+                    className="shrink-0 text-xs text-ink/70 hover:text-coral-dark transition-colors"
                   >
                     Reopen
                   </button>

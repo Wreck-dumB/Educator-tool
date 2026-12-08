@@ -89,7 +89,7 @@ function ImageDisplay({
         style={{ height: `${height}px`, width: "100%" }}
       >
         <p className="text-sm font-medium text-coral-dark">Image couldn&apos;t be generated</p>
-        <p className="text-xs text-ink/40 print:hidden">The free image service may be busy or unavailable right now — try again shortly.</p>
+        <p className="text-xs text-ink/70 print:hidden">The free image service may be busy or unavailable right now — try again shortly.</p>
       </div>
     );
   }
@@ -97,7 +97,7 @@ function ImageDisplay({
   return (
     <div className="flex flex-col items-center">
       {isOutline && (
-        <p className="mb-2 text-xs font-bold uppercase tracking-widest text-ink/40">
+        <p className="mb-2 text-xs font-bold uppercase tracking-widest text-ink/70">
           ✂ Cut along the dotted line
         </p>
       )}
@@ -105,7 +105,7 @@ function ImageDisplay({
         className={`flex items-center justify-center overflow-hidden rounded-lg ${isOutline ? "border-4 border-dashed border-ink/40" : "border-2 border-ink/20"}`}
         style={{ height: `${height}px`, width: "100%" }}
       >
-        {!loaded && <span className="text-xs text-ink/30 print:hidden">Generating…</span>}
+        {!loaded && <span className="text-xs text-ink/70 print:hidden">Generating…</span>}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={imageUrl}
@@ -306,7 +306,7 @@ function NameTraceTemplate({ name, title, imageUrl, imageStyle }: {
       <div className="mb-4 border-b border-ink/10 pb-3">
         <h2 className="font-display text-xl font-bold text-ink">{title}</h2>
         {name.trim() && (
-          <p className="mt-0.5 text-sm text-ink/50">For <strong>{name.trim()}</strong></p>
+          <p className="mt-0.5 text-sm text-ink/70">For <strong>{name.trim()}</strong></p>
         )}
       </div>
 
@@ -323,7 +323,7 @@ function NameTraceTemplate({ name, title, imageUrl, imageStyle }: {
         </div>
       )}
 
-      <p className="mt-2 text-right text-xs text-ink/25">DR. SparkPlay</p>
+      <p className="mt-2 text-right text-xs text-ink/70">DR. SparkPlay</p>
     </div>
   );
 }
@@ -348,7 +348,7 @@ function NameColouringTemplate({
       <div className="mb-4 border-b border-ink/10 pb-3">
         <h2 className="font-display text-xl font-bold text-ink">{title}</h2>
         {name.trim() && (
-          <p className="mt-0.5 text-sm text-ink/50">For <strong>{name.trim()}</strong></p>
+          <p className="mt-0.5 text-sm text-ink/70">For <strong>{name.trim()}</strong></p>
         )}
       </div>
 
@@ -375,7 +375,7 @@ function NameColouringTemplate({
         </text>
       </svg>
 
-      <p className="mb-2 mt-6 text-xs font-bold uppercase tracking-widest text-ink/40">
+      <p className="mb-2 mt-6 text-xs font-bold uppercase tracking-widest text-ink/70">
         🖌 Colour in the letters, or glue your cut-out pieces on:
       </p>
       {imageUrl ? (
@@ -388,7 +388,7 @@ function NameColouringTemplate({
         />
       )}
 
-      <p className="mt-4 text-right text-xs text-ink/25">DR. SparkPlay</p>
+      <p className="mt-4 text-right text-xs text-ink/70">DR. SparkPlay</p>
     </div>
   );
 }
@@ -412,7 +412,7 @@ function NameLabelTemplate({ name, title, imageUrl, imageStyle }: {
       <div className="mb-4 border-b border-ink/10 pb-3">
         <h2 className="font-display text-xl font-bold text-ink">{title}</h2>
         {name.trim() && (
-          <p className="mt-0.5 text-sm text-ink/50">For <strong>{name.trim()}</strong></p>
+          <p className="mt-0.5 text-sm text-ink/70">For <strong>{name.trim()}</strong></p>
         )}
       </div>
 
@@ -442,7 +442,7 @@ function NameLabelTemplate({ name, title, imageUrl, imageStyle }: {
         </div>
       )}
 
-      <p className="mt-4 text-right text-xs text-ink/25">DR. SparkPlay</p>
+      <p className="mt-4 text-right text-xs text-ink/70">DR. SparkPlay</p>
     </div>
   );
 }
@@ -465,7 +465,7 @@ function LetterColouringTemplate({ text, name, title }: { text: string; name: st
       <div className="mb-4 border-b border-ink/10 pb-3">
         <h2 className="font-display text-xl font-bold text-ink">{title}</h2>
         {name.trim() && (
-          <p className="mt-0.5 text-sm text-ink/50">For <strong>{name.trim()}</strong></p>
+          <p className="mt-0.5 text-sm text-ink/70">For <strong>{name.trim()}</strong></p>
         )}
       </div>
 
@@ -492,7 +492,7 @@ function LetterColouringTemplate({ text, name, title }: { text: string; name: st
         </text>
       </svg>
 
-      <p className="mb-2 mt-6 text-xs font-bold uppercase tracking-widest text-ink/40">
+      <p className="mb-2 mt-6 text-xs font-bold uppercase tracking-widest text-ink/70">
         🖌 Colour it in, or glue your cut-out pieces on:
       </p>
       <div
@@ -501,7 +501,7 @@ function LetterColouringTemplate({ text, name, title }: { text: string; name: st
         aria-label="Glue / decorating space"
       />
 
-      <p className="mt-4 text-right text-xs text-ink/25">DR. SparkPlay</p>
+      <p className="mt-4 text-right text-xs text-ink/70">DR. SparkPlay</p>
     </div>
   );
 }
@@ -602,10 +602,10 @@ function CardSetTemplate({ items, title, pairs = true }: { items: string[]; titl
           {pageIdx === 0 && (
             <div className="mb-4 border-b border-ink/10 pb-3 print:hidden">
               <h2 className="font-display text-xl font-bold text-ink">{title}</h2>
-              <p className="mt-0.5 text-sm text-ink/50">
+              <p className="mt-0.5 text-sm text-ink/70">
                 {faces.length} cards{pairs ? ` (${items.length} pairs)` : ""} — cut along the dashed lines
               </p>
-              <p className="mt-1 text-xs text-ink/40 print:hidden">
+              <p className="mt-1 text-xs text-ink/70 print:hidden">
                 Pictures load one at a time and can take a while for a full set — if one shows &quot;retry&quot;, just click it.
               </p>
             </div>
@@ -649,7 +649,7 @@ function CardSetTemplate({ items, title, pairs = true }: { items: string[]; titl
                         </button>
                       </div>
                     ) : (
-                      <span className="text-xs text-ink/30">Generating…</span>
+                      <span className="text-xs text-ink/70">Generating…</span>
                     )}
                   </div>
                   <p className="mt-2 text-center text-base font-bold text-ink">{label}</p>
@@ -659,7 +659,7 @@ function CardSetTemplate({ items, title, pairs = true }: { items: string[]; titl
           </div>
         </div>
       ))}
-      <p className="mt-2 text-right text-xs text-ink/25 print:hidden">DR. SparkPlay</p>
+      <p className="mt-2 text-right text-xs text-ink/70 print:hidden">DR. SparkPlay</p>
     </>
   );
 }
@@ -680,7 +680,7 @@ function ActivitySheetTemplate({
 
       {materials.length > 0 && (
         <div className="mb-5 rounded-xl border border-ink/10 px-5 py-4">
-          <p className="mb-3 text-xs font-bold uppercase tracking-widest text-ink/40">You will need:</p>
+          <p className="mb-3 text-xs font-bold uppercase tracking-widest text-ink/70">You will need:</p>
           <div className="grid grid-cols-2 gap-x-6 gap-y-2">
             {materials.map((m, i) => (
               <div key={i} className="flex items-center gap-2">
@@ -698,9 +698,9 @@ function ActivitySheetTemplate({
         <div className="rounded-xl border-2 border-ink/20" style={{ height: "380px" }} aria-label="Working space" />
       )}
 
-      <p className="mb-2 mt-5 text-xs font-bold uppercase tracking-widest text-ink/40">What I made / what happened:</p>
+      <p className="mb-2 mt-5 text-xs font-bold uppercase tracking-widest text-ink/70">What I made / what happened:</p>
       <div className="rounded border border-dashed border-ink/20" style={{ height: "60px" }} aria-label="Writing space" />
-      <p className="mt-4 text-right text-xs text-ink/25">DR. SparkPlay</p>
+      <p className="mt-4 text-right text-xs text-ink/70">DR. SparkPlay</p>
     </div>
   );
 }
@@ -758,7 +758,7 @@ function WritingLinesTemplate({ name, title, imageUrl, imageStyle }: {
         })}
       </svg>
 
-      <p className="mt-4 text-right text-xs text-ink/25">DR. SparkPlay</p>
+      <p className="mt-4 text-right text-xs text-ink/70">DR. SparkPlay</p>
     </div>
   );
 }
@@ -782,9 +782,9 @@ function DrawingFrameTemplate({ title, name, imageUrl, imageStyle }: {
       ) : (
         <div className="rounded-lg border-2 border-ink/20" style={{ height: "460px" }} aria-label="Working space" />
       )}
-      <p className="mb-2 mt-6 text-sm text-ink/50">What I made / what happened:</p>
+      <p className="mb-2 mt-6 text-sm text-ink/70">What I made / what happened:</p>
       <div className="rounded border border-dashed border-ink/20" style={{ height: "68px" }} aria-label="Writing space" />
-      <p className="mt-4 text-right text-xs text-ink/25">DR. SparkPlay</p>
+      <p className="mt-4 text-right text-xs text-ink/70">DR. SparkPlay</p>
     </div>
   );
 }
@@ -800,7 +800,7 @@ function InstructionsTemplate({
     <div className="mx-auto max-w-[820px] px-4 py-6 print:px-0 print:py-4">
       <div className="mb-5 rounded-xl bg-coral-light px-5 py-4">
         <h1 className="font-display text-2xl font-bold text-ink">{title}</h1>
-        <div className="mt-2 flex flex-wrap gap-3 text-xs text-ink/60">
+        <div className="mt-2 flex flex-wrap gap-3 text-xs text-ink/70">
           {duration && <span>⏱ {duration} min</span>}
           {age && <span>· {age}</span>}
           {group && <span>· {group.replace("_", " ")}</span>}
@@ -813,7 +813,7 @@ function InstructionsTemplate({
 
       {materials.length > 0 && (
         <div className="mb-5 rounded-xl border border-ink/10 px-5 py-4">
-          <p className="mb-3 text-xs font-bold uppercase tracking-widest text-ink/40">You will need:</p>
+          <p className="mb-3 text-xs font-bold uppercase tracking-widest text-ink/70">You will need:</p>
           <div className="grid grid-cols-2 gap-x-6 gap-y-2">
             {materials.map((m, i) => (
               <div key={i} className="flex items-center gap-2">
@@ -827,7 +827,7 @@ function InstructionsTemplate({
 
       {steps.length > 0 && (
         <div className="mb-5">
-          <p className="mb-3 text-xs font-bold uppercase tracking-widest text-ink/40">Steps:</p>
+          <p className="mb-3 text-xs font-bold uppercase tracking-widest text-ink/70">Steps:</p>
           <ol className="space-y-3">
             {steps.map((s, i) => (
               <li key={i} className="flex gap-3 text-sm text-ink">
@@ -851,7 +851,7 @@ function InstructionsTemplate({
         </div>
       )}
 
-      <p className="mt-6 text-right text-xs text-ink/25">DR. SparkPlay</p>
+      <p className="mt-6 text-right text-xs text-ink/70">DR. SparkPlay</p>
     </div>
   );
 }
@@ -873,7 +873,7 @@ function MatchingPairsTemplate({ title, matchingLeft, matchingRight }: {
         <h1 className="font-display text-2xl font-bold text-ink">{title}</h1>
       </div>
 
-      <p className="mb-8 text-center text-base font-semibold text-ink/60">
+      <p className="mb-8 text-center text-base font-semibold text-ink/70">
         ✏️ Draw a line to connect each matching pair.
       </p>
 
@@ -926,7 +926,7 @@ function MatchingPairsTemplate({ title, matchingLeft, matchingRight }: {
         ))}
       </div>
 
-      <p className="mt-8 text-right text-xs text-ink/25">DR. SparkPlay</p>
+      <p className="mt-8 text-right text-xs text-ink/70">DR. SparkPlay</p>
     </div>
   );
 }
@@ -941,7 +941,7 @@ function CountingGroupsTemplate({ title, countingGroups }: {
         <h1 className="font-display text-2xl font-bold text-ink">{title}</h1>
       </div>
 
-      <p className="mb-8 text-center text-base font-semibold text-ink/60">
+      <p className="mb-8 text-center text-base font-semibold text-ink/70">
         ✏️ Count the objects in each box. Write the number.
       </p>
 
@@ -999,7 +999,7 @@ function CountingGroupsTemplate({ title, countingGroups }: {
         ))}
       </div>
 
-      <p className="mt-10 text-right text-xs text-ink/25">DR. SparkPlay</p>
+      <p className="mt-10 text-right text-xs text-ink/70">DR. SparkPlay</p>
     </div>
   );
 }
@@ -1041,7 +1041,7 @@ function LetterTraceTemplate({ text, title }: { text: string; title: string }) {
         <TraceRow {...shared} y={row4Y} fill="transparent" showText={false} label="Your turn" />
       </svg>
 
-      <p className="mt-2 text-right text-xs text-ink/25">DR. SparkPlay</p>
+      <p className="mt-2 text-right text-xs text-ink/70">DR. SparkPlay</p>
     </div>
   );
 }
@@ -1091,7 +1091,7 @@ function TraceMazeTemplate({ title, startEmoji, endEmoji }: { title: string; sta
         <h1 className="font-display text-2xl font-bold text-ink">{title}</h1>
       </div>
 
-      <p className="mb-4 text-center text-base font-semibold text-ink/60">
+      <p className="mb-4 text-center text-base font-semibold text-ink/70">
         ✏️ Trace the path from start to finish.
       </p>
 
@@ -1103,7 +1103,7 @@ function TraceMazeTemplate({ title, startEmoji, endEmoji }: { title: string; sta
         <text x={svgWidth - 12} y={svgHeight / 2 + 14} fontSize="40" textAnchor="middle">{endEmoji}</text>
       </svg>
 
-      <p className="mt-4 text-right text-xs text-ink/25">DR. SparkPlay</p>
+      <p className="mt-4 text-right text-xs text-ink/70">DR. SparkPlay</p>
     </div>
   );
 }
@@ -1129,7 +1129,7 @@ function DotToDotTemplate({ title, shapeId }: { title: string; shapeId: string }
         <h1 className="font-display text-2xl font-bold text-ink">{title}</h1>
       </div>
 
-      <p className="mb-4 text-center text-base font-semibold text-ink/60">
+      <p className="mb-4 text-center text-base font-semibold text-ink/70">
         ✏️ Join the dots in order — what will it be?
       </p>
 
@@ -1147,8 +1147,8 @@ function DotToDotTemplate({ title, shapeId }: { title: string; shapeId: string }
         })}
       </svg>
 
-      <p className="mt-2 text-center text-sm text-ink/40">{shape.label}</p>
-      <p className="mt-4 text-right text-xs text-ink/25">DR. SparkPlay</p>
+      <p className="mt-2 text-center text-sm text-ink/70">{shape.label}</p>
+      <p className="mt-4 text-right text-xs text-ink/70">DR. SparkPlay</p>
     </div>
   );
 }
@@ -1172,7 +1172,7 @@ function OddOneOutTemplate({ title, sameIds, differentId }: { title: string; sam
         <h1 className="font-display text-2xl font-bold text-ink">{title}</h1>
       </div>
 
-      <p className="mb-8 text-center text-base font-semibold text-ink/60">
+      <p className="mb-8 text-center text-base font-semibold text-ink/70">
         ✏️ Circle the picture that&apos;s different from the rest.
       </p>
 
@@ -1183,7 +1183,7 @@ function OddOneOutTemplate({ title, sameIds, differentId }: { title: string; sam
         ))}
       </div>
 
-      <p className="mt-10 text-right text-xs text-ink/25">DR. SparkPlay</p>
+      <p className="mt-10 text-right text-xs text-ink/70">DR. SparkPlay</p>
     </div>
   );
 }
@@ -1210,11 +1210,11 @@ function FeelingsCheckinTemplate({ title }: { title: string }) {
       </div>
 
       <div className="mb-6 flex items-center gap-2">
-        <span className="text-sm font-semibold text-ink/50">Name:</span>
+        <span className="text-sm font-semibold text-ink/70">Name:</span>
         <div className="h-6 flex-1 border-b-2 border-dashed border-ink/20" />
       </div>
 
-      <p className="mb-8 text-center text-base font-semibold text-ink/60">
+      <p className="mb-8 text-center text-base font-semibold text-ink/70">
         ✏️ Circle how you feel right now.
       </p>
 
@@ -1222,12 +1222,12 @@ function FeelingsCheckinTemplate({ title }: { title: string }) {
         {FEELINGS.map((f) => (
           <div key={f.label} className="flex flex-col items-center gap-2 rounded-2xl border-2 border-ink/15 p-4">
             <span style={{ fontSize: "48px" }}>{f.emoji}</span>
-            <span className="text-sm font-semibold text-ink/60">{f.label}</span>
+            <span className="text-sm font-semibold text-ink/70">{f.label}</span>
           </div>
         ))}
       </div>
 
-      <p className="mt-10 text-right text-xs text-ink/25">DR. SparkPlay</p>
+      <p className="mt-10 text-right text-xs text-ink/70">DR. SparkPlay</p>
     </div>
   );
 }
@@ -1241,7 +1241,7 @@ function CutAndSortTemplate({ title, groups }: { title: string; groups: { label:
         <h1 className="font-display text-2xl font-bold text-ink">{title}</h1>
       </div>
 
-      <p className="mb-3 text-xs font-bold uppercase tracking-widest text-ink/40">✂️ Cut out these pictures:</p>
+      <p className="mb-3 text-xs font-bold uppercase tracking-widest text-ink/70">✂️ Cut out these pictures:</p>
       <div className="mb-8 flex flex-wrap justify-center gap-4 rounded-xl border-2 border-dashed border-ink/20 p-4">
         {groups.flatMap((g) => g.items).map((id, i) => {
           const item = CLIPART_ITEMS.find((c) => c.id === id);
@@ -1253,7 +1253,7 @@ function CutAndSortTemplate({ title, groups }: { title: string; groups: { label:
         })}
       </div>
 
-      <p className="mb-3 text-xs font-bold uppercase tracking-widest text-ink/40">🖌 Glue them here:</p>
+      <p className="mb-3 text-xs font-bold uppercase tracking-widest text-ink/70">🖌 Glue them here:</p>
       <div className={`grid gap-4 ${groups.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
         {groups.map((g, i) => (
           <div key={i} className="rounded-xl border-2 border-ink/20 p-3" style={{ minHeight: "220px" }}>
@@ -1262,7 +1262,7 @@ function CutAndSortTemplate({ title, groups }: { title: string; groups: { label:
         ))}
       </div>
 
-      <p className="mt-6 text-right text-xs text-ink/25">DR. SparkPlay</p>
+      <p className="mt-6 text-right text-xs text-ink/70">DR. SparkPlay</p>
     </div>
   );
 }
@@ -1381,13 +1381,13 @@ export default function WorksheetClient({ type, initialNames, cardItems = [], ca
     <div className="min-h-screen bg-white">
       {/* Sticky bar — hidden on print */}
       <div className="sticky top-0 z-10 flex items-center justify-between border-b border-ink/10 bg-white px-4 py-2 shadow-sm print:hidden">
-        <span className="text-sm font-medium text-ink/40">DR. SparkPlay Worksheet</span>
+        <span className="text-sm font-medium text-ink/70">DR. SparkPlay Worksheet</span>
         <button
           type="button"
           onClick={() => window.print()}
           disabled={printBlocked}
           title={printBlocked ? "Add at least one child's name below before printing — this worksheet needs it." : undefined}
-          className="rounded-full bg-coral px-4 py-1.5 text-sm font-semibold text-white hover:bg-coral-dark disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-coral"
+          className="rounded-full bg-coral-dark px-4 py-1.5 text-sm font-semibold text-white hover:bg-coral-deep disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-coral"
         >
           🖨 Print
         </button>
@@ -1406,7 +1406,7 @@ export default function WorksheetClient({ type, initialNames, cardItems = [], ca
               <div className="space-y-2">
                 {names.map((n, i) => (
                   <div key={i} className="flex items-center gap-2">
-                    <span className="w-5 shrink-0 text-center text-xs font-semibold text-coral-dark/50">
+                    <span className="w-5 shrink-0 text-center text-xs font-semibold text-coral-dark">
                       {i + 1}.
                     </span>
                     <input
@@ -1440,7 +1440,7 @@ export default function WorksheetClient({ type, initialNames, cardItems = [], ca
                 + Add another child
               </button>
 
-              <p className="mt-3 text-xs text-coral-dark/50">
+              <p className="mt-3 text-xs text-coral-dark">
                 Add as many names as you need, then click Print — each child gets their own page.
                 Tip: type or paste several names separated by commas into one box and they&apos;ll split into rows automatically.
               </p>
@@ -1465,14 +1465,14 @@ export default function WorksheetClient({ type, initialNames, cardItems = [], ca
                 <button
                   type="button"
                   onClick={() => setImageStyle("outline")}
-                  className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${imageStyle === "outline" ? "border-sage bg-sage text-white" : "border-sage-light text-sage-dark hover:bg-sage-light"}`}
+                  className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${imageStyle === "outline" ? "border-sage bg-sage-dark text-white" : "border-sage-light text-sage-dark hover:bg-sage-light"}`}
                 >
                   ✂️ Cut-out outline
                 </button>
                 <button
                   type="button"
                   onClick={() => setImageStyle("colour")}
-                  className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${imageStyle === "colour" ? "border-sage bg-sage text-white" : "border-sage-light text-sage-dark hover:bg-sage-light"}`}
+                  className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${imageStyle === "colour" ? "border-sage bg-sage-dark text-white" : "border-sage-light text-sage-dark hover:bg-sage-light"}`}
                 >
                   🎨 Colour image
                 </button>
@@ -1490,7 +1490,7 @@ export default function WorksheetClient({ type, initialNames, cardItems = [], ca
                   type="button"
                   onClick={() => generateImage()}
                   disabled={imageLoading || !imagePrompt.trim()}
-                  className="shrink-0 rounded-full bg-sage px-4 py-2 text-sm font-semibold text-white hover:bg-sage-dark disabled:opacity-50"
+                  className="shrink-0 rounded-full bg-sage-dark px-4 py-2 text-sm font-semibold text-white hover:bg-sage-deep disabled:opacity-50"
                 >
                   {imageLoading ? (imageUrl ? "Loading…" : "Generating…") : "Generate"}
                 </button>
@@ -1533,7 +1533,7 @@ export default function WorksheetClient({ type, initialNames, cardItems = [], ca
                     <button
                       type="button"
                       onClick={() => setImageUrl(null)}
-                      className="text-xs text-ink/40 hover:text-ink"
+                      className="text-xs text-ink/70 hover:text-ink"
                     >
                       Remove image
                     </button>

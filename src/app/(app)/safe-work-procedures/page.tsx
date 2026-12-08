@@ -13,7 +13,7 @@ export default async function SafeWorkProceduresPage() {
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Safe work procedures</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Baseline drafts for hazardous routine staff tasks — chemical use, manual handling, ladder use,
         garden tools, and similar. Not a legal &ldquo;SWMS&rdquo;, which is a specific term for high-risk
         construction work — this is a starting point for your own task safety procedures, to review
@@ -26,7 +26,7 @@ export default async function SafeWorkProceduresPage() {
 
       <div className="mt-6 space-y-4">
         {procedures.length === 0 && (
-          <p className="text-sm text-ink/50">No safe work procedures saved yet.</p>
+          <p className="text-sm text-ink/70">No safe work procedures saved yet.</p>
         )}
         {procedures.map((p) => {
           const ratings = p.hazards.map((h) => h.risk_rating);
@@ -45,7 +45,7 @@ export default async function SafeWorkProceduresPage() {
                   </span>
                 )}
               </div>
-              <p className="mt-1 text-xs text-ink/50">
+              <p className="mt-1 text-xs text-ink/70">
                 {p.reviewed_at ? (
                   <span className="text-sage-dark">Reviewed {new Date(p.reviewed_at).toLocaleDateString()}</span>
                 ) : (

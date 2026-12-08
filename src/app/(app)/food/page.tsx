@@ -32,9 +32,9 @@ function amountBadgeClass(amount: string) {
     half: "bg-amber-light text-amber-dark",
     little: "bg-coral-light text-coral-dark",
     none: "bg-coral-light text-coral-dark",
-    na: "bg-ink/5 text-ink/40",
+    na: "bg-ink/5 text-ink/70",
   };
-  return map[amount] ?? "bg-ink/5 text-ink/50";
+  return map[amount] ?? "bg-ink/5 text-ink/70";
 }
 
 function todayLocal() {
@@ -63,7 +63,7 @@ export default async function FoodPage({
     <div className="mx-auto max-w-2xl">
       <div>
         <h1 className="font-display text-3xl font-semibold text-coral-dark">Food Chart</h1>
-        <p className="mt-1 text-sm text-ink/60">Record what each child ate at each meal.</p>
+        <p className="mt-1 text-sm text-ink/70">Record what each child ate at each meal.</p>
       </div>
 
       {/* Date picker */}
@@ -77,7 +77,7 @@ export default async function FoodPage({
             defaultValue={date}
             className="flex-1 rounded-xl border border-coral-light bg-white px-3 py-1.5 text-sm focus:border-coral focus:outline-none focus:ring-1 focus:ring-coral"
           />
-          <button type="submit" className="rounded-full bg-coral px-4 py-1.5 text-sm font-semibold text-white hover:bg-coral-dark">
+          <button type="submit" className="rounded-full bg-coral-dark px-4 py-1.5 text-sm font-semibold text-white hover:bg-coral-deep">
             Go
           </button>
         </form>
@@ -87,7 +87,7 @@ export default async function FoodPage({
       </div>
 
       {children.length === 0 && (
-        <p className="mt-6 text-sm text-ink/50">Add children first to use the food chart.</p>
+        <p className="mt-6 text-sm text-ink/70">Add children first to use the food chart.</p>
       )}
 
       <div className="mt-4 space-y-4">
@@ -103,7 +103,7 @@ export default async function FoodPage({
               {childRecords.length > 0 && (
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-coral-light/50 text-left text-xs text-ink/40">
+                    <tr className="border-b border-coral-light/50 text-left text-xs text-ink/70">
                       <th className="px-4 py-2 font-medium">Meal</th>
                       <th className="px-4 py-2 font-medium">Food offered</th>
                       <th className="px-4 py-2 font-medium">Amount</th>
@@ -123,12 +123,12 @@ export default async function FoodPage({
                               {AMOUNTS.find((a) => a.value === r.amount_eaten)?.label ?? r.amount_eaten}
                             </span>
                           </td>
-                          <td className="px-4 py-2 text-xs text-ink/40">{r.notes ?? ""}</td>
+                          <td className="px-4 py-2 text-xs text-ink/70">{r.notes ?? ""}</td>
                           <td className="px-2 py-2">
                             <form action={deleteFoodRecord}>
                               <input type="hidden" name="id" value={r.id} />
                               <input type="hidden" name="date" value={date} />
-                              <button type="submit" className="text-ink/30 hover:text-coral-dark" title="Remove">×</button>
+                              <button type="submit" className="text-ink/70 hover:text-coral-dark" title="Remove">×</button>
                             </form>
                           </td>
                         </tr>
@@ -143,28 +143,28 @@ export default async function FoodPage({
                 <input type="hidden" name="child_id" value={child.id} />
                 <input type="hidden" name="date" value={date} />
                 <div>
-                  <label className="block text-xs font-medium text-ink/50">Meal</label>
-                  <select name="meal_type" className={`${inputClass} py-1`}>
+                  <label className="block text-xs font-medium text-ink/70">Meal</label>
+                  <select aria-label="Meal" name="meal_type" className={`${inputClass} py-1`}>
                     {MEAL_TYPES.map((m) => (
                       <option key={m.value} value={m.value}>{m.label}</option>
                     ))}
                   </select>
                 </div>
                 <div className="flex-1 min-w-36">
-                  <label className="block text-xs font-medium text-ink/50">Food offered</label>
-                  <input type="text" name="food_offered" required placeholder="e.g. banana, rice crackers" className={`${inputClass} py-1`} />
+                  <label className="block text-xs font-medium text-ink/70">Food offered</label>
+                  <input aria-label="Food offered" type="text" name="food_offered" required placeholder="e.g. banana, rice crackers" className={`${inputClass} py-1`} />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-ink/50">Amount eaten</label>
-                  <select name="amount_eaten" className={`${inputClass} py-1`}>
+                  <label className="block text-xs font-medium text-ink/70">Amount eaten</label>
+                  <select aria-label="Amount eaten" name="amount_eaten" className={`${inputClass} py-1`}>
                     {AMOUNTS.map((a) => (
                       <option key={a.value} value={a.value}>{a.label}</option>
                     ))}
                   </select>
                 </div>
                 <div className="flex-1 min-w-28">
-                  <label className="block text-xs font-medium text-ink/50">Notes</label>
-                  <input type="text" name="notes" placeholder="optional" className={`${inputClass} py-1`} />
+                  <label className="block text-xs font-medium text-ink/70">Notes</label>
+                  <input aria-label="Notes" type="text" name="notes" placeholder="optional" className={`${inputClass} py-1`} />
                 </div>
                 <button type="submit" className={`${primaryButtonClass} py-1.5 shrink-0`}>
                   + Add

@@ -7,6 +7,7 @@ export default function DigestDatePicker({ date }: { date: string }) {
 
   return (
     <input
+      aria-label="Choose date"
       type="date"
       value={date}
       onChange={(e) => {

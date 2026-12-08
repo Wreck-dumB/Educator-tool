@@ -86,7 +86,7 @@ export default function CulturalCalendar({
         <button
           type="button"
           onClick={() => changeMonth(-1)}
-          className="rounded-full px-2 py-1 text-sm font-medium text-ink/60 hover:bg-coral-light/40"
+          className="rounded-full px-2 py-1 text-sm font-medium text-ink/70 hover:bg-coral-light/40"
         >
           ← Prev
         </button>
@@ -96,16 +96,16 @@ export default function CulturalCalendar({
         <button
           type="button"
           onClick={() => changeMonth(1)}
-          className="rounded-full px-2 py-1 text-sm font-medium text-ink/60 hover:bg-coral-light/40"
+          className="rounded-full px-2 py-1 text-sm font-medium text-ink/70 hover:bg-coral-light/40"
         >
           Next →
         </button>
       </div>
 
-      {loading && <p className="mt-2 text-xs text-ink/40">Looking up cultural &amp; national days…</p>}
+      {loading && <p className="mt-2 text-xs text-ink/70">Looking up cultural &amp; national days…</p>}
       {error && <p className="mt-2 text-xs text-coral-dark">{error}</p>}
 
-      <div className="mt-3 grid grid-cols-7 gap-1 text-center text-xs font-medium text-ink/40">
+      <div className="mt-3 grid grid-cols-7 gap-1 text-center text-xs font-medium text-ink/70">
         {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
           <div key={d}>{d}</div>
         ))}
@@ -143,7 +143,7 @@ export default function CulturalCalendar({
           );
         })}
       </div>
-      <p className="mt-3 text-xs text-ink/40">
+      <p className="mt-3 text-xs text-ink/70">
         <span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-sage" /> confirmed date
         <span className="ml-3 mr-1 inline-block h-1.5 w-1.5 rounded-full bg-amber" /> verify exact date (lunar/moveable)
         <br />

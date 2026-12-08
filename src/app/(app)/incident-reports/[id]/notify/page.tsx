@@ -58,7 +58,7 @@ export default async function IncidentNotifyPage({
   return (
     <div className="mx-auto max-w-2xl">
       <div className="mb-6 flex items-center gap-4 print:hidden">
-        <a href="/incident-reports" className="text-sm font-medium text-ink/50 hover:text-coral-dark">
+        <a href="/incident-reports" className="text-sm font-medium text-ink/70 hover:text-coral-dark">
           ← Incident reports
         </a>
         <PrintButton />
@@ -78,16 +78,16 @@ export default async function IncidentNotifyPage({
       <div className="rounded-3xl border border-ink/10 bg-white p-8 shadow-sm print:border-none print:p-0 print:shadow-none">
         {/* Header */}
         <div className="border-b-2 border-ink pb-4 text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-ink/50">Education and Care Services</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-ink/70">Education and Care Services</p>
           <h1 className="font-display mt-1 text-xl font-bold text-ink">Serious Incident Notification</h1>
-          <p className="mt-0.5 text-xs text-ink/40">
+          <p className="mt-0.5 text-xs text-ink/70">
             Prepared under the Education and Care Services National Law and National Regulations
           </p>
         </div>
 
         {/* Section A: Service */}
         <section className="mt-6">
-          <h2 className="mb-3 text-xs font-bold uppercase tracking-widest text-ink/50">Section A: Service details</h2>
+          <h2 className="mb-3 text-xs font-bold uppercase tracking-widest text-ink/70">Section A: Service details</h2>
           <div className="grid grid-cols-2 gap-4">
             <Field label="Service name" value={serviceName} />
             <Field label="Service approval number" value="[Insert approval number]" placeholder />
@@ -100,7 +100,7 @@ export default async function IncidentNotifyPage({
 
         {/* Section B: Incident */}
         <section className="mt-6 border-t border-ink/10 pt-6">
-          <h2 className="mb-3 text-xs font-bold uppercase tracking-widest text-ink/50">Section B: Incident details</h2>
+          <h2 className="mb-3 text-xs font-bold uppercase tracking-widest text-ink/70">Section B: Incident details</h2>
           <div className="grid grid-cols-2 gap-4">
             <Field label="Type of incident" value={recordTypeLabel} />
             <Field label="Date and time of incident" value={fmtDateTime(occurredDate)} />
@@ -114,7 +114,7 @@ export default async function IncidentNotifyPage({
 
         {/* Section C: People involved */}
         <section className="mt-6 border-t border-ink/10 pt-6">
-          <h2 className="mb-3 text-xs font-bold uppercase tracking-widest text-ink/50">Section C: People involved</h2>
+          <h2 className="mb-3 text-xs font-bold uppercase tracking-widest text-ink/70">Section C: People involved</h2>
           <div className="grid grid-cols-2 gap-4">
             <Field label="Witness(es)" value={report.witness_name ?? "None recorded"} />
             <Field label="Number of children present" value="[Insert number]" placeholder />
@@ -124,7 +124,7 @@ export default async function IncidentNotifyPage({
 
         {/* Section D: Immediate actions */}
         <section className="mt-6 border-t border-ink/10 pt-6">
-          <h2 className="mb-3 text-xs font-bold uppercase tracking-widest text-ink/50">Section D: Immediate actions taken</h2>
+          <h2 className="mb-3 text-xs font-bold uppercase tracking-widest text-ink/70">Section D: Immediate actions taken</h2>
           <Field
             label="Action taken (first aid, medical treatment, etc.)"
             value={report.action_taken ?? "Not recorded"}
@@ -153,7 +153,7 @@ export default async function IncidentNotifyPage({
 
         {/* Section E: Declaration */}
         <section className="mt-6 border-t border-ink/10 pt-6">
-          <h2 className="mb-3 text-xs font-bold uppercase tracking-widest text-ink/50">Section E: Declaration</h2>
+          <h2 className="mb-3 text-xs font-bold uppercase tracking-widest text-ink/70">Section E: Declaration</h2>
           <div className="grid grid-cols-2 gap-4">
             <Field label="Name of person completing this notification" value={report.completed_by_name} />
             <Field label="Role / position" value={report.completed_by_role ?? "[Role]"} placeholder={!report.completed_by_role} />
@@ -163,7 +163,7 @@ export default async function IncidentNotifyPage({
         </section>
 
         {/* Footer */}
-        <p className="mt-8 text-center text-xs text-ink/30">
+        <p className="mt-8 text-center text-xs text-ink/70">
           Pre-filled by DR. SparkPlay from incident record #{id.slice(0, 8)} · Review all details before submitting
         </p>
       </div>
@@ -184,13 +184,13 @@ function Field({
 }) {
   return (
     <div>
-      <p className="text-[10px] font-semibold uppercase tracking-widest text-ink/40">{label}</p>
+      <p className="text-[10px] font-semibold uppercase tracking-widest text-ink/70">{label}</p>
       {multiline ? (
-        <p className={`mt-1 whitespace-pre-wrap rounded-xl border px-3 py-2 text-sm ${placeholder ? "border-dashed border-ink/20 text-ink/30 italic" : "border-ink/10 text-ink"}`}>
+        <p className={`mt-1 whitespace-pre-wrap rounded-xl border px-3 py-2 text-sm ${placeholder ? "border-dashed border-ink/20 text-ink/70 italic" : "border-ink/10 text-ink"}`}>
           {value || "[Complete this field]"}
         </p>
       ) : (
-        <p className={`mt-1 border-b pb-1 text-sm ${placeholder ? "border-dashed border-ink/20 text-ink/30 italic" : "border-ink/20 text-ink"}`}>
+        <p className={`mt-1 border-b pb-1 text-sm ${placeholder ? "border-dashed border-ink/20 text-ink/70 italic" : "border-ink/20 text-ink"}`}>
           {value || "[Complete this field]"}
         </p>
       )}

@@ -53,7 +53,7 @@ export default async function StaffRegulatoryPanels({
       <div className={`mt-6 ${cardClass}`}>
         <div className="border-b border-coral-light px-4 py-3">
           <h2 className="font-display text-sm font-semibold text-ink">National Early Childhood Worker Register</h2>
-          <p className="mt-1 text-xs text-ink/50">
+          <p className="mt-1 text-xs text-ink/70">
             Update the register (via the NQA IT System) within 14 days of anyone starting, leaving or changing role.
             Have ready: name, date of birth, WWCC number, start date, role, direct or agency, probation, child
             protection and child safety training, first aid, anaphylaxis and asthma training.
@@ -89,13 +89,13 @@ export default async function StaffRegulatoryPanels({
         <div className={`mt-6 ${cardClass}`}>
           <div className="border-b border-coral-light px-4 py-3">
             <h2 className="font-display text-sm font-semibold text-ink">Regulator notices about staff</h2>
-            <p className="mt-1 text-xs text-ink/50">
+            <p className="mt-1 text-xs text-ink/70">
               Since 27 Feb 2026 the regulator can order a staff member be suspended, supervised or retrained. Recorded
               suspensions and prohibitions stop that person being rostered or signing in for a shift.
             </p>
           </div>
           <ul className="divide-y divide-coral-light">
-            {(notices ?? []).length === 0 && <li className="px-4 py-3 text-sm text-ink/40">None recorded.</li>}
+            {(notices ?? []).length === 0 && <li className="px-4 py-3 text-sm text-ink/70">None recorded.</li>}
             {(notices ?? []).map((n) => {
               const active = n.effective_from <= today && (!n.effective_to || n.effective_to >= today);
               return (
@@ -103,12 +103,12 @@ export default async function StaffRegulatoryPanels({
                   <div>
                     <p className="font-medium text-ink">
                       {nameOf.get(n.staff_user_id) ?? "Former staff"} · {NOTICE_LABELS[n.notice_type]}
-                      {active && <span className="ml-2 rounded-full bg-coral px-2 py-0.5 text-[10px] font-bold text-white">IN EFFECT</span>}
+                      {active && <span className="ml-2 rounded-full bg-coral-dark px-2 py-0.5 text-[10px] font-bold text-white">IN EFFECT</span>}
                     </p>
-                    <p className="text-xs text-ink/50">
+                    <p className="text-xs text-ink/70">
                       Issued {fmtDate(n.issued_on)} · {fmtDate(n.effective_from)} – {n.effective_to ? fmtDate(n.effective_to) : "until lifted"}
                     </p>
-                    {n.details && <p className="text-xs text-ink/60">{n.details}</p>}
+                    {n.details && <p className="text-xs text-ink/70">{n.details}</p>}
                   </div>
                   {active && (
                     <form action={endRegulatorNotice}>
@@ -129,9 +129,9 @@ export default async function StaffRegulatoryPanels({
               <select name="notice_type" required className={inputClass}>
                 {Object.entries(NOTICE_LABELS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
               </select>
-              <label className="text-xs text-ink/60">Issued<input type="date" name="issued_on" required defaultValue={today} className={inputClass} /></label>
-              <label className="text-xs text-ink/60">Effective from<input type="date" name="effective_from" defaultValue={today} className={inputClass} /></label>
-              <label className="text-xs text-ink/60">Until (blank = until lifted)<input type="date" name="effective_to" className={inputClass} /></label>
+              <label className="text-xs text-ink/70">Issued<input type="date" name="issued_on" required defaultValue={today} className={inputClass} /></label>
+              <label className="text-xs text-ink/70">Effective from<input type="date" name="effective_from" defaultValue={today} className={inputClass} /></label>
+              <label className="text-xs text-ink/70">Until (blank = until lifted)<input type="date" name="effective_to" className={inputClass} /></label>
               <input name="details" placeholder="Details / conditions" className={inputClass} />
               <button className={`${primaryButtonClass} sm:col-span-2`}>Save notice</button>
             </form>

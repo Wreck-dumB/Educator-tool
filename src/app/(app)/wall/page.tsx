@@ -25,7 +25,7 @@ export default async function WallPage({
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Community Wall</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Approved posts are visible to all linked parents. Parent posts require your approval before
         going live.
       </p>
@@ -46,7 +46,7 @@ export default async function WallPage({
           />
           <button
             type="submit"
-            className="rounded-full bg-coral px-5 py-2 text-sm font-semibold text-white hover:bg-coral-dark transition-colors"
+            className="rounded-full bg-coral-dark px-5 py-2 text-sm font-semibold text-white hover:bg-coral-deep transition-colors"
           >
             Post
           </button>
@@ -63,7 +63,7 @@ export default async function WallPage({
             {pending.map((p) => (
               <div key={p.id} className={`p-4 border-l-4 border-amber-dark ${cardClass}`}>
                 <p className="text-sm text-ink/80">{p.body}</p>
-                <p className="mt-1 text-xs text-ink/40">
+                <p className="mt-1 text-xs text-ink/70">
                   Parent · {new Date(p.created_at).toLocaleDateString("en-AU")}
                 </p>
                 <div className="mt-3 flex gap-2">
@@ -71,7 +71,7 @@ export default async function WallPage({
                     <input type="hidden" name="post_id" value={p.id} />
                     <button
                       type="submit"
-                      className="rounded-full bg-sage px-4 py-1.5 text-xs font-semibold text-white hover:bg-sage-dark transition-colors"
+                      className="rounded-full bg-sage-dark px-4 py-1.5 text-xs font-semibold text-white hover:bg-sage-deep transition-colors"
                     >
                       Approve
                     </button>
@@ -100,11 +100,11 @@ export default async function WallPage({
 
       {/* Approved posts */}
       <div className="mt-6">
-        <h2 className="font-display mb-3 text-sm font-semibold uppercase tracking-widest text-ink/40">
+        <h2 className="font-display mb-3 text-sm font-semibold uppercase tracking-widest text-ink/70">
           Live posts ({approved.length})
         </h2>
         {approved.length === 0 ? (
-          <p className="text-sm text-ink/50">No live posts yet.</p>
+          <p className="text-sm text-ink/70">No live posts yet.</p>
         ) : (
           <div className="space-y-3">
             {approved.map((p) => {
@@ -117,14 +117,14 @@ export default async function WallPage({
                       {p.author_role === "educator" ? "You" : "Parent"}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-ink/40">
+                  <p className="mt-1 text-xs text-ink/70">
                     {new Date(p.created_at).toLocaleDateString("en-AU")}
                   </p>
                   <form action={deletePost} className="mt-2">
                     <input type="hidden" name="post_id" value={p.id} />
                     <button
                       type="submit"
-                      className="text-xs text-ink/30 hover:text-coral-dark"
+                      className="text-xs text-ink/70 hover:text-coral-dark"
                     >
                       Delete
                     </button>

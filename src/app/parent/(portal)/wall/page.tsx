@@ -42,7 +42,7 @@ export default async function ParentWallPage({
   return (
     <div>
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Community Wall</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Updates from your child&apos;s service and messages from other linked families.
       </p>
 
@@ -55,7 +55,7 @@ export default async function ParentWallPage({
       {educatorUserId && (
         <div className={`mt-6 p-5 ${cardClass}`}>
           <h2 className="font-display text-sm font-semibold text-ink">Share something</h2>
-          <p className="mt-0.5 text-xs text-ink/50">
+          <p className="mt-0.5 text-xs text-ink/70">
             Posts are reviewed by your educator before going live.
           </p>
           <form action={submitWallPost} className="mt-3 space-y-3">
@@ -70,7 +70,7 @@ export default async function ParentWallPage({
             />
             <button
               type="submit"
-              className="rounded-full bg-coral px-5 py-2 text-sm font-semibold text-white hover:bg-coral-dark transition-colors"
+              className="rounded-full bg-coral-dark px-5 py-2 text-sm font-semibold text-white hover:bg-coral-deep transition-colors"
             >
               Submit for review
             </button>
@@ -81,7 +81,7 @@ export default async function ParentWallPage({
       {/* Your pending / rejected posts */}
       {(myPosts ?? []).length > 0 && (
         <div className="mt-6">
-          <h2 className="font-display mb-3 text-sm font-semibold text-ink/50">Your pending posts</h2>
+          <h2 className="font-display mb-3 text-sm font-semibold text-ink/70">Your pending posts</h2>
           <div className="space-y-3">
             {(myPosts ?? []).map((p) => (
               <div key={p.id} className={`p-4 ${cardClass}`}>
@@ -97,12 +97,12 @@ export default async function ParentWallPage({
                     {p.status === "pending" ? "Awaiting review" : "Not approved"}
                   </span>
                   {p.rejection_reason && (
-                    <p className="text-xs text-ink/50">{p.rejection_reason}</p>
+                    <p className="text-xs text-ink/70">{p.rejection_reason}</p>
                   )}
                   {p.status === "pending" && (
                     <form action={deleteOwnPendingPost}>
                       <input type="hidden" name="post_id" value={p.id} />
-                      <button type="submit" className="text-xs text-ink/30 hover:text-coral-dark">
+                      <button type="submit" className="text-xs text-ink/70 hover:text-coral-dark">
                         Cancel
                       </button>
                     </form>
@@ -117,18 +117,18 @@ export default async function ParentWallPage({
       {/* Approved posts */}
       <div className="mt-6">
         {approvedPosts.length === 0 ? (
-          <p className="text-sm text-ink/50">No posts on the wall yet.</p>
+          <p className="text-sm text-ink/70">No posts on the wall yet.</p>
         ) : (
           <div className="space-y-3">
             {approvedPosts.map((p) => (
               <div key={p.id} className={`p-4 ${cardClass}`}>
                 <div className="flex items-start justify-between gap-3">
                   <p className="text-sm text-ink/80">{p.body}</p>
-                  <span className="shrink-0 text-xs text-ink/40">
+                  <span className="shrink-0 text-xs text-ink/70">
                     {p.author_role === "educator" ? "Educator" : "Parent"}
                   </span>
                 </div>
-                <p className="mt-1 text-xs text-ink/40">
+                <p className="mt-1 text-xs text-ink/70">
                   {new Date(p.created_at).toLocaleDateString("en-AU", {
                     weekday: "short",
                     day: "numeric",
@@ -142,7 +142,7 @@ export default async function ParentWallPage({
       </div>
 
       {children.length === 0 && (
-        <p className={`mt-6 p-5 text-sm text-ink/50 ${cardClass}`}>
+        <p className={`mt-6 p-5 text-sm text-ink/70 ${cardClass}`}>
           You&apos;re not linked to a service yet.
         </p>
       )}

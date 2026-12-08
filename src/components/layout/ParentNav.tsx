@@ -47,7 +47,7 @@ export function ParentTopNav() {
             href={s.href}
             aria-current={active ? "page" : undefined}
             className={`rounded-full px-3 py-1 text-sm font-medium transition-colors ${
-              active ? "bg-coral-light text-coral-dark" : "text-ink/60 hover:bg-coral-light hover:text-coral-dark"
+              active ? "bg-coral-light text-coral-dark" : "text-ink/70 hover:bg-coral-light hover:text-coral-dark"
             }`}
           >
             {s.label === "Forms" ? "Forms & requests" : s.label}
@@ -74,7 +74,7 @@ export function ParentBottomNav() {
                 href={s.href}
                 aria-current={active ? "page" : undefined}
                 className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${
-                  active ? "text-coral-dark" : "text-ink/50"
+                  active ? "text-coral-dark" : "text-ink/70"
                 }`}
               >
                 <span aria-hidden className="text-lg leading-none">

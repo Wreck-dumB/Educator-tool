@@ -142,7 +142,7 @@ export async function logObservation(formData: FormData) {
   const savedUrl = `/observations/saved?obs=${obsIds}${activityParam}&from=${encodeURIComponent(returnTo)}`;
 
   if (photoBlocked) {
-    redirect(`${savedUrl}&error=${encodeURIComponent("Observation saved without the photo: photos of children can only be taken on a registered centre device (Administration → Centre Devices)")}`);
+    redirect(`${savedUrl}&error=${encodeURIComponent("Observation saved without the photo: photos of children can only be taken on a registered centre device (Compliance & Quality → Centre Devices)")}`);
   }
   if (photoFailed) {
     redirect(`${savedUrl}&error=${encodeURIComponent("Observation saved, but photo upload failed — try re-adding the photo from the observation log")}`);

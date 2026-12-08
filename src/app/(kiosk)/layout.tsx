@@ -66,7 +66,7 @@ export default async function KioskLayout({ children }: { children: React.ReactN
         {/* Discreet exit — intentionally low contrast so visitors don't see it */}
         <Link
           href="/dashboard"
-          className="text-xs text-ink/20 transition-colors hover:text-ink/50"
+          className="text-xs text-ink/70 transition-colors hover:text-ink/70"
         >
           Exit kiosk
         </Link>

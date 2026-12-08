@@ -27,8 +27,8 @@ export default function ClipArtPanel({ onSelect }: Props) {
             onClick={() => setActiveCategory(cat.id)}
             className={`rounded-full px-2.5 py-1 text-xs font-medium transition-colors ${
               activeCategory === cat.id
-                ? "bg-coral text-white"
-                : "border border-coral-light text-ink/60 hover:bg-coral-light/60"
+                ? "bg-coral-dark text-white"
+                : "border border-coral-light text-ink/70 hover:bg-coral-light/60"
             }`}
           >
             {cat.label}
@@ -54,7 +54,7 @@ export default function ClipArtPanel({ onSelect }: Props) {
               className="h-10 w-10 object-contain"
               unoptimized
             />
-            <span className="text-[9px] text-ink/50 leading-tight text-center">{item.label}</span>
+            <span className="text-[9px] text-ink/70 leading-tight text-center">{item.label}</span>
           </button>
         ))}
       </div>

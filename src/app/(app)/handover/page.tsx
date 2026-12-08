@@ -34,7 +34,7 @@ export default async function HandoverPage({
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Shift handover</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Digital handover book. Outgoing shift writes a note; incoming shift acknowledges it
         before starting. Keep notes about children general — avoid identifying details.
       </p>
@@ -48,11 +48,11 @@ export default async function HandoverPage({
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-ink">Shift date</label>
-              <input type="date" name="shift_date" defaultValue={today} required className={inputClass} />
+              <input aria-label="Shift date" type="date" name="shift_date" defaultValue={today} required className={inputClass} />
             </div>
             <div>
               <label className="block text-sm font-medium text-ink">Shift</label>
-              <select name="shift_type" required className={inputClass}>
+              <select aria-label="Shift" name="shift_type" required className={inputClass}>
                 {Object.entries(SHIFT_LABELS).map(([v, l]) => (
                   <option key={v} value={v}>{l}</option>
                 ))}
@@ -62,27 +62,27 @@ export default async function HandoverPage({
 
           <div>
             <label className="block text-sm font-medium text-ink">General notes</label>
-            <textarea name="general_notes" rows={3} className={inputClass} placeholder="Room mood, any themes or focus areas, weather impact…" />
+            <textarea aria-label="General notes" name="general_notes" rows={3} className={inputClass} placeholder="Room mood, any themes or focus areas, weather impact…" />
           </div>
 
           <div>
             <label className="block text-sm font-medium text-ink">Children notes</label>
-            <textarea name="children_notes" rows={3} className={inputClass} placeholder="Sleeps, meals, any children needing follow-up (first name only)…" />
+            <textarea aria-label="Children notes" name="children_notes" rows={3} className={inputClass} placeholder="Sleeps, meals, any children needing follow-up (first name only)…" />
           </div>
 
           <div>
             <label className="block text-sm font-medium text-ink">Medication summary</label>
-            <textarea name="medication_summary" rows={2} className={inputClass} placeholder="Any medications given this shift, or none…" />
+            <textarea aria-label="Medication summary" name="medication_summary" rows={2} className={inputClass} placeholder="Any medications given this shift, or none…" />
           </div>
 
           <div>
             <label className="block text-sm font-medium text-ink">Incidents summary</label>
-            <textarea name="incidents_summary" rows={2} className={inputClass} placeholder="Any incidents or injuries to follow up…" />
+            <textarea aria-label="Incidents summary" name="incidents_summary" rows={2} className={inputClass} placeholder="Any incidents or injuries to follow up…" />
           </div>
 
           <div>
             <label className="block text-sm font-medium text-ink">Outstanding tasks</label>
-            <textarea name="outstanding_tasks" rows={2} className={inputClass} placeholder="What the next shift needs to action…" />
+            <textarea aria-label="Outstanding tasks" name="outstanding_tasks" rows={2} className={inputClass} placeholder="What the next shift needs to action…" />
           </div>
 
           <div className="flex justify-end">
@@ -95,7 +95,7 @@ export default async function HandoverPage({
       <div className="mt-8">
         <h2 className="mb-3 text-lg font-semibold text-ink">Recent handover notes</h2>
         {notes.length === 0 ? (
-          <p className="text-sm text-ink/50">No handover notes yet.</p>
+          <p className="text-sm text-ink/70">No handover notes yet.</p>
         ) : (
           <div className="space-y-4">
             {notes.map((note) => {
@@ -111,7 +111,7 @@ export default async function HandoverPage({
                       <p className="font-medium text-ink">
                         {note.shift_date} · {SHIFT_LABELS[note.shift_type] ?? note.shift_type} shift
                       </p>
-                      <p className="text-xs text-ink/50">
+                      <p className="text-xs text-ink/70">
                         Written by {writer?.displayName ?? "staff"} at{" "}
                         {new Date(note.created_at).toLocaleTimeString("en-AU", { timeStyle: "short" })}
                       </p>
@@ -130,7 +130,7 @@ export default async function HandoverPage({
                       )}
                       {isDirector && (
                         <form action={deleteHandoverNote.bind(null, note.id)}>
-                          <button type="submit" className="text-xs text-ink/30 hover:text-coral-dark">
+                          <button type="submit" className="text-xs text-ink/70 hover:text-coral-dark">
                             Delete
                           </button>
                         </form>

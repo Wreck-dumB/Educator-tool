@@ -130,7 +130,7 @@ export default function HandoverDialog({
           <>
             <div className="mt-3 flex items-center justify-between">
               <p className="text-sm font-medium text-ink/70">Signature</p>
-              <button type="button" onClick={clear} className="text-xs text-ink/50 hover:text-coral-dark">Clear</button>
+              <button type="button" onClick={clear} className="text-xs text-ink/70 hover:text-coral-dark">Clear</button>
             </div>
             <canvas
               ref={canvasRef}
@@ -146,8 +146,8 @@ export default function HandoverDialog({
         )}
         {error && <p role="alert" className="mt-2 text-sm font-semibold text-coral-dark">{error}</p>}
         <div className="mt-4 flex justify-end gap-2">
-          <button type="button" onClick={onCancel} className="rounded-full px-4 py-2 text-sm text-ink/60">Cancel</button>
-          <button type="button" onClick={confirm} className="rounded-full bg-coral px-5 py-2 text-sm font-semibold text-white">
+          <button type="button" onClick={onCancel} className="rounded-full px-4 py-2 text-sm text-ink/70">Cancel</button>
+          <button type="button" onClick={confirm} className="rounded-full bg-coral-dark px-5 py-2 text-sm font-semibold text-white">
             Confirm
           </button>
         </div>

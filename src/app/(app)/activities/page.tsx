@@ -52,12 +52,12 @@ export default async function ActivitiesPage({
       <div className="flex items-start justify-between gap-3">
         <div>
           <h1 className="font-display text-3xl font-semibold text-coral-dark">Activity library</h1>
-          <p className="mt-1 text-sm text-ink/60">Activities you&apos;ve saved from the generator.</p>
+          <p className="mt-1 text-sm text-ink/70">Activities you&apos;ve saved from the generator.</p>
         </div>
         {archivedCount > 0 && (
           <Link
             href={showArchived ? buildUrl({ archived: undefined }) : buildUrl({ archived: "1" })}
-            className="mt-1 shrink-0 rounded-full border border-ink/20 px-3 py-1.5 text-sm text-ink/50 hover:text-ink/70"
+            className="mt-1 shrink-0 rounded-full border border-ink/20 px-3 py-1.5 text-sm text-ink/70 hover:text-ink/70"
           >
             {showArchived ? "← Active" : `Archived (${archivedCount})`}
           </Link>
@@ -66,7 +66,7 @@ export default async function ActivitiesPage({
 
       {/* Sort */}
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <span className="text-xs font-medium uppercase tracking-wide text-ink/40">Sort</span>
+        <span className="text-xs font-medium uppercase tracking-wide text-ink/70">Sort</span>
         {SORT_OPTIONS.map((o) => (
           <Link
             key={o.value}
@@ -127,7 +127,7 @@ export default async function ActivitiesPage({
 
       <div className="mt-6 space-y-4">
         {sorted.length === 0 && (
-          <p className="text-sm text-ink/50">
+          <p className="text-sm text-ink/70">
             {showArchived ? "No archived activities." : "No activities match yet."}
           </p>
         )}
@@ -140,13 +140,13 @@ export default async function ActivitiesPage({
               <div className="flex items-start justify-between gap-2">
                 <h2 className="font-display font-semibold text-ink">{activity.title}</h2>
                 {activity.is_archived && (
-                  <span className="shrink-0 rounded-full bg-ink/10 px-2 py-0.5 text-xs font-medium text-ink/50">
+                  <span className="shrink-0 rounded-full bg-ink/10 px-2 py-0.5 text-xs font-medium text-ink/70">
                     Archived
                   </span>
                 )}
               </div>
               <p className="mt-1 text-sm text-ink/70">{activity.summary}</p>
-              <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-ink/50">
+              <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-ink/70">
                 {activity.energy_level && (
                   <span className="text-base" title={activity.energy_level}>
                     {getEnergyIcon(activity.energy_level)}

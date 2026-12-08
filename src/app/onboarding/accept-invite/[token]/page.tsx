@@ -64,7 +64,7 @@ export default async function AcceptStaffInvitePage({
           You&apos;ve been invited to join <strong>{preview.service_name}</strong> as{" "}
           {ROLE_LABELS[preview.invited_role] ?? preview.invited_role}.
         </p>
-        <p className="mt-4 text-sm text-ink/50">Log in or sign up to accept this invite.</p>
+        <p className="mt-4 text-sm text-ink/70">Log in or sign up to accept this invite.</p>
         <div className="mt-4 flex gap-3">
           <Link href={`/login?next=${encodeURIComponent(nextPath)}`} className={primaryButtonClass}>
             Log in

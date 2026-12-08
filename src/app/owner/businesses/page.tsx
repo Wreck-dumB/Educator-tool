@@ -10,7 +10,7 @@ const STATUS_STYLES: Record<AccessStatus, string> = {
   active: "bg-green-100 text-green-800",
   trial: "bg-amber-100 text-amber-800",
   suspended: "bg-red-100 text-red-800",
-  expired: "bg-ink/10 text-ink/60",
+  expired: "bg-ink/10 text-ink/70",
 };
 
 const STATUS_OPTIONS: AccessStatus[] = ["trial", "active", "suspended", "expired"];
@@ -68,7 +68,7 @@ export default async function OwnerBusinessesPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-semibold text-ink">Businesses</h1>
-        <p className="mt-1 text-sm text-ink/60">
+        <p className="mt-1 text-sm text-ink/70">
           Every centre with a DR. SparkPlay account and its access status. Change a status to switch
           a centre on or off — suspended and expired centres (and lapsed trials) are locked out of
           the app until you reactivate them.
@@ -86,7 +86,7 @@ export default async function OwnerBusinessesPage() {
       </div>
 
       {rows.length === 0 ? (
-        <p className="rounded-2xl border border-ink/10 bg-white p-6 text-sm text-ink/60">
+        <p className="rounded-2xl border border-ink/10 bg-white p-6 text-sm text-ink/70">
           No businesses yet.
         </p>
       ) : (
@@ -106,7 +106,7 @@ export default async function OwnerBusinessesPage() {
                       {r.status}
                     </span>
                   </div>
-                  <p className="mt-0.5 text-xs text-ink/50">
+                  <p className="mt-0.5 text-xs text-ink/70">
                     {r.email} · {r.childCount} {r.childCount === 1 ? "child" : "children"} · joined{" "}
                     {fmtDate(r.createdAt)}
                     {r.updatedAt ? ` · updated ${fmtDate(r.updatedAt)}` : ""}
@@ -121,7 +121,7 @@ export default async function OwnerBusinessesPage() {
               </div>
 
               <div className="mt-4 grid gap-3 sm:grid-cols-[10rem_11rem_1fr_auto] sm:items-end">
-                <label className="text-xs text-ink/60">
+                <label className="text-xs text-ink/70">
                   Status
                   <select
                     name="status"
@@ -136,7 +136,7 @@ export default async function OwnerBusinessesPage() {
                   </select>
                 </label>
 
-                <label className="text-xs text-ink/60">
+                <label className="text-xs text-ink/70">
                   Trial ends (optional)
                   <input
                     type="date"
@@ -146,7 +146,7 @@ export default async function OwnerBusinessesPage() {
                   />
                 </label>
 
-                <label className="text-xs text-ink/60">
+                <label className="text-xs text-ink/70">
                   Notes
                   <input
                     type="text"
@@ -159,7 +159,7 @@ export default async function OwnerBusinessesPage() {
 
                 <button
                   type="submit"
-                  className="rounded-lg bg-coral px-4 py-1.5 text-sm font-medium text-white hover:bg-coral-dark"
+                  className="rounded-lg bg-coral-dark px-4 py-1.5 text-sm font-medium text-white hover:bg-coral-deep"
                 >
                   Save
                 </button>

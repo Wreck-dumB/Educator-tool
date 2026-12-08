@@ -8,7 +8,7 @@ export default function WhiteNoisePage() {
   return (
     <div className="mx-auto max-w-md">
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Rest Time Sounds</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Audio continues while you use the rest of the app. White noise reduces background distraction; lullabies help children settle.
       </p>
 
@@ -21,8 +21,8 @@ export default function WhiteNoisePage() {
             onClick={() => setMode(m)}
             className={`flex-1 rounded-xl py-2 text-sm font-semibold transition-colors ${
               mode === m
-                ? "bg-coral text-white shadow-sm"
-                : "text-ink/60 hover:text-coral-dark"
+                ? "bg-coral-dark text-white shadow-sm"
+                : "text-ink/70 hover:text-coral-dark"
             }`}
           >
             {m === "white-noise" ? "White Noise" : "Lullabies"}
@@ -37,19 +37,19 @@ export default function WhiteNoisePage() {
             <button
               type="button"
               onClick={prevLullaby}
-              className="rounded-xl border border-coral-light px-3 py-1.5 text-sm text-ink/50 hover:border-coral hover:text-coral-dark"
+              className="rounded-xl border border-coral-light px-3 py-1.5 text-sm text-ink/70 hover:border-coral hover:text-coral-dark"
               aria-label="Previous lullaby"
             >
               ←
             </button>
             <div className="text-center">
               <p className="text-sm font-semibold text-ink">{lullabyName}</p>
-              <p className="text-xs text-ink/40">{lullabyIndex + 1} of {lullabyCount}</p>
+              <p className="text-xs text-ink/70">{lullabyIndex + 1} of {lullabyCount}</p>
             </div>
             <button
               type="button"
               onClick={nextLullaby}
-              className="rounded-xl border border-coral-light px-3 py-1.5 text-sm text-ink/50 hover:border-coral hover:text-coral-dark"
+              className="rounded-xl border border-coral-light px-3 py-1.5 text-sm text-ink/70 hover:border-coral hover:text-coral-dark"
               aria-label="Next lullaby"
             >
               →
@@ -63,8 +63,8 @@ export default function WhiteNoisePage() {
             onClick={playing ? stop : start}
             className={`flex h-20 w-20 items-center justify-center rounded-full text-3xl shadow-md transition-all ${
               playing
-                ? "bg-sage text-white shadow-sage/30 hover:bg-sage-dark active:scale-95"
-                : "bg-coral text-white shadow-coral/30 hover:bg-coral-dark active:scale-95"
+                ? "bg-sage-dark text-white shadow-sage/30 hover:bg-sage-deep active:scale-95"
+                : "bg-coral-dark text-white shadow-coral/30 hover:bg-coral-deep active:scale-95"
             }`}
             aria-label={playing ? "Stop" : "Play"}
           >
@@ -81,12 +81,12 @@ export default function WhiteNoisePage() {
                 {" — "}audio continues while you navigate
               </p>
             ) : (
-              <p className="text-sm text-ink/50">Press play to start</p>
+              <p className="text-sm text-ink/70">Press play to start</p>
             )}
           </div>
 
           <div className="w-full">
-            <div className="flex items-center justify-between text-xs text-ink/50">
+            <div className="flex items-center justify-between text-xs text-ink/70">
               <span>Volume</span>
               <span>{volume}%</span>
             </div>
@@ -106,7 +106,7 @@ export default function WhiteNoisePage() {
         </div>
       </div>
 
-      <p className="mt-4 text-xs text-ink/40">
+      <p className="mt-4 text-xs text-ink/70">
         {mode === "white-noise"
           ? "Generated locally in your browser — no audio file is downloaded or stored."
           : "Synthesised music-box tones using public-domain melodies — no audio file downloaded."}

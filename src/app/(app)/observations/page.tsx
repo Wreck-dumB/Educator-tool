@@ -57,7 +57,7 @@ export default async function ObservationsPage({
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Observations</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Everything you&apos;ve logged, with EYLF outcomes tagged for documentation.
       </p>
 
@@ -107,7 +107,7 @@ export default async function ObservationsPage({
 
       <div className="mt-6 space-y-4">
         {observations.length === 0 && (
-          <p className="text-sm text-ink/50">No observations logged yet.</p>
+          <p className="text-sm text-ink/70">No observations logged yet.</p>
         )}
         {observations.map((o) => {
           const photoUrl = photoUrlMap.get(o.id);
@@ -132,17 +132,17 @@ export default async function ObservationsPage({
                         </span>
                       )}
                     </div>
-                    <p className="shrink-0 text-xs text-ink/40">{new Date(o.observed_at).toLocaleDateString()}</p>
+                    <p className="shrink-0 text-xs text-ink/70">{new Date(o.observed_at).toLocaleDateString()}</p>
                   </div>
                   {o.observation_title && (
-                    <p className="mt-0.5 text-xs font-semibold text-ink/60">{o.observation_title}</p>
+                    <p className="mt-0.5 text-xs font-semibold text-ink/70">{o.observation_title}</p>
                   )}
                   <p className="mt-1 text-sm text-ink/80">{o.note_text}</p>
                   {o.observation_context && (
-                    <p className="mt-1 border-l-2 border-sage-light pl-2 text-xs text-ink/60 italic">{o.observation_context}</p>
+                    <p className="mt-1 border-l-2 border-sage-light pl-2 text-xs text-ink/70 italic">{o.observation_context}</p>
                   )}
                   {o.activity_title && (
-                    <p className="mt-1 text-xs text-ink/50">From: {o.activity_title}</p>
+                    <p className="mt-1 text-xs text-ink/70">From: {o.activity_title}</p>
                   )}
                   {o.eylf_codes.length > 0 && (
                     <div className="mt-2 flex flex-wrap gap-1.5">
@@ -163,7 +163,7 @@ export default async function ObservationsPage({
                           <span className="text-xs text-sage-dark">Shared with parent</span>
                           <form action={unshareObservation}>
                             <input type="hidden" name="id" value={o.id} />
-                            <button type="submit" className="text-xs text-ink/40 hover:text-coral-dark">
+                            <button type="submit" className="text-xs text-ink/70 hover:text-coral-dark">
                               Unshare
                             </button>
                           </form>
@@ -171,14 +171,14 @@ export default async function ObservationsPage({
                       ) : (
                         <form action={shareObservation}>
                           <input type="hidden" name="id" value={o.id} />
-                          <button type="submit" className="text-xs text-ink/40 hover:text-sage-dark">
+                          <button type="submit" className="text-xs text-ink/70 hover:text-sage-dark">
                             Share with parent
                           </button>
                         </form>
                       )}
                     </div>
                     <details className="mt-2">
-                      <summary className="cursor-pointer text-xs text-ink/40 hover:text-coral-dark list-none [&::-webkit-details-marker]:hidden">
+                      <summary className="cursor-pointer text-xs text-ink/70 hover:text-coral-dark list-none [&::-webkit-details-marker]:hidden">
                         + Note a follow-up
                       </summary>
                       <form action={addFollowUp} className="mt-2 space-y-2">
@@ -194,7 +194,7 @@ export default async function ObservationsPage({
                         />
                         <button
                           type="submit"
-                          className="rounded-xl bg-coral px-3 py-1.5 text-xs font-semibold text-white hover:bg-coral-dark"
+                          className="rounded-xl bg-coral-dark px-3 py-1.5 text-xs font-semibold text-white hover:bg-coral-deep"
                         >
                           Save follow-up
                         </button>

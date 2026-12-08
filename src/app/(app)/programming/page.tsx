@@ -18,7 +18,7 @@ function coverageColor(count: number): string {
   if (count === 0) return "bg-coral/20 border-coral text-coral-dark";
   if (count <= 2) return "bg-amber-100 border-amber-300 text-amber-800";
   if (count <= 5) return "bg-sage-light/60 border-sage text-sage-dark";
-  return "bg-sage border-sage text-white";
+  return "bg-sage-dark border-sage text-white";
 }
 
 function coverageBar(count: number, max: number): number {
@@ -59,12 +59,12 @@ export default async function ProgrammingPage({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-3xl font-semibold text-coral-dark">Programming Workspace</h1>
-          <p className="mt-1 text-sm text-ink/60">
+          <p className="mt-1 text-sm text-ink/70">
             EYLF coverage from the last {windowDays} days. Use gaps to plan what to do next.
           </p>
         </div>
         <div className="flex items-center gap-2 text-sm">
-          <span className="text-ink/50">Window:</span>
+          <span className="text-ink/70">Window:</span>
           {[14, 30, 60].map((d) => (
             <Link
               key={d}
@@ -72,7 +72,7 @@ export default async function ProgrammingPage({
               className={`rounded-full border px-3 py-1 font-medium transition-colors ${
                 windowDays === d
                   ? "border-coral bg-coral-light text-coral-dark"
-                  : "border-coral-light text-ink/50 hover:bg-coral-light/40"
+                  : "border-coral-light text-ink/70 hover:bg-coral-light/40"
               }`}
             >
               {d}d
@@ -85,15 +85,15 @@ export default async function ProgrammingPage({
       <div className="mt-5 grid grid-cols-3 gap-3">
         <div className={`${cardClass} p-4 text-center`}>
           <p className="font-display text-2xl font-bold text-coral-dark">{totalObs}</p>
-          <p className="mt-0.5 text-xs text-ink/50">Observations logged</p>
+          <p className="mt-0.5 text-xs text-ink/70">Observations logged</p>
         </div>
         <div className={`${cardClass} p-4 text-center`}>
           <p className="font-display text-2xl font-bold text-coral-dark">{uncovered.length}</p>
-          <p className="mt-0.5 text-xs text-ink/50">Outcomes not covered</p>
+          <p className="mt-0.5 text-xs text-ink/70">Outcomes not covered</p>
         </div>
         <div className={`${cardClass} p-4 text-center`}>
           <p className="font-display text-2xl font-bold text-coral-dark">{low.length}</p>
-          <p className="mt-0.5 text-xs text-ink/50">Outcomes covered once or twice</p>
+          <p className="mt-0.5 text-xs text-ink/70">Outcomes covered once or twice</p>
         </div>
       </div>
 
@@ -104,14 +104,14 @@ export default async function ProgrammingPage({
             <h2 className="font-display text-sm font-semibold text-coral-dark">
               Plan activities to fill these gaps
             </h2>
-            <p className="text-xs text-ink/50">Tap an outcome to open the generator pre-loaded with it.</p>
+            <p className="text-xs text-ink/70">Tap an outcome to open the generator pre-loaded with it.</p>
           </div>
           <ul className="divide-y divide-coral-light">
             {[...uncovered, ...low].map((c) => (
               <li key={c.code} className="flex items-start justify-between gap-3 px-4 py-3">
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-ink">{c.code}</p>
-                  <p className="truncate text-xs text-ink/50">{c.subOutcomeText}</p>
+                  <p className="truncate text-xs text-ink/70">{c.subOutcomeText}</p>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
                   {c.timesCovered === 0 ? (
@@ -125,7 +125,7 @@ export default async function ProgrammingPage({
                   )}
                   <Link
                     href={`/generate?outcome=${encodeURIComponent(c.code)}`}
-                    className="rounded-xl bg-coral px-3 py-1 text-xs font-semibold text-white hover:bg-coral-dark"
+                    className="rounded-xl bg-coral-dark px-3 py-1 text-xs font-semibold text-white hover:bg-coral-deep"
                   >
                     Plan activity
                   </Link>
@@ -154,8 +154,8 @@ export default async function ProgrammingPage({
                     </p>
                   </div>
                   <div className="flex shrink-0 items-center gap-3">
-                    <span className="text-xs text-ink/50">{areaTotal} logged</span>
-                    <svg className="h-4 w-4 text-ink/30 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <span className="text-xs text-ink/70">{areaTotal} logged</span>
+                    <svg className="h-4 w-4 text-ink/70 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                     </svg>
                   </div>
@@ -171,7 +171,7 @@ export default async function ProgrammingPage({
                             {c.code}
                           </span>
                           <div className="min-w-0 flex-1">
-                            <p className="truncate text-xs text-ink/60">{c.subOutcomeText}</p>
+                            <p className="truncate text-xs text-ink/70">{c.subOutcomeText}</p>
                             <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-ink/10">
                               <div
                                 className={`h-full rounded-full transition-all ${
@@ -181,7 +181,7 @@ export default async function ProgrammingPage({
                               />
                             </div>
                           </div>
-                          <span className="shrink-0 text-xs font-semibold text-ink/60">{c.timesCovered}×</span>
+                          <span className="shrink-0 text-xs font-semibold text-ink/70">{c.timesCovered}×</span>
                           {c.timesCovered === 0 && (
                             <Link
                               href={`/generate?outcome=${encodeURIComponent(c.code)}`}
@@ -206,7 +206,7 @@ export default async function ProgrammingPage({
         <div className={`mt-5 ${cardClass}`}>
           <div className="border-b border-coral-light px-4 py-3">
             <h2 className="font-display text-sm font-semibold text-ink">Recent observations</h2>
-            <p className="text-xs text-ink/50">What you&apos;ve noticed lately — use these as a springboard for your planning.</p>
+            <p className="text-xs text-ink/70">What you&apos;ve noticed lately — use these as a springboard for your planning.</p>
           </div>
           <ul className="divide-y divide-coral-light">
             {recentObsSlice.map((o) => (
@@ -214,7 +214,7 @@ export default async function ProgrammingPage({
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="text-sm text-ink line-clamp-2">{o.note_text}</p>
-                    <p className="mt-0.5 text-xs text-ink/40">
+                    <p className="mt-0.5 text-xs text-ink/70">
                       {o.child_name} ·{" "}
                       {new Date(o.observed_at).toLocaleDateString("en-AU", {
                         day: "numeric",

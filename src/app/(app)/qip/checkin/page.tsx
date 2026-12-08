@@ -111,7 +111,7 @@ export default async function QipCheckinPage({
       <div className="flex items-start justify-between gap-3">
         <div>
           <h1 className="font-display text-3xl font-semibold text-coral-dark">QIP Daily Check-in</h1>
-          <p className="mt-1 text-sm text-ink/60">
+          <p className="mt-1 text-sm text-ink/70">
             End-of-day review across all 7 National Quality Standard areas.
             Each check-in is dated and saved — producible within 24&nbsp;hours if spot-checked.
           </p>
@@ -164,7 +164,7 @@ export default async function QipCheckinPage({
                     {qa}
                   </span>
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-widest text-ink/40">
+                    <p className="text-[11px] font-semibold uppercase tracking-widest text-ink/70">
                       QA{qa} — {area}
                     </p>
                     <p className="mt-0.5 text-sm font-medium text-ink">{question}</p>
@@ -182,7 +182,7 @@ export default async function QipCheckinPage({
                         className={`flex flex-1 cursor-pointer items-center justify-center rounded-xl border-2 px-2 py-2 text-xs font-semibold transition-colors ${
                           isSelected
                             ? ANSWER_STYLES[ans]
-                            : "border-coral-light text-ink/40 hover:border-coral-light hover:bg-coral-light/30"
+                            : "border-coral-light text-ink/70 hover:border-coral-light hover:bg-coral-light/30"
                         }`}
                       >
                         <input
@@ -227,7 +227,7 @@ export default async function QipCheckinPage({
 
         <button
           type="submit"
-          className="w-full rounded-full bg-coral px-6 py-3 font-semibold text-white hover:bg-coral-dark"
+          className="w-full rounded-full bg-coral-dark px-6 py-3 font-semibold text-white hover:bg-coral-deep"
         >
           {alreadySubmitted ? "Update check-in" : "Save check-in"}
         </button>
@@ -236,22 +236,22 @@ export default async function QipCheckinPage({
       {/* History */}
       {history && history.length > 0 && (
         <details className="mt-8">
-          <summary className="cursor-pointer text-sm font-semibold text-ink/60 hover:text-ink">
+          <summary className="cursor-pointer text-sm font-semibold text-ink/70 hover:text-ink">
             Check-in history ({history.length} days)
           </summary>
           <div className="mt-3 overflow-hidden rounded-2xl border border-coral-light">
             <table className="w-full text-xs">
               <thead>
                 <tr className="border-b border-coral-light bg-coral-light/30">
-                  <th className="px-3 py-2 text-left font-semibold text-ink/60">Date</th>
-                  <th className="px-3 py-2 text-center font-semibold text-ink/60">QA1</th>
-                  <th className="px-3 py-2 text-center font-semibold text-ink/60">QA2</th>
-                  <th className="px-3 py-2 text-center font-semibold text-ink/60">QA3</th>
-                  <th className="px-3 py-2 text-center font-semibold text-ink/60">QA4</th>
-                  <th className="px-3 py-2 text-center font-semibold text-ink/60">QA5</th>
-                  <th className="px-3 py-2 text-center font-semibold text-ink/60">QA6</th>
-                  <th className="px-3 py-2 text-center font-semibold text-ink/60">QA7</th>
-                  <th className="px-3 py-2 text-left font-semibold text-ink/60">Notes</th>
+                  <th className="px-3 py-2 text-left font-semibold text-ink/70">Date</th>
+                  <th className="px-3 py-2 text-center font-semibold text-ink/70">QA1</th>
+                  <th className="px-3 py-2 text-center font-semibold text-ink/70">QA2</th>
+                  <th className="px-3 py-2 text-center font-semibold text-ink/70">QA3</th>
+                  <th className="px-3 py-2 text-center font-semibold text-ink/70">QA4</th>
+                  <th className="px-3 py-2 text-center font-semibold text-ink/70">QA5</th>
+                  <th className="px-3 py-2 text-center font-semibold text-ink/70">QA6</th>
+                  <th className="px-3 py-2 text-center font-semibold text-ink/70">QA7</th>
+                  <th className="px-3 py-2 text-left font-semibold text-ink/70">Notes</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-coral-light">
@@ -303,7 +303,7 @@ export default async function QipCheckinPage({
                           </td>
                         );
                       })}
-                      <td className="max-w-[160px] truncate px-3 py-2 text-ink/50">
+                      <td className="max-w-[160px] truncate px-3 py-2 text-ink/70">
                         {flagged.length > 0 && (
                           <span className="mr-1 font-semibold text-coral-dark">
                             ⚑ QA{flagged.join(",")}
@@ -317,7 +317,7 @@ export default async function QipCheckinPage({
               </tbody>
             </table>
           </div>
-          <p className="mt-2 text-xs text-ink/40">
+          <p className="mt-2 text-xs text-ink/70">
             Green = Yes · Amber = Mostly · Red = Needs attention. Click a date to view or edit.
           </p>
         </details>

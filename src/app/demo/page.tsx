@@ -41,7 +41,7 @@ export default async function DemoPage({
             <form action="/api/demo/start" method="POST">
               <button
                 type="submit"
-                className="inline-block rounded-full bg-coral px-8 py-3 text-base font-semibold text-white shadow-lg hover:bg-coral-dark transition-colors"
+                className="inline-block rounded-full bg-coral-dark px-8 py-3 text-base font-semibold text-white shadow-lg hover:bg-coral-deep transition-colors"
               >
                 Start my demo centre
               </button>
@@ -97,7 +97,7 @@ export default async function DemoPage({
           <p className="text-ink/70 text-lg mb-8">Create your own centre. 7-day free trial, all features included.</p>
           <Link
             href="/signup"
-            className="inline-block rounded-full bg-coral px-8 py-3 text-base font-semibold text-white shadow-lg hover:bg-coral-dark transition-colors"
+            className="inline-block rounded-full bg-coral-dark px-8 py-3 text-base font-semibold text-white shadow-lg hover:bg-coral-deep transition-colors"
           >
             Start free trial
           </Link>
@@ -105,7 +105,7 @@ export default async function DemoPage({
       </section>
 
       <footer className="border-t border-ink/10 px-4 py-8 md:px-10">
-        <div className="max-w-6xl mx-auto text-center text-sm text-ink/60">
+        <div className="max-w-6xl mx-auto text-center text-sm text-ink/70">
           <p>DR. SparkPlay © 2026 — Built for Australian educators.</p>
         </div>
       </footer>

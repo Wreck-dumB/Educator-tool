@@ -72,7 +72,7 @@ export default function RiskAssessmentPanel({
   return (
     <div className="mt-6 rounded-2xl border border-coral-light bg-white p-5 shadow-sm">
       <h2 className="font-display text-sm font-semibold text-ink">Baseline risk assessment</h2>
-      <p className="mt-1 text-xs text-ink/50">
+      <p className="mt-1 text-xs text-ink/70">
         Drafted from this activity&apos;s materials and steps using standard Australian WHS
         risk-management practice. This is a <strong>starting point</strong> — review it, adjust for
         your own service/environment, and have it checked by your nominated supervisor or
@@ -148,7 +148,7 @@ export default function RiskAssessmentPanel({
       )}
 
       {savedAssessments.length === 0 && (
-        <p className="mt-2 text-xs text-ink/40">
+        <p className="mt-2 text-xs text-ink/70">
           View all saved risk assessments in the <Link href="/risk-assessments" className="underline">risk assessment library</Link>.
         </p>
       )}

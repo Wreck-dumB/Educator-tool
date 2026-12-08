@@ -16,7 +16,7 @@ export default async function OnboardingPage({
             🏫
           </span>
           <h1 className="font-display mt-2 text-2xl font-semibold text-coral-dark">Welcome to DR. SparkPlay</h1>
-          <p className="mt-1 text-sm text-ink/60">Let&apos;s get your account set up.</p>
+          <p className="mt-1 text-sm text-ink/70">Let&apos;s get your account set up.</p>
         </div>
 
         {error && <p className={errorBannerClass}>{error}</p>}
@@ -33,7 +33,7 @@ export default async function OnboardingPage({
           </button>
         </form>
 
-        <p className="text-center text-xs text-ink/50">
+        <p className="text-center text-xs text-ink/70">
           Were you invited to join a service as staff? Use the invite link from your email instead of
           starting a new service here.
         </p>

@@ -51,8 +51,8 @@ export const viewport: Viewport = {
   themeColor: "#e8825a",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
+  // Pinch-zoom stays on (people with low vision need it). Phones' zoom-on-tap
+  // for small inputs is prevented in globals.css instead.
 };
 
 export default function RootLayout({

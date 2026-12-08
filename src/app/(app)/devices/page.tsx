@@ -39,7 +39,7 @@ export default async function DevicesPage({ searchParams }: { searchParams: Prom
   return (
     <div className="mx-auto max-w-3xl">
       <h1 className="font-display text-3xl font-semibold text-coral-dark">Centre devices</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Since 27 February 2026 the National Law only allows photos and videos of children to be taken, stored or sent on
         devices the service supplies. Personal phones may not be carried while working directly with children unless a
         written authorisation below covers it, and even then never for images of children.
@@ -55,7 +55,7 @@ export default async function DevicesPage({ searchParams }: { searchParams: Prom
               ✅ Registered centre device: <strong>{current.label}</strong>. Photos can be taken and viewed here.
             </p>
             <form action={forgetThisDevice}>
-              <button className="text-xs text-ink/40 hover:text-coral-dark">Forget on this browser</button>
+              <button className="text-xs text-ink/70 hover:text-coral-dark">Forget on this browser</button>
             </form>
           </div>
         ) : (
@@ -68,22 +68,22 @@ export default async function DevicesPage({ searchParams }: { searchParams: Prom
               <form action={registerThisDevice} className="mt-4 space-y-3">
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-medium text-ink/60">Device name</label>
-                    <input name="label" required placeholder="e.g. Joeys room iPad" className={inputClass} />
+                    <label className="block text-xs font-medium text-ink/70">Device name</label>
+                    <input aria-label="Device name" name="label" required placeholder="e.g. Joeys room iPad" className={inputClass} />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-ink/60">Type</label>
-                    <select name="device_type" className={inputClass}>
+                    <label className="block text-xs font-medium text-ink/70">Type</label>
+                    <select aria-label="Type" name="device_type" className={inputClass}>
                       {["tablet", "phone", "laptop", "desktop", "camera", "other"].map((t) => <option key={t} value={t}>{t}</option>)}
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-ink/60">Make / model</label>
-                    <input name="make_model" placeholder="e.g. iPad 10th gen" className={inputClass} />
+                    <label className="block text-xs font-medium text-ink/70">Make / model</label>
+                    <input aria-label="Make / model" name="make_model" placeholder="e.g. iPad 10th gen" className={inputClass} />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-ink/60">Serial number</label>
-                    <input name="serial_number" placeholder="Settings → General → About" className={inputClass} />
+                    <label className="block text-xs font-medium text-ink/70">Serial number</label>
+                    <input aria-label="Serial number" name="serial_number" placeholder="Settings → General → About" className={inputClass} />
                   </div>
                 </div>
                 <label className="flex items-start gap-2 text-sm text-ink/80">
@@ -94,23 +94,23 @@ export default async function DevicesPage({ searchParams }: { searchParams: Prom
                 <button className={primaryButtonClass}>Register this device</button>
               </form>
             ) : (
-              <p className="mt-2 text-sm text-ink/60">Ask the Director or 2IC to register centre tablets.</p>
+              <p className="mt-2 text-sm text-ink/70">Ask the Director or 2IC to register centre tablets.</p>
             )}
           </>
         )}
       </div>
 
       <h2 className="mt-8 text-lg font-semibold text-ink">Device register</h2>
-      <p className="text-xs text-ink/50">Kept for at least 3 years. Revoked devices stay listed.</p>
+      <p className="text-xs text-ink/70">Kept for at least 3 years. Revoked devices stay listed.</p>
       <div className="mt-3 space-y-2">
-        {(devices ?? []).length === 0 && <p className={`p-4 text-sm text-ink/50 ${cardClass}`}>No devices registered yet.</p>}
+        {(devices ?? []).length === 0 && <p className={`p-4 text-sm text-ink/70 ${cardClass}`}>No devices registered yet.</p>}
         {(devices ?? []).map((d) => (
           <div key={d.id} className={`flex flex-wrap items-center justify-between gap-3 px-4 py-3 ${cardClass} ${d.revoked_at ? "opacity-60" : ""}`}>
             <div className="text-sm">
               <p className="font-medium text-ink">
-                {d.label} <span className="text-xs font-normal text-ink/50">· {d.device_type}{d.make_model ? ` · ${d.make_model}` : ""}{d.serial_number ? ` · SN ${d.serial_number}` : ""}</span>
+                {d.label} <span className="text-xs font-normal text-ink/70">· {d.device_type}{d.make_model ? ` · ${d.make_model}` : ""}{d.serial_number ? ` · SN ${d.serial_number}` : ""}</span>
               </p>
-              <p className="text-xs text-ink/50">
+              <p className="text-xs text-ink/70">
                 Registered {fmtDateTime(d.registered_at)} by {d.registered_by_name} · declaration signed
                 {d.revoked_at ? ` · Revoked ${fmtDateTime(d.revoked_at)} (${d.revoked_reason ?? ""})` : ""}
               </p>
@@ -127,7 +127,7 @@ export default async function DevicesPage({ searchParams }: { searchParams: Prom
       </div>
 
       <h2 className="mt-8 text-lg font-semibold text-ink">Personal device authorisations</h2>
-      <p className="text-xs text-ink/50">
+      <p className="text-xs text-ink/70">
         Regs 179A–179B: a written record of any staff member allowed to carry a personal device while working with
         children, kept 3 years. Review every 3 months; revoke within 48 hours once the reason ends.
       </p>
@@ -137,36 +137,36 @@ export default async function DevicesPage({ searchParams }: { searchParams: Prom
           <form action={addPersonalDeviceAuthorisation} className="space-y-3 border-t border-coral-light p-4">
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-medium text-ink/60">Staff member</label>
-                <select name="staff_user_id" required className={inputClass}>
+                <label className="block text-xs font-medium text-ink/70">Staff member</label>
+                <select aria-label="Staff member" name="staff_user_id" required className={inputClass}>
                   {staff.map((s) => <option key={s.user_id} value={s.user_id}>{s.name}</option>)}
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-ink/60">Reason</label>
-                <select name="reason" required className={inputClass}>
+                <label className="block text-xs font-medium text-ink/70">Reason</label>
+                <select aria-label="Reason" name="reason" required className={inputClass}>
                   {Object.entries(REASONS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-ink/60">From</label>
-                <input type="date" name="starts_on" defaultValue={today} className={inputClass} />
+                <label className="block text-xs font-medium text-ink/70">From</label>
+                <input aria-label="From" type="date" name="starts_on" defaultValue={today} className={inputClass} />
               </div>
               <div>
-                <label className="block text-xs font-medium text-ink/60">Until (optional)</label>
-                <input type="date" name="ends_on" className={inputClass} />
+                <label className="block text-xs font-medium text-ink/70">Until (optional)</label>
+                <input aria-label="Until (optional)" type="date" name="ends_on" className={inputClass} />
               </div>
             </div>
             <div>
-              <label className="block text-xs font-medium text-ink/60">Purpose and conditions</label>
-              <input name="purpose" required placeholder="e.g. Glucose monitor alerts for her own child; phone stays in pocket, never used for photos" className={inputClass} />
+              <label className="block text-xs font-medium text-ink/70">Purpose and conditions</label>
+              <input aria-label="Purpose and conditions" name="purpose" required placeholder="e.g. Glucose monitor alerts for her own child; phone stays in pocket, never used for photos" className={inputClass} />
             </div>
             <button className={primaryButtonClass}>Save authorisation</button>
           </form>
         </details>
       )}
       <div className="mt-3 space-y-2">
-        {(auths ?? []).length === 0 && <p className={`p-4 text-sm text-ink/50 ${cardClass}`}>No personal devices authorised.</p>}
+        {(auths ?? []).length === 0 && <p className={`p-4 text-sm text-ink/70 ${cardClass}`}>No personal devices authorised.</p>}
         {(auths ?? []).map((a) => {
           const reviewOverdue = !a.revoked_at && a.review_due_on < today;
           const expired = !a.revoked_at && a.ends_on && a.ends_on < today;
@@ -175,8 +175,8 @@ export default async function DevicesPage({ searchParams }: { searchParams: Prom
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <p className="font-medium text-ink">{nameOf.get(a.staff_user_id) ?? "Former staff"} · {REASONS[a.reason]}</p>
-                  <p className="text-xs text-ink/60">{a.purpose}</p>
-                  <p className="text-xs text-ink/50">
+                  <p className="text-xs text-ink/70">{a.purpose}</p>
+                  <p className="text-xs text-ink/70">
                     {fmtDate(a.starts_on)} – {a.ends_on ? fmtDate(a.ends_on) : "ongoing"} · authorised by {a.authorised_by_name}
                     {a.revoked_at ? ` · revoked ${fmtDateTime(a.revoked_at)}` : ` · review by ${fmtDate(a.review_due_on)}`}
                   </p>

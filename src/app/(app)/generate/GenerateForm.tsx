@@ -234,7 +234,7 @@ export default function GenerateForm({ outcomes, materials, childProfiles, miles
       <div className="mb-4 flex items-center justify-between rounded-2xl border border-coral-light bg-white p-4">
         <div>
           <p className="text-sm font-medium text-ink">🔍 Check the Community Library first</p>
-          <p className="text-xs text-ink/50">Something already shared and approved might fit — no wait, no credit used.</p>
+          <p className="text-xs text-ink/70">Something already shared and approved might fit — no wait, no credit used.</p>
         </div>
         <Link
           href="/library"
@@ -252,7 +252,7 @@ export default function GenerateForm({ outcomes, materials, childProfiles, miles
       >
         <div>
           <p className="text-sm font-medium text-sage-dark">💡 Already have an activity in mind?</p>
-          <p className="text-xs text-ink/50">Describe it and we&apos;ll build it out — steps, materials, EYLF links, and the right printable sheet.</p>
+          <p className="text-xs text-ink/70">Describe it and we&apos;ll build it out — steps, materials, EYLF links, and the right printable sheet.</p>
         </div>
         <span className="shrink-0 rounded-full border border-sage px-4 py-2 text-sm font-medium text-sage-dark">
           Build from my idea →
@@ -269,7 +269,7 @@ export default function GenerateForm({ outcomes, materials, childProfiles, miles
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="font-display text-lg font-semibold text-sage-dark">Already have an activity in mind?</h2>
-            <p className="mt-0.5 text-xs text-ink/50">
+            <p className="mt-0.5 text-xs text-ink/70">
               Describe it and we&apos;ll build it out — steps, materials, EYLF links, and the right printable sheet.
             </p>
             <textarea
@@ -286,7 +286,7 @@ export default function GenerateForm({ outcomes, materials, childProfiles, miles
               <button
                 type="button"
                 onClick={closeIdeaModal}
-                className="rounded-full px-4 py-2 text-sm font-medium text-ink/60 hover:bg-cream-dark"
+                className="rounded-full px-4 py-2 text-sm font-medium text-ink/70 hover:bg-cream-dark"
               >
                 Cancel
               </button>
@@ -294,7 +294,7 @@ export default function GenerateForm({ outcomes, materials, childProfiles, miles
                 type="button"
                 onClick={buildFromIdea}
                 disabled={loading || !ideaDescription.trim()}
-                className="rounded-full bg-sage px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-sage-dark disabled:opacity-50"
+                className="rounded-full bg-sage-dark px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-sage-deep disabled:opacity-50"
               >
                 {loading ? "Building…" : "Build this activity"}
               </button>
@@ -329,7 +329,7 @@ export default function GenerateForm({ outcomes, materials, childProfiles, miles
                 </option>
               ))}
             </select>
-            <p className="mt-1 text-xs text-ink/40">
+            <p className="mt-1 text-xs text-ink/70">
               {selectedMaterials.size > 0
                 ? `${selectedMaterials.size} selected`
                 : "Tap to select · hold Ctrl / ⌘ for multiple"}
@@ -447,7 +447,7 @@ export default function GenerateForm({ outcomes, materials, childProfiles, miles
                   )}
                 </>
               )}
-              <p className="mt-1 text-xs text-ink/50">
+              <p className="mt-1 text-xs text-ink/70">
                 Pulls their saved interest plus recent observations into the generation.
               </p>
             </div>
@@ -466,7 +466,7 @@ export default function GenerateForm({ outcomes, materials, childProfiles, miles
             placeholder="e.g. dinosaurs, space, trucks, dragons"
             className={inputClass}
           />
-          <p className="mt-1 text-xs text-ink/50">
+          <p className="mt-1 text-xs text-ink/70">
             Selecting a focus child above fills this in from their saved interests — feel free to
             type your own topic instead, whether or not a child is selected.
           </p>
@@ -484,7 +484,7 @@ export default function GenerateForm({ outcomes, materials, childProfiles, miles
             placeholder="e.g. counting to 10, colour recognition, letter sounds, sharing & turn-taking"
             className={inputClass}
           />
-          <p className="mt-1 text-xs text-ink/50">
+          <p className="mt-1 text-xs text-ink/70">
             What you want the child to learn or practise — every activity will be built to genuinely teach this,
             not just touch on it. Different from focus interest below, which is what they already like.
           </p>
@@ -503,7 +503,7 @@ export default function GenerateForm({ outcomes, materials, childProfiles, miles
             placeholder="e.g. uses a wheelchair, sensory sensitivity to loud noise, recent family change at home"
             className={inputClass}
           />
-          <p className="mt-1 text-xs text-ink/50">
+          <p className="mt-1 text-xs text-ink/70">
             Any physical, emotional, disability, neurodiversity, family, environmental, or legal
             needs/constraints to help the activity adapt respectfully. Selecting a focus child
             fills this in from their saved profile, but you can type your own regardless.
@@ -544,7 +544,7 @@ export default function GenerateForm({ outcomes, materials, childProfiles, miles
               ))}
             </ul>
           )}
-          <p className="mt-1 text-xs text-ink/50">
+          <p className="mt-1 text-xs text-ink/70">
             Pick a common bracket or type your own — keeps the activity&apos;s age-appropriateness
             on target even without a specific focus child selected.
           </p>
@@ -578,7 +578,7 @@ export default function GenerateForm({ outcomes, materials, childProfiles, miles
                     }}
                     className="block w-full px-3 py-1.5 text-left text-sm text-ink hover:bg-coral-light/40"
                   >
-                    <span className="text-xs text-ink/40">
+                    <span className="text-xs text-ink/70">
                       {getMilestoneDomainIcon(m.domain)} {m.age_band}
                     </span>{" "}
                     {m.milestone_text}
@@ -587,7 +587,7 @@ export default function GenerateForm({ outcomes, materials, childProfiles, miles
               ))}
             </ul>
           )}
-          <p className="mt-1 text-xs text-ink/50">
+          <p className="mt-1 text-xs text-ink/70">
             Search the{" "}
             <Link href="/milestones" className="underline">
               developmental milestones
@@ -604,7 +604,7 @@ export default function GenerateForm({ outcomes, materials, childProfiles, miles
               onClick={() => setOutcomeDropdownOpen((o) => !o)}
               className="mt-1 flex w-full items-center justify-between rounded-xl border border-coral-light bg-white px-3 py-2 text-sm shadow-sm hover:border-coral focus:outline-none focus:ring-1 focus:ring-coral"
             >
-              <span className={selectedOutcomes.size > 0 ? "font-medium text-coral-dark" : "text-ink/50"}>
+              <span className={selectedOutcomes.size > 0 ? "font-medium text-coral-dark" : "text-ink/70"}>
                 {selectedOutcomes.size > 0
                   ? `${selectedOutcomes.size} outcome${selectedOutcomes.size !== 1 ? "s" : ""} selected`
                   : "Select outcomes…"}
@@ -622,7 +622,7 @@ export default function GenerateForm({ outcomes, materials, childProfiles, miles
                   </span>
                 )}
                 <svg
-                  className={`h-4 w-4 text-ink/40 transition-transform ${outcomeDropdownOpen ? "rotate-180" : ""}`}
+                  className={`h-4 w-4 text-ink/70 transition-transform ${outcomeDropdownOpen ? "rotate-180" : ""}`}
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -636,7 +636,7 @@ export default function GenerateForm({ outcomes, materials, childProfiles, miles
               <div className="absolute z-20 mt-1 max-h-80 w-full overflow-y-auto rounded-xl border border-coral-light bg-white shadow-lg">
                 {Object.entries(outcomeGroups).map(([num, group]) => (
                   <div key={num}>
-                    <p className="sticky top-0 bg-cream px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-ink/50">
+                    <p className="sticky top-0 bg-cream px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-ink/70">
                       Outcome {num}: {group.title}
                     </p>
                     {group.items.map((o) => (
@@ -694,8 +694,8 @@ export default function GenerateForm({ outcomes, materials, childProfiles, miles
                 onClick={() => setCount(n)}
                 className={`rounded-full px-3 py-1 text-sm font-medium transition-colors ${
                   count === n
-                    ? "bg-coral text-white"
-                    : "border border-coral-light/60 text-ink/60 hover:bg-coral-light/40"
+                    ? "bg-coral-dark text-white"
+                    : "border border-coral-light/60 text-ink/70 hover:bg-coral-light/40"
                 }`}
               >
                 {n}
@@ -709,7 +709,7 @@ export default function GenerateForm({ outcomes, materials, childProfiles, miles
             type="button"
             onClick={() => generate(false)}
             disabled={loading}
-            className="rounded-full bg-coral px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-coral-dark disabled:opacity-50"
+            className="rounded-full bg-coral-dark px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-coral-deep disabled:opacity-50"
           >
             {loading ? "Generating…" : "Generate"}
           </button>
@@ -737,14 +737,14 @@ export default function GenerateForm({ outcomes, materials, childProfiles, miles
                 type="button"
                 onClick={handleSaveAll}
                 disabled={savingAll || [...quickList].every((i) => saveStates[i] === "saved")}
-                className="rounded-full bg-sage px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-sage-dark disabled:opacity-50"
+                className="rounded-full bg-sage-dark px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-sage-deep disabled:opacity-50"
               >
                 {savingAll ? "Saving…" : "Save all to library"}
               </button>
               <button
                 type="button"
                 onClick={() => setQuickList(new Set())}
-                className="text-xs text-sage-dark/60 hover:text-sage-dark"
+                className="text-xs text-sage-dark hover:text-sage-dark"
               >
                 Clear
               </button>
@@ -768,7 +768,7 @@ export default function GenerateForm({ outcomes, materials, childProfiles, miles
         <div className="mt-6 space-y-4">
           <div className="rounded-2xl border border-coral-light bg-white p-4 shadow-sm">
             <label htmlFor="print-names" className="block text-sm font-medium text-ink/70">
-              Child name(s) to print <span className="text-ink/40">(optional — not tied to enrolled profiles)</span>
+              Child name(s) to print <span className="text-ink/70">(optional — not tied to enrolled profiles)</span>
             </label>
             <input
               id="print-names"
@@ -778,7 +778,7 @@ export default function GenerateForm({ outcomes, materials, childProfiles, miles
               placeholder="e.g. Mia, Jack, Priya"
               className={inputClass}
             />
-            <p className="mt-1 text-xs text-ink/40">
+            <p className="mt-1 text-xs text-ink/70">
               Separate multiple names with commas — each &quot;Print sheet&quot; button below will print one sheet per name.
             </p>
           </div>
@@ -792,7 +792,7 @@ export default function GenerateForm({ outcomes, materials, childProfiles, miles
                   title={quickList.has(i) ? "Remove from quick list" : "Add to quick list"}
                   className={`mt-0.5 shrink-0 rounded-full px-2.5 py-1 text-xs font-medium transition-colors ${
                     quickList.has(i)
-                      ? "bg-sage text-white hover:bg-sage-dark"
+                      ? "bg-sage-dark text-white hover:bg-sage-deep"
                       : "border border-sage-light text-sage-dark hover:bg-sage-light"
                   }`}
                 >
@@ -814,8 +814,8 @@ export default function GenerateForm({ outcomes, materials, childProfiles, miles
                     {getGroupIcon(s.groupSizeFit)} {s.groupSizeFit.replace("_", " ")}
                   </span>
                 )}
-                {s.durationMinutes && <span className="text-xs text-ink/50">{s.durationMinutes} min</span>}
-                {s.ageRange && <span className="text-xs text-ink/50">&middot; {s.ageRange}</span>}
+                {s.durationMinutes && <span className="text-xs text-ink/70">{s.durationMinutes} min</span>}
+                {s.ageRange && <span className="text-xs text-ink/70">&middot; {s.ageRange}</span>}
               </div>
 
               {s.steps.length > 0 && (

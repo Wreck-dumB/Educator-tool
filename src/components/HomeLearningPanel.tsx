@@ -13,7 +13,7 @@ export default async function HomeLearningPanel({ childId, childName }: { childI
   return (
     <div className={`mt-6 p-5 ${cardClass} print:hidden`}>
       <h2 className="font-display text-lg font-semibold text-ink">✨ SparkPlay Learning</h2>
-      <p className="mb-4 text-xs text-ink/50">
+      <p className="mb-4 text-xs text-ink/70">
         Play ideas for {childName}&apos;s family to try at home, built from {childName}&apos;s interests, shared
         observations and milestones. The family sees them under SparkPlay at Home.
       </p>
@@ -22,7 +22,7 @@ export default async function HomeLearningPanel({ childId, childName }: { childI
 
       {drafts.length > 0 && (
         <div className="mt-5">
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-ink/50">Waiting to be checked</h3>
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-ink/70">Waiting to be checked</h3>
           <ul className="mt-2 space-y-1">
             {drafts.map((i) => (
               <li key={i.id}>
@@ -37,14 +37,14 @@ export default async function HomeLearningPanel({ childId, childName }: { childI
 
       {sent.length > 0 && (
         <div className="mt-5">
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-ink/50">Sent to the family</h3>
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-ink/70">Sent to the family</h3>
           <ul className="mt-2 space-y-1">
             {sent.map((i) => (
               <li key={i.id} className="flex items-center justify-between gap-3 text-sm">
                 <Link href={`/home-learning/${i.id}`} className="text-ink/80 hover:text-coral-dark hover:underline">
                   {i.title}
                 </Link>
-                <span className="shrink-0 text-xs text-ink/40">
+                <span className="shrink-0 text-xs text-ink/70">
                   {i.family_saved_at ? "Saved by family · " : i.family_dismissed_at ? "Not for them · " : ""}
                   {i.sent_at ? new Date(i.sent_at).toLocaleDateString("en-AU", { day: "numeric", month: "short" }) : ""}
                 </span>

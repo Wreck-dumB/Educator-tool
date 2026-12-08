@@ -82,7 +82,8 @@ export async function notifyFamiliesOfPolicyChange(formData: FormData) {
   if (!urgent && effective < earliest.toLocaleDateString("en-CA", { timeZone: "Australia/Sydney" })) {
     redirect(`/policies/${id}?error=${encodeURIComponent("The change must start at least 14 days from today, unless it is urgently needed for children's safety.")}`);
   }
-  const { data: policy } = await ctx.supabase.from("policies").select("title").eq("id", id).single();
+  const { data: policy } = await ctx.supabase.from("policies").select("title").eq("id", id).eq("owner_user_id", ctx.ownerUserId).maybeSingle();
+  if (!policy) return redirect(`/policies?error=${encodeURIComponent("Policy not found.")}`);
   const admin = createAdminClient();
   const { data: kids } = await admin.from("children").select("id").eq("owner_user_id", ctx.ownerUserId).is("enrolment_ended_at", null);
   const { data: links } = kids?.length
@@ -94,7 +95,7 @@ export async function notifyFamiliesOfPolicyChange(formData: FormData) {
       parents.map((p) => ({
         recipient_user_id: p,
         type: "broadcast_message" as const,
-        title: `Policy change: ${policy?.title ?? "service policy"} (from ${new Date(effective + "T00:00:00").toLocaleDateString("en-AU")})`,
+        title: `Policy change: ${policy.title} (from ${new Date(effective + "T00:00:00").toLocaleDateString("en-AU")})`,
         body: summary,
         href: "/parent",
       })),

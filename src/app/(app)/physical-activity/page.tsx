@@ -109,7 +109,7 @@ export default async function PhysicalActivityPage({
           <h1 className="font-display text-3xl font-semibold text-coral-dark">
             Physical Activity & Nutrition
           </h1>
-          <p className="mt-1 text-sm text-ink/60">
+          <p className="mt-1 text-sm text-ink/70">
             Log movement and nutrition education sessions. Supports Munch &amp; Move
             documentation — EYLF Outcome 3.
           </p>
@@ -127,15 +127,15 @@ export default async function PhysicalActivityPage({
         />
         <button
           type="submit"
-          className="rounded-xl bg-coral px-3 py-1.5 text-sm font-semibold text-white hover:bg-coral-dark"
+          className="rounded-xl bg-coral-dark px-3 py-1.5 text-sm font-semibold text-white hover:bg-coral-deep"
         >
           Go
         </button>
       </form>
-      <p className="mt-2 text-sm font-semibold text-ink/50">{displayDate}</p>
+      <p className="mt-2 text-sm font-semibold text-ink/70">{displayDate}</p>
 
       {children.length === 0 ? (
-        <p className={`mt-6 p-5 text-sm text-ink/50 ${cardClass}`}>
+        <p className={`mt-6 p-5 text-sm text-ink/70 ${cardClass}`}>
           No children enrolled yet. Add children under Enrolments before logging activities.
         </p>
       ) : (
@@ -152,17 +152,17 @@ export default async function PhysicalActivityPage({
               <input type="hidden" name="date" value={selectedDate} />
 
               <div>
-                <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+                <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
                   Children
                 </label>
                 <ChildSelector children={children.map((c) => ({ id: c.id, first_name: c.first_name }))} name="child_ids" />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+                <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
                   Activity type
                 </label>
-                <select
+                <select aria-label="Activity type"
                   name="activity_category"
                   required
                   defaultValue=""
@@ -180,7 +180,7 @@ export default async function PhysicalActivityPage({
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-ink/70">
                   Movement skills practised
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -200,10 +200,10 @@ export default async function PhysicalActivityPage({
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+                  <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
                     Duration (min)
                   </label>
-                  <input
+                  <input aria-label="Duration (min)"
                     type="number"
                     name="duration_minutes"
                     min={1}
@@ -214,10 +214,10 @@ export default async function PhysicalActivityPage({
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+                  <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
                     Group size
                   </label>
-                  <select
+                  <select aria-label="Group size"
                     name="group_context"
                     defaultValue="whole_group"
                     className="w-full rounded-xl border border-coral-light px-3 py-2.5 text-sm text-ink focus:border-coral focus:outline-none"
@@ -230,10 +230,10 @@ export default async function PhysicalActivityPage({
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+                <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
                   Notes (optional)
                 </label>
-                <textarea
+                <textarea aria-label="Notes (optional)"
                   name="notes"
                   rows={2}
                   placeholder="What did the children do? Any observations?"
@@ -243,7 +243,7 @@ export default async function PhysicalActivityPage({
 
               <button
                 type="submit"
-                className="w-full rounded-xl bg-coral py-2.5 text-sm font-semibold text-white hover:bg-coral-dark"
+                className="w-full rounded-xl bg-coral-dark py-2.5 text-sm font-semibold text-white hover:bg-coral-deep"
               >
                 Save activity
               </button>
@@ -261,17 +261,17 @@ export default async function PhysicalActivityPage({
               <input type="hidden" name="date" value={selectedDate} />
 
               <div>
-                <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+                <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
                   Children
                 </label>
                 <ChildSelector children={children.map((c) => ({ id: c.id, first_name: c.first_name }))} name="child_ids" />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+                <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
                   Activity type
                 </label>
-                <select
+                <select aria-label="Activity type"
                   name="activity_type"
                   required
                   defaultValue=""
@@ -289,10 +289,10 @@ export default async function PhysicalActivityPage({
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+                <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
                   Food / topic focus
                 </label>
-                <input
+                <input aria-label="Food / topic focus"
                   type="text"
                   name="food_focus"
                   required
@@ -303,10 +303,10 @@ export default async function PhysicalActivityPage({
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+                  <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
                     Duration (min)
                   </label>
-                  <input
+                  <input aria-label="Duration (min)"
                     type="number"
                     name="duration_minutes"
                     min={1}
@@ -317,10 +317,10 @@ export default async function PhysicalActivityPage({
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+                  <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
                     Group size
                   </label>
-                  <select
+                  <select aria-label="Group size"
                     name="group_context"
                     defaultValue="whole_group"
                     className="w-full rounded-xl border border-coral-light px-3 py-2.5 text-sm text-ink focus:border-coral focus:outline-none"
@@ -333,10 +333,10 @@ export default async function PhysicalActivityPage({
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/40">
+                <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-ink/70">
                   Notes (optional)
                 </label>
-                <textarea
+                <textarea aria-label="Notes (optional)"
                   name="notes"
                   rows={2}
                   placeholder="How did the children engage? Any highlights?"
@@ -346,7 +346,7 @@ export default async function PhysicalActivityPage({
 
               <button
                 type="submit"
-                className="w-full rounded-xl bg-sage py-2.5 text-sm font-semibold text-white hover:bg-sage-dark"
+                className="w-full rounded-xl bg-sage-dark py-2.5 text-sm font-semibold text-white hover:bg-sage-deep"
               >
                 Save session
               </button>
@@ -362,7 +362,7 @@ export default async function PhysicalActivityPage({
             <h2 className="font-display text-sm font-semibold text-ink">
               Weekly activity minutes — {weekLabel}
             </h2>
-            <p className="mt-0.5 text-xs text-ink/40">
+            <p className="mt-0.5 text-xs text-ink/70">
               WHO guideline: 180 min/day (3 hrs) for under-5s
             </p>
           </div>
@@ -425,7 +425,7 @@ export default async function PhysicalActivityPage({
 
                     {physical.length > 0 && (
                       <div className="mb-3">
-                        <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-ink/40">
+                        <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-ink/70">
                           Physical activity
                         </p>
                         <ul className="space-y-1.5">
@@ -440,14 +440,14 @@ export default async function PhysicalActivityPage({
                                   {log.duration_minutes} min
                                 </p>
                                 {log.movement_skills.length > 0 && (
-                                  <p className="mt-0.5 text-xs text-ink/50">
+                                  <p className="mt-0.5 text-xs text-ink/70">
                                     Skills: {log.movement_skills.join(", ")}
                                   </p>
                                 )}
                                 {log.notes && (
-                                  <p className="mt-0.5 text-xs text-ink/60">{log.notes}</p>
+                                  <p className="mt-0.5 text-xs text-ink/70">{log.notes}</p>
                                 )}
-                                <p className="mt-0.5 text-xs text-ink/30">
+                                <p className="mt-0.5 text-xs text-ink/70">
                                   {GROUP_LABELS[log.group_context]}
                                 </p>
                               </div>
@@ -455,7 +455,7 @@ export default async function PhysicalActivityPage({
                                 <input type="hidden" name="id" value={log.id} />
                                 <button
                                   type="submit"
-                                  className="shrink-0 text-xs text-ink/20 hover:text-coral-dark"
+                                  className="shrink-0 text-xs text-ink/70 hover:text-coral-dark"
                                 >
                                   ✕
                                 </button>
@@ -468,7 +468,7 @@ export default async function PhysicalActivityPage({
 
                     {nutrition.length > 0 && (
                       <div>
-                        <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-ink/40">
+                        <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-ink/70">
                           Nutrition education
                         </p>
                         <ul className="space-y-1.5">
@@ -482,13 +482,13 @@ export default async function PhysicalActivityPage({
                                   {NUTRITION_TYPE_LABELS[log.activity_type]} ·{" "}
                                   {log.duration_minutes} min
                                 </p>
-                                <p className="mt-0.5 text-xs font-medium text-ink/60">
+                                <p className="mt-0.5 text-xs font-medium text-ink/70">
                                   {log.food_focus}
                                 </p>
                                 {log.notes && (
-                                  <p className="mt-0.5 text-xs text-ink/60">{log.notes}</p>
+                                  <p className="mt-0.5 text-xs text-ink/70">{log.notes}</p>
                                 )}
-                                <p className="mt-0.5 text-xs text-ink/30">
+                                <p className="mt-0.5 text-xs text-ink/70">
                                   {GROUP_LABELS[log.group_context]}
                                 </p>
                               </div>
@@ -496,7 +496,7 @@ export default async function PhysicalActivityPage({
                                 <input type="hidden" name="id" value={log.id} />
                                 <button
                                   type="submit"
-                                  className="shrink-0 text-xs text-ink/20 hover:text-coral-dark"
+                                  className="shrink-0 text-xs text-ink/70 hover:text-coral-dark"
                                 >
                                   ✕
                                 </button>

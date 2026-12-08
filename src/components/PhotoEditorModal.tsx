@@ -219,7 +219,7 @@ export default function PhotoEditorModal({ file, onSave, onCancel }: Props) {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
       <div className="flex max-h-[92vh] w-full max-w-lg flex-col rounded-2xl bg-white p-4 shadow-xl">
         <h3 className="text-sm font-semibold text-ink">Edit photo</h3>
-        <p className="mt-1 text-xs text-ink/60">
+        <p className="mt-1 text-xs text-ink/70">
           Draw a box over any other children visible in the photo to blur their faces before
           saving — only this observation&apos;s child may be identifiable.
         </p>
@@ -233,8 +233,8 @@ export default function PhotoEditorModal({ file, onSave, onCancel }: Props) {
             }}
             className={`rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
               tool === "blur"
-                ? "border-coral bg-coral text-white"
-                : "border-coral-light text-ink/60 hover:border-coral hover:text-ink"
+                ? "border-coral bg-coral-dark text-white"
+                : "border-coral-light text-ink/70 hover:border-coral hover:text-ink"
             }`}
           >
             🔲 Blur area
@@ -244,8 +244,8 @@ export default function PhotoEditorModal({ file, onSave, onCancel }: Props) {
             onClick={() => setTool("crop")}
             className={`rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
               tool === "crop"
-                ? "border-coral bg-coral text-white"
-                : "border-coral-light text-ink/60 hover:border-coral hover:text-ink"
+                ? "border-coral bg-coral-dark text-white"
+                : "border-coral-light text-ink/70 hover:border-coral hover:text-ink"
             }`}
           >
             ✂️ Crop
@@ -254,14 +254,14 @@ export default function PhotoEditorModal({ file, onSave, onCancel }: Props) {
             type="button"
             onClick={undo}
             disabled={!canUndo}
-            className="ml-auto rounded-full border border-coral-light px-3 py-1 text-xs font-semibold text-ink/60 hover:border-coral hover:text-ink disabled:opacity-30"
+            className="ml-auto rounded-full border border-coral-light px-3 py-1 text-xs font-semibold text-ink/70 hover:border-coral hover:text-ink disabled:opacity-30"
           >
             ↺ Undo
           </button>
         </div>
 
         <div className="relative mt-3 flex flex-1 items-center justify-center overflow-auto rounded-xl bg-ink/5 p-2">
-          {!ready && <p className="p-8 text-sm text-ink/40">Loading photo…</p>}
+          {!ready && <p className="p-8 text-sm text-ink/70">Loading photo…</p>}
           <div className="relative" style={{ display: ready ? "block" : "none" }}>
             <canvas
               ref={canvasRef}
@@ -296,14 +296,14 @@ export default function PhotoEditorModal({ file, onSave, onCancel }: Props) {
             <button
               type="button"
               onClick={applyCrop}
-              className="flex-1 rounded-xl bg-coral px-3 py-2 text-sm font-semibold text-white hover:bg-coral-dark"
+              className="flex-1 rounded-xl bg-coral-dark px-3 py-2 text-sm font-semibold text-white hover:bg-coral-deep"
             >
               Apply crop
             </button>
             <button
               type="button"
               onClick={cancelCrop}
-              className="rounded-xl border border-coral-light px-3 py-2 text-sm font-semibold text-ink/60 hover:border-coral hover:text-ink"
+              className="rounded-xl border border-coral-light px-3 py-2 text-sm font-semibold text-ink/70 hover:border-coral hover:text-ink"
             >
               Cancel
             </button>
@@ -314,7 +314,7 @@ export default function PhotoEditorModal({ file, onSave, onCancel }: Props) {
           <button
             type="button"
             onClick={onCancel}
-            className="flex-1 rounded-xl border border-coral-light px-3 py-2 text-sm font-semibold text-ink/60 hover:border-coral hover:text-ink"
+            className="flex-1 rounded-xl border border-coral-light px-3 py-2 text-sm font-semibold text-ink/70 hover:border-coral hover:text-ink"
           >
             Cancel
           </button>
@@ -322,7 +322,7 @@ export default function PhotoEditorModal({ file, onSave, onCancel }: Props) {
             type="button"
             onClick={handleSave}
             disabled={!ready || !!pendingCrop}
-            className="flex-1 rounded-xl bg-coral px-3 py-2 text-sm font-semibold text-white hover:bg-coral-dark disabled:opacity-40"
+            className="flex-1 rounded-xl bg-coral-dark px-3 py-2 text-sm font-semibold text-white hover:bg-coral-deep disabled:opacity-40"
           >
             Save photo
           </button>

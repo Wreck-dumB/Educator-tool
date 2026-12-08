@@ -92,7 +92,7 @@ export default async function SafetyChecksPage({
           <h1 className="font-display text-3xl font-semibold text-coral-dark">
             Environment Safety Check
           </h1>
-          <p className="mt-1 text-sm text-ink/60">
+          <p className="mt-1 text-sm text-ink/70">
             Daily walkthrough checklist — NQS Quality Area 2 (Children&apos;s health and safety).
             Completed checks are dated evidence for your assessment and rating visit.
           </p>
@@ -105,8 +105,8 @@ export default async function SafetyChecksPage({
       {/* Date + room selector */}
       <form method="GET" className="mt-5 flex flex-wrap items-end gap-3 print:hidden">
         <div>
-          <label className="block text-xs font-medium text-ink/50 mb-1">Check date</label>
-          <input
+          <label className="block text-xs font-medium text-ink/70 mb-1">Check date</label>
+          <input aria-label="Check date"
             type="date"
             name="date"
             defaultValue={selectedDate}
@@ -116,8 +116,8 @@ export default async function SafetyChecksPage({
         </div>
         {rooms.length > 0 && (
           <div>
-            <label className="block text-xs font-medium text-ink/50 mb-1">Room / area</label>
-            <select
+            <label className="block text-xs font-medium text-ink/70 mb-1">Room / area</label>
+            <select aria-label="Room / area"
               name="room"
               defaultValue={roomId ?? ""}
               className="rounded-xl border border-coral-light px-3 py-2 text-sm text-ink focus:border-coral focus:outline-none"
@@ -154,7 +154,7 @@ export default async function SafetyChecksPage({
       <form action={saveSafetyCheck} className={`mt-6 ${cardClass}`}>
         <div className="border-b border-coral-light px-5 py-4 print:hidden">
           <p className="text-sm font-semibold text-ink">Complete the checklist</p>
-          <p className="text-xs text-ink/50">Check each item as confirmed safe. Save when done.</p>
+          <p className="text-xs text-ink/70">Check each item as confirmed safe. Save when done.</p>
         </div>
         <input type="hidden" name="check_date" value={selectedDate} />
         {roomId && <input type="hidden" name="room_id" value={roomId} />}
@@ -164,7 +164,7 @@ export default async function SafetyChecksPage({
             const items = CHECK_ITEMS.filter((i) => i.category === cat);
             return (
               <div key={cat}>
-                <p className="text-xs font-bold uppercase tracking-wide text-ink/40 mb-2">{cat}</p>
+                <p className="text-xs font-bold uppercase tracking-wide text-ink/70 mb-2">{cat}</p>
                 <div className="space-y-2">
                   {items.map((item) => {
                     const checked = existingCheck?.[item.key] ?? false;
@@ -194,10 +194,10 @@ export default async function SafetyChecksPage({
           })}
 
           <div>
-            <label className="block text-xs font-medium text-ink/50 mb-1">
+            <label className="block text-xs font-medium text-ink/70 mb-1">
               Notes (hazards identified, actions taken, follow-up required)
             </label>
-            <textarea
+            <textarea aria-label="Notes (hazards identified, actions taken, follow-up required)"
               name="notes"
               rows={3}
               defaultValue={existingCheck ? undefined : ""}
@@ -229,10 +229,10 @@ export default async function SafetyChecksPage({
                 href={`/safety-checks?date=${ds}${roomId ? `&room=${roomId}` : ""}`}
                 className={`flex flex-col items-center rounded-xl border px-2.5 py-1.5 text-xs transition-colors ${
                   ds === selectedDate
-                    ? "border-coral bg-coral text-white"
+                    ? "border-coral bg-coral-dark text-white"
                     : done
                     ? "border-sage-light bg-sage-light text-sage-dark hover:bg-sage-light/70"
-                    : "border-coral-light text-ink/40 hover:border-coral"
+                    : "border-coral-light text-ink/70 hover:border-coral"
                 }`}
               >
                 <span className="font-semibold">{d.getDate()}</span>

@@ -35,7 +35,7 @@ export function ChoosePlanButton({ plan }: { plan: Plan }) {
         type="button"
         disabled={busy}
         onClick={() => goToCheckout({ plan }, setError, setBusy)}
-        className="w-full rounded-lg bg-coral px-4 py-2 text-sm font-semibold text-white hover:bg-coral-dark disabled:opacity-60"
+        className="w-full rounded-lg bg-coral-dark px-4 py-2 text-sm font-semibold text-white hover:bg-coral-deep disabled:opacity-60"
       >
         {busy ? "Redirecting…" : "Choose this plan"}
       </button>
