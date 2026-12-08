@@ -201,6 +201,7 @@ export default async function ParentDiaryPage({
         <form method="get" className="flex items-center gap-2">
           {params.child && <input type="hidden" name="child" value={params.child} />}
           <input
+            aria-label="Choose date"
             type="date"
             name="date"
             defaultValue={selectedDate}
