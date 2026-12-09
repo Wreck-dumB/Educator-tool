@@ -2,6 +2,16 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Backups, database advisors, offline saving, accessibility, SparkPlay at Home roles (2026-12-10)
+- **Backups ($0):** the free Supabase plan keeps no backups you can download. `npm run backup` saves every table, the sign-in accounts and all uploaded files to `D:/Backups/sparkplay/<date-time>` (about 2 min, 3.3 MB). `npm run restore-drill -- <folder>` loads a backup into a throwaway schema and checks every row and id. First drill: 108 tables, 59,589 rows, all matched. **Keep FIELD_ENCRYPTION_KEY safe as well**: health fields stay encrypted in the backup. Backups hold children's data: never put them in git or cloud storage unencrypted. Run one weekly once real centres are on (Dan to decide where it's kept).
+- **Migration 0092 (from Supabase's own advisors):** food/nappy/sleep tables had no index, so one day's food chart scanned 23,700 rows (452 ms, now 7–26 ms). 94 policies re-ran `auth.uid()` per row (now once per query). Data-changing functions (`accept_terms`, `start_new_service`, `take_charge`, …) can no longer be called signed out. Rows visible to 10 logins identical before and after. **New policies: write `(select auth.uid())`, never bare `auth.uid()`.**
+- **Accessibility (0f6f5c3):** axe scan of every Director, Parent and public page in the suite (`playwright/suite/accessibility.spec.ts`), ~45 unlabelled form fields labelled, 4 low-contrast colours fixed.
+- **Long lists (0f6f5c3):** incident reports 25 per page (open ones always on page 1), wall 60 posts, staff incident list 100.
+- **Kiosk offline (f10f26f):** taps queued offline keep their real time; a tap from an earlier day is refused instead of landing on today's roll.
+- **No connection (a60c43e):** pressing Save with no internet keeps what was typed and says it wasn't sent; a connection dropping mid-save shows "The connection dropped" rather than a generic error.
+- **SparkPlay at Home tested for every role:** `node playwright/qa-home-learning.script.mjs` (15 checks: parent sees only sent ideas for their own child, Save / Not for us, phone tab bar, staff can't reach settings, an empty room budget is refused before any AI call, off-shift staff refused, 2IC sees budgets). All pass, no bugs found.
+- **Not done:** the Activities library list is still loaded whole; reloading the kiosk page while offline shows the browser's error page (would need a service worker); 7 unusual `has_service_role` policies left as they were; Sentry issues can't be read until Dan makes a token with `event:read`.
+
 ## ✅ Busy-centre load test: 80 children, 15 staff, 6 months (2026-12-10)
 Every earlier test used the small TEST centre (a handful of children). Real centres build up years of records.
 - **Test centre:** `node scripts/seed-busy-centre.mjs` creates "LOAD TEST - Busy Centre" on the live database: its own centre, 5 rooms, 80 children, 13 staff + Director + 2IC, a parent with 2 children, 6 months of attendance, sleep, nappy, food, observations, incidents, medication, staff sign-ins and messages (~58,000 rows, ~15 MB). Logins `busy-director|busy-2ic|busy-staff1|busy-parent@drsparkplay-loadtest.internal`, password = TEST_LOGIN_PASSWORD (addresses can't receive email; Director two-step is off for it). `--delete` removes it all. **It is left in place for future load tests.**
