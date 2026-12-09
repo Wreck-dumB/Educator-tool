@@ -2,6 +2,16 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Busy-centre load test: 80 children, 15 staff, 6 months (2026-12-10)
+Every earlier test used the small TEST centre (a handful of children). Real centres build up years of records.
+- **Test centre:** `node scripts/seed-busy-centre.mjs` creates "LOAD TEST - Busy Centre" on the live database: its own centre, 5 rooms, 80 children, 13 staff + Director + 2IC, a parent with 2 children, 6 months of attendance, sleep, nappy, food, observations, incidents, medication, staff sign-ins and messages (~58,000 rows, ~15 MB). Logins `busy-director|busy-2ic|busy-staff1|busy-parent@drsparkplay-loadtest.internal`, password = TEST_LOGIN_PASSWORD (addresses can't receive email; Director two-step is off for it). `--delete` removes it all. **It is left in place for future load tests.**
+- **Timing:** `node playwright/qa-busy-timing.script.mjs <busy|test> <director|2ic|staff|parent>` opens every page and reports server time, load time and size.
+- **Biggest find: access rules were slow per row.** Each table's security rule looked up membership again for every row (1 s to count 960 observations). Migration 0091 works out "which centres may I see" once per query (14 ms). Proven safe: rows visible in every table for 9 logins (on/off shift, managers, parents, signed out) were identical before and after. **New policies should use** `owner_user_id IN (SELECT public.service_owner_ids('staff'))` (or `service_owner_ids_any_time`), not `has_service_role(...)`.
+- **Bug: exports silently cut at 1,000 rows.** The database API returns at most 1,000 rows per request and doesn't say so. The full data export gave 1,000 of 8,365 attendance rows; session report and staff attendance exports too. Fixed with `allRows()` (`src/lib/supabase/allRows.ts`): use it wherever a list must be complete. `inBatches()` for long id lists (hundreds of ids in one request failed quietly, e.g. EYLF coverage for 90/365 days showed zeros).
+- **Fixed (5bed8d9, deployed):** /observations sent all 960 (4.8 MB): now 50 per page. Dashboard, programming, activity and rooms load only what they show. Food/Nappy/Sleep charts have a room picker (Babies, Toddlers…) that stays when you change date or save. Observation, attendance and activity pages no longer send children's Medicare numbers, medical conditions etc. to the browser. Dashboard "this week" started Sunday at the current time, not midnight.
+- **Results on live:** worst page load 5.4 s → 1.1 s (Dashboard 5.4 → 0.6, Observations 3.6 → 0.4, Programming 3.5 → 0.4). Suite 502/502 live.
+- **Not done:** /incident-reports draws every report (630 KB for 60); fine for now, page it when a centre has hundreds. Food/Nappy/Sleep still list all 80 children under "All rooms" (~550 KB).
+
 ## ✅ Phones and tablets checked page by page (2026-12-09)
 Educators will use tablets on the floor and parents use phones; every earlier pass was at desktop size.
 - **Scanned:** every page for Director, 2IC, Staff and Parent at iPhone and iPad size (`playwright/qa-mobile-scan.script.mjs`, screenshots optional), and every form filled + saved at iPad size (`QA_DEVICE="iPad (gen 7)" node playwright/qa-forms.script.js <role>`). No page scrolls sideways.
