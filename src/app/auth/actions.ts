@@ -17,6 +17,22 @@ export async function login(formData: FormData) {
     redirect(`/login?error=${encodeURIComponent(error.message)}&next=${encodeURIComponent(next)}`);
   }
 
+  // Two-step login set up: ask for the code before anything else.
+  const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (aal?.nextLevel === "aal2" && aal.currentLevel !== "aal2") {
+    redirect(`/mfa?next=${encodeURIComponent(next)}`);
+  }
+
+  // Families go straight to their home (the proxy would send them there
+  // anyway, but a redirect from a form keeps the old address in the bar).
+  if (next === "/dashboard") {
+    const [{ data: ownerId }, { data: hasKids }] = await Promise.all([
+      supabase.rpc("my_service_owner_id"),
+      supabase.rpc("i_have_linked_children"),
+    ]);
+    if (!ownerId && hasKids) redirect("/parent");
+  }
+
   redirect(next);
 }
 

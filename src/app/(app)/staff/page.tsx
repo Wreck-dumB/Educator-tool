@@ -1,7 +1,8 @@
 import { createClient } from "@/lib/supabase/server";
 import { getMyService, getStaffMembers, getStaffInvites } from "@/lib/supabase/staff";
 import { inputClass, cardClass, primaryButtonClass, errorBannerClass, successBannerClass } from "@/lib/ui";
-import { createStaffInvite, revokeStaffInvite, setStaffMemberStatus } from "./actions";
+import { createStaffInvite, resetStaffTwoStep, revokeStaffInvite, setStaffMemberStatus } from "./actions";
+import ConfirmDeleteButton from "@/components/ConfirmDeleteButton";
 import RoleSelect from "./RoleSelect";
 import ResponsiblePersonToggle from "./ResponsiblePersonToggle";
 import FlagToggle from "./FlagToggle";
@@ -21,9 +22,9 @@ const ROLE_LABELS: Record<string, string> = {
 export default async function StaffPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; invited?: string; emailFailed?: string; token?: string }>;
+  searchParams: Promise<{ error?: string; invited?: string; emailFailed?: string; token?: string; reset?: string }>;
 }) {
-  const { error, invited, emailFailed, token } = await searchParams;
+  const { error, invited, emailFailed, token, reset } = await searchParams;
   const supabase = await createClient();
   const {
     data: { user },
@@ -43,6 +44,9 @@ export default async function StaffPage({
   const canManage = myMembership?.role === "director" || myMembership?.role === "2ic";
   const isDirector = myMembership?.role === "director";
   const invites = canManage ? await getStaffInvites(service.id) : [];
+  const { data: mfaRows } = canManage ? await supabase.rpc("staff_mfa_status", { _service_id: service.id }) : { data: null };
+  const twoStepOn = new Set((mfaRows ?? []).filter((r) => r.enabled).map((r) => r.user_id));
+  const canResetTwoStep = (role: string) => (isDirector ? role !== "director" : myMembership?.role === "2ic" && role === "staff");
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -54,6 +58,7 @@ export default async function StaffPage({
       </p>
 
       {error && <p className={errorBannerClass}>{error}</p>}
+      {reset && <p className={successBannerClass}>Two-step login was reset. They can log in with their password and set it up again.</p>}
 
       {invited && emailFailed && token && (
         <div className={errorBannerClass}>
@@ -103,7 +108,19 @@ export default async function StaffPage({
                   {m.is_educational_leader && " · Educational Leader"}
                   {m.engagement_type !== "direct" && ` · ${m.engagement_type}`}
                   {m.started_on && ` · started ${new Date(m.started_on + "T00:00:00").toLocaleDateString("en-AU")}`}
+                  {canManage && (twoStepOn.has(m.user_id) ? " · Two-step login on" : " · Two-step login off")}
                 </p>
+                {canManage && twoStepOn.has(m.user_id) && m.status === "active" && canResetTwoStep(m.role) && (
+                  <form action={resetStaffTwoStep} className="mt-1">
+                    <input type="hidden" name="id" value={m.id} />
+                    <ConfirmDeleteButton
+                      message={`Reset two-step login for ${m.displayName}? Only do this if they've lost their phone and you're sure it's them asking.`}
+                      className="text-[11px] text-coral-dark hover:underline"
+                    >
+                      Reset two-step login (lost phone)
+                    </ConfirmDeleteButton>
+                  </form>
+                )}
                 {isDirector && (
                   <details className="mt-1">
                     <summary className="cursor-pointer text-[11px] text-ink/70 hover:text-coral-dark">Employment details</summary>

@@ -5,6 +5,10 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import type { StaffInviteRole, StaffRole, StaffMembershipStatus } from "@/lib/types/database.types";
 import { sendEmail, staffInviteEmail } from "@/lib/email";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { getMyServiceId } from "@/lib/supabase/billing";
+import { getMyStaffRole } from "@/lib/supabase/staff";
+import { logAuditEvent } from "@/lib/supabase/auditLog";
 
 const ROLE_LABELS: Record<string, string> = {
   "2ic": "2IC (Assistant Director)",
@@ -107,4 +111,35 @@ export async function setResponsiblePerson(formData: FormData) {
   await supabase.from("staff_memberships").update({ is_responsible_person: value }).eq("id", id);
 
   revalidatePath("/staff");
+}
+
+/**
+ * Lost phone: remove a team member's two-step login so they can log in with
+ * their password and set it up again. The Director can reset anyone except
+ * another Director; a 2IC can reset Staff. Directors are reset by DR.
+ * SparkPlay support after checking it's really them.
+ */
+export async function resetStaffTwoStep(formData: FormData) {
+  const supabase = await createClient();
+  const id = String(formData.get("id") ?? "");
+  const [myRole, myServiceId] = await Promise.all([getMyStaffRole(), getMyServiceId()]);
+  const { data: target } = await supabase
+    .from("staff_memberships")
+    .select("user_id, service_id, role")
+    .eq("id", id)
+    .maybeSingle();
+  const allowed =
+    !!target && target.service_id === myServiceId &&
+    ((myRole === "director" && target.role !== "director") || (myRole === "2ic" && target.role === "staff"));
+  if (!allowed) redirect("/staff?error=" + encodeURIComponent("You can't reset two-step login for this person."));
+
+  const admin = createAdminClient();
+  const { data } = await admin.auth.admin.mfa.listFactors({ userId: target!.user_id });
+  for (const f of data?.factors ?? []) {
+    await admin.auth.admin.mfa.deleteFactor({ id: f.id, userId: target!.user_id });
+  }
+  const { data: profile } = await admin.from("profiles").select("display_name").eq("id", target!.user_id).maybeSingle();
+  await logAuditEvent("reset_two_step_login", { type: "staff", id: target!.user_id, label: profile?.display_name ?? "Staff member" });
+  revalidatePath("/staff");
+  redirect("/staff?reset=1");
 }

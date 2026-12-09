@@ -75,6 +75,9 @@ export default async function ParentPortalLayout({
                 Staff view
               </Link>
             )}
+            <Link href="/security" className="text-sm font-medium text-ink/70 hover:text-coral-dark" aria-label="Two-step login settings">
+              🔐<span className="hidden sm:inline"> Security</span>
+            </Link>
             <form action={logout}>
               <button type="submit" className="text-sm font-medium text-ink/70 hover:text-coral-dark">
                 Log out

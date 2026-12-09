@@ -161,6 +161,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/settings/sparkplay-learning", label: "SparkPlay Learning", manager: true, keywords: "ai credits budget" },
       { href: "/billing", label: "Billing", manager: true, director: true, keywords: "subscription plan" },
       { href: "/settings", label: "Service Settings", manager: true, keywords: "centre details" },
+      { href: "/security", label: "Two-step login", keywords: "2fa mfa security authenticator password code" },
     ],
   },
 ];

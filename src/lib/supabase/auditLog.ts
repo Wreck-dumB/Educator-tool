@@ -6,7 +6,8 @@ export type AuditAction =
   | "view_child_record"
   | "view_child_documents"
   | "view_permission_slip_signatures"
-  | "export_child_portfolio";
+  | "export_child_portfolio"
+  | "reset_two_step_login";
 
 export interface AuditEntry {
   id: string;

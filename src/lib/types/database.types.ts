@@ -1573,6 +1573,7 @@ export interface Database {
           material_alert_lead_days: number;
           jurisdiction: "national" | "nsw" | "vic" | "qld" | "wa" | "sa" | "tas" | "act" | "nt";
           is_demo: boolean;
+          require_director_mfa: boolean;
           created_at: string;
           worker_register_updated_at: string | null;
           emergency_procedures_reviewed_on: string | null;
@@ -1596,6 +1597,7 @@ export interface Database {
           material_alert_lead_days?: number;
           jurisdiction?: "national" | "nsw" | "vic" | "qld" | "wa" | "sa" | "tas" | "act" | "nt";
           is_demo?: boolean;
+          require_director_mfa?: boolean;
           created_at?: string;
           worker_register_updated_at?: string | null;
           emergency_procedures_reviewed_on?: string | null;
@@ -3255,6 +3257,18 @@ export interface Database {
       can_view_fees: {
         Args: { _owner_user_id: string };
         Returns: boolean;
+      };
+      mfa_ok: {
+        Args: Record<PropertyKey, never>;
+        Returns: boolean;
+      };
+      mfa_setup_required: {
+        Args: Record<PropertyKey, never>;
+        Returns: boolean;
+      };
+      staff_mfa_status: {
+        Args: { _service_id: string };
+        Returns: { user_id: string; enabled: boolean }[];
       };
       rp_eligible: {
         Args: { _owner_user_id: string; _user: string };

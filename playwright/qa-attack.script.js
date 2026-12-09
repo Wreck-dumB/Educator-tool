@@ -138,7 +138,9 @@ async function allIds(table, col, value) {
       // Every RPC callable by this user, called against the TEST centre.
       const { data: fns } = await admin.rpc("qa_authenticated_functions");
       const rpcOk = [];
-      const SKIP = new Set(["start_new_service", "take_charge", "end_charge", "accept_terms", "accept_media_consent", "withdraw_media_consent", "my_service_id", "my_service_owner_id", "my_child_data_access", "i_have_linked_children"]);
+      const SKIP = new Set(["start_new_service", "take_charge", "end_charge", "accept_terms", "accept_media_consent", "withdraw_media_consent", "my_service_id", "my_service_owner_id", "my_child_data_access", "i_have_linked_children",
+        // Answers about the caller's own session only.
+        "mfa_ok", "mfa_setup_required"]);
       for (const f of (fns ?? []).filter((f) => !SKIP.has(f.name))) {
         const args = {};
         for (const p of f.args) {

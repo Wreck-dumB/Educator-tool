@@ -49,6 +49,32 @@ export async function proxy(request: NextRequest) {
   }
 
   if (user) {
+    // ── Two-step login ────────────────────────────────────────────────────
+    // Someone who has an authenticator set up but hasn't typed a code this
+    // session ("aal1") goes to /mfa. The database refuses them data anyway
+    // (restrictive "Two-step login completed" policy on every table); this
+    // just sends them somewhere useful. Read from the session, no network.
+    const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    const needsCode = aal?.nextLevel === "aal2" && aal.currentLevel !== "aal2";
+    const isMfaPage = path === "/mfa";
+    const isSecurityPage = path === "/security";
+    if (needsCode) {
+      if (isMfaPage) return response;
+      if (path.startsWith("/api/")) {
+        return NextResponse.json({ error: "Enter your two-step login code first" }, { status: 401 });
+      }
+      const isLoginPage = path === "/login" || path === "/signup";
+      if (!isPublic || isLoginPage) {
+        const url = request.nextUrl.clone();
+        url.pathname = "/mfa";
+        url.search = isLoginPage || path === "/mfa" ? "" : `?next=${encodeURIComponent(path + request.nextUrl.search)}`;
+        return NextResponse.redirect(url);
+      }
+      return response;
+    }
+    // Both pages work for staff and families alike.
+    if (isMfaPage || isSecurityPage) return response;
+
     // Role-based routing is UX only -- the real security boundary is the
     // RLS policies and security-definer functions, not this redirect.
     //
@@ -100,6 +126,17 @@ export async function proxy(request: NextRequest) {
       if (!(await isFamily())) return redirectTo("/dashboard");
     } else if (!isPublic && !isParentInvitePage) {
       // Staff side.
+      // Directors of centres that require it must set up two-step login
+      // before using the app (only checked for people with no second step).
+      if (aal?.nextLevel === "aal1" && !path.startsWith("/api/") && !path.startsWith("/onboarding") && !path.startsWith("/accept-") && (await isStaff())) {
+        const { data: mustSetUp } = await supabase.rpc("mfa_setup_required");
+        if (mustSetUp) {
+          const url = request.nextUrl.clone();
+          url.pathname = "/security";
+          url.search = "?required=1";
+          return NextResponse.redirect(url);
+        }
+      }
       if (!(await isStaff())) {
         if (await isFamily()) return redirectTo("/parent");
         // Educator-side users with no active service membership at all (a

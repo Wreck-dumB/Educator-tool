@@ -283,6 +283,9 @@ export default function NavBar({
             Family view →
           </Link>
         )}
+        <Link href="/security" className="mb-1 block w-full rounded-md px-3 py-1.5 text-left text-sm font-medium text-ink/70 hover:bg-coral-light/40">
+          🔐 Two-step login
+        </Link>
         <form action={logout}>
           <button type="submit" className="w-full rounded-md px-3 py-1.5 text-left text-sm font-medium text-sage-dark hover:bg-sage-light">
             Log out
