@@ -9,7 +9,9 @@
     "lint": "eslint",
     "test": "playwright test",
     "test:ui": "playwright test --ui",
-    "test:headed": "playwright test --headed"
+    "test:headed": "playwright test --headed",
+    "test:suite": "playwright test -c playwright.suite.config.ts",
+    "test:suite:live": "playwright test -c playwright.suite.config.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.104.2",

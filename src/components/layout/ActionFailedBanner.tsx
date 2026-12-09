@@ -1,24 +1,36 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 
 /**
  * Shows `?failed=<reason>` (set by `failBack` / `ensureSaved` in
  * src/lib/actionError.ts) at the top of the page, so a save the database
- * refused is never silent. Dismissing it removes the parameter.
+ * refused is never silent. Dismissing it hides it at once and removes the
+ * parameter from the address.
+ *
+ * Dismiss used `router.replace`, which after a server-action redirect
+ * sometimes did nothing, leaving the banner stuck (found by the pre-deploy
+ * suite, 2026-12-09). `history.replaceState` needs no server round trip and
+ * still updates useSearchParams (Next.js "Native History API").
  */
 export default function ActionFailedBanner() {
   const params = useSearchParams();
   const pathname = usePathname();
-  const router = useRouter();
   const failed = params.get("failed");
-  if (!failed) return null;
+  // The message that was dismissed. Cleared once the parameter has gone, so
+  // the same failure happening again shows again.
+  const [dismissedFor, setDismissedFor] = useState<string | null>(null);
+  if (!failed && dismissedFor !== null) setDismissedFor(null);
+
+  if (!failed || dismissedFor === failed) return null;
 
   function dismiss() {
+    setDismissedFor(failed);
     const next = new URLSearchParams(params.toString());
     next.delete("failed");
     const qs = next.toString();
-    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    window.history.replaceState(null, "", qs ? `${pathname}?${qs}` : pathname);
   }
 
   return (
