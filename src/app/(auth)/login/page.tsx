@@ -47,6 +47,11 @@ export default async function LoginPage({
               className={inputClass}
             />
           </div>
+          <p className="-mt-2 text-right text-sm">
+            <Link href="/forgot-password" className="font-medium text-coral-dark hover:underline">
+              Forgot password?
+            </Link>
+          </p>
           <button
             type="submit"
             className="w-full rounded-full bg-coral-dark px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-coral-deep"

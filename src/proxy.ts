@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PUBLIC_PATHS = ["/", "/login", "/signup", "/auth", "/tour", "/faq", "/about", "/privacy", "/terms", "/demo", "/api/demo", "/parent/signup", "/parent/accept-invite", "/onboarding/accept-invite", "/accept-media-consent",
+const PUBLIC_PATHS = ["/", "/login", "/signup", "/auth", "/tour", "/faq", "/about", "/privacy", "/terms", "/demo", "/api/demo", "/parent/signup", "/parent/accept-invite", "/forgot-password", "/onboarding/accept-invite", "/accept-media-consent",
   // Fetched by browsers without a session (PWA install, offline fallback,
   // crawlers). Redirecting these to /login broke "Add to Home Screen".
   "/offline", "/manifest.webmanifest", "/sw.js", "/robots.txt", "/sitemap.xml",
@@ -73,7 +73,8 @@ export async function proxy(request: NextRequest) {
       return response;
     }
     // Both pages work for staff and families alike.
-    if (isMfaPage || isSecurityPage) return response;
+    // Setting a new password after a reset link: same for staff and families.
+    if (isMfaPage || isSecurityPage || path === "/reset-password") return response;
 
     // Role-based routing is UX only -- the real security boundary is the
     // RLS policies and security-definer functions, not this redirect.

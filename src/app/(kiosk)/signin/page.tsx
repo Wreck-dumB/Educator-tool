@@ -21,7 +21,7 @@ export default async function SignInPage() {
   if (!user) redirect("/login");
 
   const ownerUserId = await getMyServiceOwnerId();
-  if (!ownerUserId) redirect("/family/setup");
+  if (!ownerUserId) redirect("/onboarding");
 
   const today = todayAEST();
 

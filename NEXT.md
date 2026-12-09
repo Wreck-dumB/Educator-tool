@@ -2,6 +2,13 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Whole-idea review: can a real centre run a day on it? (2026-12-09)
+Dan asked for a look over the whole idea and build for flaws. Earlier reviews today covered security, time zones and regulation, so this one followed a real day: accounts, email, the door kiosk, backups.
+- **Fixed + deployed:** (1) no "forgot password" anywhere: added `/forgot-password` and `/reset-password` (link on the login page). (2) Door kiosk: a refused staff sign-in (e.g. WWCC bar) still showed the person as signed in, which also feeds the ratio count; now it shows the reason and undoes it. Same for visitor sign-out. (3) Offline kiosk taps that the server refused on reconnect were silently thrown away; now a red list shows what didn't save. (4) `/signin` and `/onsite` sent people with no centre to `/family/setup`, which doesn't exist (now `/onboarding`).
+- **#1 blocker, needs Dan: email doesn't reach real people.** The live database has no email sender of its own (Supabase's built-in one: 2 emails an hour, only to Supabase team members), and every new account must confirm its email before logging in. So a real parent or new staff member signing up, or resetting a password, will most likely never get the email. App emails (Resend) still send from the `resend.dev` test address, which only reaches Dan. Fix: register drsparkplay.com.au, verify it in Resend (free, 3,000 emails/month), then Claude sets Resend as the database's email sender and `EMAIL_FROM`.
+- **Also needs Dan:** backups (Supabase free has none, see 2026-12-09 review); minimum password length is 6 in Supabase (8+ recommended, reset page already asks for 8).
+- Checked and fine: the kiosk refuses "not authorised to collect" people on the device itself, so offline releases are still checked; a second pick-up in a day keeps the first in `attendance_record_history`.
+
 ## ✅ Ready-to-print library for every age (2026-12-09)
 Dan asked to grow the activity sheet library so it suits all of early childhood, not just preschool, and is fun for kids, staff and parents. Commit cf63058, deployed, all 98 new sheet pages checked on production (load, fit one A4 page).
 - **326 → 426 sheets**, all zero-credit. `/worksheets/ready` now filters by **age group** (Babies 0–1, Toddlers 1–2, Twos 2–3, Preschool 3–5, School age 5–12) and **who it's for** (children's sheets / educator play & game cards / family take-home). Footers show age + EYLF or MTOP codes.

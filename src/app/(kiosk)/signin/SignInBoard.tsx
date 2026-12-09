@@ -190,6 +190,7 @@ interface StaffCardProps {
 
 function StaffCard({ staff, currentUserId, isOnline, onQueueAction, optimisticSignedIn, onOptimistic }: StaffCardProps) {
   const [pending, startTransition] = useTransition();
+  const [failed, setFailed] = useState("");
   const effectiveSignedIn = optimisticSignedIn ?? (!!staff.signed_in_at && !staff.signed_out_at);
   const signedOut = optimisticSignedIn === false || (optimisticSignedIn === undefined && !!staff.signed_out_at);
   const isMe = staff.user_id === currentUserId;
@@ -210,11 +211,21 @@ function StaffCard({ staff, currentUserId, isOnline, onQueueAction, optimisticSi
       return;
     }
 
+    setFailed("");
+    const before = effectiveSignedIn;
     startTransition(async () => {
-      if (effectiveSignedIn) {
-        await signOutStaff(staff.user_id);
-      } else {
-        await signInStaff();
+      // A refused sign-in (e.g. a WWCC bar) must not look like it worked:
+      // the staff list feeds the ratio count on the On Site board.
+      let message = "";
+      try {
+        const result = before ? await signOutStaff(staff.user_id) : await signInStaff();
+        message = result.error ?? "";
+      } catch {
+        message = "Couldn't save. Check the connection and tap again.";
+      }
+      if (message) {
+        onOptimistic(staff.user_id, before);
+        setFailed(message);
       }
     });
   }
@@ -256,6 +267,9 @@ function StaffCard({ staff, currentUserId, isOnline, onQueueAction, optimisticSi
       )}
       {!effectiveSignedIn && !signedOut && !isMe && (
         <span className="mt-1 text-xs text-ink/70">Not signed in</span>
+      )}
+      {failed && (
+        <span role="alert" className="mt-1 text-xs font-semibold text-coral-dark">{failed}</span>
       )}
       {canTap && (
         <span
@@ -339,6 +353,7 @@ function VisitorCard({ visitor, isOnline, onQueueAction }: VisitorCardProps) {
   const [pending, startTransition] = useTransition();
   const [showDetail, setShowDetail] = useState(false);
   const [optimisticOut, setOptimisticOut] = useState(false);
+  const [failed, setFailed] = useState("");
   const signedOut = optimisticOut || !!visitor.signed_out_at;
 
   function handleSignOut() {
@@ -347,8 +362,18 @@ function VisitorCard({ visitor, isOnline, onQueueAction }: VisitorCardProps) {
       onQueueAction({ type: "signOutVisitor", visitorId: visitor.id, ts: Date.now() });
       return;
     }
+    setFailed("");
     startTransition(async () => {
-      await signOutVisitor(visitor.id);
+      let message = "";
+      try {
+        message = (await signOutVisitor(visitor.id)).error ?? "";
+      } catch {
+        message = "Couldn't save. Check the connection and tap again.";
+      }
+      if (message) {
+        setOptimisticOut(false);
+        setFailed(message);
+      }
     });
   }
 
@@ -361,6 +386,7 @@ function VisitorCard({ visitor, isOnline, onQueueAction }: VisitorCardProps) {
           </button>
           {visitor.company && <p className="text-xs text-ink/70 mt-0.5">{visitor.company}</p>}
           {showDetail && <p className="mt-1 text-sm text-ink/70 bg-white/70 rounded-lg px-2 py-1">{visitor.reason}</p>}
+          {failed && <p role="alert" className="mt-1 text-xs font-semibold text-coral-dark">{failed}</p>}
           <p className="mt-1 text-xs text-ink/70">
             {signedOut
               ? `In ${formatTime(visitor.signed_in_at)} · Out ${formatTime(visitor.signed_out_at)}`
@@ -396,6 +422,9 @@ export default function SignInBoard({ children, staff, visitors, currentUserId, 
   // Starts empty on both server and client; the stored queue is read after mount.
   const [offlineQueue, setOfflineQueue] = useState<OfflineAction[]>([]);
   const [replaying, setReplaying] = useState(false);
+  // Queued taps the server refused when they were sent. Shown until dismissed:
+  // this is the legal attendance record, so a lost tap must be fixed by hand.
+  const [replayFailures, setReplayFailures] = useState<string[]>([]);
   // Optimistic overrides: child/staff IDs → expected state
   const [childOptimistic, setChildOptimistic] = useState<Map<string, ChildSignInRow["attendance_status"]>>(new Map());
   const [staffOptimistic, setStaffOptimistic] = useState<Map<string, boolean>>(new Map());
@@ -424,22 +453,43 @@ export default function SignInBoard({ children, staff, visitors, currentUserId, 
     if (replayedRef.current) return;
     replayedRef.current = true;
 
+    const childName = (id: string) => children.find((c) => c.id === id)?.first_name ?? "A child";
+    const staffName = (id: string) => staff.find((s) => s.user_id === id)?.display_name ?? "A staff member";
+    const visitorName = (id: string) => visitors.find((v) => v.id === id)?.name ?? "A visitor";
+    const label = (a: OfflineAction): string => {
+      switch (a.type) {
+        case "signInChild": return `Sign in ${childName(a.childId)}`;
+        case "signOutChild": return `Sign out ${childName(a.childId)}`;
+        case "signInStaff": return "Your staff sign-in";
+        case "signOutStaff": return `Sign out ${staffName(a.staffUserId)}`;
+        case "addVisitor": return `Visitor ${a.name}`;
+        case "signOutVisitor": return `Sign out ${visitorName(a.visitorId)}`;
+      }
+    };
+
     (async () => {
       setReplaying(true);
+      const failures: string[] = [];
       for (const action of queue) {
+        let result: { error?: string } = {};
         try {
           switch (action.type) {
-            case "signInChild": await signInChild(action.childId, action.info, action.ts); break;
-            case "signOutChild": await signOutChild(action.childId, action.info, action.ts); break;
-            case "signInStaff": await signInStaff(); break;
-            case "signOutStaff": await signOutStaff(action.staffUserId); break;
-            case "addVisitor": await addVisitor(action.name, action.company, action.reason); break;
-            case "signOutVisitor": await signOutVisitor(action.visitorId); break;
+            case "signInChild": result = await signInChild(action.childId, action.info, action.ts); break;
+            case "signOutChild": result = await signOutChild(action.childId, action.info, action.ts); break;
+            case "signInStaff": result = await signInStaff(); break;
+            case "signOutStaff": result = await signOutStaff(action.staffUserId); break;
+            case "addVisitor": result = await addVisitor(action.name, action.company, action.reason); break;
+            case "signOutVisitor": result = await signOutVisitor(action.visitorId); break;
           }
         } catch {
-          // Best-effort — skip failures (e.g. duplicate sign-in is fine)
+          result = { error: "Couldn't reach the server." };
+        }
+        // Signing in someone already signed in is harmless; anything else is a lost record.
+        if (result.error && !/already signed in/i.test(result.error)) {
+          failures.push(`${label(action)}: ${result.error}`);
         }
       }
+      if (failures.length > 0) setReplayFailures((prev) => [...prev, ...failures]);
       localStorage.removeItem(QUEUE_KEY);
       setOfflineQueue([]);
       setChildOptimistic(new Map());
@@ -448,7 +498,7 @@ export default function SignInBoard({ children, staff, visitors, currentUserId, 
       replayedRef.current = false;
       router.refresh();
     })();
-  }, [isOnline, replaying, router]);
+  }, [isOnline, replaying, router, children, staff, visitors]);
 
   function queueAction(action: OfflineAction) {
     const next = [...offlineQueue, action];
@@ -509,6 +559,20 @@ export default function SignInBoard({ children, staff, visitors, currentUserId, 
         <div className="mb-3 flex items-center gap-3 rounded-2xl bg-sage-light border border-sage px-4 py-3">
           <span className="text-xl" aria-hidden>🔄</span>
           <p className="text-sm font-semibold text-sage-dark">Syncing {offlineQueue.length} queued sign-ins…</p>
+        </div>
+      )}
+
+      {replayFailures.length > 0 && (
+        <div role="alert" className="mb-3 rounded-2xl border border-coral bg-coral/10 px-4 py-3">
+          <p className="text-sm font-semibold text-coral-dark">
+            {replayFailures.length === 1 ? "1 offline tap didn't save" : `${replayFailures.length} offline taps didn't save`}. Fix these on the Attendance page:
+          </p>
+          <ul className="mt-1 list-disc pl-5 text-xs text-ink/80">
+            {replayFailures.map((f, i) => <li key={i}>{f}</li>)}
+          </ul>
+          <button type="button" onClick={() => setReplayFailures([])} className="mt-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-coral-dark">
+            Done, I&apos;ve fixed them
+          </button>
         </div>
       )}
 

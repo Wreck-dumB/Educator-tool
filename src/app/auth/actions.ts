@@ -69,6 +69,44 @@ export async function signup(formData: FormData) {
   );
 }
 
+/**
+ * "Forgot password": email a reset link. Always says the same thing, so the
+ * form can't be used to find out who has an account.
+ */
+export async function requestPasswordReset(formData: FormData) {
+  const supabase = await createClient();
+  const email = String(formData.get("email") ?? "").trim();
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  if (email) {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${siteUrl}/auth/callback?next=${encodeURIComponent("/reset-password")}`,
+    });
+    if (error) console.error("Password reset email failed:", error.message);
+  }
+  redirect(
+    `/forgot-password?sent=1`,
+  );
+}
+
+/** Set a new password. Only works with the session the reset link created. */
+export async function setNewPassword(formData: FormData) {
+  const supabase = await createClient();
+  const password = String(formData.get("password") ?? "");
+  const confirm = String(formData.get("confirm") ?? "");
+  if (password.length < 8) redirect(`/reset-password?error=${encodeURIComponent("Use at least 8 characters.")}`);
+  if (password !== confirm) redirect(`/reset-password?error=${encodeURIComponent("The two passwords don't match.")}`);
+
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect(`/login?error=${encodeURIComponent("That reset link has expired. Ask for a new one.")}`);
+
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) redirect(`/reset-password?error=${encodeURIComponent(error.message)}`);
+
+  const { data: hasKids } = await supabase.rpc("i_have_linked_children");
+  const { data: ownerId } = await supabase.rpc("my_service_owner_id");
+  redirect(!ownerId && hasKids ? "/parent" : "/dashboard");
+}
+
 export async function logout() {
   const supabase = await createClient();
   await supabase.auth.signOut();
