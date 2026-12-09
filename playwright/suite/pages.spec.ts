@@ -1,4 +1,4 @@
-import { test } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 import { ALL_NAV_ITEMS, canSeeNavItem, type NavRole } from "../../src/components/layout/navConfig";
 import { authFile } from "./env";
 import { expectPageWorks } from "./helpers";
@@ -54,4 +54,15 @@ test.describe("parent: every family page opens", () => {
       await expectPageWorks(page, p);
     });
   }
+});
+
+// A mistyped address shows the "Page not found" screen with suggestions and
+// no browser error (it once threw React hydration error #418 when signed in).
+test.describe("page not found", () => {
+  test.use({ storageState: authFile("staff") });
+  test("typo suggests the right tool", async ({ page }) => {
+    await expectPageWorks(page, "/sleeep-chart");
+    await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Sleep Chart/ })).toBeVisible();
+  });
 });

@@ -2,6 +2,15 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Phones and tablets checked page by page (2026-12-09)
+Educators will use tablets on the floor and parents use phones; every earlier pass was at desktop size.
+- **Scanned:** every page for Director, 2IC, Staff and Parent at iPhone and iPad size (`playwright/qa-mobile-scan.script.mjs`, screenshots optional), and every form filled + saved at iPad size (`QA_DEVICE="iPad (gen 7)" node playwright/qa-forms.script.js <role>`). No page scrolls sideways.
+- **Fixed (9f2d6d5, deployed):** the "Add to Home Screen" card covered the phone bottom menu, and its invisible full-width strip **blocked taps along the bottom of every page** (QIP check-in couldn't be saved on a tablet). Date bar on Roll Call/Sleep/Food/Nappy stuck out of its card on phones. Menu ☆ favourites were 20px and **invisible on touch tablets** (hover only); "Ctrl K" hint hidden without a keyboard. **Delete "×" on Sleep/Food/Nappy entries was 7px wide** (now 40px, with a spoken label); roster/program/routine remove buttons too. Touch screens give plain text buttons and fold-outs a 40px tap area (`globals.css`, base layer, mouse unchanged). Dashboard "Ack" on absence notices now reports a refused save.
+- **Fixed:** the signed-in "Page not found" screen threw React error #418 (suggestions were drawn on the server with the wrong address).
+- **Suite now 500+ checks (~2.5 min):** `touch-screens.spec.ts` (every page at phone size, daily pages at tablet size: no sideways scroll, no tap target under 24px, card doesn't block taps) + a not-found check.
+- **Note:** the suite reads the menu from this folder's `navConfig.ts`. If another session has an uncommitted new page, the live run fails on it until that page is deployed.
+- **Deploy from a clean copy when other sessions are mid-work:** `vercel deploy` uploads the whole folder, including their unfinished files. Use `git worktree add --detach <dir> origin/main`, copy `.vercel/`, deploy from there.
+
 ## ✅ Break-it round 2: photos, giant text, double taps, fake attendance (2026-12-09)
 - **Family photo links (commit 10c4b95, deployed):** the photo-link maker used the admin key with no folder check. Now it only signs photos inside the child's own centre folder, and new photos get random names instead of guessable timestamps.
 - **Giant text (migration 0088 live):** a parent account could save a 2,000,000-character records request straight through the API (enough repeats fill the free 500 MB database). Every text column families can write now has a length cap, and enrolment uploads are capped at 25 per child.

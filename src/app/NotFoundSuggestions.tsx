@@ -1,12 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useSyncExternalStore } from "react";
 import { matchNavItems } from "@/components/layout/navConfig";
 
-/** Guesses where someone meant to go from the words in the address. */
+const noSubscribe = () => () => {};
+
+/**
+ * Guesses where someone meant to go from the words in the address.
+ *
+ * Reads the address in the browser only: on the server a not-found page
+ * doesn't get the real path, so rendering suggestions there made the server
+ * and browser disagree (React hydration error #418, found by the suite).
+ */
 export default function NotFoundSuggestions() {
-  const pathname = usePathname() ?? "";
+  const pathname = useSyncExternalStore(noSubscribe, () => window.location.pathname, () => "");
+  if (!pathname) return null;
   if (pathname.startsWith("/parent")) return null;
   const words = pathname.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2);
   const seen = new Set<string>();
