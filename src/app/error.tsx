@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import * as Sentry from "@sentry/nextjs";
+import { isConnectionError } from "@/lib/networkError";
 
 export default function GlobalError({
   error,
@@ -10,17 +11,23 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const offline = isConnectionError(error);
   useEffect(() => {
     console.error(error);
-    Sentry.captureException(error);
-  }, [error]);
+    // A dropped connection isn't a bug; don't fill the error log with them.
+    if (!offline) Sentry.captureException(error);
+  }, [error, offline]);
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-cream px-6 text-center">
-      <div className="mb-6 text-6xl">⚠️</div>
-      <h1 className="font-display text-4xl font-semibold text-coral-dark">Something went wrong</h1>
+      <div className="mb-6 text-6xl">{offline ? "📶" : "⚠️"}</div>
+      <h1 className="font-display text-4xl font-semibold text-coral-dark">
+        {offline ? "The connection dropped" : "Something went wrong"}
+      </h1>
       <p className="mt-3 max-w-sm text-ink/70">
-        An unexpected error occurred. Try refreshing, or go back to the home page.
+        {offline
+          ? "The last thing you sent may not have gone through. Once you're back online, tap Try again and check it's there before sending it again."
+          : "An unexpected error occurred. Try refreshing, or go back to the home page."}
       </p>
       <div className="mt-8 flex gap-3">
         <button
