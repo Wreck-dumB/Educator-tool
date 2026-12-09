@@ -47,12 +47,15 @@ export async function getIncidentAlerts(): Promise<IncidentAlert[]> {
     .sort((a, b) => b.count7d - a.count7d || b.count30d - a.count30d);
 }
 
-export async function getChildIncidentReports(): Promise<ChildIncidentReport[]> {
+/** Child incident reports, newest first; `since` (ISO) limits to recent ones. */
+export async function getChildIncidentReports(opts: { since?: string } = {}): Promise<ChildIncidentReport[]> {
   const supabase = await createClient();
-  const { data } = await supabase
+  let query = supabase
     .from("child_incident_reports")
     .select("*")
     .order("occurred_at", { ascending: false });
+  if (opts.since) query = query.gte("occurred_at", opts.since);
+  const { data } = await query;
   return data ?? [];
 }
 

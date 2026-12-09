@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getOutcomeCoverage } from "@/lib/supabase/eylf";
-import { getObservations } from "@/lib/supabase/observations";
+import { countObservations, getObservations } from "@/lib/supabase/observations";
 import { cardClass } from "@/lib/ui";
 
 export const metadata: Metadata = { title: "Programming Workspace · DR. SparkPlay" };
@@ -34,12 +34,12 @@ export default async function ProgrammingPage({
   const params = await searchParams;
   const windowDays = parseInt(params.window ?? "30", 10) || 30;
 
-  const [coverage, recentObs] = await Promise.all([
+  const [coverage, recentObsSlice, totalObservations] = await Promise.all([
     getOutcomeCoverage(windowDays),
-    getObservations(),
+    getObservations(undefined, { limit: 15 }),
+    countObservations(),
   ]);
 
-  const recentObsSlice = recentObs.slice(0, 15);
   const maxCoverage = Math.max(...coverage.map((c) => c.timesCovered), 1);
   const totalObs = coverage.reduce((sum, c) => sum + c.timesCovered, 0);
 
@@ -236,10 +236,10 @@ export default async function ProgrammingPage({
               </li>
             ))}
           </ul>
-          {recentObs.length > 15 && (
+          {totalObservations > 15 && (
             <div className="border-t border-coral-light px-4 py-3">
               <Link href="/observations" className="text-sm font-medium text-coral-dark hover:underline">
-                View all {recentObs.length} observations →
+                View all {totalObservations} observations →
               </Link>
             </div>
           )}

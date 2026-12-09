@@ -1,3 +1,4 @@
+import { allRows } from "@/lib/supabase/allRows";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
@@ -34,13 +35,17 @@ export async function GET(request: Request) {
   }
 
   const [{ data: rows }, { data: kids }] = await Promise.all([
-    supabase
-      .from("attendance_records")
-      .select("child_id, date, status, signed_in_at, signed_out_at, signed_in_by, signed_out_by, notes")
-      .eq("owner_user_id", ownerUserId)
-      .gte("date", from)
-      .lte("date", to)
-      .order("date"),
+    allRows((a, b) =>
+      supabase
+        .from("attendance_records")
+        .select("child_id, date, status, signed_in_at, signed_out_at, signed_in_by, signed_out_by, notes")
+        .eq("owner_user_id", ownerUserId)
+        .gte("date", from)
+        .lte("date", to)
+        .order("date")
+        .order("id")
+        .range(a, b),
+    ),
     supabase.from("children").select("id, first_name, date_of_birth, cwa_reference").eq("owner_user_id", ownerUserId),
   ]);
   const kid = new Map((kids ?? []).map((k) => [k.id, k]));

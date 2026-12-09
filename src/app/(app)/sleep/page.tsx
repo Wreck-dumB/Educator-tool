@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { getChildren } from "@/lib/supabase/children";
+import { getRooms } from "@/lib/supabase/rooms";
+import { RoomPicker, pickRoom } from "@/components/RoomPicker";
 import { getSleepForDate } from "@/lib/supabase/dailyCare";
 import { cardClass, errorBannerClass, inputClass, primaryButtonClass } from "@/lib/ui";
 import { addSleepRecord, updateSleepEnd, deleteSleepRecord } from "./actions";
@@ -14,13 +16,15 @@ function todayLocal() {
 export default async function SleepPage({
   searchParams,
 }: {
-  searchParams: Promise<{ date?: string; error?: string }>;
+  searchParams: Promise<{ date?: string; error?: string; room?: string }>;
 }) {
-  const { date: rawDate, error } = await searchParams;
+  const { date: rawDate, error, room: roomParam } = await searchParams;
   const date = /^\d{4}-\d{2}-\d{2}$/.test(rawDate ?? "") ? rawDate! : todayLocal();
   const isToday = date === todayLocal();
 
-  const [children, records] = await Promise.all([getChildren(), getSleepForDate(date)]);
+  const [allChildren, records, rooms] = await Promise.all([getChildren(), getSleepForDate(date), getRooms()]);
+  const selectedRoom = pickRoom(rooms, roomParam);
+  const children = selectedRoom ? allChildren.filter((c) => c.room_id === selectedRoom.id) : allChildren;
 
   const byChild = new Map<string, typeof records>();
   for (const r of records) {
@@ -41,6 +45,7 @@ export default async function SleepPage({
       <div className={`mt-5 flex flex-wrap items-center gap-3 p-4 ${cardClass} print:hidden`}>
         <label htmlFor="sleep-date" className="text-sm font-medium text-ink/70 shrink-0">Date</label>
         <form className="flex flex-1 items-center gap-2">
+          {selectedRoom && <input type="hidden" name="room" value={selectedRoom.id} />}
           <input
             id="sleep-date"
             name="date"
@@ -57,7 +62,12 @@ export default async function SleepPage({
         )}
       </div>
 
-      {children.length === 0 && (
+      <RoomPicker path="/sleep" rooms={rooms} selectedRoomId={selectedRoom?.id ?? null} keep={{ date: isToday ? undefined : date }} />
+      {selectedRoom && children.length === 0 && (
+        <p className="mt-6 text-sm text-ink/70">No children in {selectedRoom.name}.</p>
+      )}
+
+      {allChildren.length === 0 && (
         <p className="mt-6 text-sm text-ink/70">Add children first to use the sleep chart.</p>
       )}
 

@@ -1,3 +1,4 @@
+import { inBatches } from "@/lib/supabase/allRows";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isRegisteredServiceDevice } from "@/lib/devices";
@@ -59,23 +60,53 @@ export async function getSharedObservationsForParent(childId: string): Promise<S
   return (data ?? []) as SharedObservation[];
 }
 
-export async function getObservations(childId?: string): Promise<ObservationWithDetails[]> {
+type Supabase = Awaited<ReturnType<typeof createClient>>;
+
+/** How many observations there are (optionally for one child). */
+export async function countObservations(childId?: string): Promise<number> {
   const supabase = await createClient();
+  let query = supabase.from("observations").select("id", { count: "exact", head: true });
+  if (childId) query = query.eq("child_id", childId);
+  const { count } = await query;
+  return count ?? 0;
+}
+
+export type ObservationQuery = {
+  /** Only observations on or after this time (ISO). */
+  since?: string;
+  /** Newest first; at most this many. */
+  limit?: number;
+  /** Skip this many (for paging). */
+  offset?: number;
+  activityId?: string;
+};
+
+/**
+ * Observations, newest first. Pass a limit wherever a page shows only some:
+ * a busy centre logs thousands a year (load test 2026-12-10: 960 for 80
+ * children made /observations a 4.8 MB page), and the database API returns
+ * at most 1,000 rows per request anyway.
+ */
+export async function getObservations(childId?: string, opts: ObservationQuery = {}): Promise<ObservationWithDetails[]> {
+  const supabase: Supabase = await createClient();
   let query = supabase.from("observations").select("*").order("observed_at", { ascending: false });
   if (childId) {
     query = query.eq("child_id", childId);
   }
+  if (opts.activityId) query = query.eq("activity_id", opts.activityId);
+  if (opts.since) query = query.gte("observed_at", opts.since);
+  if (opts.limit) query = query.range(opts.offset ?? 0, (opts.offset ?? 0) + opts.limit - 1);
   const { data: observations } = await query;
   if (!observations || observations.length === 0) return [];
 
+  const activityIds = [...new Set(observations.map((o) => o.activity_id).filter((id): id is string => !!id))];
   const [{ data: children }, { data: activities }, { data: links }, { data: outcomes }] =
     await Promise.all([
       supabase.from("children").select("id, first_name"),
-      supabase.from("generated_activities").select("id, title"),
-      supabase
-        .from("observation_eylf_links")
-        .select("observation_id, eylf_outcome_id")
-        .in("observation_id", observations.map((o) => o.id)),
+      inBatches(activityIds, (b) => supabase.from("generated_activities").select("id, title").in("id", b)),
+      inBatches(observations.map((o) => o.id), (b) =>
+        supabase.from("observation_eylf_links").select("observation_id, eylf_outcome_id").in("observation_id", b),
+      ),
       supabase.from("eylf_outcomes").select("id, code"),
     ]);
 

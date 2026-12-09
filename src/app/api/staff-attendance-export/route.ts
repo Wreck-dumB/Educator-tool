@@ -1,3 +1,4 @@
+import { allRows } from "@/lib/supabase/allRows";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
@@ -46,14 +47,18 @@ export async function GET(request: Request) {
   if (!service) return NextResponse.json({ error: "Service not found" }, { status: 404 });
 
   const [{ data: attendance }, { data: memberships }, { data: profiles }] = await Promise.all([
-    supabase
-      .from("staff_attendance")
-      .select("user_id, date, signed_in_at, signed_out_at")
-      .eq("owner_user_id", ownerUserId)
-      .gte("date", from)
-      .lte("date", to)
-      .order("date")
-      .order("signed_in_at"),
+    allRows((a, b) =>
+      supabase
+        .from("staff_attendance")
+        .select("user_id, date, signed_in_at, signed_out_at")
+        .eq("owner_user_id", ownerUserId)
+        .gte("date", from)
+        .lte("date", to)
+        .order("date")
+        .order("signed_in_at")
+        .order("id")
+        .range(a, b),
+    ),
     supabase
       .from("staff_memberships")
       .select("user_id, role")

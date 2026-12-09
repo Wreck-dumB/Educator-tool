@@ -49,7 +49,8 @@ export default async function ProgramTodayPage({
       : weekdayDates[0];
 
   const [children, outcomes, enabledObsTypes] = await Promise.all([
-    getChildren(),
+    // Names only: the observation form runs in the browser and needs nothing else.
+    getChildren().then((cs) => cs.map(({ id, first_name }) => ({ id, first_name }))),
     getEylfOutcomes(),
     getServiceObservationTypes(),
   ]);

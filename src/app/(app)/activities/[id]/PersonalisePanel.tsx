@@ -14,7 +14,7 @@ interface PersonalisedResult extends ActivitySuggestion {
 
 interface Props {
   activityId: string;
-  children: ChildProfile[];
+  children: Pick<ChildProfile, "id" | "first_name" | "current_interests" | "additional_needs">[];
 }
 
 export default function PersonalisePanel({ activityId, children }: Props) {

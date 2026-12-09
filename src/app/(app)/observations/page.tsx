@@ -1,6 +1,9 @@
 /* eslint-disable react/no-children-prop */
 import Link from "next/link";
-import { getObservations, getSignedPhotoUrl } from "@/lib/supabase/observations";
+import { countObservations, getObservations, getSignedPhotoUrl } from "@/lib/supabase/observations";
+
+/** Observations per page: a busy centre has thousands. */
+const PAGE_SIZE = 50;
 import { getChildren } from "@/lib/supabase/children";
 import { getEylfOutcomes } from "@/lib/supabase/eylf";
 import { getServiceObservationTypes } from "@/lib/supabase/services";
@@ -28,17 +31,20 @@ const OBS_TYPE_LABELS: Record<string, string> = {
 export default async function ObservationsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ child?: string; error?: string }>;
+  searchParams: Promise<{ child?: string; error?: string; page?: string }>;
 }) {
   const photosAllowed = await isRegisteredServiceDevice();
-  const { child: childFilter, error } = await searchParams;
+  const { child: childFilter, error, page: pageParam } = await searchParams;
+  const page = Math.max(1, parseInt(pageParam ?? "1", 10) || 1);
 
   const access = await getShiftAccess();
   if (access.restricted && !access.allowed) return <ShiftLockedNotice />;
 
-  const [observations, children, outcomes, enabledObsTypes] = await Promise.all([
-    getObservations(childFilter),
-    getChildren(),
+  const [observations, total, children, outcomes, enabledObsTypes] = await Promise.all([
+    getObservations(childFilter, { limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE }),
+    countObservations(childFilter),
+    // Names only: the form runs in the browser and needs nothing else.
+    getChildren().then((cs) => cs.map(({ id, first_name }) => ({ id, first_name }))),
     getEylfOutcomes(),
     getServiceObservationTypes(),
   ]);
@@ -106,7 +112,7 @@ export default async function ObservationsPage({
       )}
 
       <div className="mt-6 space-y-4">
-        {observations.length === 0 && (
+        {observations.length === 0 && page === 1 && (
           <p className="text-sm text-ink/70">No observations logged yet.</p>
         )}
         {observations.map((o) => {
@@ -207,6 +213,32 @@ export default async function ObservationsPage({
           );
         })}
       </div>
+
+      {total > PAGE_SIZE && (
+        <nav aria-label="Pages" className="mt-6 flex items-center justify-between gap-3 text-sm">
+          {page > 1 ? (
+            <Link href={pageHref(childFilter, page - 1)} className="rounded-xl border border-coral-light px-4 py-2.5 font-medium text-coral-dark hover:border-coral">
+              ← Newer
+            </Link>
+          ) : <span />}
+          <p className="text-ink/70">
+            {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, total)} of {total}
+          </p>
+          {page * PAGE_SIZE < total ? (
+            <Link href={pageHref(childFilter, page + 1)} className="rounded-xl border border-coral-light px-4 py-2.5 font-medium text-coral-dark hover:border-coral">
+              Older →
+            </Link>
+          ) : <span />}
+        </nav>
+      )}
     </div>
   );
+}
+
+function pageHref(child: string | undefined, page: number) {
+  const q = new URLSearchParams();
+  if (child) q.set("child", child);
+  if (page > 1) q.set("page", String(page));
+  const s = q.toString();
+  return s ? `/observations?${s}` : "/observations";
 }

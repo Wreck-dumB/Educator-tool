@@ -41,9 +41,9 @@ export default async function ActivityDetailPage({
   const activity = await getActivity(id);
   if (!activity) notFound();
 
-  const [children, allObservations, riskAssessments, outcomes, programs, enabledObsTypes, inventory, librarySubmission] = await Promise.all([
+  const [children, observations, riskAssessments, outcomes, programs, enabledObsTypes, inventory, librarySubmission] = await Promise.all([
     getChildren(),
-    getObservations(),
+    getObservations(undefined, { activityId: activity.id }),
     getRiskAssessments(activity.id),
     getEylfOutcomes(),
     getPrograms(),
@@ -55,7 +55,6 @@ export default async function ActivityDetailPage({
   const materialStatuses = activity.materials_used.length > 0
     ? getMaterialStatuses(activity.materials_used, inventory)
     : [];
-  const observations = allObservations.filter((o) => o.activity_id === activity.id);
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -183,7 +182,10 @@ export default async function ActivityDetailPage({
 
       {error && <p className={errorBannerClass}>{error}</p>}
 
-      <PersonalisePanel activityId={activity.id} children={children} />
+      <PersonalisePanel
+        activityId={activity.id}
+        children={children.map(({ id, first_name, current_interests, additional_needs }) => ({ id, first_name, current_interests, additional_needs }))}
+      />
 
       <RiskAssessmentPanel
         activityId={activity.id}
@@ -202,7 +204,7 @@ export default async function ActivityDetailPage({
             <ObservationForm
                 photosAllowed={photosAllowed}
               action={logObservation}
-              children={children}
+              children={children.map(({ id, first_name }) => ({ id, first_name }))}
               outcomes={outcomes}
               activityId={activity.id}
               defaultEylfCodes={activity.eylf_codes}

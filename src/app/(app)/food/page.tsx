@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { getChildren } from "@/lib/supabase/children";
+import { getRooms } from "@/lib/supabase/rooms";
+import { RoomPicker, pickRoom } from "@/components/RoomPicker";
 import { getFoodForDate } from "@/lib/supabase/dailyCare";
 import { cardClass, inputClass, primaryButtonClass } from "@/lib/ui";
 import { addFoodRecord, deleteFoodRecord } from "./actions";
@@ -44,13 +46,15 @@ function todayLocal() {
 export default async function FoodPage({
   searchParams,
 }: {
-  searchParams: Promise<{ date?: string }>;
+  searchParams: Promise<{ date?: string; room?: string }>;
 }) {
-  const { date: rawDate } = await searchParams;
+  const { date: rawDate, room: roomParam } = await searchParams;
   const date = /^\d{4}-\d{2}-\d{2}$/.test(rawDate ?? "") ? rawDate! : todayLocal();
   const isToday = date === todayLocal();
 
-  const [children, records] = await Promise.all([getChildren(), getFoodForDate(date)]);
+  const [allChildren, records, rooms] = await Promise.all([getChildren(), getFoodForDate(date), getRooms()]);
+  const selectedRoom = pickRoom(rooms, roomParam);
+  const children = selectedRoom ? allChildren.filter((c) => c.room_id === selectedRoom.id) : allChildren;
 
   const byChild = new Map<string, typeof records>();
   for (const r of records) {
@@ -70,6 +74,7 @@ export default async function FoodPage({
       <div className={`mt-5 flex flex-wrap items-center gap-3 p-4 ${cardClass} print:hidden`}>
         <label htmlFor="food-date" className="text-sm font-medium text-ink/70 shrink-0">Date</label>
         <form className="flex flex-1 items-center gap-2">
+          {selectedRoom && <input type="hidden" name="room" value={selectedRoom.id} />}
           <input
             id="food-date"
             name="date"
@@ -86,7 +91,12 @@ export default async function FoodPage({
         )}
       </div>
 
-      {children.length === 0 && (
+      <RoomPicker path="/food" rooms={rooms} selectedRoomId={selectedRoom?.id ?? null} keep={{ date: isToday ? undefined : date }} />
+      {selectedRoom && children.length === 0 && (
+        <p className="mt-6 text-sm text-ink/70">No children in {selectedRoom.name}.</p>
+      )}
+
+      {allChildren.length === 0 && (
         <p className="mt-6 text-sm text-ink/70">Add children first to use the food chart.</p>
       )}
 

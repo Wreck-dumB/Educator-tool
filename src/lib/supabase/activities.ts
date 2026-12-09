@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { inBatches } from "@/lib/supabase/allRows";
 import type { GeneratedActivity } from "@/lib/types/domain";
 
 export interface ActivityWithOutcomes extends GeneratedActivity {
@@ -11,10 +12,9 @@ async function attachEylfCodes(
   if (activities.length === 0) return [];
   const supabase = await createClient();
 
-  const { data: links } = await supabase
-    .from("activity_eylf_links")
-    .select("activity_id, eylf_outcome_id")
-    .in("activity_id", activities.map((a) => a.id));
+  const { data: links } = await inBatches(activities.map((a) => a.id), (batch) =>
+    supabase.from("activity_eylf_links").select("activity_id, eylf_outcome_id").in("activity_id", batch),
+  );
 
   const { data: outcomes } = await supabase.from("eylf_outcomes").select("id, code");
   const codeById = new Map((outcomes ?? []).map((o) => [o.id, o.code]));

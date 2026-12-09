@@ -1,3 +1,4 @@
+import { allRows, inBatches } from "@/lib/supabase/allRows";
 import { createClient } from "@/lib/supabase/server";
 import type { EylfOutcome, OutcomeCoverage } from "@/lib/types/domain";
 
@@ -18,7 +19,7 @@ export async function getOutcomeCoverage(windowDays = 30): Promise<OutcomeCovera
 
   const [{ data: outcomes }, { data: observations }] = await Promise.all([
     supabase.from("eylf_outcomes").select("*").order("code"),
-    supabase.from("observations").select("id, observed_at").gte("observed_at", cutoff),
+    allRows((a, b) => supabase.from("observations").select("id, observed_at").gte("observed_at", cutoff).order("id").range(a, b)),
   ]);
 
   if (!outcomes) return [];
@@ -33,10 +34,9 @@ export async function getOutcomeCoverage(windowDays = 30): Promise<OutcomeCovera
     }));
   }
 
-  const { data: links } = await supabase
-    .from("observation_eylf_links")
-    .select("observation_id, eylf_outcome_id")
-    .in("observation_id", observations.map((o) => o.id));
+  const { data: links } = await inBatches(observations.map((o) => o.id), (batch) =>
+    supabase.from("observation_eylf_links").select("observation_id, eylf_outcome_id").in("observation_id", batch),
+  );
 
   const observedAtById = new Map(observations.map((o) => [o.id, o.observed_at]));
   const statsByOutcomeId = new Map<string, { count: number; lastAt: string }>();

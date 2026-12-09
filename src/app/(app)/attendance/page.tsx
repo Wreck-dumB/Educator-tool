@@ -28,7 +28,8 @@ export default async function AttendancePage({ searchParams }: Props) {
   const supabase = await createClient();
   const ownerUserId = await getMyServiceOwnerId();
   const [children, records, rooms, staffCounts, serviceRow] = await Promise.all([
-    getChildren(),
+    // Only what the register shows: no medical or family details sent to the browser.
+    getChildren().then((cs) => cs.map(({ id, first_name, date_of_birth, room_id }) => ({ id, first_name, date_of_birth, room_id }))),
     getAttendanceForDate(date),
     getRooms(),
     getRoomStaffCountsForDate(date),

@@ -3,7 +3,11 @@
 import { useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import type { ChildProfile, AttendanceRecord, Room, RoomStaffCount } from "@/lib/types/domain";
+import type { ChildProfile as FullChildProfile, AttendanceRecord, Room, RoomStaffCount } from "@/lib/types/domain";
+
+/** Only what the register shows: the page sends no medical or family details to the browser. */
+export type RegisterChild = Pick<FullChildProfile, "id" | "first_name" | "date_of_birth" | "room_id">;
+type ChildProfile = RegisterChild;
 import { signIn, signOut, markAbsent, undoAttendance, updateRoomStaffCount, updateWellbeing } from "./actions";
 
 import { getRatioTiers, childRatioTier, type RatioTier } from "@/lib/nqf";

@@ -33,12 +33,18 @@ export default async function DashboardPage() {
   const supabase = await createClient();
   const ownerUserId = await getMyServiceOwnerId();
 
-  const [children, records, rooms, staffCounts, recentObs, incidentAlerts, expiringPlans, staffNotifs, absenceRes, serviceRow] = await Promise.all([
+  // This week = since Sunday midnight (server runs on centre time, TZ=Australia/Sydney).
+  const thisWeekStart = new Date();
+  thisWeekStart.setDate(thisWeekStart.getDate() - thisWeekStart.getDay());
+  thisWeekStart.setHours(0, 0, 0, 0);
+
+  const [children, records, rooms, staffCounts, [obsThisWeek, recentObs], incidentAlerts, expiringPlans, staffNotifs, absenceRes, serviceRow] = await Promise.all([
     getChildren(),
     getAttendanceForDate(date),
     getRooms(),
     getRoomStaffCountsForDate(date),
-    getObservations(),
+    // Only what the page shows: this week's (for "not observed yet") and the latest five.
+    Promise.all([getObservations(undefined, { since: thisWeekStart.toISOString() }), getObservations(undefined, { limit: 5 })]),
     getIncidentAlerts(),
     getExpiringHealthPlans(30),
     getUnreadStaffNotifications(),
@@ -68,12 +74,6 @@ export default async function DashboardPage() {
   const totalRequired = requiredEducators(signedInChildren, RATIO_TIERS);
   const totalStaff = staffCounts.reduce((s, c) => s + c.staff_count, 0);
   const inRatio = totalStaff >= totalRequired;
-
-  const thisWeekStart = new Date();
-  thisWeekStart.setDate(thisWeekStart.getDate() - thisWeekStart.getDay());
-  const obsThisWeek = recentObs.filter(
-    (o) => new Date(o.observed_at) >= thisWeekStart
-  );
 
   const childrenWithoutObsThisWeek = children.filter(
     (c) => !obsThisWeek.some((o) => o.child_id === c.id)

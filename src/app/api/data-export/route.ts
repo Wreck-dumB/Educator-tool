@@ -1,3 +1,4 @@
+import { allRows } from "@/lib/supabase/allRows";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -81,12 +82,12 @@ export async function GET() {
 
   await Promise.all([
     ...OWNER_SCOPED_TABLES.map(async (table) => {
-      const { data, error } = await admin.from(table).select("*").eq("owner_user_id", ownerUserId);
+      const { data, error } = await allRows((a, b) => admin.from(table).select("*").eq("owner_user_id", ownerUserId).order("id").range(a, b));
       if (error) errors[table] = error.message;
       else tables[table] = data;
     }),
     ...EDUCATOR_SCOPED_TABLES.map(async (table) => {
-      const { data, error } = await admin.from(table).select("*").eq("educator_user_id", ownerUserId);
+      const { data, error } = await allRows((a, b) => admin.from(table).select("*").eq("educator_user_id", ownerUserId).order("id").range(a, b));
       if (error) errors[table] = error.message;
       else tables[table] = data;
     }),

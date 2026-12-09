@@ -16,17 +16,20 @@ export default async function RoomsPage({
   searchParams: Promise<{ error?: string }>;
 }) {
   const { error } = await searchParams;
-  const [rooms, children, allIncidents, role] = await Promise.all([getRooms(), getChildren(), getChildIncidentReports(), getMyStaffRole()]);
+  // eslint-disable-next-line react-hooks/purity
+  const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+  const [rooms, children, recentIncidents, role] = await Promise.all([
+    getRooms(),
+    getChildren(),
+    getChildIncidentReports({ since: thirtyDaysAgo.toISOString() }),
+    getMyStaffRole(),
+  ]);
   // Setting up rooms is for the Director and 2IC; educators move children between rooms.
   const canManageRooms = role === "director" || role === "2ic";
 
-  // eslint-disable-next-line react-hooks/purity
-  const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
   const recentIncidentCountByChild = new Map<string, number>();
-  for (const inc of allIncidents) {
-    if (new Date(inc.occurred_at) >= thirtyDaysAgo) {
-      recentIncidentCountByChild.set(inc.child_id, (recentIncidentCountByChild.get(inc.child_id) ?? 0) + 1);
-    }
+  for (const inc of recentIncidents) {
+    recentIncidentCountByChild.set(inc.child_id, (recentIncidentCountByChild.get(inc.child_id) ?? 0) + 1);
   }
 
   const childrenByRoom = new Map<string | null, typeof children>();
