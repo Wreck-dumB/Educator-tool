@@ -30,6 +30,9 @@ export async function markStaffNotificationsRead(ids: string[]): Promise<void> {
     await supabase.from("staff_notifications").update({ read_at: new Date().toISOString() }).in("id", ids).select("id"),
     { expectRows: true },
   );
+  // Without this the card stayed on screen after Dismiss until a reload.
+  const { revalidatePath } = await import("next/cache");
+  revalidatePath("/dashboard");
 }
 
 /**
