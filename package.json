@@ -11,7 +11,9 @@
     "test:ui": "playwright test --ui",
     "test:headed": "playwright test --headed",
     "test:suite": "playwright test -c playwright.suite.config.ts",
-    "test:suite:live": "playwright test -c playwright.suite.config.ts"
+    "test:suite:live": "playwright test -c playwright.suite.config.ts",
+    "backup": "node scripts/backup-db.mjs",
+    "restore-drill": "node scripts/restore-drill.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.104.2",
