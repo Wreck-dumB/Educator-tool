@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      PLAYWRIGHT_BASE_URL: ${{ vars.SITE_URL || 'https://sparkplay.vercel.app' }}
+      PLAYWRIGHT_BASE_URL: ${{ vars.SITE_URL || 'https://sparkplay-lyart.vercel.app' }}
       TEST_LOGIN_PASSWORD: ${{ secrets.TEST_LOGIN_PASSWORD }}
       TEST_LOGIN_EMAIL_BASE: ${{ secrets.TEST_LOGIN_EMAIL_BASE }}
       NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}

@@ -18,7 +18,7 @@ export default defineConfig({
   use: {
     baseURL:
       process.env.PLAYWRIGHT_BASE_URL ??
-      (process.env.npm_lifecycle_event === "test:suite:live" ? "https://sparkplay.vercel.app" : "http://localhost:3000"),
+      (process.env.npm_lifecycle_event === "test:suite:live" ? "https://sparkplay-lyart.vercel.app" : "http://localhost:3000"),
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
     ...devices["Desktop Chrome"],

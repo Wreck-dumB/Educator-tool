@@ -2,6 +2,16 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Automatic checks before and after every deploy (2026-12-09)
+Dan asked for everything to work "top tier", so this adds one suite that proves the app still works, instead of one-off test scripts.
+- **Run it:** `npm run test:suite:live` (live site) or `npm run test:suite` (local, `PLAYWRIGHT_BASE_URL` to change). 257 checks, about 1.5 minutes, read-only, no AI credits, no emails. Files: `playwright.suite.config.ts`, `playwright/suite/`.
+- **What it checks:** every menu page as Director, 2IC and Staff (read from `navConfig.ts`, so new pages are covered automatically) and every family page as Parent: no crash, no server error, no bounce to sign-in. Public pages open signed out; private ones need sign-in; wrong password refused. Parents are sent back from staff pages; Staff from Director-only tools. "Not saved." banner shows and dismisses. **Database isolation:** signed out, nothing is readable; a parent only sees their own child's records; each staff role only sees their own centre (every table in `database.types.ts`).
+- **Bug found + fixed:** Dismiss on the "Not saved." banner sometimes did nothing (stuck on screen). Now hides at once.
+- **Live address is `sparkplay-lyart.vercel.app`.** `sparkplay.vercel.app` is someone else's site: never point tests or links at it.
+- **GitHub Actions** (`.github/workflows/suite.yml`) runs it after each production deploy, daily at 7am and on demand. **Needs Dan once (free):** add 4 repository secrets (GitHub → repo → Settings → Secrets and variables → Actions): `TEST_LOGIN_PASSWORD`, `TEST_LOGIN_EMAIL_BASE`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (values from `.env.local`). Until then the workflow fails at sign-in.
+- **Rule:** before every deploy run `npm run test:suite` against a local build; after deploy, `npm run test:suite:live`.
+- **Next ideas (from the 2026-12-09 plan):** simulated week at tablet/phone size, a test centre with lots of data (80 children, 6 months), a $0 backup + restore drill with `pg_dump`, AI tools on the local $0 proxy, flaky-internet/kiosk tests, Sentry review.
+
 ## ✅ Every form tested as Director, Staff and Parent; team access to families fixed (2026-12-09)
 Dan can't spend money yet (domain, Resend email and Supabase backups wait on cash flow), so the plan is to test everything until it can go live.
 - **New form tester:** `playwright/qa-forms.script.js <director|staff|parent>` opens every page, opens collapsed sections and "+ New" panels, follows add-links and detail pages, fills every form with marked test data ("QA-AUTO"), submits it and records the result. It skips AI, email/invites, billing, exports and destructive buttons, and never fills end/left/revoked dates. `playwright/qa-forms-cleanup.mjs <sinceISO> [--apply]` removes the test rows afterwards (deletes rows created in the run, empties marked fields on older ones). Result: Director 70+ forms, Staff 43, Parent 5 all save; the only refusals left are correct validation.
