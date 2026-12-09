@@ -181,7 +181,7 @@ Written in a Claude chat (claude.ai, cloud session) on branch `sparkplay-learnin
 - [x] Migration 0075 applied to the live Sydney DB (2 tables, 7 RLS policies, family-state RPC, notification type all verified). `tsc` and `next build` clean; `eslint` only flags 5 older errors in untouched files (children/[id] line 410/488, programs/[id]/today).
 - [x] **Bug found and fixed in testing:** the model sometimes returns a list field as one string with its outer `[" "]` stripped (e.g. `Paper", "Pencils`), which threw away the whole idea (502). `recoverStringList()` in `generateHomeIdea` rebuilds it; scoped to this generator only.
 - [x] Tested locally against the live DB as a demo-centre director: menu filter, favourites section, child-profile panel, draft → check → send, room budget table (failed draft correctly refunded), "Ready to send home" on Follow-ups.
-- [ ] Still untested: 2IC, regular staff (on and off shift, incl. hidden manager tools) and the parent side (SparkPlay at Home cards, Save / Not for us, new parent sections and phone tab bar), including the room budget running out and the office reserve.
+- [x] (Tested 2026-12-10, qa-home-learning.script.mjs, all pass) Previously untested: 2IC, regular staff (on and off shift, incl. hidden manager tools) and the parent side (SparkPlay at Home cards, Save / Not for us, new parent sections and phone tab bar), including the room budget running out and the office reserve.
 - [ ] Not built yet: phase 3 (families ask for ideas, weekly limit), phase 4 ("We tried it" notes/photos back to educators), phase 5 (director monthly summary), "Send home" from the Activities library.
 
 ## ✅ Photo editor for observations — crop/blur to protect other children's confidentiality (2026-09-29)
