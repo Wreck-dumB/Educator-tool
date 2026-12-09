@@ -174,6 +174,7 @@ export default function RoutineEditor({
             <div className="flex flex-wrap items-start gap-2">
               {/* Time */}
               <input
+                aria-label="Start time"
                 type="time"
                 value={b.time}
                 onChange={(e) => dispatch({ type: "update", id: b.id, field: "time", value: e.target.value })}
@@ -181,6 +182,7 @@ export default function RoutineEditor({
               />
               {/* Type badge */}
               <select
+                aria-label="Block type"
                 value={b.type}
                 onChange={(e) => dispatch({ type: "update", id: b.id, field: "type", value: e.target.value })}
                 className={`rounded-full border-0 px-2 py-1 text-xs font-semibold focus:outline-none ${BLOCK_TYPES[b.type].color}`}
@@ -200,6 +202,7 @@ export default function RoutineEditor({
               {/* Duration */}
               <div className="flex items-center gap-1">
                 <input
+                  aria-label="Minutes"
                   type="number"
                   value={b.duration_minutes}
                   min={5}
@@ -239,6 +242,7 @@ export default function RoutineEditor({
                   </div>
                 ) : (
                   <select
+                    aria-label="Link an activity"
                     defaultValue=""
                     onChange={(e) => {
                       const activity = activities.find((a) => a.id === e.target.value);

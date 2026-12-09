@@ -1,4 +1,8 @@
-import { getChildIncidentReports, getStaffIncidentReports } from "@/lib/supabase/incidents";
+import { countChildIncidentReports, getChildIncidentReports, getOpenChildIncidentReports, getStaffIncidentReports } from "@/lib/supabase/incidents";
+import Link from "next/link";
+
+/** Child incident records per page. Ones still needing a countersign or parent notice always show on page 1. */
+const PAGE_SIZE = 25;
 import { getChildren } from "@/lib/supabase/children";
 import { getMyStaffRole } from "@/lib/supabase/staff";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
@@ -29,13 +33,16 @@ const RECORD_TYPE_LABELS: Record<string, string> = {
 export default async function IncidentReportsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; page?: string }>;
 }) {
-  const { error } = await searchParams;
+  const { error, page: pageParam } = await searchParams;
+  const page = Math.max(1, parseInt(pageParam ?? "1", 10) || 1);
   const supabase = await createClient();
   const ownerUserId = await getMyServiceOwnerId();
-  const [childReports, staffReports, children, myRole, serviceRow] = await Promise.all([
-    getChildIncidentReports(),
+  const [pageReports, openReports, totalChildReports, staffReports, children, myRole, serviceRow] = await Promise.all([
+    getChildIncidentReports({ limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE }),
+    page === 1 ? getOpenChildIncidentReports() : Promise.resolve([]),
+    countChildIncidentReports(),
     getStaffIncidentReports(),
     getChildren(),
     getMyStaffRole(),
@@ -43,6 +50,10 @@ export default async function IncidentReportsPage({
       ? supabase.from("services").select("jurisdiction").eq("director_user_id", ownerUserId).maybeSingle()
       : Promise.resolve({ data: null }),
   ]);
+  // Page 1: everything still open, plus the newest records; later pages: older records only.
+  const childReports = [...new Map([...openReports, ...pageReports].map((r) => [r.id, r])).values()].sort((a, b) =>
+    b.occurred_at.localeCompare(a.occurred_at),
+  );
   const isDirector = myRole === "director";
   const isDirectorOrAbove = myRole === "director" || myRole === "2ic";
   const jurisdiction = (serviceRow as { data: { jurisdiction: string | null } | null })?.data?.jurisdiction ?? "national";
@@ -436,7 +447,7 @@ export default async function IncidentReportsPage({
                               placeholder="Parent/guardian full name"
                               className="w-full rounded-xl border border-amber-200 px-3 py-1.5 text-xs focus:border-amber-400 focus:outline-none"
                             />
-                            <select
+                            <select aria-label="Parent acknowledgement method"
                               name="parent_acknowledgement_method"
                               required
                               className="w-full rounded-xl border border-amber-200 px-3 py-1.5 text-xs focus:border-amber-400 focus:outline-none"
@@ -483,6 +494,23 @@ export default async function IncidentReportsPage({
             );
           })}
         </ul>
+        {totalChildReports > PAGE_SIZE && (
+          <nav aria-label="Older records" className="mt-4 flex items-center justify-between gap-3 text-sm">
+            {page > 1 ? (
+              <Link href={page === 2 ? "/incident-reports" : `/incident-reports?page=${page - 1}`} className="rounded-xl border border-coral-light px-4 py-2.5 font-medium text-coral-dark hover:border-coral">
+                ← Newer
+              </Link>
+            ) : <span />}
+            <p className="text-ink/70">
+              {page === 1 ? "Newest" : `${(page - 1) * PAGE_SIZE + 1}–${Math.min(page * PAGE_SIZE, totalChildReports)}`} of {totalChildReports}
+            </p>
+            {page * PAGE_SIZE < totalChildReports ? (
+              <Link href={`/incident-reports?page=${page + 1}`} className="rounded-xl border border-coral-light px-4 py-2.5 font-medium text-coral-dark hover:border-coral">
+                Older →
+              </Link>
+            ) : <span />}
+          </nav>
+        )}
       </div>
 
       {/* ─── Staff WHS Incident Report ───────────────────────────────────────── */}

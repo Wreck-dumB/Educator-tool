@@ -163,7 +163,7 @@ export default async function RoomsPage({
                   <div className="border-t border-coral-light/50 px-4 py-3">
                     <form action={assignChildToRoom} className="flex items-center gap-2">
                       <input type="hidden" name="room_id" value={room.id} />
-                      <select
+                      <select aria-label="Child"
                         name="child_id"
                         required
                         className="flex-1 rounded-xl border border-coral-light bg-white px-3 py-1.5 text-sm focus:border-coral focus:outline-none"
@@ -203,7 +203,7 @@ export default async function RoomsPage({
                 {rooms.length > 0 && (
                   <form action={assignChildToRoom} className="flex items-center gap-2">
                     <input type="hidden" name="child_id" value={child.id} />
-                    <select
+                    <select aria-label="Room"
                       name="room_id"
                       className="rounded-lg border border-coral-light bg-white px-2 py-1 text-xs focus:border-coral focus:outline-none"
                     >

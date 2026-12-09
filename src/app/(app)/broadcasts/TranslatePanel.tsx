@@ -72,6 +72,7 @@ export default function TranslatePanel({ title, body }: Props) {
       <div className="mt-3 space-y-3">
         <div className="flex items-center gap-2">
           <select
+            aria-label="Language"
             value={language}
             onChange={(e) => setLanguage(e.target.value)}
             className="flex-1 rounded-xl border border-coral-light bg-white px-3 py-1.5 text-xs shadow-sm focus:border-coral focus:outline-none focus:ring-1 focus:ring-coral"

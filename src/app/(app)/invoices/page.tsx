@@ -157,7 +157,7 @@ export default async function InvoicesPage({
                 {[0, 1, 2, 3].map((i) => (
                   <div key={i} className="grid grid-cols-12 gap-2">
                     <input type="text" name="description" placeholder={i === 0 ? "e.g. Weekly childcare fee" : "Description"} className={`col-span-7 ${inputClass}`} />
-                    <input type="number" name="quantity" defaultValue="1" min="0.01" step="0.01" className={`col-span-2 ${inputClass}`} />
+                    <input aria-label="Quantity" type="number" name="quantity" defaultValue="1" min="0.01" step="0.01" className={`col-span-2 ${inputClass}`} />
                     <input type="text" name="unit_price" placeholder="0.00" className={`col-span-3 ${inputClass}`} />
                   </div>
                 ))}

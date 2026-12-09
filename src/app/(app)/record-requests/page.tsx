@@ -44,7 +44,7 @@ export default async function RecordRequestsPage({ searchParams }: { searchParam
                 ctx.isManager && (
                   <form action={respondToRequest} className="mt-2 grid gap-2 sm:grid-cols-3">
                     <input type="hidden" name="id" value={r.id} />
-                    <select name="status" className={inputClass}>
+                    <select aria-label="Status" name="status" className={inputClass}>
                       <option value="provided">Provided</option>
                       <option value="partly_provided">Partly provided</option>
                       <option value="refused">Not provided</option>

@@ -12,7 +12,7 @@ export default function StatusSelect({ itemId, status }: { itemId: string; statu
   return (
     <form action={updateQipItemStatus}>
       <input type="hidden" name="item_id" value={itemId} />
-      <select
+      <select aria-label="Status"
         name="status"
         defaultValue={status}
         onChange={(e) => e.target.form?.requestSubmit()}

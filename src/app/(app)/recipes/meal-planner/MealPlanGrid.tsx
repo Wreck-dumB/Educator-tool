@@ -291,8 +291,9 @@ export default function MealPlanGrid({ planId, weekStartDate, weekDates, slots, 
                             <button
                               type="button"
                               onClick={() => handleClear(date, key, slot.id)}
-                              className="shrink-0 text-[10px] text-ink/70 hover:text-coral-dark leading-none mt-0.5"
+                              className="-mr-1 -mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm leading-none text-ink/70 hover:bg-coral-light/50 hover:text-coral-dark"
                               title="Clear"
+                              aria-label={`Clear ${label}`}
                             >
                               ×
                             </button>
@@ -300,6 +301,7 @@ export default function MealPlanGrid({ planId, weekStartDate, weekDates, slots, 
                         </div>
                       ) : (
                         <select
+                          aria-label={`${label} on ${new Date(date + "T00:00:00").toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "short" })}`}
                           defaultValue=""
                           onChange={(e) => { if (e.target.value) handleRecipeChange(date, key, e.target.value); }}
                           className="w-full rounded-lg border border-coral-light/60 bg-white px-1.5 py-1 text-xs text-ink/70 focus:border-coral focus:outline-none"

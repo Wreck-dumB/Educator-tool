@@ -46,6 +46,7 @@ export default function BehaviourSupportForm({ childId, childName }: { childId: 
             Describe what&apos;s happening with {childName}
           </label>
           <textarea
+            aria-label={`Describe what is happening with ${childName}`}
             value={situation}
             onChange={(e) => setSituation(e.target.value)}
             rows={4}

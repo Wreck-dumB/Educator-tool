@@ -143,6 +143,7 @@ export default function ReflectionForm({ ownerUserId, onSaved }: Props) {
               <div key={i}>
                 <label className="block text-sm font-medium text-ink/80">{q}</label>
                 <textarea
+                  aria-label={q}
                   value={responses[i] ?? ""}
                   onChange={(e) => {
                     const updated = [...responses];
@@ -160,7 +161,7 @@ export default function ReflectionForm({ ownerUserId, onSaved }: Props) {
               <label className="block text-sm font-medium text-ink/80">
                 Key learning or takeaway <span className="font-normal text-ink/70">(optional)</span>
               </label>
-              <textarea
+              <textarea aria-label="Key learning or takeaway"
                 value={keyLearning}
                 onChange={(e) => setKeyLearning(e.target.value)}
                 rows={2}

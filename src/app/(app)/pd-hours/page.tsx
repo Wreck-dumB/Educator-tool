@@ -90,6 +90,7 @@ export default async function PdHoursPage({
         {/* Year selector */}
         <form method="GET" id="year-form">
           <select
+            aria-label="Year"
             name="year"
             defaultValue={selectedYear}
             className={inputClass + " text-sm"}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getWallPostsForEducator } from "@/lib/supabase/wall";
+import { getWallPostsForEducator, WALL_POSTS_SHOWN } from "@/lib/supabase/wall";
 import { cardClass, inputClass, errorBannerClass } from "@/lib/ui";
 import { postToWall, approvePost, rejectPost, deletePost } from "./actions";
 import { createClient } from "@/lib/supabase/server";
@@ -115,7 +115,7 @@ export default async function WallPage({
       {/* Approved posts */}
       <div className="mt-6">
         <h2 className="font-display mb-3 text-sm font-semibold uppercase tracking-widest text-ink/70">
-          Live posts ({approved.length})
+          {approved.length >= WALL_POSTS_SHOWN ? `Newest ${WALL_POSTS_SHOWN} live posts` : `Live posts (${approved.length})`}
         </h2>
         {approved.length === 0 ? (
           <p className="text-sm text-ink/70">No live posts yet.</p>

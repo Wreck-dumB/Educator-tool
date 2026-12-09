@@ -93,7 +93,7 @@ export default async function SleepPage({
                         <form action={updateSleepEnd} className="flex items-center gap-1.5">
                           <input type="hidden" name="id" value={r.id} />
                           <input type="hidden" name="date" value={date} />
-                          <input
+                          <input aria-label="Sleep end"
                             type="time"
                             name="sleep_end"
                             className="rounded border border-coral-light px-2 py-0.5 text-xs"

@@ -1410,6 +1410,7 @@ export default function WorksheetClient({ type, initialNames, cardItems = [], ca
                       {i + 1}.
                     </span>
                     <input
+                      aria-label={`Item ${i + 1}`}
                       type="text"
                       value={n}
                       onChange={(e) => update(i, e.target.value)}

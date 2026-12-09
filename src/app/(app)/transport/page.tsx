@@ -67,8 +67,8 @@ export default async function TransportPage({ searchParams }: { searchParams: Pr
                   <input type="hidden" name="id" value={t.id} />
                   <input type="hidden" name="stage" value={stage} />
                   <span className="text-xs font-semibold text-ink">{stage === "departure" ? "Headcount getting in:" : "Headcount getting out:"}</span>
-                  <input type="number" min="0" name="headcount" required className="w-20 rounded-lg border border-coral-light px-2 py-1" />
-                  <input name="checked_by" defaultValue={ctx.myName} className="w-40 rounded-lg border border-coral-light px-2 py-1 text-xs" />
+                  <input aria-label="Headcount" type="number" min="0" name="headcount" required className="w-20 rounded-lg border border-coral-light px-2 py-1" />
+                  <input aria-label="Checked by" name="checked_by" defaultValue={ctx.myName} className="w-40 rounded-lg border border-coral-light px-2 py-1 text-xs" />
                   {stage === "arrival" && (
                     <label className="flex items-center gap-1 text-xs"><input type="checkbox" name="vehicle_checked_empty" /> Whole vehicle checked empty</label>
                   )}

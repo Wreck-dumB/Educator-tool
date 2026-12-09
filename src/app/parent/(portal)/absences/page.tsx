@@ -67,7 +67,7 @@ export default async function ParentAbsencesPage({
                 <input type="hidden" name="child_id" value={children[0].id} />
               </>
             ) : (
-              <select name="child_id" required className={inputClass}>
+              <select aria-label="Child" name="child_id" required className={inputClass}>
                 {children.map((c) => (
                   <option key={c.id} value={c.id}>{c.first_name}</option>
                 ))}

@@ -298,7 +298,7 @@ export default async function CompliancePage({
                               {canManage && (
                                 <form action={changeWwccStatus} className="flex items-center gap-1">
                                   <input type="hidden" name="id" value={r.id} />
-                                  <select name="wwcc_status" defaultValue={r.wwcc_status ?? "current"} className="rounded border border-coral-light px-1 py-0.5">
+                                  <select aria-label="WWCC status" name="wwcc_status" defaultValue={r.wwcc_status ?? "current"} className="rounded border border-coral-light px-1 py-0.5">
                                     <option value="current">Current</option>
                                     <option value="pending">Application pending</option>
                                     <option value="interim_bar">Interim bar</option>

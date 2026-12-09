@@ -137,7 +137,7 @@ export default function PosterMaker({ initialJson, posterId }: Props) {
           </button>
           {showAI && (
             <div className="mt-3">
-              <textarea
+              <textarea aria-label="Poster text"
                 rows={3}
                 value={aiInput}
                 onChange={(e) => setAiInput(e.target.value)}
@@ -269,6 +269,7 @@ export default function PosterMaker({ initialJson, posterId }: Props) {
           <p className="text-xs font-semibold uppercase tracking-widest text-ink/70 mb-2">Add your own photo</p>
           <input
             type="file"
+            aria-label="Add your own photo"
             accept="image/jpeg,image/png,image/webp"
             onChange={(e) => handleUploadPhoto(e.target.files?.[0])}
             className="block w-full text-xs text-ink/70 file:mr-3 file:rounded-full file:border-0 file:bg-coral-light file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-coral-dark hover:file:bg-coral-light/70"
@@ -313,7 +314,7 @@ export default function PosterMaker({ initialJson, posterId }: Props) {
       </div>
 
       {/* ===== CANVAS ===== */}
-      <div className="flex-1 overflow-x-auto">
+      <div className="flex-1 overflow-x-auto" tabIndex={0} role="region" aria-label="Poster preview">
         <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-ink/70">
           Canvas — click to select, drag to move, corner handles to resize
         </p>

@@ -47,16 +47,35 @@ export async function getIncidentAlerts(): Promise<IncidentAlert[]> {
     .sort((a, b) => b.count7d - a.count7d || b.count30d - a.count30d);
 }
 
-/** Child incident reports, newest first; `since` (ISO) limits to recent ones. */
-export async function getChildIncidentReports(opts: { since?: string } = {}): Promise<ChildIncidentReport[]> {
+/** Child incident reports, newest first; `since` (ISO) limits to recent ones, `limit`/`offset` page them. */
+export async function getChildIncidentReports(opts: { since?: string; limit?: number; offset?: number } = {}): Promise<ChildIncidentReport[]> {
   const supabase = await createClient();
   let query = supabase
     .from("child_incident_reports")
     .select("*")
     .order("occurred_at", { ascending: false });
   if (opts.since) query = query.gte("occurred_at", opts.since);
+  if (opts.limit) query = query.range(opts.offset ?? 0, (opts.offset ?? 0) + opts.limit - 1);
   const { data } = await query;
   return data ?? [];
+}
+
+/** Reports still needing something: Director countersign or telling the parent. Never paged away. */
+export async function getOpenChildIncidentReports(): Promise<ChildIncidentReport[]> {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("child_incident_reports")
+    .select("*")
+    .or("director_signed_at.is.null,parent_notified_at.is.null")
+    .order("occurred_at", { ascending: false })
+    .limit(500);
+  return data ?? [];
+}
+
+export async function countChildIncidentReports(): Promise<number> {
+  const supabase = await createClient();
+  const { count } = await supabase.from("child_incident_reports").select("id", { count: "exact", head: true });
+  return count ?? 0;
 }
 
 export async function getStaffIncidentReports(): Promise<StaffIncidentReport[]> {
@@ -64,7 +83,9 @@ export async function getStaffIncidentReports(): Promise<StaffIncidentReport[]> 
   const { data } = await supabase
     .from("staff_incident_reports")
     .select("*")
-    .order("occurred_at", { ascending: false });
+    .order("occurred_at", { ascending: false })
+    // Staff injuries are rare; the newest 100 covers years. Older ones are in the data export.
+    .limit(100);
   return data ?? [];
 }
 

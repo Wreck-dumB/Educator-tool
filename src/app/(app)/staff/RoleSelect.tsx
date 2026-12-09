@@ -6,7 +6,7 @@ export default function RoleSelect({ membershipId, role }: { membershipId: strin
   return (
     <form action={updateStaffMemberRole}>
       <input type="hidden" name="id" value={membershipId} />
-      <select
+      <select aria-label="Role"
         name="role"
         defaultValue={role}
         onChange={(e) => e.target.form?.requestSubmit()}

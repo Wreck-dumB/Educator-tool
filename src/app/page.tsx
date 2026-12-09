@@ -6,7 +6,7 @@ export default function Home() {
       {/* Navigation */}
       <nav className="flex items-center justify-between px-6 py-4 md:px-10">
         <div className="font-display text-2xl font-bold text-coral-dark">
-          DR. <span className="text-coral">Spark</span>Play
+          DR. <span className="text-coral" data-wordmark="">Spark</span>Play
         </div>
         <div className="flex gap-4">
           <Link
@@ -31,7 +31,7 @@ export default function Home() {
         </span>
         <h1 className="font-display mt-6 text-5xl md:text-6xl font-bold text-ink leading-tight">
           Run the centre.<br />
-          <span className="text-coral">Not the photocopier.</span>
+          <span className="text-coral-dark">Not the photocopier.</span>
         </h1>
         <p className="mt-6 max-w-2xl text-lg md:text-xl text-ink/70 leading-relaxed">
           The all-in-one platform for Australian early learning centres — sign-in, observations, programming, compliance, and family communication — with AI that does the writing nobody has time for.

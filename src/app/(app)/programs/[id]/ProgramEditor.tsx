@@ -478,6 +478,7 @@ function SortableBlockRow({
           </button>
           <div className="min-w-0 flex-1">
             <input
+              aria-label="Block name"
               defaultValue={block.label}
               onBlur={(e) => onRename(index, e.target.value)}
               className="w-full rounded-lg border border-transparent bg-transparent px-1 py-0.5 text-xs font-semibold text-ink/70 hover:border-coral-light focus:border-coral focus:bg-white focus:outline-none"
@@ -613,6 +614,7 @@ function SortableEntryCard({
         </button>
         <div className="min-w-0 flex-1">
           <textarea
+            aria-label="Entry title"
             defaultValue={entry.title}
             rows={2}
             onBlur={(e) => onTextCommit(entry, "title", e.target.value)}
@@ -649,6 +651,7 @@ function SortableEntryCard({
             <div className="mt-1 space-y-1">
               {activities.length > 0 && (
                 <select
+                  aria-label="Link to a saved activity"
                   defaultValue=""
                   onChange={(e) => { if (e.target.value) onActivityLink(entry, e.target.value); }}
                   className="w-full rounded-md border border-coral-light/60 bg-white px-1 py-0.5 text-[10px] text-ink/70"
@@ -671,6 +674,7 @@ function SortableEntryCard({
 
           <div className="mt-1 flex items-center gap-1">
             <select
+              aria-label="Move to block"
               value={entry.block_key ?? UNSORTED_KEY}
               onChange={(e) => onBlockChange(entry, e.target.value)}
               className="min-w-0 flex-1 rounded-md border border-coral-light/60 bg-white px-1 py-0.5 text-[10px] text-ink/70"
@@ -747,6 +751,7 @@ function AddEntryButton({
     <div className="rounded-lg border border-coral-light/60 bg-white p-1.5">
       {activities.length > 0 && (
         <select
+          aria-label="Saved activity"
           value={activityId}
           onChange={(e) => handleActivityPick(e.target.value)}
           className="w-full rounded-md border border-coral-light/60 bg-white px-1 py-0.5 text-[10px] text-ink/70"

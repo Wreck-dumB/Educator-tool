@@ -136,7 +136,7 @@ export default async function MaterialsPage({
         <form action={addMaterial} className="mt-3 space-y-3">
           <div className="flex gap-3">
             <input name="name" type="text" required placeholder="e.g. paint, rolled oats" className={`${inputClass} mt-0 flex-1`} />
-            <select name="category" defaultValue="classroom" className={`${inputClass} mt-0 w-40`}>
+            <select aria-label="Category" name="category" defaultValue="classroom" className={`${inputClass} mt-0 w-40`}>
               <option value="classroom">Classroom</option>
               <option value="food">Food/pantry</option>
             </select>

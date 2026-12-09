@@ -147,6 +147,7 @@ export default function WorksheetGenerator({
               <div className="flex shrink-0 items-center gap-2">
                 <div className="flex flex-col items-end gap-1">
                   <select
+                    aria-label="Worksheet template"
                     value={current}
                     onChange={(e) =>
                       setOverrides((prev) => ({

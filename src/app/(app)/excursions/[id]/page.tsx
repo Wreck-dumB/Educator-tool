@@ -239,7 +239,7 @@ export default async function ExcursionDetailPage({
             <form action={toggleAttendee} className="flex items-center gap-2">
               <input type="hidden" name="excursion_id" value={excursion.id} />
               <input type="hidden" name="attending" value="false" />
-              <select name="child_id" required className="flex-1 rounded-xl border border-coral-light bg-white px-3 py-1.5 text-sm focus:border-coral focus:outline-none">
+              <select aria-label="Child" name="child_id" required className="flex-1 rounded-xl border border-coral-light bg-white px-3 py-1.5 text-sm focus:border-coral focus:outline-none">
                 <option value="">Add a child…</option>
                 {notAttending.map((c) => (
                   <option key={c.id} value={c.id}>{c.first_name}</option>

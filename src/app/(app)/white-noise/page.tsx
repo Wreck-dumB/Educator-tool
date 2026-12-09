@@ -94,6 +94,7 @@ export default function WhiteNoisePage() {
               <span className="text-lg">🔈</span>
               <input
                 type="range"
+                aria-label="Volume"
                 min={0}
                 max={100}
                 value={volume}

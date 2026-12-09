@@ -86,7 +86,7 @@ export default function AuslanDictionary() {
           <p className="text-sm text-sage-dark">
             <span className="font-semibold">{selected.size}</span> selected for printing
             {selected.size === 0 && results.length > 0 && (
-              <span className="text-sage-dark/70"> — none selected, so all {results.length} shown will print</span>
+              <span className="text-sage-dark"> — none selected, so all {results.length} shown will print</span>
             )}
           </p>
           <div className="flex items-center gap-1.5 text-xs">

@@ -167,7 +167,7 @@ export default async function ComplaintsPage({
                         </summary>
                         <form action={updateComplaintStatus} className="mt-2 space-y-2">
                           <input type="hidden" name="id" value={c.id} />
-                          <select name="status" defaultValue={c.status} className={inputClass}>
+                          <select aria-label="Status" name="status" defaultValue={c.status} className={inputClass}>
                             {Object.entries(STATUS_LABELS).map(([value, label]) => (
                               <option key={value} value={value}>{label}</option>
                             ))}

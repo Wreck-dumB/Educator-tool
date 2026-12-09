@@ -27,6 +27,7 @@ export default function SetCapacityForm({ roomId, currentCapacity }: Props) {
     return (
       <form onSubmit={handleSubmit} className="flex items-center gap-2">
         <input
+          aria-label="Room capacity"
           type="number"
           min={1}
           max={200}

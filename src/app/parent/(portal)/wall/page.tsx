@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { getMyLinkedChildren } from "@/lib/supabase/children";
-import { getApprovedWallPosts } from "@/lib/supabase/wall";
+import { getApprovedWallPosts, WALL_POSTS_SHOWN } from "@/lib/supabase/wall";
 import { cardClass, inputClass, errorBannerClass } from "@/lib/ui";
 import { submitWallPost, deleteOwnPendingPost } from "./actions";
 
@@ -116,6 +116,9 @@ export default async function ParentWallPage({
 
       {/* Approved posts */}
       <div className="mt-6">
+        {approvedPosts.length >= WALL_POSTS_SHOWN && (
+          <p className="mb-3 text-xs text-ink/70">Showing the newest {WALL_POSTS_SHOWN} posts.</p>
+        )}
         {approvedPosts.length === 0 ? (
           <p className="text-sm text-ink/70">No posts on the wall yet.</p>
         ) : (

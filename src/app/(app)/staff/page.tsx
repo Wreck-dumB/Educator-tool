@@ -126,8 +126,8 @@ export default async function StaffPage({
                     <summary className="cursor-pointer text-[11px] text-ink/70 hover:text-coral-dark">Employment details</summary>
                     <form action={updateStaffEmployment} className="mt-1 flex flex-wrap items-center gap-2">
                       <input type="hidden" name="id" value={m.id} />
-                      <input type="date" name="started_on" defaultValue={m.started_on ?? ""} className="rounded-lg border border-coral-light px-2 py-1 text-xs" />
-                      <select name="engagement_type" defaultValue={m.engagement_type} className="rounded-lg border border-coral-light px-2 py-1 text-xs">
+                      <input aria-label="Started on" type="date" name="started_on" defaultValue={m.started_on ?? ""} className="rounded-lg border border-coral-light px-2 py-1 text-xs" />
+                      <select aria-label="Engagement type" name="engagement_type" defaultValue={m.engagement_type} className="rounded-lg border border-coral-light px-2 py-1 text-xs">
                         <option value="direct">Employed directly</option>
                         <option value="agency">Agency</option>
                         <option value="volunteer">Volunteer</option>
@@ -184,7 +184,7 @@ export default async function StaffPage({
               placeholder="staff@example.com"
               className={`${inputClass} mt-0 min-w-[12rem] flex-1`}
             />
-            <select name="invited_role" defaultValue="staff" className={`${inputClass} mt-0 w-32 shrink-0`}>
+            <select aria-label="Invited role" name="invited_role" defaultValue="staff" className={`${inputClass} mt-0 w-32 shrink-0`}>
               <option value="staff">Staff</option>
               {isDirector && <option value="2ic">2IC</option>}
             </select>

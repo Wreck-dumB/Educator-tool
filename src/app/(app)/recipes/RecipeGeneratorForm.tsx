@@ -150,7 +150,7 @@ export default function RecipeGeneratorForm({
             <span className="ml-1.5 text-xs font-normal text-ink/70">(no restrictions found for today — edit manually if needed)</span>
           )}
         </label>
-        <textarea
+        <textarea aria-label="Must avoid / allergens"
           rows={2}
           value={avoid}
           onChange={(e) => setAvoid(e.target.value)}

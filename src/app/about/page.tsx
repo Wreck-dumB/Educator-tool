@@ -6,7 +6,7 @@ export default function AboutPage() {
       {/* Navigation */}
       <nav className="flex items-center justify-between px-6 py-4 md:px-10">
         <Link href="/" className="font-display text-2xl font-bold text-coral-dark">
-          DR. <span className="text-coral">Spark</span>Play
+          DR. <span className="text-coral" data-wordmark="">Spark</span>Play
         </Link>
         <Link href="/" className="text-ink/70 hover:text-ink transition-colors">
           ← Back

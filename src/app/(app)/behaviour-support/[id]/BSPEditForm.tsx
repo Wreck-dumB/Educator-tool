@@ -291,7 +291,7 @@ export function BSPEditForm({
                 (visible to parents)
               </span>
             </label>
-            <textarea
+            <textarea aria-label="Suggested family strategies"
               value={familyStrategies}
               onChange={(e) => setFamilyStrategies(e.target.value)}
               rows={4}
@@ -319,6 +319,7 @@ export function BSPEditForm({
           External support professionals
         </h2>
         <textarea
+          aria-label="External support professionals"
           value={externalNotes}
           onChange={(e) => setExternalNotes(e.target.value)}
           rows={3}

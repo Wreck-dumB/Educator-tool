@@ -161,6 +161,7 @@ export function NewBSPForm({ children }: { children: Child[] }) {
               Describe the behaviour <span className="text-coral">*</span>
             </label>
             <textarea
+              aria-label="Describe the behaviour"
               value={behaviourDesc}
               onChange={(e) => setBehaviourDesc(e.target.value)}
               required
@@ -265,6 +266,7 @@ export function NewBSPForm({ children }: { children: Child[] }) {
               </span>
             </label>
             <textarea
+              aria-label="Suggested family strategies"
               value={familyStrategies}
               onChange={(e) => setFamilyStrategies(e.target.value)}
               rows={4}
@@ -297,6 +299,7 @@ export function NewBSPForm({ children }: { children: Child[] }) {
           Recommendations from speech pathologists, OTs, NDIS providers, inclusion support, etc.
         </p>
         <textarea
+          aria-label="External support professionals"
           value={externalNotes}
           onChange={(e) => setExternalNotes(e.target.value)}
           rows={3}

@@ -123,10 +123,10 @@ export default async function StaffRegulatoryPanels({
           <details className="border-t border-coral-light">
             <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-ink">+ Record a notice</summary>
             <form action={addRegulatorNotice} className="grid gap-3 px-4 pb-4 sm:grid-cols-2">
-              <select name="staff_user_id" required className={inputClass}>
+              <select aria-label="Staff member" name="staff_user_id" required className={inputClass}>
                 {members.filter((m) => m.status === "active").map((m) => <option key={m.user_id} value={m.user_id}>{m.displayName}</option>)}
               </select>
-              <select name="notice_type" required className={inputClass}>
+              <select aria-label="Notice type" name="notice_type" required className={inputClass}>
                 {Object.entries(NOTICE_LABELS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
               </select>
               <label className="text-xs text-ink/70">Issued<input type="date" name="issued_on" required defaultValue={today} className={inputClass} /></label>

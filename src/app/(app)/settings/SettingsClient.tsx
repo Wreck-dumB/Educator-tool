@@ -259,6 +259,7 @@ export default function SettingsClient({
             <input
               ref={fileRef}
               type="file"
+              aria-label="Centre logo"
               accept="image/jpeg,image/png,image/webp"
               onChange={handleFileChange}
               className="block w-full text-sm text-ink/70 file:mr-3 file:rounded-full file:border-0 file:bg-coral-light file:px-4 file:py-1.5 file:text-sm file:font-medium file:text-coral-dark hover:file:bg-coral-light/70"
@@ -451,7 +452,7 @@ export default function SettingsClient({
                 type="button"
                 onClick={handleAiNoticeAccept}
                 disabled={aiNoticePending}
-                className="rounded-full bg-amber-500 px-5 py-2 text-sm font-semibold text-white hover:bg-amber-600 disabled:opacity-50 transition-colors"
+                className="rounded-full bg-amber-700 px-5 py-2 text-sm font-semibold text-white hover:bg-amber-800 disabled:opacity-50 transition-colors"
               >
                 {aiNoticePending ? "Saving…" : "I acknowledge this notice"}
               </button>
@@ -474,6 +475,7 @@ export default function SettingsClient({
         <div className="flex items-center gap-3">
           <input
             type="number"
+            aria-label="Days of warning before materials are needed"
             min={3}
             max={90}
             value={leadDays}
@@ -520,6 +522,7 @@ export default function SettingsClient({
         </div>
         <div className="flex items-center gap-3">
           <select
+            aria-label="State or territory"
             value={selectedJurisdiction}
             onChange={(e) => setSelectedJurisdiction(e.target.value)}
             disabled={!isDirector}
