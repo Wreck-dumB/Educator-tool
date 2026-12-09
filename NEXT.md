@@ -2,6 +2,14 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Ready-to-print library for every age (2026-12-09)
+Dan asked to grow the activity sheet library so it suits all of early childhood, not just preschool, and is fun for kids, staff and parents. Commit cf63058, deployed, all 98 new sheet pages checked on production (load, fit one A4 page).
+- **326 → 426 sheets**, all zero-credit. `/worksheets/ready` now filters by **age group** (Babies 0–1, Toddlers 1–2, Twos 2–3, Preschool 3–5, School age 5–12) and **who it's for** (children's sheets / educator play & game cards / family take-home). Footers show age + EYLF or MTOP codes.
+- **New:** baby play cards (tummy time, treasure basket, serve and return…) + high-contrast cards; toddler & twos play cards and big chunky sheets; staff game card sets (transition games, parachute, group games, calm breathing, OSHC team games, rainy day, table talk); outdoor bingo/hunts and Caring for Country; family take-home cards with a "tell us how it went" return slip, family challenges and trackers, "All about me" and baby routine forms; inclusion picture cards (routine, feelings, "I need", choices), first–then board, home-language words; OSHC STEM design briefs, word searches, mega mazes, get-to-know-you bingo, "plan next week" voting, club agreement, reflection, reading and active-play trackers.
+- **Where:** data `src/lib/printables/allAges.ts`, renderers `src/app/worksheet/ready/[id]/sheetsAllAges.tsx`. Entries have optional `stages` and `audience`.
+- **Rules kept:** original content only (traditional rhymes/games named, not copied); First Nations sheets point to local community, never invent language words or stories.
+- **Ideas not built:** more sets per age (toddler song cards, OSHC cooking cards); make the AI `/worksheet` generator age-aware so it suggests baby/OSHC formats.
+
 ## ✅ Two-step login (2026-12-09)
 Follow-up from the break-it pass (the one competitor gap left). Migration 0085 live, deployed, `playwright/qa-mfa.script.js` 23/23 on production (it generates real authenticator codes, no phone needed).
 - **Everyone:** `/security` (menu "Two-step login", family header "Security"): scan QR / type key, confirm a code, move to a new phone, turn off. Login then asks for the code at `/mfa`.
