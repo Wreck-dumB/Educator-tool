@@ -5,6 +5,7 @@ import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import type { MedicationRoute, AuthorisationMethod } from "@/lib/types/database.types";
+import { ensureSaved } from "@/lib/actionError";
 
 export async function logMedication(formData: FormData) {
   const supabase = await createClient();
@@ -68,14 +69,14 @@ export async function witnessCountersign(formData: FormData): Promise<void> {
   const typedName = (formData.get("witness_typed_name") as string)?.trim();
   if (!recordId || !typedName) redirect("/medication-log");
 
-  await supabase
+  await ensureSaved(await supabase
     .from("medication_administration_log")
     .update({
       witness_confirmed_at: new Date().toISOString(),
       witness_typed_name: typedName,
     })
     .eq("id", recordId)
-    .eq("witnessed_by_user_id", user.id);
+    .eq("witnessed_by_user_id", user.id).select("id"), { expectRows: true });
 
   revalidatePath("/medication-log");
   redirect("/medication-log");

@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { encryptField } from "@/lib/encryption";
+import { ensureSaved } from "@/lib/actionError";
 
 export async function addComplianceRecord(formData: FormData) {
   const supabase = await createClient();
@@ -111,7 +112,7 @@ export async function changeWwccStatus(formData: FormData) {
   if (status !== "current") {
     const { data: prof } = await supabase.from("profiles").select("display_name").eq("id", rec.staff_user_id).maybeSingle();
     const now = new Date();
-    await supabase.from("regulatory_notifications").insert({
+    await ensureSaved(await supabase.from("regulatory_notifications").insert({
       owner_user_id: ownerUserId,
       kind: "wwcc_status_change",
       title: `WWCC ${status.replace("_", " ")}: ${prof?.display_name ?? "staff member"}`,
@@ -120,7 +121,7 @@ export async function changeWwccStatus(formData: FormData) {
       due_at: new Date(now.getTime() + 24 * 3600000).toISOString(),
       notify_body: "Regulatory authority",
       created_by_user_id: user.id,
-    });
+    }));
   }
   revalidatePath("/compliance");
   revalidatePath("/notifications");

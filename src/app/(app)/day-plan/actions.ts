@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import type { RoutineBlock } from "@/lib/types/database.types";
+import { ensureSaved } from "@/lib/actionError";
 
 export async function saveRoutine(formData: FormData) {
   const supabase = await createClient();
@@ -33,12 +34,12 @@ export async function saveRoutine(formData: FormData) {
   }
 
   if (existingId) {
-    await supabase
+    await ensureSaved(await supabase
       .from("daily_routines")
       .update({ title, date, room_id: roomId, focus_topic: focusTopic, notes, is_template: isTemplate, blocks, updated_at: new Date().toISOString() })
-      .eq("id", existingId);
+      .eq("id", existingId).select("id"), { expectRows: true });
   } else {
-    await supabase.from("daily_routines").insert({
+    await ensureSaved(await supabase.from("daily_routines").insert({
       owner_user_id: ownerUserId,
       title,
       date,
@@ -47,7 +48,7 @@ export async function saveRoutine(formData: FormData) {
       notes,
       is_template: isTemplate,
       blocks,
-    });
+    }));
   }
 
   revalidatePath("/day-plan");
@@ -88,14 +89,14 @@ export async function addProgramEntry(formData: FormData) {
     redirect(`/day-plan?date=${dayDate}${roomQuery}&error=${encodeURIComponent("No program covers this date — create one first under Programs")}`);
   }
 
-  await supabase.from("program_entries").insert({
+  await ensureSaved(await supabase.from("program_entries").insert({
     program_id: programs[0].id,
     activity_id: activityId,
     day_date: dayDate,
     title: title || "Untitled activity",
     eylf_codes: eylfCodes,
     notes,
-  });
+  }));
 
   revalidatePath("/day-plan");
   revalidatePath(`/programs/${programs[0].id}`);

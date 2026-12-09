@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { encryptField } from "@/lib/encryption";
+import { ensureSaved } from "@/lib/actionError";
 
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 const ALLOWED_UPLOAD_TYPES: Record<string, string> = {
@@ -84,7 +85,7 @@ export async function deleteOwnPendingEnrolmentSubmission(formData: FormData) {
   const supabase = await createClient();
   const submissionId = formData.get("submission_id") as string;
   if (!submissionId) redirect("/parent/enrolment");
-  await supabase.from("child_enrolment_submissions").delete().eq("id", submissionId);
+  await ensureSaved(await supabase.from("child_enrolment_submissions").delete().eq("id", submissionId).select("id"), { expectRows: true });
   revalidatePath("/parent/enrolment");
   redirect("/parent/enrolment");
 }
@@ -151,7 +152,7 @@ export async function deleteOwnPendingEnrolmentDocument(formData: FormData) {
   if (doc?.storage_path) {
     await supabase.storage.from("enrolment-documents").remove([doc.storage_path]);
   }
-  await supabase.from("child_enrolment_documents").delete().eq("id", documentId);
+  await ensureSaved(await supabase.from("child_enrolment_documents").delete().eq("id", documentId).select("id"), { expectRows: true });
 
   revalidatePath("/parent/enrolment");
   redirect("/parent/enrolment");
@@ -196,7 +197,7 @@ export async function deleteOwnPendingContactSubmission(formData: FormData) {
   const supabase = await createClient();
   const submissionId = formData.get("submission_id") as string;
   if (!submissionId) redirect("/parent/enrolment");
-  await supabase.from("child_contact_submissions").delete().eq("id", submissionId);
+  await ensureSaved(await supabase.from("child_contact_submissions").delete().eq("id", submissionId).select("id"), { expectRows: true });
   revalidatePath("/parent/enrolment");
   redirect("/parent/enrolment");
 }

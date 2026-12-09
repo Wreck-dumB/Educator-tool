@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import type { InvoiceStatus } from "@/lib/types/database.types";
+import { ensureSaved, failBack } from "@/lib/actionError";
 
 export async function createInvoice(formData: FormData) {
   const supabase = await createClient();
@@ -58,7 +59,7 @@ export async function createInvoice(formData: FormData) {
     .filter((item) => item.description && item.unit_price_cents > 0);
 
   if (lineItems.length > 0) {
-    await supabase.from("invoice_line_items").insert(lineItems);
+    await ensureSaved(await supabase.from("invoice_line_items").insert(lineItems));
   }
 
   revalidatePath("/invoices");
@@ -68,13 +69,13 @@ export async function createInvoice(formData: FormData) {
 export async function markInvoicePaid(id: string) {
   const supabase = await createClient();
   const ownerUserId = await getMyServiceOwnerId();
-  if (!ownerUserId) return;
+  if (!ownerUserId) return failBack("Your account isn't linked to a centre right now, so nothing was saved. Try logging out and back in.");
 
-  await supabase
+  await ensureSaved(await supabase
     .from("invoices")
     .update({ status: "paid", paid_at: new Date().toISOString(), updated_at: new Date().toISOString() })
     .eq("id", id)
-    .eq("owner_user_id", ownerUserId);
+    .eq("owner_user_id", ownerUserId).select("id"), { expectRows: true });
 
   revalidatePath("/invoices");
   revalidatePath(`/invoices/${id}`);
@@ -83,13 +84,13 @@ export async function markInvoicePaid(id: string) {
 export async function updateInvoiceStatus(id: string, status: InvoiceStatus) {
   const supabase = await createClient();
   const ownerUserId = await getMyServiceOwnerId();
-  if (!ownerUserId) return;
+  if (!ownerUserId) return failBack("Your account isn't linked to a centre right now, so nothing was saved. Try logging out and back in.");
 
-  await supabase
+  await ensureSaved(await supabase
     .from("invoices")
     .update({ status, updated_at: new Date().toISOString() })
     .eq("id", id)
-    .eq("owner_user_id", ownerUserId);
+    .eq("owner_user_id", ownerUserId).select("id"), { expectRows: true });
 
   revalidatePath("/invoices");
   revalidatePath(`/invoices/${id}`);

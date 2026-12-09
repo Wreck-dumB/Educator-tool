@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import type { Database } from "@/lib/types/database.types";
+import { ensureSaved, failBack } from "@/lib/actionError";
 
 type ActivityCategory =
   Database["public"]["Tables"]["physical_activity_logs"]["Row"]["activity_category"];
@@ -21,7 +22,7 @@ export async function logPhysicalActivity(formData: FormData) {
   if (!user) redirect("/login");
 
   const ownerUserId = await getMyServiceOwnerId();
-  if (!ownerUserId) return;
+  if (!ownerUserId) return failBack("Your account isn't linked to a centre right now, so nothing was saved. Try logging out and back in.");
 
   const date = formData.get("date") as string;
   const activityCategory = formData.get("activity_category") as ActivityCategory;
@@ -33,7 +34,7 @@ export async function logPhysicalActivity(formData: FormData) {
 
   if (!date || !activityCategory || isNaN(durationMinutes) || childIds.length === 0) return;
 
-  await supabase.from("physical_activity_logs").insert(
+  await ensureSaved(await supabase.from("physical_activity_logs").insert(
     childIds.map((child_id) => ({
       owner_user_id: ownerUserId,
       child_id,
@@ -44,7 +45,7 @@ export async function logPhysicalActivity(formData: FormData) {
       group_context: groupContext,
       notes,
     })),
-  );
+  ));
 
   revalidatePath("/physical-activity");
 }
@@ -57,7 +58,7 @@ export async function logNutritionEducation(formData: FormData) {
   if (!user) redirect("/login");
 
   const ownerUserId = await getMyServiceOwnerId();
-  if (!ownerUserId) return;
+  if (!ownerUserId) return failBack("Your account isn't linked to a centre right now, so nothing was saved. Try logging out and back in.");
 
   const date = formData.get("date") as string;
   const activityType = formData.get("activity_type") as NutritionActivityType;
@@ -70,7 +71,7 @@ export async function logNutritionEducation(formData: FormData) {
   if (!date || !activityType || !foodFocus || isNaN(durationMinutes) || childIds.length === 0)
     return;
 
-  await supabase.from("nutrition_education_logs").insert(
+  await ensureSaved(await supabase.from("nutrition_education_logs").insert(
     childIds.map((child_id) => ({
       owner_user_id: ownerUserId,
       child_id,
@@ -81,7 +82,7 @@ export async function logNutritionEducation(formData: FormData) {
       group_context: groupContext,
       notes,
     })),
-  );
+  ));
 
   revalidatePath("/physical-activity");
 }
@@ -96,7 +97,7 @@ export async function deletePhysicalActivityLog(formData: FormData) {
   const id = formData.get("id") as string;
   if (!id) return;
 
-  await supabase.from("physical_activity_logs").delete().eq("id", id);
+  await ensureSaved(await supabase.from("physical_activity_logs").delete().eq("id", id).select("id"), { expectRows: true });
   revalidatePath("/physical-activity");
 }
 
@@ -110,6 +111,6 @@ export async function deleteNutritionEducationLog(formData: FormData) {
   const id = formData.get("id") as string;
   if (!id) return;
 
-  await supabase.from("nutrition_education_logs").delete().eq("id", id);
+  await ensureSaved(await supabase.from("nutrition_education_logs").delete().eq("id", id).select("id"), { expectRows: true });
   revalidatePath("/physical-activity");
 }

@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import type { SessionPreference, WaitingListStatus } from "@/lib/types/database.types";
+import { ensureSaved, failBack } from "@/lib/actionError";
 
 export async function addEnquiry(formData: FormData) {
   const supabase = await createClient();
@@ -34,13 +35,13 @@ export async function addEnquiry(formData: FormData) {
 export async function updateEnquiryStatus(id: string, status: WaitingListStatus) {
   const supabase = await createClient();
   const ownerUserId = await getMyServiceOwnerId();
-  if (!ownerUserId) return;
+  if (!ownerUserId) return failBack("Your account isn't linked to a centre right now, so nothing was saved. Try logging out and back in.");
 
-  await supabase
+  await ensureSaved(await supabase
     .from("waiting_list_enquiries")
     .update({ status, updated_at: new Date().toISOString() })
     .eq("id", id)
-    .eq("owner_user_id", ownerUserId);
+    .eq("owner_user_id", ownerUserId).select("id"), { expectRows: true });
 
   revalidatePath("/waiting-list");
 }
@@ -48,13 +49,13 @@ export async function updateEnquiryStatus(id: string, status: WaitingListStatus)
 export async function deleteEnquiry(id: string) {
   const supabase = await createClient();
   const ownerUserId = await getMyServiceOwnerId();
-  if (!ownerUserId) return;
+  if (!ownerUserId) return failBack("Your account isn't linked to a centre right now, so nothing was saved. Try logging out and back in.");
 
-  await supabase
+  await ensureSaved(await supabase
     .from("waiting_list_enquiries")
     .delete()
     .eq("id", id)
-    .eq("owner_user_id", ownerUserId);
+    .eq("owner_user_id", ownerUserId).select("id"), { expectRows: true });
 
   revalidatePath("/waiting-list");
 }

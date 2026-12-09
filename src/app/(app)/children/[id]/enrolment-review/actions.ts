@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyStaffRole } from "@/lib/supabase/staff";
 import { encryptField } from "@/lib/encryption";
+import { ensureSaved } from "@/lib/actionError";
 
 // RLS already restricts these UPDATEs to 2IC+ (see 0066's "2IC+ can review
 // ..." policies), but an app-level check runs first so a non-2IC gets a
@@ -75,10 +76,10 @@ export async function approveEnrolmentSubmission(formData: FormData) {
     .eq("id", childId);
   if (error) redirect(`/children/${childId}/enrolment-review?error=${encodeURIComponent(error.message)}`);
 
-  await supabase
+  await ensureSaved(await supabase
     .from("child_enrolment_submissions")
     .update({ status: "approved", moderated_by: user.id, moderated_at: new Date().toISOString() })
-    .eq("id", submissionId);
+    .eq("id", submissionId).select("id"), { expectRows: true });
 
   await notifyParent(
     supabase,
@@ -250,13 +251,13 @@ export async function approveContactSubmission(formData: FormData) {
       })
       .eq("id", submission.existing_contact_id);
   } else if (submission.action === "remove" && submission.existing_contact_id) {
-    await supabase.from("child_contacts").delete().eq("id", submission.existing_contact_id);
+    await ensureSaved(await supabase.from("child_contacts").delete().eq("id", submission.existing_contact_id));
   }
 
-  await supabase
+  await ensureSaved(await supabase
     .from("child_contact_submissions")
     .update({ status: "approved", moderated_by: user.id, moderated_at: new Date().toISOString() })
-    .eq("id", submissionId);
+    .eq("id", submissionId).select("id"), { expectRows: true });
 
   await notifyParent(
     supabase,

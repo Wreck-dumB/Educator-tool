@@ -7,6 +7,7 @@ import type { QipItemSuggestion } from "@/lib/types/domain";
 import { redirect } from "next/navigation";
 import type { QipItemStatus, QipCheckinResponse } from "@/lib/types/database.types";
 import { todayInCentre } from "@/lib/dates";
+import { ensureSaved } from "@/lib/actionError";
 
 export async function saveQipItems(
   qipId: string,
@@ -47,7 +48,7 @@ export async function updateQipItemStatus(formData: FormData) {
   const itemId = formData.get("item_id") as string;
   const status = formData.get("status") as QipItemStatus;
 
-  await supabase.from("qip_items").update({ status, updated_at: new Date().toISOString() }).eq("id", itemId);
+  await ensureSaved(await supabase.from("qip_items").update({ status, updated_at: new Date().toISOString() }).eq("id", itemId).select("id"), { expectRows: true });
 
   revalidatePath("/qip");
 }
@@ -56,7 +57,7 @@ export async function deleteQipItem(formData: FormData) {
   const supabase = await createClient();
   const itemId = formData.get("item_id") as string;
 
-  await supabase.from("qip_items").delete().eq("id", itemId);
+  await ensureSaved(await supabase.from("qip_items").delete().eq("id", itemId).select("id"), { expectRows: true });
 
   revalidatePath("/qip");
 }
@@ -95,7 +96,7 @@ export async function saveQipCheckin(formData: FormData) {
     if (answer === "no") flaggedAreas.push(qa);
   }
 
-  await supabase.from("qip_daily_checkins").upsert(
+  await ensureSaved(await supabase.from("qip_daily_checkins").upsert(
     {
       owner_user_id: ownerUserId,
       checkin_date: checkinDate,
@@ -106,7 +107,7 @@ export async function saveQipCheckin(formData: FormData) {
       updated_at: new Date().toISOString(),
     },
     { onConflict: "owner_user_id,checkin_date" },
-  );
+  ));
 
   revalidatePath("/qip");
   revalidatePath("/qip/checkin");
@@ -120,10 +121,10 @@ export async function updateQipContextNotes(formData: FormData) {
   const qipId = formData.get("qip_id") as string;
   const contextNotes = (formData.get("context_notes") as string)?.trim() || null;
 
-  await supabase
+  await ensureSaved(await supabase
     .from("quality_improvement_plans")
     .update({ context_notes: contextNotes, updated_at: new Date().toISOString() })
-    .eq("id", qipId);
+    .eq("id", qipId).select("id"), { expectRows: true });
 
   revalidatePath("/qip");
 }

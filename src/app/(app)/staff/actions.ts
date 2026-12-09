@@ -9,6 +9,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { getMyServiceId } from "@/lib/supabase/billing";
 import { getMyStaffRole } from "@/lib/supabase/staff";
 import { logAuditEvent } from "@/lib/supabase/auditLog";
+import { ensureSaved } from "@/lib/actionError";
 
 const ROLE_LABELS: Record<string, string> = {
   "2ic": "2IC (Assistant Director)",
@@ -71,7 +72,7 @@ export async function revokeStaffInvite(formData: FormData) {
   const supabase = await createClient();
   const id = formData.get("id") as string;
 
-  await supabase.from("staff_invites").update({ status: "revoked" }).eq("id", id);
+  await ensureSaved(await supabase.from("staff_invites").update({ status: "revoked" }).eq("id", id).select("id"), { expectRows: true });
 
   revalidatePath("/staff");
 }
@@ -81,7 +82,7 @@ export async function updateStaffMemberRole(formData: FormData) {
   const id = formData.get("id") as string;
   const role = formData.get("role") as StaffRole;
 
-  await supabase.from("staff_memberships").update({ role }).eq("id", id);
+  await ensureSaved(await supabase.from("staff_memberships").update({ role }).eq("id", id).select("id"), { expectRows: true });
 
   revalidatePath("/staff");
 }
@@ -91,10 +92,10 @@ export async function setStaffMemberStatus(formData: FormData) {
   const id = formData.get("id") as string;
   const status = formData.get("status") as StaffMembershipStatus;
 
-  await supabase
+  await ensureSaved(await supabase
     .from("staff_memberships")
     .update({ status, removed_at: status === "removed" ? new Date().toISOString() : null })
-    .eq("id", id);
+    .eq("id", id).select("id"), { expectRows: true });
 
   revalidatePath("/staff");
 }
@@ -108,7 +109,7 @@ export async function setResponsiblePerson(formData: FormData) {
   const id = formData.get("id") as string;
   const value = formData.get("value") === "true";
 
-  await supabase.from("staff_memberships").update({ is_responsible_person: value }).eq("id", id);
+  await ensureSaved(await supabase.from("staff_memberships").update({ is_responsible_person: value }).eq("id", id).select("id"), { expectRows: true });
 
   revalidatePath("/staff");
 }

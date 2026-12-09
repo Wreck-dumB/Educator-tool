@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import ActionFailedBanner from "@/components/layout/ActionFailedBanner";
 import { mediaConsentExpired } from "@/lib/dates";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -86,7 +88,12 @@ export default async function ParentPortalLayout({
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-3xl px-4 py-6 pb-24 md:pb-6">{children}</main>
+      <main className="mx-auto max-w-3xl px-4 py-6 pb-24 md:pb-6">
+        <Suspense fallback={null}>
+          <ActionFailedBanner />
+        </Suspense>
+        {children}
+      </main>
       <ParentBottomNav />
     </div>
   );

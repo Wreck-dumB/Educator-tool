@@ -2,6 +2,15 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Every save now says when it didn't work (2026-12-09)
+Dan asked for another pass to find weak sections so every feature runs smoothly. Earlier passes today covered security, access, time zones and navigation, so this one checked whether saves and deletes really work.
+- **Database vs code:** every table, column and database function the code uses exists on the live database (automated scan of all 475 source files). No broken features from mismatched names.
+- **Main problem found: 103 saves/deletes in 47 features ignored failures.** If the database refused (no permission, off-shift lock, a record the law says to keep, a stale page), the button looked like it worked and nothing saved. Worst in Daily Care: roll call sign-in/out/absent/undo, sleep, nappy, food, wellbeing, plus rooms, staff roles, invoices, incidents, medication witness, wall moderation, meal planner, QIP, parent enrolment and more.
+- **Fix:** `src/lib/actionError.ts` (`ensureSaved`, `failBack`) + `ActionFailedBanner` in the staff and family layouts. A refused save returns to the same page with a red "Not saved." banner in plain English (permission / sign in for your shift / kept by law / already recorded). Update/delete calls add `.select("id")` so a silent "0 rows changed" also counts as a failure, except where none needing to change is normal (empty room, no contacts, etc.). "No centre linked" early exits now say so too.
+- **Rule for new server actions:** wrap writes in `ensureSaved(await ...)`, never a bare `await supabase...insert/update/delete`.
+- Test: `playwright/qa-save-errors.script.js` (7 checks: refused save shows banner, dismiss clears it, normal save shows none). Role checks for Staff/Director/Parent re-run, no crashes.
+- **Still needs Dan (unchanged):** email sender (domain + Resend) and backups, see the review below.
+
 ## ✅ Whole-idea review: can a real centre run a day on it? (2026-12-09)
 Dan asked for a look over the whole idea and build for flaws. Earlier reviews today covered security, time zones and regulation, so this one followed a real day: accounts, email, the door kiosk, backups.
 - **Fixed + deployed:** (1) no "forgot password" anywhere: added `/forgot-password` and `/reset-password` (link on the login page). (2) Door kiosk: a refused staff sign-in (e.g. WWCC bar) still showed the person as signed in, which also feeds the ratio count; now it shows the reason and undoes it. Same for visitor sign-out. (3) Offline kiosk taps that the server refused on reconnect were silently thrown away; now a red list shows what didn't save. (4) `/signin` and `/onsite` sent people with no centre to `/family/setup`, which doesn't exist (now `/onboarding`).

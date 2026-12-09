@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { safePath } from "@/lib/safePath";
+import { ensureSaved } from "@/lib/actionError";
 
 export async function login(formData: FormData) {
   const supabase = await createClient();
@@ -57,11 +58,11 @@ export async function signup(formData: FormData) {
   }
 
   if (data.user) {
-    await supabase.from("profiles").insert({
+    await ensureSaved(await supabase.from("profiles").insert({
       id: data.user.id,
       role: "educator",
       display_name: email.split("@")[0],
-    });
+    }));
   }
 
   redirect(

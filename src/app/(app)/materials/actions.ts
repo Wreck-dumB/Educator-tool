@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import type { MaterialCategory } from "@/lib/types/database.types";
+import { ensureSaved } from "@/lib/actionError";
 
 export async function addMaterial(formData: FormData) {
   const supabase = await createClient();
@@ -49,7 +50,7 @@ export async function deleteMaterial(formData: FormData) {
   const supabase = await createClient();
   const id = formData.get("id") as string;
 
-  await supabase.from("materials").delete().eq("id", id);
+  await ensureSaved(await supabase.from("materials").delete().eq("id", id).select("id"), { expectRows: true });
 
   revalidatePath("/materials");
   redirect("/materials");
@@ -62,14 +63,14 @@ export async function updateMaterialStock(formData: FormData) {
   const thresholdRaw = formData.get("low_stock_threshold") as string;
   const unit = (formData.get("unit") as string)?.trim() || null;
 
-  await supabase
+  await ensureSaved(await supabase
     .from("materials")
     .update({
       quantity: quantityRaw ? Number(quantityRaw) : null,
       low_stock_threshold: thresholdRaw ? Number(thresholdRaw) : null,
       unit,
     })
-    .eq("id", id);
+    .eq("id", id).select("id"), { expectRows: true });
 
   revalidatePath("/materials");
   redirect("/materials");

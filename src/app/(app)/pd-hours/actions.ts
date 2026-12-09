@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
+import { ensureSaved } from "@/lib/actionError";
 
 const VALID_PD_TYPES = ["first_aid", "child_protection", "curriculum", "leadership", "nqs", "wellbeing", "other"] as const;
 
@@ -44,6 +45,6 @@ export async function logPdHours(formData: FormData): Promise<void> {
 
 export async function deletePdEntry(id: string): Promise<void> {
   const supabase = await createClient();
-  await supabase.from("staff_pd_hours").delete().eq("id", id);
+  await ensureSaved(await supabase.from("staff_pd_hours").delete().eq("id", id).select("id"), { expectRows: true });
   revalidatePath("/pd-hours");
 }

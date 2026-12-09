@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/lib/types/database.types";
+import { ensureSaved } from "@/lib/actionError";
 
 type MealType = Database["public"]["Tables"]["meal_plan_slots"]["Row"]["meal_type"];
 
@@ -17,17 +18,17 @@ export async function upsertMealPlanSlot(formData: FormData) {
   if (!planId || !slotDate || !mealType) return;
 
   if (!recipeId && !customTitle) {
-    await supabase
+    await ensureSaved(await supabase
       .from("meal_plan_slots")
       .delete()
       .eq("plan_id", planId)
       .eq("slot_date", slotDate)
-      .eq("meal_type", mealType);
+      .eq("meal_type", mealType));
   } else {
-    await supabase.from("meal_plan_slots").upsert(
+    await ensureSaved(await supabase.from("meal_plan_slots").upsert(
       { plan_id: planId, slot_date: slotDate, meal_type: mealType, recipe_id: recipeId, custom_title: customTitle },
       { onConflict: "plan_id,slot_date,meal_type" },
-    );
+    ));
   }
 
   revalidatePath("/recipes/meal-planner");
@@ -37,7 +38,7 @@ export async function deleteMealPlanSlot(formData: FormData) {
   const supabase = await createClient();
   const id = formData.get("id") as string;
   if (!id) return;
-  await supabase.from("meal_plan_slots").delete().eq("id", id);
+  await ensureSaved(await supabase.from("meal_plan_slots").delete().eq("id", id).select("id"), { expectRows: true });
   revalidatePath("/recipes/meal-planner");
 }
 
@@ -47,7 +48,7 @@ export async function batchUpsertMealPlanSlots(
 ) {
   const supabase = await createClient();
   if (slots.length === 0) return;
-  await supabase.from("meal_plan_slots").upsert(
+  await ensureSaved(await supabase.from("meal_plan_slots").upsert(
     slots.map((s) => ({
       plan_id: planId,
       slot_date: s.slotDate,
@@ -56,6 +57,6 @@ export async function batchUpsertMealPlanSlots(
       custom_title: s.customTitle,
     })),
     { onConflict: "plan_id,slot_date,meal_type" },
-  );
+  ));
   revalidatePath("/recipes/meal-planner");
 }

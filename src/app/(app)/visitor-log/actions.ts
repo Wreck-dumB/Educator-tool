@@ -5,6 +5,7 @@ import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import type { VisitorType } from "@/lib/types/database.types";
+import { ensureSaved } from "@/lib/actionError";
 
 export async function signInVisitor(formData: FormData) {
   const supabase = await createClient();
@@ -61,11 +62,11 @@ export async function signOutVisitor(id: string) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  await supabase
+  await ensureSaved(await supabase
     .from("visitor_log")
     .update({ signed_out_at: new Date().toISOString() })
     .eq("id", id)
-    .is("signed_out_at", null);
+    .is("signed_out_at", null));
 
   revalidatePath("/visitor-log");
 }
@@ -75,6 +76,6 @@ export async function deleteVisitorLog(id: string) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  await supabase.from("visitor_log").delete().eq("id", id);
+  await ensureSaved(await supabase.from("visitor_log").delete().eq("id", id).select("id"), { expectRows: true });
   revalidatePath("/visitor-log");
 }

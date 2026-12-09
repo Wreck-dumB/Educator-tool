@@ -3,6 +3,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { redirect } from "next/navigation";
+import { ensureSaved, failBack } from "@/lib/actionError";
 
 export async function saveTransitionStatement(formData: FormData) {
   const childId = formData.get("child_id") as string;
@@ -16,12 +17,12 @@ export async function saveTransitionStatement(formData: FormData) {
 
   const supabase = await createClient();
   const ownerUserId = await getMyServiceOwnerId();
-  if (!ownerUserId) return;
+  if (!ownerUserId) return failBack("Your account isn't linked to a centre right now, so nothing was saved. Try logging out and back in.");
 
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return;
 
-  await supabase.from("transition_statements").upsert(
+  await ensureSaved(await supabase.from("transition_statements").upsert(
     {
       owner_user_id: ownerUserId,
       child_id: childId,
@@ -32,13 +33,13 @@ export async function saveTransitionStatement(formData: FormData) {
       updated_at: new Date().toISOString(),
     },
     { onConflict: "owner_user_id,child_id,transition_type" },
-  );
+  ));
 
   redirect("/transitions");
 }
 
 export async function deleteTransitionStatement(id: string) {
   const supabase = await createClient();
-  await supabase.from("transition_statements").delete().eq("id", id);
+  await ensureSaved(await supabase.from("transition_statements").delete().eq("id", id).select("id"), { expectRows: true });
   redirect("/transitions");
 }

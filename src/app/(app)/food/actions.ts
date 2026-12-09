@@ -3,11 +3,12 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
+import { ensureSaved, failBack } from "@/lib/actionError";
 
 export async function addFoodRecord(formData: FormData) {
   const supabase = await createClient();
   const ownerUserId = await getMyServiceOwnerId();
-  if (!ownerUserId) return;
+  if (!ownerUserId) return failBack("Your account isn't linked to a centre right now, so nothing was saved. Try logging out and back in.");
 
   const childId = formData.get("child_id") as string;
   const date = formData.get("date") as string;
@@ -18,7 +19,7 @@ export async function addFoodRecord(formData: FormData) {
 
   if (!foodOffered) return;
 
-  await supabase.from("daily_food").insert({
+  await ensureSaved(await supabase.from("daily_food").insert({
     owner_user_id: ownerUserId,
     child_id: childId,
     date,
@@ -26,7 +27,7 @@ export async function addFoodRecord(formData: FormData) {
     food_offered: foodOffered,
     amount_eaten: amountEaten as "all" | "most" | "half" | "little" | "none" | "na",
     notes,
-  });
+  }));
 
   revalidatePath(`/food?date=${date}`);
 }
@@ -36,7 +37,7 @@ export async function deleteFoodRecord(formData: FormData) {
   const id = formData.get("id") as string;
   const date = formData.get("date") as string;
 
-  await supabase.from("daily_food").delete().eq("id", id);
+  await ensureSaved(await supabase.from("daily_food").delete().eq("id", id).select("id"), { expectRows: true });
 
   revalidatePath(`/food?date=${date}`);
 }

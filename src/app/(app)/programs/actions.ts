@@ -17,7 +17,7 @@ export async function sendMaterialAlertNow(): Promise<{ notificationsCreated: nu
   if (!ownerUserId) return { error: "No active service" };
 
   // Clear dedup so the function doesn't skip due to the 3-day cooldown
-  await supabase.from("material_order_alerts").delete().eq("owner_user_id", ownerUserId);
+  await ensureSaved(await supabase.from("material_order_alerts").delete().eq("owner_user_id", ownerUserId).select("id"), { expectRows: true });
 
   // Run the alert function. It is not callable with a user's session (it
   // touches every centre), so it runs on the server's own connection; each
@@ -33,6 +33,7 @@ export async function sendMaterialAlertNow(): Promise<{ notificationsCreated: nu
 import type { ProgramEntrySuggestion, ProgramBlock, ProgramStatus, ProgramEntry } from "@/lib/types/domain";
 import type { CulturalDay } from "@/lib/types/database.types";
 import { DEFAULT_PROGRAM_BLOCKS } from "@/lib/programBlocks";
+import { ensureSaved } from "@/lib/actionError";
 
 export async function addActivityToProgram(formData: FormData) {
   const supabase = await createClient();

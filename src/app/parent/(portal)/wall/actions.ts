@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { ensureSaved } from "@/lib/actionError";
 
 export async function submitWallPost(formData: FormData) {
   const supabase = await createClient();
@@ -36,7 +37,7 @@ export async function deleteOwnPendingPost(formData: FormData) {
   const supabase = await createClient();
   const postId = formData.get("post_id") as string;
   if (!postId) redirect("/parent/wall");
-  await supabase.from("wall_posts").delete().eq("id", postId);
+  await ensureSaved(await supabase.from("wall_posts").delete().eq("id", postId).select("id"), { expectRows: true });
   revalidatePath("/parent/wall");
   redirect("/parent/wall");
 }

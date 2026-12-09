@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import type { SafeWorkProcedureSuggestion } from "@/lib/types/domain";
+import { ensureSaved } from "@/lib/actionError";
 
 export async function saveSafeWorkProcedure(
   taskTitle: string,
@@ -53,7 +54,7 @@ export async function markSafeWorkProcedureReviewed(formData: FormData) {
   if (!user) return;
 
   const id = formData.get("id") as string;
-  await supabase.from("safe_work_procedures").update({ reviewed_at: new Date().toISOString() }).eq("id", id);
+  await ensureSaved(await supabase.from("safe_work_procedures").update({ reviewed_at: new Date().toISOString() }).eq("id", id).select("id"), { expectRows: true });
   revalidatePath(`/safe-work-procedures/${id}`);
   revalidatePath("/safe-work-procedures");
 }

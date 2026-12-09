@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { getMyStaffRole } from "@/lib/supabase/staff";
+import { ensureSaved } from "@/lib/actionError";
 
 /** Room setup (add, rename, delete) is for the Director and 2IC. */
 async function requireRoomManager() {
@@ -48,7 +49,7 @@ export async function renameRoom(formData: FormData) {
   const name = (formData.get("name") as string)?.trim();
   if (!name) redirect("/rooms?error=Please enter a room name");
 
-  await supabase.from("rooms").update({ name }).eq("id", id);
+  await ensureSaved(await supabase.from("rooms").update({ name }).eq("id", id).select("id"), { expectRows: true });
 
   revalidatePath("/rooms");
   revalidatePath("/attendance");
@@ -61,8 +62,8 @@ export async function deleteRoom(formData: FormData) {
   const id = formData.get("id") as string;
 
   // Unassign children from this room first
-  await supabase.from("children").update({ room_id: null }).eq("room_id", id);
-  await supabase.from("rooms").delete().eq("id", id);
+  await ensureSaved(await supabase.from("children").update({ room_id: null }).eq("room_id", id));
+  await ensureSaved(await supabase.from("rooms").delete().eq("id", id).select("id"), { expectRows: true });
 
   revalidatePath("/rooms");
   revalidatePath("/attendance");
@@ -75,7 +76,7 @@ export async function assignChildToRoom(formData: FormData) {
   const childId = formData.get("child_id") as string;
   const roomId = (formData.get("room_id") as string) || null;
 
-  await supabase.from("children").update({ room_id: roomId }).eq("id", childId);
+  await ensureSaved(await supabase.from("children").update({ room_id: roomId }).eq("id", childId).select("id"), { expectRows: true });
 
   revalidatePath("/rooms");
   revalidatePath("/attendance");

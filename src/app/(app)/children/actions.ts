@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { encryptField } from "@/lib/encryption";
 import { safePath } from "@/lib/safePath";
+import { ensureSaved } from "@/lib/actionError";
 
 export async function createChild(formData: FormData) {
   const supabase = await createClient();
@@ -129,7 +130,7 @@ export async function revokeChildInvite(formData: FormData) {
   const inviteId = formData.get("invite_id") as string;
   const childId = formData.get("child_id") as string;
 
-  await supabase.from("child_invites").update({ status: "revoked" }).eq("id", inviteId);
+  await ensureSaved(await supabase.from("child_invites").update({ status: "revoked" }).eq("id", inviteId).select("id"), { expectRows: true });
 
   revalidatePath(`/children/${childId}`);
   redirect(`/children/${childId}`);
@@ -145,14 +146,14 @@ export async function removeFamilyAccess(formData: FormData) {
 
   // Delete the access grant. RLS ("Educator can delete links for own children")
   // ensures only the child's owning service can do this; a forged id affects zero rows.
-  await supabase
+  await ensureSaved(await supabase
     .from("parent_child_links")
     .delete()
     .eq("child_id", childId)
-    .eq("created_via_invite_id", inviteId);
+    .eq("created_via_invite_id", inviteId));
 
   // Mark the originating invite revoked so the old accept-link can't be reused to rejoin.
-  await supabase.from("child_invites").update({ status: "revoked" }).eq("id", inviteId);
+  await ensureSaved(await supabase.from("child_invites").update({ status: "revoked" }).eq("id", inviteId).select("id"), { expectRows: true });
 
   revalidatePath(`/children/${childId}`);
   redirect(`/children/${childId}`);
@@ -276,16 +277,16 @@ export async function setAttendanceDays(formData: FormData) {
   }
 
   // Replace all existing days for this child
-  await supabase.from("child_attendance_days").delete().eq("child_id", childId);
+  await ensureSaved(await supabase.from("child_attendance_days").delete().eq("child_id", childId));
   if (days.length > 0) {
-    await supabase.from("child_attendance_days").insert(
+    await ensureSaved(await supabase.from("child_attendance_days").insert(
       days.map((d) => ({
         child_id: childId,
         owner_user_id: ownerUserId,
         day_of_week: d.day_of_week,
         session_type: d.session_type as "full_day" | "morning" | "afternoon",
       })),
-    );
+    ));
   }
 
   revalidatePath(`/children/${childId}`);
@@ -304,7 +305,7 @@ export async function updateChildInterests(formData: FormData) {
   const interests = (formData.get("interests") as string)?.trim() || null;
   const returnTo = safePath(formData.get("return_to"), "/observations");
 
-  await supabase.from("children").update({ current_interests: interests }).eq("id", childId);
+  await ensureSaved(await supabase.from("children").update({ current_interests: interests }).eq("id", childId).select("id"), { expectRows: true });
 
   revalidatePath(`/children/${childId}`);
   redirect(returnTo);
@@ -391,7 +392,7 @@ export async function deleteChildContact(formData: FormData) {
   const contactId = formData.get("contact_id") as string;
   const childId = formData.get("child_id") as string;
 
-  await supabase.from("child_contacts").delete().eq("id", contactId);
+  await ensureSaved(await supabase.from("child_contacts").delete().eq("id", contactId).select("id"), { expectRows: true });
 
   revalidatePath(`/children/${childId}`);
   redirect(`/children/${childId}`);
@@ -404,7 +405,7 @@ export async function revokeDepartedFamilyAccessNow(formData: FormData) {
   const id = formData.get("id") as string;
   const { error } = await supabase.from("parent_child_links").delete().eq("child_id", id);
   if (error) redirect(`/children/${id}?error=${encodeURIComponent(error.message)}`);
-  await supabase.from("children").update({ family_access_revoked_at: new Date().toISOString() }).eq("id", id);
+  await ensureSaved(await supabase.from("children").update({ family_access_revoked_at: new Date().toISOString() }).eq("id", id).select("id"), { expectRows: true });
   revalidatePath(`/children/${id}`);
   redirect(`/children/${id}`);
 }

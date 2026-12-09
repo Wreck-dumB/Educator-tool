@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { encryptField } from "@/lib/encryption";
+import { ensureSaved } from "@/lib/actionError";
 
 export async function createHealthPlan(formData: FormData) {
   const supabase = await createClient();
@@ -54,6 +55,6 @@ export async function updateHealthPlan(formData: FormData) {
 export async function archiveHealthPlan(formData: FormData) {
   const supabase = await createClient();
   const id = formData.get("id") as string;
-  await supabase.from("child_health_plans").update({ is_active: false, updated_at: new Date().toISOString() }).eq("id", id);
+  await ensureSaved(await supabase.from("child_health_plans").update({ is_active: false, updated_at: new Date().toISOString() }).eq("id", id).select("id"), { expectRows: true });
   redirect("/health-plans");
 }

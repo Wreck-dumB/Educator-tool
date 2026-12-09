@@ -5,6 +5,7 @@ import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import type { ShiftType } from "@/lib/types/database.types";
+import { ensureSaved } from "@/lib/actionError";
 
 export async function createHandoverNote(formData: FormData) {
   const supabase = await createClient();
@@ -49,11 +50,11 @@ export async function acknowledgeHandover(id: string) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  await supabase
+  await ensureSaved(await supabase
     .from("shift_handover_notes")
     .update({ acknowledged_by_user_id: user.id, acknowledged_at: new Date().toISOString() })
     .eq("id", id)
-    .is("acknowledged_at", null);
+    .is("acknowledged_at", null));
 
   revalidatePath("/handover");
 }
@@ -63,6 +64,6 @@ export async function deleteHandoverNote(id: string) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  await supabase.from("shift_handover_notes").delete().eq("id", id);
+  await ensureSaved(await supabase.from("shift_handover_notes").delete().eq("id", id).select("id"), { expectRows: true });
   revalidatePath("/handover");
 }

@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { ensureSaved } from "@/lib/actionError";
 
 const ALLOWED_TYPES: Record<string, string> = {
   "image/jpeg": "jpg",
@@ -78,10 +79,10 @@ export async function removeServiceLogo(): Promise<{ error?: string }> {
     await supabase.storage.from("service-logos").remove([service.logo_path]);
   }
 
-  await supabase
+  await ensureSaved(await supabase
     .from("services")
     .update({ logo_path: null })
-    .eq("id", service.id);
+    .eq("id", service.id).select("id"), { expectRows: true });
 
   revalidatePath("/settings");
   revalidatePath("/signin");

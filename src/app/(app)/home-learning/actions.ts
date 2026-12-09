@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyStaffRole } from "@/lib/supabase/staff";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
+import { ensureSaved } from "@/lib/actionError";
 
 // SparkPlay Learning: an educator checks a drafted idea, edits it, and sends
 // it to the child's families (or saves or discards it).
@@ -116,11 +117,11 @@ export async function discardHomeIdea(formData: FormData) {
   const id = String(formData.get("id") ?? "");
   const returnTo = safeReturn(formData.get("returnTo"), "/follow-ups");
   if (id) {
-    await supabase
+    await ensureSaved(await supabase
       .from("home_learning_ideas")
       .update({ status: "discarded", updated_at: new Date().toISOString() })
       .eq("id", id)
-      .eq("status", "draft");
+      .eq("status", "draft"));
   }
   revalidatePath("/follow-ups");
   redirect(returnTo);

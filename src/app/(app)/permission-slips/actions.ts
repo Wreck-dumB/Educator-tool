@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import type { PermissionSlipType } from "@/lib/types/database.types";
+import { ensureSaved } from "@/lib/actionError";
 
 export async function createPermissionSlip(formData: FormData) {
   const supabase = await createClient();
@@ -109,9 +110,9 @@ export async function reviseAndResendSlip(formData: FormData) {
   }
 
   for (const childId of childIds) {
-    await supabase
+    await ensureSaved(await supabase
       .from("permission_slip_targets")
-      .upsert({ slip_id: slipId, child_id: childId, sent_version_number: newVersionNumber }, { onConflict: "slip_id,child_id" });
+      .upsert({ slip_id: slipId, child_id: childId, sent_version_number: newVersionNumber }, { onConflict: "slip_id,child_id" }));
   }
 
   revalidatePath("/permission-slips");
@@ -122,7 +123,7 @@ export async function closePermissionSlip(formData: FormData) {
   const supabase = await createClient();
   const slipId = formData.get("slip_id") as string;
   if (!slipId) redirect("/permission-slips");
-  await supabase.from("permission_slips").update({ status: "closed" }).eq("id", slipId);
+  await ensureSaved(await supabase.from("permission_slips").update({ status: "closed" }).eq("id", slipId).select("id"), { expectRows: true });
   revalidatePath("/permission-slips");
   redirect("/permission-slips?status=closed");
 }
@@ -131,7 +132,7 @@ export async function reopenPermissionSlip(formData: FormData) {
   const supabase = await createClient();
   const slipId = formData.get("slip_id") as string;
   if (!slipId) redirect("/permission-slips");
-  await supabase.from("permission_slips").update({ status: "sent" }).eq("id", slipId);
+  await ensureSaved(await supabase.from("permission_slips").update({ status: "sent" }).eq("id", slipId).select("id"), { expectRows: true });
   revalidatePath("/permission-slips");
   redirect("/permission-slips");
 }

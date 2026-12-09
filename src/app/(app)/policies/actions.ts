@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import type { PolicySuggestion } from "@/lib/types/domain";
+import { ensureSaved } from "@/lib/actionError";
 
 export async function savePolicy(
   category: string,
@@ -58,7 +59,7 @@ export async function markPolicyReviewed(formData: FormData) {
   if (!user) return;
 
   const id = formData.get("id") as string;
-  await supabase.from("policies").update({ reviewed_at: new Date().toISOString() }).eq("id", id);
+  await ensureSaved(await supabase.from("policies").update({ reviewed_at: new Date().toISOString() }).eq("id", id).select("id"), { expectRows: true });
   revalidatePath(`/policies/${id}`);
   revalidatePath("/policies");
 }

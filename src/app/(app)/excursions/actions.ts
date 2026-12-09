@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
+import { ensureSaved } from "@/lib/actionError";
 
 export async function createExcursion(formData: FormData) {
   const supabase = await createClient();
@@ -65,10 +66,10 @@ export async function toggleAttendee(formData: FormData) {
   const attending = formData.get("attending") === "true";
 
   if (attending) {
-    await supabase.from("excursion_attendees").delete()
-      .eq("excursion_id", excursionId).eq("child_id", childId);
+    await ensureSaved(await supabase.from("excursion_attendees").delete()
+      .eq("excursion_id", excursionId).eq("child_id", childId));
   } else {
-    await supabase.from("excursion_attendees").insert({ excursion_id: excursionId, child_id: childId });
+    await ensureSaved(await supabase.from("excursion_attendees").insert({ excursion_id: excursionId, child_id: childId }));
   }
   redirect(`/excursions/${excursionId}`);
 }

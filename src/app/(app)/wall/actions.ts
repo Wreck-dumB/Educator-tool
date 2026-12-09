@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
+import { ensureSaved } from "@/lib/actionError";
 
 export async function postToWall(formData: FormData) {
   const supabase = await createClient();
@@ -46,10 +47,10 @@ export async function approvePost(formData: FormData) {
   const postId = formData.get("post_id") as string;
   if (!postId) redirect("/wall");
 
-  await supabase
+  await ensureSaved(await supabase
     .from("wall_posts")
     .update({ status: "approved", moderated_by: user.id, moderated_at: new Date().toISOString() })
-    .eq("id", postId);
+    .eq("id", postId).select("id"), { expectRows: true });
 
   revalidatePath("/wall");
   redirect("/wall");
@@ -66,7 +67,7 @@ export async function rejectPost(formData: FormData) {
   const reason = (formData.get("reason") as string)?.trim() || null;
   if (!postId) redirect("/wall");
 
-  await supabase
+  await ensureSaved(await supabase
     .from("wall_posts")
     .update({
       status: "rejected",
@@ -74,7 +75,7 @@ export async function rejectPost(formData: FormData) {
       moderated_at: new Date().toISOString(),
       rejection_reason: reason,
     })
-    .eq("id", postId);
+    .eq("id", postId).select("id"), { expectRows: true });
 
   revalidatePath("/wall");
   redirect("/wall");
@@ -84,7 +85,7 @@ export async function deletePost(formData: FormData) {
   const supabase = await createClient();
   const postId = formData.get("post_id") as string;
   if (!postId) redirect("/wall");
-  await supabase.from("wall_posts").delete().eq("id", postId);
+  await ensureSaved(await supabase.from("wall_posts").delete().eq("id", postId).select("id"), { expectRows: true });
   revalidatePath("/wall");
   redirect("/wall");
 }

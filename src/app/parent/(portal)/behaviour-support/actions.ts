@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { ensureSaved } from "@/lib/actionError";
 
 export async function submitFamilyResponse(formData: FormData) {
   const supabase = await createClient();
@@ -27,7 +28,7 @@ export async function submitFamilyResponse(formData: FormData) {
     .maybeSingle();
 
   if (existing.data) {
-    await supabase
+    await ensureSaved(await supabase
       .from("behaviour_plan_family_responses")
       .update({
         family_strategies: familyStrategies,
@@ -36,9 +37,9 @@ export async function submitFamilyResponse(formData: FormData) {
         acknowledged_at: acknowledged ? new Date().toISOString() : null,
         updated_at: new Date().toISOString(),
       })
-      .eq("id", existing.data.id);
+      .eq("id", existing.data.id).select("id"), { expectRows: true });
   } else {
-    await supabase.from("behaviour_plan_family_responses").insert({
+    await ensureSaved(await supabase.from("behaviour_plan_family_responses").insert({
       plan_id: planId,
       child_id: childId,
       parent_user_id: user.id,
@@ -46,7 +47,7 @@ export async function submitFamilyResponse(formData: FormData) {
       home_context: homeContext,
       acknowledged,
       acknowledged_at: acknowledged ? new Date().toISOString() : null,
-    });
+    }));
   }
 
   revalidatePath("/parent/behaviour-support");

@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { getMyStaffRole } from "@/lib/supabase/staff";
 import type { IncidentRecordType } from "@/lib/types/database.types";
+import { ensureSaved } from "@/lib/actionError";
 
 function field(formData: FormData, name: string): string | null {
   return (formData.get(name) as string)?.trim() || null;
@@ -200,13 +201,13 @@ export async function notifyParentOfIncident(formData: FormData): Promise<{ erro
   if (insertError) return { error: insertError.message };
 
   // Mark the incident as parent-notified
-  await supabase
+  await ensureSaved(await supabase
     .from("child_incident_reports")
     .update({
       parent_notified_at: new Date().toISOString(),
       parent_notification_method: method,
     })
-    .eq("id", incidentId);
+    .eq("id", incidentId).select("id"), { expectRows: true });
 
   revalidatePath("/incident-reports");
   return { count: links.length };
@@ -252,14 +253,14 @@ export async function recordParentAcknowledgement(formData: FormData): Promise<v
 
   if (!id || !parentName || !method) redirect("/incident-reports");
 
-  await supabase
+  await ensureSaved(await supabase
     .from("child_incident_reports")
     .update({
       parent_acknowledged_at: new Date().toISOString(),
       parent_acknowledged_by_name: parentName,
       parent_acknowledgement_method: method,
     })
-    .eq("id", id);
+    .eq("id", id).select("id"), { expectRows: true });
 
   revalidatePath("/incident-reports");
   redirect("/incident-reports");

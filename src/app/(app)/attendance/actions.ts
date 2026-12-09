@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
+import { ensureSaved, failBack } from "@/lib/actionError";
 
 export async function signIn(formData: FormData) {
   const supabase = await createClient();
@@ -17,9 +18,9 @@ export async function signIn(formData: FormData) {
   const signedInBy = (formData.get("signed_in_by") as string)?.trim() || null;
 
   const ownerUserId = await getMyServiceOwnerId();
-  if (!ownerUserId) return;
+  if (!ownerUserId) return failBack("Your account isn't linked to a centre right now, so nothing was saved. Try logging out and back in.");
 
-  await supabase.from("attendance_records").upsert(
+  await ensureSaved(await supabase.from("attendance_records").upsert(
     {
       owner_user_id: ownerUserId,
       child_id: childId,
@@ -30,7 +31,7 @@ export async function signIn(formData: FormData) {
       updated_at: new Date().toISOString(),
     },
     { onConflict: "owner_user_id,child_id,date" },
-  );
+  ));
 
   revalidatePath("/attendance");
 }
@@ -47,9 +48,9 @@ export async function signOut(formData: FormData) {
   const signedOutBy = (formData.get("signed_out_by") as string)?.trim() || null;
 
   const ownerUserId = await getMyServiceOwnerId();
-  if (!ownerUserId) return;
+  if (!ownerUserId) return failBack("Your account isn't linked to a centre right now, so nothing was saved. Try logging out and back in.");
 
-  await supabase
+  await ensureSaved(await supabase
     .from("attendance_records")
     .update({
       status: "signed_out",
@@ -59,7 +60,7 @@ export async function signOut(formData: FormData) {
     })
     .eq("owner_user_id", ownerUserId)
     .eq("child_id", childId)
-    .eq("date", date);
+    .eq("date", date).select("id"), { expectRows: true });
 
   // Notify linked parents with a day recap link
   const [childRes, linksRes] = await Promise.all([
@@ -99,9 +100,9 @@ export async function markAbsent(formData: FormData) {
   const date = formData.get("date") as string;
 
   const ownerUserId = await getMyServiceOwnerId();
-  if (!ownerUserId) return;
+  if (!ownerUserId) return failBack("Your account isn't linked to a centre right now, so nothing was saved. Try logging out and back in.");
 
-  await supabase.from("attendance_records").upsert(
+  await ensureSaved(await supabase.from("attendance_records").upsert(
     {
       owner_user_id: ownerUserId,
       child_id: childId,
@@ -110,7 +111,7 @@ export async function markAbsent(formData: FormData) {
       updated_at: new Date().toISOString(),
     },
     { onConflict: "owner_user_id,child_id,date" },
-  );
+  ));
 
   revalidatePath("/attendance");
 }
@@ -126,14 +127,14 @@ export async function undoAttendance(formData: FormData) {
   const date = formData.get("date") as string;
 
   const ownerUserId = await getMyServiceOwnerId();
-  if (!ownerUserId) return;
+  if (!ownerUserId) return failBack("Your account isn't linked to a centre right now, so nothing was saved. Try logging out and back in.");
 
-  await supabase
+  await ensureSaved(await supabase
     .from("attendance_records")
     .delete()
     .eq("owner_user_id", ownerUserId)
     .eq("child_id", childId)
-    .eq("date", date);
+    .eq("date", date).select("id"), { expectRows: true });
 
   revalidatePath("/attendance");
 }
@@ -151,14 +152,14 @@ export async function updateWellbeing(formData: FormData) {
   if (!childId || !date || isNaN(level) || level < 1 || level > 5) return;
 
   const ownerUserId = await getMyServiceOwnerId();
-  if (!ownerUserId) return;
+  if (!ownerUserId) return failBack("Your account isn't linked to a centre right now, so nothing was saved. Try logging out and back in.");
 
-  await supabase
+  await ensureSaved(await supabase
     .from("attendance_records")
     .update({ wellbeing_level: level, wellbeing_note: note })
     .eq("owner_user_id", ownerUserId)
     .eq("child_id", childId)
-    .eq("date", date);
+    .eq("date", date).select("id"), { expectRows: true });
 
   revalidatePath("/attendance");
 }
@@ -175,7 +176,7 @@ export async function updateRoomStaffCount(formData: FormData) {
   const delta = parseInt(formData.get("delta") as string, 10);
 
   const ownerUserId = await getMyServiceOwnerId();
-  if (!ownerUserId) return;
+  if (!ownerUserId) return failBack("Your account isn't linked to a centre right now, so nothing was saved. Try logging out and back in.");
 
   // Read current count, clamp delta so it never goes below 0
   const { data: existing } = await supabase
@@ -189,7 +190,7 @@ export async function updateRoomStaffCount(formData: FormData) {
   const current = existing?.staff_count ?? 0;
   const next = Math.max(0, current + delta);
 
-  await supabase.from("room_staff_counts").upsert(
+  await ensureSaved(await supabase.from("room_staff_counts").upsert(
     {
       owner_user_id: ownerUserId,
       room_id: roomId,
@@ -198,7 +199,7 @@ export async function updateRoomStaffCount(formData: FormData) {
       updated_at: new Date().toISOString(),
     },
     { onConflict: "owner_user_id,room_id,date" },
-  );
+  ));
 
   revalidatePath("/attendance");
 }

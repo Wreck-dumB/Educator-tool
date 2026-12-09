@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import type { Database } from "@/lib/types/database.types";
+import { ensureSaved, failBack } from "@/lib/actionError";
 
 type BSPStatus = Database["public"]["Tables"]["behaviour_support_plans"]["Row"]["status"];
 type BehaviourFrequency =
@@ -18,7 +19,7 @@ export async function createBehaviourSupportPlan(formData: FormData) {
   if (!user) redirect("/login");
 
   const ownerUserId = await getMyServiceOwnerId();
-  if (!ownerUserId) return;
+  if (!ownerUserId) return failBack("Your account isn't linked to a centre right now, so nothing was saved. Try logging out and back in.");
 
   const childId = formData.get("child_id") as string;
   const behaviourDescription = (formData.get("behaviour_description") as string)?.trim();
@@ -100,6 +101,6 @@ export async function deleteBehaviourSupportPlan(formData: FormData) {
   const id = formData.get("id") as string;
   if (!id) return;
 
-  await supabase.from("behaviour_support_plans").delete().eq("id", id);
+  await ensureSaved(await supabase.from("behaviour_support_plans").delete().eq("id", id).select("id"), { expectRows: true });
   redirect("/behaviour-support");
 }

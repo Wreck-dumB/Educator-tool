@@ -3,6 +3,8 @@ import { createClient } from "@/lib/supabase/server";
 import { getServiceAccess, isPlatformOwner } from "@/lib/supabase/serviceAccess";
 import NavBar, { type NavRole } from "@/components/layout/NavBar";
 import PageTrail from "@/components/layout/PageTrail";
+import ActionFailedBanner from "@/components/layout/ActionFailedBanner";
+import { Suspense } from "react";
 import { WhiteNoiseProvider } from "@/components/providers/WhiteNoiseProvider";
 import Link from "next/link";
 import { getShiftAccess } from "@/lib/supabase/shiftAccess";
@@ -91,6 +93,9 @@ export default async function AppLayout({
               </div>
             )}
             <PageTrail />
+            <Suspense fallback={null}>
+              <ActionFailedBanner />
+            </Suspense>
             {children}
           </main>
           <footer className="border-t border-ink/10 px-6 py-3 print:hidden">

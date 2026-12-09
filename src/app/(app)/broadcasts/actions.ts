@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { getMyStaffRole } from "@/lib/supabase/staff";
+import { ensureSaved } from "@/lib/actionError";
 
 export async function sendBroadcast(formData: FormData): Promise<void> {
   const supabase = await createClient();
@@ -74,6 +75,6 @@ export async function deleteBroadcast(id: string): Promise<void> {
   const myRole = await getMyStaffRole();
   if (myRole !== "director") redirect("/broadcasts?error=" + encodeURIComponent("Only the Director can delete broadcasts"));
 
-  await supabase.from("broadcast_messages").delete().eq("id", id).eq("owner_user_id", ownerUserId);
+  await ensureSaved(await supabase.from("broadcast_messages").delete().eq("id", id).eq("owner_user_id", ownerUserId).select("id"), { expectRows: true });
   revalidatePath("/broadcasts");
 }

@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { getCurrentServiceDeviceId } from "@/lib/devices";
 import { safePath } from "@/lib/safePath";
+import { ensureSaved } from "@/lib/actionError";
 
 // returnTo can already carry its own query string (e.g. the program Today
 // view's `?date=`), so a naive `${returnTo}?error=...` would produce a
@@ -224,10 +225,10 @@ export async function unshareObservation(formData: FormData) {
   const id = formData.get("id") as string;
   if (!id) redirect("/observations");
 
-  await supabase
+  await ensureSaved(await supabase
     .from("observations")
     .update({ shared_with_parent_at: null, shared_by: null })
-    .eq("id", id);
+    .eq("id", id).select("id"), { expectRows: true });
 
   revalidatePath("/observations");
   redirect("/observations");

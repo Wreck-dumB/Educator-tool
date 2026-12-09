@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import type { PosterImageSource, PosterTheme } from "@/lib/types/database.types";
+import { ensureSaved } from "@/lib/actionError";
 
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 const ALLOWED_UPLOAD_TYPES: Record<string, string> = {
@@ -157,6 +158,6 @@ export async function deletePoster(formData: FormData) {
     await supabase.storage.from("poster-images").remove([poster.image_path]);
   }
 
-  await supabase.from("posters").delete().eq("id", id);
+  await ensureSaved(await supabase.from("posters").delete().eq("id", id).select("id"), { expectRows: true });
   revalidatePath("/posters");
 }

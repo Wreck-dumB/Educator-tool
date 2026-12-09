@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import type { FormTemplateSuggestion } from "@/lib/types/domain";
+import { ensureSaved } from "@/lib/actionError";
 
 export async function saveFormTemplate(
   category: string,
@@ -52,7 +53,7 @@ export async function deleteFormTemplate(formData: FormData) {
   const supabase = await createClient();
   const id = formData.get("id") as string;
 
-  await supabase.from("form_templates").delete().eq("id", id);
+  await ensureSaved(await supabase.from("form_templates").delete().eq("id", id).select("id"), { expectRows: true });
 
   revalidatePath("/forms");
 }
@@ -61,7 +62,7 @@ export async function finaliseFormTemplate(formData: FormData) {
   const supabase = await createClient();
   const id = formData.get("id") as string;
 
-  await supabase.from("form_templates").update({ is_finalised: true }).eq("id", id);
+  await ensureSaved(await supabase.from("form_templates").update({ is_finalised: true }).eq("id", id).select("id"), { expectRows: true });
 
   revalidatePath(`/forms/${id}`);
   revalidatePath("/forms");
@@ -71,7 +72,7 @@ export async function revertFormToDraft(formData: FormData) {
   const supabase = await createClient();
   const id = formData.get("id") as string;
 
-  await supabase.from("form_templates").update({ is_finalised: false }).eq("id", id);
+  await ensureSaved(await supabase.from("form_templates").update({ is_finalised: false }).eq("id", id).select("id"), { expectRows: true });
 
   revalidatePath(`/forms/${id}`);
   revalidatePath("/forms");

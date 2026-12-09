@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import type { RiskAssessmentSuggestion } from "@/lib/types/domain";
+import { ensureSaved } from "@/lib/actionError";
 
 export async function saveRiskAssessment(
   activityId: string,
@@ -55,7 +56,7 @@ export async function markRiskAssessmentReviewed(id: string, activityId: string 
   } = await supabase.auth.getUser();
   if (!user) return;
 
-  await supabase.from("risk_assessments").update({ reviewed_at: new Date().toISOString() }).eq("id", id);
+  await ensureSaved(await supabase.from("risk_assessments").update({ reviewed_at: new Date().toISOString() }).eq("id", id).select("id"), { expectRows: true });
   if (activityId) revalidatePath(`/activities/${activityId}`);
   revalidatePath("/risk-assessments");
 }

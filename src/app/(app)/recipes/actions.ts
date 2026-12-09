@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import type { RecipeSuggestion } from "@/lib/types/domain";
+import { ensureSaved } from "@/lib/actionError";
 
 export async function saveRecipe(
   userInput: string,
@@ -54,7 +55,7 @@ export async function deleteRecipe(formData: FormData) {
   const supabase = await createClient();
   const id = formData.get("id") as string;
 
-  await supabase.from("recipes").delete().eq("id", id);
+  await ensureSaved(await supabase.from("recipes").delete().eq("id", id).select("id"), { expectRows: true });
 
   revalidatePath("/recipes");
 }
