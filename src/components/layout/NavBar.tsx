@@ -158,7 +158,7 @@ export default function NavBar({
             setOpen(false);
             setQuery("");
           }}
-          className={`flex flex-1 items-center border-l-2 px-4 py-2 pr-9 text-sm font-medium transition-colors ${
+          className={`flex flex-1 items-center border-l-2 px-4 py-2.5 pr-11 text-sm pointer-fine:py-2 font-medium transition-colors ${
             active
               ? "border-coral bg-coral-light text-coral-dark"
               : "border-transparent text-ink/70 hover:bg-coral-light/50 hover:text-coral-dark"
@@ -173,10 +173,10 @@ export default function NavBar({
           aria-pressed={pinned}
           aria-label={pinned ? `Remove ${item.label} from favourites` : `Add ${item.label} to favourites`}
           title={full ? `You can pin up to ${MAX_FAVOURITES} favourites` : pinned ? "Unpin" : "Pin to favourites"}
-          className={`absolute right-2 rounded px-1 text-sm transition-opacity disabled:cursor-not-allowed disabled:opacity-20 ${
+          className={`absolute right-1 flex h-9 w-9 items-center justify-center rounded-lg text-base transition-opacity disabled:cursor-not-allowed disabled:opacity-20 ${
             pinned
               ? "text-coral opacity-100"
-              : "text-ink/70 opacity-100 hover:text-coral md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100"
+              : "text-ink/70 opacity-100 hover:text-coral pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus:opacity-100"
           }`}
         >
           {pinned ? "★" : "☆"}
@@ -210,7 +210,7 @@ export default function NavBar({
             type="button"
             onClick={() => setPaletteOpen(true)}
             title="Jump to any tool (Ctrl+K)"
-            className="absolute right-1.5 top-1/2 hidden -translate-y-1/2 rounded border border-ink/15 px-1 text-[10px] text-ink/70 hover:text-coral-dark md:block"
+            className="absolute right-1.5 top-1/2 hidden -translate-y-1/2 rounded border border-ink/15 px-1 text-[10px] text-ink/70 hover:text-coral-dark md:pointer-fine:block"
           >
             Ctrl K
           </button>
@@ -321,7 +321,7 @@ export default function NavBar({
               type="button"
               onClick={() => setPaletteOpen(true)}
               aria-label="Find a tool"
-              className="rounded-md p-1.5 text-coral-dark hover:bg-coral-light"
+              className="rounded-md p-2.5 text-coral-dark hover:bg-coral-light"
             >
               <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z" />
@@ -331,7 +331,7 @@ export default function NavBar({
               onClick={() => setOpen(!open)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              className="rounded-md p-1.5 text-coral-dark hover:bg-coral-light"
+              className="rounded-md p-2.5 text-coral-dark hover:bg-coral-light"
             >
               {open ? (
                 <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>

@@ -75,9 +75,11 @@ export default function InstallPrompt() {
 
   if (!visible) return null;
 
+  // Phones: sit above the staff/family bottom menu bar (h-14) instead of covering it.
+  // The full-width strip lets taps through (pointer-events-none); only the card catches them.
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 p-3 print:hidden">
-      <div className="mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-coral-light bg-white p-4 shadow-lg">
+    <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] pointer-events-none z-50 p-3 md:bottom-0 print:hidden">
+      <div className="pointer-events-auto mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-coral-light bg-white p-4 shadow-lg">
         <span className="text-2xl" aria-hidden>
           📲
         </span>
@@ -109,7 +111,7 @@ export default function InstallPrompt() {
           <button
             type="button"
             onClick={dismiss}
-            className="text-xs text-ink/70 hover:text-ink"
+            className="-mr-2 rounded-lg px-3 py-2.5 text-sm text-ink/70 hover:bg-coral-light/50 hover:text-ink"
           >
             Not now
           </button>

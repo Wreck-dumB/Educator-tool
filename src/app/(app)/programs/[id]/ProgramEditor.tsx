@@ -682,7 +682,7 @@ function SortableEntryCard({
             </select>
             <button type="button" disabled={idx === 0} onClick={() => onReorder(entry, "up")} className="shrink-0 text-[10px] text-ink/70 hover:text-coral-dark disabled:opacity-20" title="Move up">▲</button>
             <button type="button" disabled={isLast} onClick={() => onReorder(entry, "down")} className="shrink-0 text-[10px] text-ink/70 hover:text-coral-dark disabled:opacity-20" title="Move down">▼</button>
-            <button type="button" onClick={() => onDelete(entry)} className="shrink-0 text-[10px] text-ink/70 hover:text-coral-dark" title="Remove">✕</button>
+            <button type="button" onClick={() => onDelete(entry)} aria-label="Remove" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs text-ink/70 hover:bg-coral-light/50 hover:text-coral-dark" title="Remove">✕</button>
           </div>
         </div>
       </div>

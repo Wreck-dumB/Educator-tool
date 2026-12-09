@@ -60,7 +60,7 @@ export default async function NappyPage({
       </div>
 
       {/* Date picker */}
-      <div className={`mt-5 flex items-center gap-3 p-4 ${cardClass} print:hidden`}>
+      <div className={`mt-5 flex flex-wrap items-center gap-3 p-4 ${cardClass} print:hidden`}>
         <label htmlFor="nappy-date" className="text-sm font-medium text-ink/70 shrink-0">Date</label>
         <form className="flex flex-1 items-center gap-2">
           <input
@@ -68,7 +68,7 @@ export default async function NappyPage({
             name="date"
             type="date"
             defaultValue={date}
-            className="flex-1 rounded-xl border border-coral-light bg-white px-3 py-1.5 text-sm focus:border-coral focus:outline-none focus:ring-1 focus:ring-coral"
+            className="min-w-0 flex-1 rounded-xl border border-coral-light bg-white px-3 py-1.5 text-sm focus:border-coral focus:outline-none focus:ring-1 focus:ring-coral"
           />
           <button type="submit" className="rounded-full bg-coral-dark px-4 py-1.5 text-sm font-semibold text-white hover:bg-coral-deep">
             Go
@@ -111,7 +111,7 @@ export default async function NappyPage({
                         <form action={deleteNappyRecord}>
                           <input type="hidden" name="id" value={r.id} />
                           <input type="hidden" name="date" value={date} />
-                          <button type="submit" className="text-xs text-ink/70 hover:text-coral-dark" title="Remove">×</button>
+                          <button type="submit" className="inline-flex h-10 w-10 items-center justify-center rounded-full text-base text-ink/70 hover:bg-coral-light/50 hover:text-coral-dark" title="Remove" aria-label="Remove nappy entry">×</button>
                         </form>
                       </li>
                     );

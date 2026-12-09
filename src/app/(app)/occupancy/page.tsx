@@ -165,7 +165,7 @@ export default async function OccupancyPage() {
                         <Link
                           key={c.id}
                           href={`/children/${c.id}`}
-                          className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                          className={`rounded-full px-3 py-1.5 text-xs font-medium ${
                             signedInIds.has(c.id)
                               ? "bg-sage-light text-sage-dark"
                               : absentIds.has(c.id)

@@ -158,7 +158,7 @@ export default async function LeaveCalendarPage({
                       </p>
                       {canEdit && (
                         <form action={async () => { "use server"; await deleteLeave(e.id); }}>
-                          <button type="submit" className="text-coral-dark underline hover:text-coral-deep">✕</button>
+                          <button type="submit" aria-label="Remove leave" className="mt-0.5 inline-flex h-7 min-w-7 items-center justify-center rounded text-xs text-coral-dark hover:bg-coral-light">✕</button>
                         </form>
                       )}
                     </li>

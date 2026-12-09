@@ -22,11 +22,11 @@ export default async function ImportPage() {
 
       <div className="mt-3 flex flex-wrap gap-2 text-xs">
         <span className="text-ink/70">Jump to:</span>
-        <Link href="/policies" className="text-coral-dark underline hover:text-coral-deep">Policies</Link>
+        <Link href="/policies" className="py-3 text-coral-dark underline hover:text-coral-deep">Policies</Link>
         <span className="text-ink/70">·</span>
-        <Link href="/forms" className="text-coral-dark underline hover:text-coral-deep">Document Templates</Link>
+        <Link href="/forms" className="py-3 text-coral-dark underline hover:text-coral-deep">Document Templates</Link>
         <span className="text-ink/70">·</span>
-        <Link href="/safe-work-procedures" className="text-coral-dark underline hover:text-coral-deep">Safe Work Procedures</Link>
+        <Link href="/safe-work-procedures" className="py-3 text-coral-dark underline hover:text-coral-deep">Safe Work Procedures</Link>
       </div>
 
       <div className={`mt-6 p-5 ${cardClass}`}>

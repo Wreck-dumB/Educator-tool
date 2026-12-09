@@ -214,7 +214,7 @@ export default function RoutineEditor({
               <div className="flex items-center gap-1">
                 <button type="button" onClick={() => dispatch({ type: "move", id: b.id, dir: -1 })} disabled={idx === 0} className="rounded px-1 py-0.5 text-xs text-ink/70 hover:text-ink/70 disabled:opacity-20">▲</button>
                 <button type="button" onClick={() => dispatch({ type: "move", id: b.id, dir: 1 })} disabled={idx === blocks.length - 1} className="rounded px-1 py-0.5 text-xs text-ink/70 hover:text-ink/70 disabled:opacity-20">▼</button>
-                <button type="button" onClick={() => dispatch({ type: "remove", id: b.id })} className="rounded px-1 py-0.5 text-xs text-coral-dark hover:text-coral-dark">✕</button>
+                <button type="button" onClick={() => dispatch({ type: "remove", id: b.id })} aria-label="Remove" className="inline-flex h-8 w-8 items-center justify-center rounded text-xs text-coral-dark hover:bg-coral-light">✕</button>
               </div>
             </div>
             {/* Linked activity — every block/section can be slotted with a saved activity, not just the top-of-page picker */}

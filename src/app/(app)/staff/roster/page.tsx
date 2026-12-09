@@ -119,7 +119,7 @@ export default async function StaffRosterPage({
                         <p className="text-ink/70">{s.shift_start.slice(0, 5)}–{s.shift_end.slice(0, 5)}</p>
                         {canEdit && (
                           <form action={async () => { "use server"; await deleteShift(s.id); }}>
-                            <button type="submit" className="text-coral-dark underline hover:text-coral-deep">✕</button>
+                            <button type="submit" aria-label="Remove shift" className="mt-0.5 inline-flex h-7 min-w-7 items-center justify-center rounded text-xs text-coral-dark hover:bg-coral-light">✕</button>
                           </form>
                         )}
                       </li>

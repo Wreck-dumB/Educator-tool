@@ -9,10 +9,10 @@
  * Test data is removed afterwards by playwright/qa-forms-cleanup.mjs.
  *
  * Usage: node playwright/qa-forms.script.js <director|staff|parent> [onlyPath]
- * Env: PLAYWRIGHT_BASE_URL (default http://localhost:3000)
+ * Env: PLAYWRIGHT_BASE_URL (default http://localhost:3000), QA_DEVICE (e.g. "iPad (gen 7)")
  * Prints one RESULT::{json} line per form.
  */
-const { chromium } = require("@playwright/test");
+const { chromium, devices } = require("@playwright/test");
 const fs = require("fs");
 const path = require("path");
 
@@ -109,7 +109,8 @@ async function formInfo(page) {
 
 (async () => {
   const browser = await chromium.launch();
-  const ctx = await browser.newContext();
+  // QA_DEVICE="iPad (gen 7)" or "iPhone 13" runs the same forms at that screen size, with touch.
+  const ctx = await browser.newContext(process.env.QA_DEVICE ? { ...devices[process.env.QA_DEVICE], defaultBrowserType: undefined } : {});
   const page = await ctx.newPage();
   page.setDefaultTimeout(20000);
   const consoleErrors = [];

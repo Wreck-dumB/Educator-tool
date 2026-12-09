@@ -217,7 +217,7 @@ export default function ProgramBuilderForm({ initialStartDate, initialEndDate, i
                   type="button"
                   disabled={index === 0}
                   onClick={() => handleMoveBlock(index, "up")}
-                  className="shrink-0 text-xs text-ink/70 hover:text-coral-dark disabled:opacity-20"
+                  className="flex h-10 w-8 shrink-0 items-center justify-center text-xs text-ink/70 hover:text-coral-dark disabled:opacity-20"
                   title="Move up"
                 >
                   ▲
@@ -226,7 +226,7 @@ export default function ProgramBuilderForm({ initialStartDate, initialEndDate, i
                   type="button"
                   disabled={index === blocks.length - 1}
                   onClick={() => handleMoveBlock(index, "down")}
-                  className="shrink-0 text-xs text-ink/70 hover:text-coral-dark disabled:opacity-20"
+                  className="flex h-10 w-8 shrink-0 items-center justify-center text-xs text-ink/70 hover:text-coral-dark disabled:opacity-20"
                   title="Move down"
                 >
                   ▼
@@ -235,7 +235,7 @@ export default function ProgramBuilderForm({ initialStartDate, initialEndDate, i
                   type="button"
                   disabled={blocks.length <= 1}
                   onClick={() => handleRemoveBlock(index)}
-                  className="shrink-0 text-xs text-ink/70 hover:text-coral-dark disabled:opacity-20"
+                  className="flex h-10 w-8 shrink-0 items-center justify-center text-xs text-ink/70 hover:text-coral-dark disabled:opacity-20"
                   title="Remove segment"
                 >
                   ✕

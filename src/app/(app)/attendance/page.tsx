@@ -71,7 +71,7 @@ export default async function AttendancePage({ searchParams }: Props) {
       </details>
 
       {/* Date picker */}
-      <div className={`mt-5 flex items-center gap-3 p-4 ${cardClass} print:hidden`}>
+      <div className={`mt-5 flex flex-wrap items-center gap-3 p-4 ${cardClass} print:hidden`}>
         <label htmlFor="roll-date" className="text-sm font-medium text-ink/70 shrink-0">
           Date
         </label>
@@ -81,7 +81,7 @@ export default async function AttendancePage({ searchParams }: Props) {
             name="date"
             type="date"
             defaultValue={date}
-            className="flex-1 rounded-xl border border-coral-light bg-white px-3 py-1.5 text-sm focus:border-coral focus:outline-none focus:ring-1 focus:ring-coral"
+            className="min-w-0 flex-1 rounded-xl border border-coral-light bg-white px-3 py-1.5 text-sm focus:border-coral focus:outline-none focus:ring-1 focus:ring-coral"
           />
           <button
             type="submit"

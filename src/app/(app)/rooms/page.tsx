@@ -125,7 +125,7 @@ export default async function RoomsPage({
                     return (
                       <li key={child.id} className="flex items-center justify-between gap-3 px-4 py-2.5">
                         <div className="flex items-center gap-2">
-                          <Link href={`/children/${child.id}`} className="text-sm font-medium text-ink hover:text-coral-dark">
+                          <Link href={`/children/${child.id}`} className="inline-flex min-h-10 min-w-10 items-center text-sm font-medium text-ink hover:text-coral-dark">
                             {child.first_name}
                           </Link>
                           {incCount > 0 && (

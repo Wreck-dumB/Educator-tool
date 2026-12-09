@@ -81,3 +81,23 @@ h1, h2, h3, .font-display {
     font-size: 16px;
   }
 }
+
+/* Touch screens (phones, tablets): plain text buttons/links ("Save",
+   "Delete", "Ack", "Roll call ->") and fold-out headings were 16-20px tall,
+   too small for a finger (WCAG 2.5.8 asks for 24px; 40px+ is comfortable).
+   Give them a finger-sized tap area. In the base layer, so any utility class
+   on an element (display, height, padding) still wins; elements with their
+   own background or border (pills, buttons) and links inside sentences are
+   left alone. Mouse users see no change. */
+@layer base {
+  @media (pointer: coarse) {
+    summary {
+      padding-block: 0.5rem;
+    }
+    :is(button, a):is(.text-xs, .text-sm, .text-\[11px\]):not([class*="bg-"]):not([class*="border"]):not(p *):not(label *) {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.5rem;
+    }
+  }
+}

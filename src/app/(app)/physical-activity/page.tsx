@@ -456,7 +456,8 @@ export default async function PhysicalActivityPage({
                                 <input type="hidden" name="id" value={log.id} />
                                 <button
                                   type="submit"
-                                  className="shrink-0 text-xs text-ink/70 hover:text-coral-dark"
+                                  aria-label="Remove entry"
+                                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs text-ink/70 hover:bg-coral-light/50 hover:text-coral-dark"
                                 >
                                   ✕
                                 </button>
@@ -497,7 +498,8 @@ export default async function PhysicalActivityPage({
                                 <input type="hidden" name="id" value={log.id} />
                                 <button
                                   type="submit"
-                                  className="shrink-0 text-xs text-ink/70 hover:text-coral-dark"
+                                  aria-label="Remove entry"
+                                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs text-ink/70 hover:bg-coral-light/50 hover:text-coral-dark"
                                 >
                                   ✕
                                 </button>

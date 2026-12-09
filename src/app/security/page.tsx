@@ -80,7 +80,7 @@ export default async function SecurityPage({
             <button type="submit" className="text-ink/70 underline hover:text-coral-dark">Log out</button>
           </form>
         ) : (
-          <Link href={home} className="text-ink/70 underline hover:text-coral-dark">← Back</Link>
+          <Link href={home} className="inline-block py-2 text-ink/70 underline hover:text-coral-dark">← Back</Link>
         )}
       </div>
     </>
