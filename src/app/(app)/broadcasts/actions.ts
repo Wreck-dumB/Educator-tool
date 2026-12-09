@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { getMyStaffRole } from "@/lib/supabase/staff";
-import { ensureSaved } from "@/lib/actionError";
+import { ensureSaved, friendlyDbError } from "@/lib/actionError";
 
 export async function sendBroadcast(formData: FormData): Promise<void> {
   const supabase = await createClient();
@@ -38,7 +38,7 @@ export async function sendBroadcast(formData: FormData): Promise<void> {
     .select("id")
     .single();
 
-  if (broadcastError) redirect("/broadcasts?error=" + encodeURIComponent(broadcastError.message));
+  if (broadcastError) redirect("/broadcasts?error=" + encodeURIComponent(friendlyDbError(broadcastError)));
 
   // Find all linked parents (unique) for this service
   const { data: links } = await supabase

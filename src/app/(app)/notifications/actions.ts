@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { friendlyDbError } from "@/lib/actionError";
 import { revalidatePath } from "next/cache";
 import { requireStaffContext, NOTIFICATION_KINDS, notificationDueAt, centreLocalToDate } from "@/lib/supabase/regulatory";
 import type { RegulatoryNotificationKind } from "@/lib/types/database.types";
@@ -33,7 +34,7 @@ export async function raiseNotification(formData: FormData) {
     restricted: !!cfg.restricted,
     created_by_user_id: ctx.user.id,
   });
-  if (error) back(error.message);
+  if (error) back(friendlyDbError(error));
   revalidatePath("/notifications");
   revalidatePath("/dashboard");
   back("Notification opened. The countdown is running.", "ok");
@@ -54,7 +55,7 @@ export async function recordLodgement(formData: FormData) {
       updated_at: new Date().toISOString(),
     })
     .eq("id", id);
-  if (error) back(error.message);
+  if (error) back(friendlyDbError(error));
   // Keep the incident's own "regulator notified" fields in step.
   const { data: n } = await ctx.supabase.from("regulatory_notifications").select("child_incident_id, lodged_at, lodgement_method").eq("id", id).maybeSingle();
   if (n?.child_incident_id) {

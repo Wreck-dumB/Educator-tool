@@ -5,7 +5,7 @@ import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import type { ShiftType } from "@/lib/types/database.types";
-import { ensureSaved } from "@/lib/actionError";
+import { ensureSaved, friendlyDbError } from "@/lib/actionError";
 
 export async function createHandoverNote(formData: FormData) {
   const supabase = await createClient();
@@ -39,7 +39,7 @@ export async function createHandoverNote(formData: FormData) {
     outstanding_tasks: outstandingTasks,
   });
 
-  if (error) redirect(`/handover?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/handover?error=${encodeURIComponent(friendlyDbError(error))}`);
 
   revalidatePath("/handover");
   redirect("/handover");

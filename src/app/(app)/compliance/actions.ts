@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { encryptField } from "@/lib/encryption";
-import { ensureSaved } from "@/lib/actionError";
+import { ensureSaved, friendlyDbError } from "@/lib/actionError";
 
 export async function addComplianceRecord(formData: FormData) {
   const supabase = await createClient();
@@ -56,7 +56,7 @@ export async function addComplianceRecord(formData: FormData) {
       : {}),
   });
 
-  if (error) redirect(`/compliance?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/compliance?error=${encodeURIComponent(friendlyDbError(error))}`);
 
   revalidatePath("/compliance");
   revalidatePath("/dashboard");
@@ -66,7 +66,7 @@ export async function addComplianceRecord(formData: FormData) {
 export async function deleteComplianceRecord(id: string) {
   const supabase = await createClient();
   const { error } = await supabase.from("staff_compliance").delete().eq("id", id);
-  if (error) redirect(`/compliance?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/compliance?error=${encodeURIComponent(friendlyDbError(error))}`);
   revalidatePath("/compliance");
 }
 
@@ -85,7 +85,7 @@ export async function verifyWwcc(formData: FormData) {
       wwcc_status: "current",
     })
     .eq("id", formData.get("id") as string);
-  if (error) redirect(`/compliance?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/compliance?error=${encodeURIComponent(friendlyDbError(error))}`);
   revalidatePath("/compliance");
 }
 

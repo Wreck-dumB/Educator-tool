@@ -133,7 +133,15 @@ if (fresh) {
     "children",
   );
   const kai = kids.find((k) => k.first_name === "Kai").id;
-  must(await admin.from("parent_child_links").insert({ parent_user_id: ids.parent, child_id: kai, educator_user_id: director }), "parent link");
+  const link = must(
+    await admin.from("parent_child_links").insert({ parent_user_id: ids.parent, child_id: kai, educator_user_id: director }).select("id").single(),
+    "parent link",
+  );
+  // A real invite acceptance opens a message thread too (accept_child_invite).
+  must(
+    await admin.from("conversations").insert({ parent_child_link_id: link.id, educator_user_id: director, parent_user_id: ids.parent, child_id: kai }),
+    "parent conversation",
+  );
   // One sent SparkPlay at Home idea so the parent home screen has a card to try.
   must(
     await admin.from("home_learning_ideas").insert({

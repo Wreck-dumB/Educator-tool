@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import type { HandoverInfo } from "./HandoverDialog";
 
+import { friendlyDbError } from "@/lib/actionError";
 // Signatures are small PNG data URLs from the kiosk pad.
 function cleanSignature(sig: string | null | undefined): string | null {
   if (!sig || !sig.startsWith("data:image/png;base64,") || sig.length > 200_000) return null;
@@ -189,7 +190,7 @@ export async function signInStaff(): Promise<{ error?: string }> {
 
   if (error) {
     if (/cannot change a sign-in time/i.test(error.message)) return { error: "You're already signed in for today." };
-    return { error: error.message };
+    return { error: friendlyDbError(error) };
   }
 
   revalidatePath("/signin");
@@ -212,7 +213,7 @@ export async function signOutStaff(staffUserId: string): Promise<{ error?: strin
     .eq("date", date)
     .is("signed_out_at", null);
 
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyDbError(error) };
 
   revalidatePath("/signin");
   revalidatePath("/onsite");
@@ -249,7 +250,7 @@ export async function addVisitor(
     date,
   });
 
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyDbError(error) };
 
   revalidatePath("/signin");
   revalidatePath("/onsite");
@@ -268,7 +269,7 @@ export async function signOutVisitor(visitorId: string): Promise<{ error?: strin
     .eq("owner_user_id", ownerUserId)
     .is("signed_out_at", null);
 
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyDbError(error) };
 
   revalidatePath("/signin");
   revalidatePath("/onsite");

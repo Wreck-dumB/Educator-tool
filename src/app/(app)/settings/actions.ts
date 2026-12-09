@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { ensureSaved } from "@/lib/actionError";
+import { ensureSaved, friendlyDbError } from "@/lib/actionError";
 
 const ALLOWED_TYPES: Record<string, string> = {
   "image/jpeg": "jpg",
@@ -54,7 +54,7 @@ export async function uploadServiceLogo(
     .from("services")
     .update({ logo_path: path })
     .eq("id", service.id);
-  if (updateError) return { error: updateError.message };
+  if (updateError) return { error: friendlyDbError(updateError) };
 
   revalidatePath("/settings");
   revalidatePath("/signin");
@@ -113,7 +113,7 @@ export async function updateServiceName(
     .from("services")
     .update({ display_name: name })
     .eq("id", service.id);
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyDbError(error) };
 
   revalidatePath("/settings");
   revalidatePath("/signin");
@@ -153,7 +153,7 @@ export async function updateObservationPreferences(
     .from("services")
     .update({ preferred_observation_types: selected })
     .eq("id", service.id);
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyDbError(error) };
 
   revalidatePath("/settings");
   return {};
@@ -187,7 +187,7 @@ export async function updateGovernanceDetails(
       nominated_supervisor_email: field("nominated_supervisor_email"),
     })
     .eq("id", service.id);
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyDbError(error) };
 
   revalidatePath("/settings");
   return {};
@@ -210,7 +210,7 @@ export async function updateMaterialAlertLeadDays(days: number): Promise<{ error
     .from("services")
     .update({ material_alert_lead_days: clamped })
     .eq("id", service.id);
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyDbError(error) };
 
   revalidatePath("/settings");
   return {};
@@ -235,7 +235,7 @@ export async function updateJurisdiction(jurisdiction: string): Promise<{ error?
     .from("services")
     .update({ jurisdiction: jurisdiction as never })
     .eq("id", service.id);
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyDbError(error) };
 
   revalidatePath("/settings");
   revalidatePath("/onsite");
@@ -263,7 +263,7 @@ export async function acceptAiDataNotice(): Promise<{ error?: string }> {
       ai_data_notice_accepted_by: user.id,
     })
     .eq("id", service.id);
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyDbError(error) };
 
   revalidatePath("/settings");
   return {};

@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { encryptField } from "@/lib/encryption";
 import { safePath } from "@/lib/safePath";
-import { ensureSaved } from "@/lib/actionError";
+import { ensureSaved, friendlyDbError } from "@/lib/actionError";
 
 export async function createChild(formData: FormData) {
   const supabase = await createClient();
@@ -38,7 +38,7 @@ export async function createChild(formData: FormData) {
   });
 
   if (error) {
-    redirect(`/children?error=${encodeURIComponent(error.message)}`);
+    redirect(`/children?error=${encodeURIComponent(friendlyDbError(error))}`);
   }
 
   revalidatePath("/children");
@@ -69,7 +69,7 @@ export async function updateChild(formData: FormData) {
     .eq("id", id);
 
   if (error) {
-    redirect(`/children/${id}?error=${encodeURIComponent(error.message)}`);
+    redirect(`/children/${id}?error=${encodeURIComponent(friendlyDbError(error))}`);
   }
 
   revalidatePath("/children");
@@ -82,7 +82,7 @@ export async function deleteChild(formData: FormData) {
   const id = formData.get("id") as string;
 
   const { error } = await supabase.from("children").delete().eq("id", id);
-  if (error) redirect(`/children/${id}?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/children/${id}?error=${encodeURIComponent(friendlyDbError(error))}`);
 
   revalidatePath("/children");
   redirect("/children");
@@ -118,7 +118,7 @@ export async function createChildInvite(formData: FormData) {
   });
 
   if (error) {
-    redirect(`/children/${childId}?error=${encodeURIComponent(error.message)}`);
+    redirect(`/children/${childId}?error=${encodeURIComponent(friendlyDbError(error))}`);
   }
 
   revalidatePath(`/children/${childId}`);
@@ -188,7 +188,7 @@ export async function updateChildEnrolment(formData: FormData) {
     .eq("id", id);
 
   if (error) {
-    redirect(`/children/${id}?error=${encodeURIComponent(error.message)}`);
+    redirect(`/children/${id}?error=${encodeURIComponent(friendlyDbError(error))}`);
   }
 
   revalidatePath(`/children/${id}`);
@@ -207,7 +207,7 @@ export async function updateEnrolmentEndDate(formData: FormData) {
     .eq("id", id);
 
   if (error) {
-    redirect(`/children/${id}?error=${encodeURIComponent(error.message)}`);
+    redirect(`/children/${id}?error=${encodeURIComponent(friendlyDbError(error))}`);
   }
 
   revalidatePath(`/children/${id}`);
@@ -251,7 +251,7 @@ export async function createChildContact(formData: FormData) {
   });
 
   if (error) {
-    redirect(`/children/${childId}?error=${encodeURIComponent(error.message)}`);
+    redirect(`/children/${childId}?error=${encodeURIComponent(friendlyDbError(error))}`);
   }
 
   revalidatePath(`/children/${childId}`);
@@ -328,7 +328,7 @@ export async function updateImmunisationStatus(formData: FormData): Promise<{ er
     .from("children")
     .update({ immunisation_status: status as never, immunisation_checked_date: checkedDate, immunisation_notes: notes })
     .eq("id", childId);
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyDbError(error) };
 
   revalidatePath(`/children/${childId}`);
   return {};
@@ -352,7 +352,7 @@ export async function setContactRestriction(formData: FormData) {
     .eq("id", contactId);
 
   if (error) {
-    redirect(`/children/${childId}?error=${encodeURIComponent(error.message)}`);
+    redirect(`/children/${childId}?error=${encodeURIComponent(friendlyDbError(error))}`);
   }
 
   revalidatePath(`/children/${childId}`);
@@ -381,7 +381,7 @@ export async function setEnrolmentProofExemption(formData: FormData): Promise<{ 
       enrolment_proof_exemption_deadline: category ? deadline : null,
     })
     .eq("id", childId);
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyDbError(error) };
 
   revalidatePath(`/children/${childId}`);
   return {};
@@ -404,7 +404,7 @@ export async function revokeDepartedFamilyAccessNow(formData: FormData) {
   const supabase = await createClient();
   const id = formData.get("id") as string;
   const { error } = await supabase.from("parent_child_links").delete().eq("child_id", id);
-  if (error) redirect(`/children/${id}?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/children/${id}?error=${encodeURIComponent(friendlyDbError(error))}`);
   await ensureSaved(await supabase.from("children").update({ family_access_revoked_at: new Date().toISOString() }).eq("id", id).select("id"), { expectRows: true });
   revalidatePath(`/children/${id}`);
   redirect(`/children/${id}`);

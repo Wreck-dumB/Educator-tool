@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireStaffContext } from "@/lib/supabase/regulatory";
 
+import { friendlyDbError } from "@/lib/actionError";
 export async function respondToRequest(formData: FormData) {
   const ctx = await requireStaffContext();
   if (!ctx.isManager) redirect("/record-requests?error=Only+the+Director+or+2IC+can+respond");
@@ -19,7 +20,7 @@ export async function respondToRequest(formData: FormData) {
     .eq("id", id)
     .select("requested_by_user_id")
     .single();
-  if (error) redirect(`/record-requests?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/record-requests?error=${encodeURIComponent(friendlyDbError(error))}`);
   await ctx.supabase.from("parent_notifications").insert({
     recipient_user_id: req.requested_by_user_id,
     type: "enrolment_update_reviewed",

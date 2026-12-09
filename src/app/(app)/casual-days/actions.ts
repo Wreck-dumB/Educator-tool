@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 
+import { friendlyDbError } from "@/lib/actionError";
 export async function respondToCasualDayRequest(formData: FormData) {
   const supabase = await createClient();
   const {
@@ -32,7 +33,7 @@ export async function respondToCasualDayRequest(formData: FormData) {
     .eq("id", id)
     .eq("educator_user_id", ownerUserId);
 
-  if (error) redirect(`/casual-days?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/casual-days?error=${encodeURIComponent(friendlyDbError(error))}`);
 
   revalidatePath("/casual-days");
   redirect("/casual-days");

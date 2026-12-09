@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
+import { friendlyDbError } from "@/lib/actionError";
 export async function startNewService(formData: FormData) {
   const supabase = await createClient();
   const {
@@ -15,7 +16,7 @@ export async function startNewService(formData: FormData) {
   const { error } = await supabase.rpc("start_new_service", { _name: name });
 
   if (error) {
-    redirect(`/onboarding?error=${encodeURIComponent(error.message)}`);
+    redirect(`/onboarding?error=${encodeURIComponent(friendlyDbError(error))}`);
   }
 
   redirect("/billing?welcome=1");
@@ -28,7 +29,7 @@ export async function acceptStaffInvite(formData: FormData) {
   const { error } = await supabase.rpc("accept_staff_invite", { _token: token });
 
   if (error) {
-    redirect(`/onboarding/accept-invite/${token}?error=${encodeURIComponent(error.message)}`);
+    redirect(`/onboarding/accept-invite/${token}?error=${encodeURIComponent(friendlyDbError(error))}`);
   }
 
   redirect("/dashboard");

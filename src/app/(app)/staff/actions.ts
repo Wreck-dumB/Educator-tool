@@ -9,7 +9,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { getMyServiceId } from "@/lib/supabase/billing";
 import { getMyStaffRole } from "@/lib/supabase/staff";
 import { logAuditEvent } from "@/lib/supabase/auditLog";
-import { ensureSaved } from "@/lib/actionError";
+import { ensureSaved, friendlyDbError } from "@/lib/actionError";
 
 const ROLE_LABELS: Record<string, string> = {
   "2ic": "2IC (Assistant Director)",
@@ -46,7 +46,7 @@ export async function createStaffInvite(formData: FormData) {
     .single();
 
   if (error) {
-    redirect(`/staff?error=${encodeURIComponent(error.message)}`);
+    redirect(`/staff?error=${encodeURIComponent(friendlyDbError(error))}`);
   }
 
   // The invite row is already created regardless of whether the email goes

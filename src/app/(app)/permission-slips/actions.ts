@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import type { PermissionSlipType } from "@/lib/types/database.types";
-import { ensureSaved } from "@/lib/actionError";
+import { ensureSaved, friendlyDbError } from "@/lib/actionError";
 
 export async function createPermissionSlip(formData: FormData) {
   const supabase = await createClient();
@@ -47,7 +47,7 @@ export async function createPermissionSlip(formData: FormData) {
   });
 
   if (versionError) {
-    redirect(`/permission-slips?error=${encodeURIComponent(versionError.message)}`);
+    redirect(`/permission-slips?error=${encodeURIComponent(friendlyDbError(versionError))}`);
   }
 
   const { error: targetsError } = await supabase.from("permission_slip_targets").insert(
@@ -55,7 +55,7 @@ export async function createPermissionSlip(formData: FormData) {
   );
 
   if (targetsError) {
-    redirect(`/permission-slips?error=${encodeURIComponent(targetsError.message)}`);
+    redirect(`/permission-slips?error=${encodeURIComponent(friendlyDbError(targetsError))}`);
   }
 
   revalidatePath("/permission-slips");
@@ -106,7 +106,7 @@ export async function reviseAndResendSlip(formData: FormData) {
   });
 
   if (versionError) {
-    redirect(`/permission-slips?error=${encodeURIComponent(versionError.message)}`);
+    redirect(`/permission-slips?error=${encodeURIComponent(friendlyDbError(versionError))}`);
   }
 
   for (const childId of childIds) {

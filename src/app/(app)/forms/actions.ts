@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import type { FormTemplateSuggestion } from "@/lib/types/domain";
-import { ensureSaved } from "@/lib/actionError";
+import { ensureSaved, friendlyDbError } from "@/lib/actionError";
 
 export async function saveFormTemplate(
   category: string,
@@ -108,7 +108,7 @@ export async function updateFormTemplate(
     })
     .eq("id", id);
 
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyDbError(error) };
 
   revalidatePath(`/forms/${id}`);
   revalidatePath("/forms");

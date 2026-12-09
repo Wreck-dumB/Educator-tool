@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { friendlyDbError } from "@/lib/actionError";
 import { revalidatePath } from "next/cache";
 import { requireStaffContext } from "@/lib/supabase/regulatory";
 
@@ -27,7 +28,7 @@ export async function recordDrill(formData: FormData) {
     conducted_by_name: conductedBy,
     recorded_by_user_id: ctx.user.id,
   });
-  if (error) back(error.message);
+  if (error) back(friendlyDbError(error));
   revalidatePath("/drills");
   revalidatePath("/dashboard");
   back("Drill recorded.", "ok");
@@ -43,6 +44,6 @@ export async function markProceduresReviewed(formData: FormData) {
     .from("services")
     .update(patch)
     .eq("id", ctx.serviceId!);
-  if (error) back(error.message);
+  if (error) back(friendlyDbError(error));
   revalidatePath("/drills");
 }

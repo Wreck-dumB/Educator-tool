@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 
+import { friendlyDbError } from "@/lib/actionError";
 export async function signPermissionSlip(formData: FormData) {
   const supabase = await createClient();
   const {
@@ -34,7 +35,7 @@ export async function signPermissionSlip(formData: FormData) {
   });
 
   if (error) {
-    redirect(`/parent/permission-slips?error=${encodeURIComponent(error.message)}`);
+    redirect(`/parent/permission-slips?error=${encodeURIComponent(friendlyDbError(error))}`);
   }
 
   revalidatePath("/parent/permission-slips");

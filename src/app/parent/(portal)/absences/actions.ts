@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 
+import { friendlyDbError } from "@/lib/actionError";
 export async function submitAbsence(formData: FormData) {
   const supabase = await createClient();
   const {
@@ -26,7 +27,7 @@ export async function submitAbsence(formData: FormData) {
   });
 
   if (error) {
-    redirect(`/parent/absences?error=${encodeURIComponent(error.message)}`);
+    redirect(`/parent/absences?error=${encodeURIComponent(friendlyDbError(error))}`);
   }
 
   revalidatePath("/parent/absences");

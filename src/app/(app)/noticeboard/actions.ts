@@ -4,11 +4,12 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 
+import { friendlyDbError } from "@/lib/actionError";
 export async function takeCharge(formData: FormData) {
   const supabase = await createClient();
   const { error } = await supabase.rpc("take_charge");
   const back = (formData.get("back") as string) || "/dashboard";
-  if (error) redirect(`${back}?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`${back}?error=${encodeURIComponent(friendlyDbError(error))}`);
   revalidatePath("/dashboard");
   revalidatePath("/noticeboard");
   redirect(back);
@@ -18,7 +19,7 @@ export async function endCharge(formData: FormData) {
   const supabase = await createClient();
   const { error } = await supabase.rpc("end_charge");
   const back = (formData.get("back") as string) || "/dashboard";
-  if (error) redirect(`${back}?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`${back}?error=${encodeURIComponent(friendlyDbError(error))}`);
   revalidatePath("/dashboard");
   revalidatePath("/noticeboard");
   redirect(back);
@@ -41,6 +42,6 @@ export async function addComplianceHistory(formData: FormData) {
     resolved_on: (formData.get("resolved_on") as string) || null,
     recorded_by_user_id: user.id,
   });
-  if (error) redirect(`/noticeboard?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/noticeboard?error=${encodeURIComponent(friendlyDbError(error))}`);
   revalidatePath("/noticeboard");
 }

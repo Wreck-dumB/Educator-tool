@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyStaffRole } from "@/lib/supabase/staff";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
-import { ensureSaved } from "@/lib/actionError";
+import { ensureSaved, friendlyDbError } from "@/lib/actionError";
 
 // SparkPlay Learning: an educator checks a drafted idea, edits it, and sends
 // it to the child's families (or saves or discards it).
@@ -151,7 +151,7 @@ export async function saveLearningSettings(formData: FormData) {
   });
 
   if (error) {
-    redirect(`/settings/sparkplay-learning?error=${encodeURIComponent(error.message)}`);
+    redirect(`/settings/sparkplay-learning?error=${encodeURIComponent(friendlyDbError(error))}`);
   }
   revalidatePath("/settings/sparkplay-learning");
   redirect("/settings/sparkplay-learning?saved=1");

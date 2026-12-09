@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
-import { ensureSaved } from "@/lib/actionError";
+import { ensureSaved, friendlyDbError } from "@/lib/actionError";
 
 export async function createExcursion(formData: FormData) {
   const supabase = await createClient();
@@ -47,7 +47,7 @@ export async function updateExcursion(formData: FormData) {
     linked_permission_slip_id: (formData.get("linked_permission_slip_id") as string) || null,
   }).eq("id", id);
 
-  if (error) redirect(`/excursions/${id}?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/excursions/${id}?error=${encodeURIComponent(friendlyDbError(error))}`);
   redirect(`/excursions/${id}`);
 }
 
@@ -55,7 +55,7 @@ export async function deleteExcursion(formData: FormData) {
   const supabase = await createClient();
   const id = formData.get("id") as string;
   const { error } = await supabase.from("excursions").delete().eq("id", id);
-  if (error) redirect(`/excursions?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/excursions?error=${encodeURIComponent(friendlyDbError(error))}`);
   redirect("/excursions");
 }
 

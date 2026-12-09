@@ -777,6 +777,12 @@ export default async function ChildDetailPage({
             family&apos;s access at any time (e.g. if they leave the centre) — it only revokes
             their login and keeps all of {child.first_name}&apos;s records.
           </p>
+          {!canManage ? (
+            <p className="mt-3 text-sm text-ink/70">
+              Inviting families and removing access is done by the Director or 2IC.
+            </p>
+          ) : (
+          <>
           <form action={createChildInvite} className="mt-3 flex gap-2">
             <input type="hidden" name="child_id" value={child.id} />
             <input
@@ -829,6 +835,8 @@ export default async function ChildDetailPage({
                 </li>
               ))}
             </ul>
+          )}
+          </>
           )}
         </div>
       </div>

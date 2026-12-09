@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/lib/types/database.types";
+import { getMyServiceOwnerId } from "@/lib/supabase/services";
 
 type ConversationRow = Database["public"]["Tables"]["conversations"]["Row"];
 type MessageRow = Database["public"]["Tables"]["messages"]["Row"];
@@ -10,7 +11,10 @@ export interface ConversationWithChild extends ConversationRow {
 }
 
 export interface MessageWithSender extends MessageRow {
+  /** Sent by my side (for staff: anyone on the team). */
   is_mine: boolean;
+  /** Sent by me personally. */
+  sent_by_me: boolean;
 }
 
 /**
@@ -26,11 +30,17 @@ export async function getMyConversations(side: "staff" | "family"): Promise<Conv
 
   // Supabase doesn't support complex aggregates via the PostgREST client for
   // unread counts, so fetch conversations and messages separately.
-  const { data: convs } = await supabase
-    .from("conversations")
-    .select("*")
-    .eq(side === "family" ? "parent_user_id" : "educator_user_id", user.id)
-    .order("created_at", { ascending: false }) as { data: ConversationRow[] | null };
+  // Staff side: every family conversation of the centre (stored against the
+  // Director's id), except the staff member's own family thread.
+  let query = supabase.from("conversations").select("*");
+  if (side === "family") {
+    query = query.eq("parent_user_id", user.id);
+  } else {
+    const ownerId = await getMyServiceOwnerId();
+    if (!ownerId) return [];
+    query = query.eq("educator_user_id", ownerId).neq("parent_user_id", user.id);
+  }
+  const { data: convs } = await query.order("created_at", { ascending: false }) as { data: ConversationRow[] | null };
 
   if (!convs || convs.length === 0) return [];
 
@@ -38,17 +48,20 @@ export async function getMyConversations(side: "staff" | "family"): Promise<Conv
   const { data: children } = await supabase.from("children").select("id, first_name").in("id", childIds);
   const childNameById = new Map((children ?? []).map((c) => [c.id, c.first_name]));
 
-  // Unread = messages in this conversation where sender != me and read_at is null
+  // Unread = messages from the other side (family: from the centre; staff:
+  // from the parent) that nobody has read yet.
   const convIds = convs.map((c) => c.id);
+  const parentByConv = new Map(convs.map((c) => [c.id, c.parent_user_id]));
   const { data: unreadRows } = await supabase
     .from("messages")
-    .select("conversation_id")
+    .select("conversation_id, sender_user_id")
     .in("conversation_id", convIds)
-    .neq("sender_user_id", user.id)
-    .is("read_at", null) as { data: { conversation_id: string }[] | null };
+    .is("read_at", null) as { data: { conversation_id: string; sender_user_id: string }[] | null };
 
   const unreadByConv = new Map<string, number>();
   for (const row of unreadRows ?? []) {
+    const fromParent = row.sender_user_id === parentByConv.get(row.conversation_id);
+    if (side === "family" ? fromParent : !fromParent) continue;
     unreadByConv.set(row.conversation_id, (unreadByConv.get(row.conversation_id) ?? 0) + 1);
   }
 
@@ -76,7 +89,16 @@ export async function getConversationById(
     .single() as { data: ConversationRow | null };
 
   if (!conv) return null;
-  if ((side === "family" ? conv.parent_user_id : conv.educator_user_id) !== user.id) return null;
+  if (side === "family") {
+    if (conv.parent_user_id !== user.id) return null;
+  } else {
+    if (conv.parent_user_id === user.id) return null;
+    if (conv.educator_user_id !== (await getMyServiceOwnerId())) return null;
+  }
+  // "Mine" = sent by my side of the conversation (any team member counts as
+  // the centre).
+  const fromMySide = (m: MessageRow) =>
+    side === "family" ? m.sender_user_id === conv.parent_user_id : m.sender_user_id !== conv.parent_user_id;
 
   const { data: child } = await supabase.from("children").select("first_name").eq("id", conv.child_id).single();
   const { data: msgs } = await supabase
@@ -87,7 +109,7 @@ export async function getConversationById(
 
   // Mark unread messages from the other party as read
   const unreadIds = (msgs ?? [])
-    .filter((m) => m.sender_user_id !== user.id && !m.read_at)
+    .filter((m) => !fromMySide(m) && !m.read_at)
     .map((m) => m.id);
 
   if (unreadIds.length > 0) {
@@ -103,6 +125,6 @@ export async function getConversationById(
       child_first_name: child?.first_name ?? "Unknown",
       unread_count: 0,
     },
-    messages: (msgs ?? []).map((m) => ({ ...m, is_mine: m.sender_user_id === user.id })),
+    messages: (msgs ?? []).map((m) => ({ ...m, is_mine: fromMySide(m), sent_by_me: m.sender_user_id === user.id })),
   };
 }

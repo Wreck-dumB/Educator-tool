@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { ensureSaved } from "@/lib/actionError";
+import { ensureSaved, friendlyDbError } from "@/lib/actionError";
 
 export async function submitWallPost(formData: FormData) {
   const supabase = await createClient();
@@ -27,7 +27,7 @@ export async function submitWallPost(formData: FormData) {
     status: "pending",
   });
 
-  if (error) redirect(`/parent/wall?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/parent/wall?error=${encodeURIComponent(friendlyDbError(error))}`);
 
   revalidatePath("/parent/wall");
   redirect("/parent/wall?message=Post submitted for review");

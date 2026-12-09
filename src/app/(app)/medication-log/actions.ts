@@ -5,7 +5,7 @@ import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import type { MedicationRoute, AuthorisationMethod } from "@/lib/types/database.types";
-import { ensureSaved } from "@/lib/actionError";
+import { ensureSaved, friendlyDbError } from "@/lib/actionError";
 
 export async function logMedication(formData: FormData) {
   const supabase = await createClient();
@@ -54,7 +54,7 @@ export async function logMedication(formData: FormData) {
     administering_typed_name: confirmed ? typedName : null,
   });
 
-  if (error) redirect(`/medication-log?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/medication-log?error=${encodeURIComponent(friendlyDbError(error))}`);
 
   revalidatePath("/medication-log");
   redirect("/medication-log");
@@ -88,6 +88,6 @@ export async function deleteMedicationLog(id: string) {
   if (!user) redirect("/login");
 
   const { error } = await supabase.from("medication_administration_log").delete().eq("id", id);
-  if (error) redirect(`/medication-log?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/medication-log?error=${encodeURIComponent(friendlyDbError(error))}`);
   revalidatePath("/medication-log");
 }

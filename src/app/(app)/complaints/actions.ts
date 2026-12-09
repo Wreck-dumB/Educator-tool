@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 
+import { friendlyDbError } from "@/lib/actionError";
 export async function createComplaintRecord(formData: FormData) {
   const supabase = await createClient();
   const {
@@ -33,7 +34,7 @@ export async function createComplaintRecord(formData: FormData) {
     created_by_user_id: user.id,
   });
 
-  if (error) redirect(`/complaints?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/complaints?error=${encodeURIComponent(friendlyDbError(error))}`);
   revalidatePath("/complaints");
   redirect("/complaints");
 }
@@ -60,7 +61,7 @@ export async function updateComplaintStatus(formData: FormData) {
     })
     .eq("id", id);
 
-  if (error) redirect(`/complaints?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/complaints?error=${encodeURIComponent(friendlyDbError(error))}`);
   revalidatePath("/complaints");
   redirect("/complaints");
 }
@@ -74,7 +75,7 @@ export async function deleteComplaintRecord(formData: FormData) {
 
   const id = formData.get("id") as string;
   const { error } = await supabase.from("complaint_records").delete().eq("id", id);
-  if (error) redirect(`/complaints?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/complaints?error=${encodeURIComponent(friendlyDbError(error))}`);
   revalidatePath("/complaints");
   redirect("/complaints");
 }

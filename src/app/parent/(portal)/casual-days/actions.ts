@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 
+import { friendlyDbError } from "@/lib/actionError";
 export async function submitCasualDayRequest(formData: FormData) {
   const supabase = await createClient();
   const {
@@ -23,7 +24,7 @@ export async function submitCasualDayRequest(formData: FormData) {
     _notes: notes,
   });
 
-  if (error) redirect(`/parent/casual-days?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/parent/casual-days?error=${encodeURIComponent(friendlyDbError(error))}`);
 
   revalidatePath("/parent/casual-days");
   redirect("/parent/casual-days?sent=1");

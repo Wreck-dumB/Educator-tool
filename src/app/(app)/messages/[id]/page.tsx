@@ -59,7 +59,7 @@ export default async function ConversationPage({
                   </p>
                 </div>
                 <p className="mt-0.5 text-xs text-ink/70">
-                  {m.is_mine ? "You" : "Parent"} ·{" "}
+                  {m.is_mine ? (m.sent_by_me ? "You" : "Centre team") : "Parent"} ·{" "}
                   {new Date(m.created_at).toLocaleDateString("en-AU", {
                     day: "numeric",
                     month: "short",

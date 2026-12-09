@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
-import { ensureSaved } from "@/lib/actionError";
+import { ensureSaved, friendlyDbError } from "@/lib/actionError";
 
 const VALID_PD_TYPES = ["first_aid", "child_protection", "curriculum", "leadership", "nqs", "wellbeing", "other"] as const;
 
@@ -39,7 +39,7 @@ export async function logPdHours(formData: FormData): Promise<void> {
     notes,
   });
 
-  if (error) redirect("/pd-hours?error=" + encodeURIComponent(error.message));
+  if (error) redirect("/pd-hours?error=" + encodeURIComponent(friendlyDbError(error)));
   revalidatePath("/pd-hours");
 }
 

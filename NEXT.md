@@ -2,6 +2,14 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Every form tested as Director, Staff and Parent; team access to families fixed (2026-12-09)
+Dan can't spend money yet (domain, Resend email and Supabase backups wait on cash flow), so the plan is to test everything until it can go live.
+- **New form tester:** `playwright/qa-forms.script.js <director|staff|parent>` opens every page, opens collapsed sections and "+ New" panels, follows add-links and detail pages, fills every form with marked test data ("QA-AUTO"), submits it and records the result. It skips AI, email/invites, billing, exports and destructive buttons, and never fills end/left/revoked dates. `playwright/qa-forms-cleanup.mjs <sinceISO> [--apply]` removes the test rows afterwards (deletes rows created in the run, empties marked fields on older ones). Result: Director 70+ forms, Staff 43, Parent 5 all save; the only refusals left are correct validation.
+- **Real bug (migration 0086 live):** family links, family messages, family invites and the Community Wall still had owner-only rules from before staff accounts. So when Staff or 2IC signed a child out, shared an observation, sent a notice or reported an incident, **no parent was notified**; the staff inbox was empty for everyone but the Director; staff couldn't post on the wall. Now: Staff on shift see family links and conversations, reply to families, post on the wall and delete their own posts. 2IC and Director also invite families, remove access and moderate the wall. Staff who are also parents never see their own family thread in the staff inbox. `playwright/qa-team-family.mjs` 16/16.
+- **Also fixed:** a parent could rewrite the text of a message the centre sent them (and vice versa); messages can now only be marked read. Raw database errors ("new row violates row-level security policy…") replaced with plain English in ~100 places. Staff thread labels say "You" / "Centre team" / "Parent"; wall shows "Waiting for the Director or 2IC to approve" to staff; invite controls only for 2IC+. The TEST family had no message thread (setup script), fixed in `scripts/create-test-logins.mjs`.
+- **Decision to confirm with Dan:** any Staff member on shift can read and reply to family messages (like Xplor/Storypark). Make it 2IC-only if he prefers.
+- **Next testing ideas:** client-side tools (kiosk, roster drag, meal planner, poster editor) and AI tools on the local $0 proxy.
+
 ## ✅ Every save now says when it didn't work (2026-12-09)
 Dan asked for another pass to find weak sections so every feature runs smoothly. Earlier passes today covered security, access, time zones and navigation, so this one checked whether saves and deletes really work.
 - **Database vs code:** every table, column and database function the code uses exists on the live database (automated scan of all 475 source files). No broken features from mismatched names.

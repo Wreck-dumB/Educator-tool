@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { getMyStaffRole } from "@/lib/supabase/staff";
 import type { IncidentRecordType } from "@/lib/types/database.types";
-import { ensureSaved } from "@/lib/actionError";
+import { ensureSaved, friendlyDbError } from "@/lib/actionError";
 
 function field(formData: FormData, name: string): string | null {
   return (formData.get(name) as string)?.trim() || null;
@@ -83,7 +83,7 @@ export async function createChildIncidentReport(formData: FormData) {
   });
 
   if (error) {
-    redirect(`/incident-reports?error=${encodeURIComponent(error.message)}`);
+    redirect(`/incident-reports?error=${encodeURIComponent(friendlyDbError(error))}`);
   }
 
   revalidatePath("/incident-reports");
@@ -104,7 +104,7 @@ export async function deleteChildIncidentReport(formData: FormData) {
 
   const id = formData.get("id") as string;
   const { error } = await supabase.from("child_incident_reports").delete().eq("id", id);
-  if (error) redirect(`/incident-reports?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/incident-reports?error=${encodeURIComponent(friendlyDbError(error))}`);
   revalidatePath("/incident-reports");
 }
 
@@ -154,7 +154,7 @@ export async function createStaffIncidentReport(formData: FormData) {
   });
 
   if (error) {
-    redirect(`/incident-reports?error=${encodeURIComponent(error.message)}`);
+    redirect(`/incident-reports?error=${encodeURIComponent(friendlyDbError(error))}`);
   }
 
   revalidatePath("/incident-reports");
@@ -198,7 +198,7 @@ export async function notifyParentOfIncident(formData: FormData): Promise<{ erro
   }));
 
   const { error: insertError } = await supabase.from("parent_notifications").insert(notifications);
-  if (insertError) return { error: insertError.message };
+  if (insertError) return { error: friendlyDbError(insertError) };
 
   // Mark the incident as parent-notified
   await ensureSaved(await supabase
@@ -280,6 +280,6 @@ export async function deleteStaffIncidentReport(formData: FormData) {
 
   const id = formData.get("id") as string;
   const { error } = await supabase.from("staff_incident_reports").delete().eq("id", id);
-  if (error) redirect(`/incident-reports?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/incident-reports?error=${encodeURIComponent(friendlyDbError(error))}`);
   revalidatePath("/incident-reports");
 }

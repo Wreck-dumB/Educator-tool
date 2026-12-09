@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { friendlyDbError } from "@/lib/actionError";
 import { revalidatePath } from "next/cache";
 import { requireStaffContext } from "@/lib/supabase/regulatory";
 
@@ -22,7 +23,7 @@ export async function addTrip(formData: FormData) {
     notes: (formData.get("notes") as string)?.trim() || null,
     recorded_by_user_id: ctx.user.id,
   });
-  if (error) back(error.message);
+  if (error) back(friendlyDbError(error));
   revalidatePath("/transport");
 }
 
@@ -49,7 +50,7 @@ export async function recordHeadcount(formData: FormData) {
           vehicle_checked_by_name: formData.get("vehicle_checked_empty") === "on" ? checker : null,
         };
   const { error } = await ctx.supabase.from("transport_trips").update(patch).eq("id", id);
-  if (error) back(error.message);
+  if (error) back(friendlyDbError(error));
   revalidatePath("/transport");
   if (count !== trip!.children_count) back(`Headcount ${count} doesn't match the ${trip!.children_count} children on this trip. Find every child now.`);
   if (stage === "arrival" && formData.get("vehicle_checked_empty") !== "on") back("Check inside the whole vehicle, including under seats, and confirm it is empty.");

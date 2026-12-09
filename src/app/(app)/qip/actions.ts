@@ -7,7 +7,7 @@ import type { QipItemSuggestion } from "@/lib/types/domain";
 import { redirect } from "next/navigation";
 import type { QipItemStatus, QipCheckinResponse } from "@/lib/types/database.types";
 import { todayInCentre } from "@/lib/dates";
-import { ensureSaved } from "@/lib/actionError";
+import { ensureSaved, friendlyDbError } from "@/lib/actionError";
 
 export async function saveQipItems(
   qipId: string,
@@ -37,7 +37,7 @@ export async function saveQipItems(
     })),
   );
 
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyDbError(error) };
 
   revalidatePath("/qip");
   return { ok: true };

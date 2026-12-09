@@ -24,7 +24,7 @@ export async function sendMaterialAlertNow(): Promise<{ notificationsCreated: nu
   // centre's 3-day cooldown keeps other centres from being re-alerted.
   const { createAdminClient } = await import("@/lib/supabase/admin");
   const { data, error } = await createAdminClient().rpc("process_material_order_alerts");
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyDbError(error) };
 
   const count = (data as { notifications_created?: number })?.notifications_created ?? 0;
   revalidatePath("/dashboard");
@@ -33,7 +33,7 @@ export async function sendMaterialAlertNow(): Promise<{ notificationsCreated: nu
 import type { ProgramEntrySuggestion, ProgramBlock, ProgramStatus, ProgramEntry } from "@/lib/types/domain";
 import type { CulturalDay } from "@/lib/types/database.types";
 import { DEFAULT_PROGRAM_BLOCKS } from "@/lib/programBlocks";
-import { ensureSaved } from "@/lib/actionError";
+import { ensureSaved, friendlyDbError } from "@/lib/actionError";
 
 export async function addActivityToProgram(formData: FormData) {
   const supabase = await createClient();
@@ -64,7 +64,7 @@ export async function addActivityToProgram(formData: FormData) {
   });
 
   if (error) {
-    redirect(`/programs/${programId}?error=${encodeURIComponent(error.message)}`);
+    redirect(`/programs/${programId}?error=${encodeURIComponent(friendlyDbError(error))}`);
   }
 
   revalidatePath(`/programs/${programId}`);
@@ -126,7 +126,7 @@ export async function saveProgram(
       })),
     );
     if (entriesError) {
-      return { error: entriesError.message };
+      return { error: friendlyDbError(entriesError) };
     }
   }
 
@@ -141,7 +141,7 @@ export async function deleteProgram(programId: string): Promise<{ ok: true } | {
 
   // program_entries cascade-delete with the program row (FK on delete cascade).
   const { error } = await supabase.from("programs").delete().eq("id", programId);
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyDbError(error) };
 
   revalidatePath("/programs");
   return { ok: true };
@@ -242,7 +242,7 @@ export async function updateProgramEntry(
     .eq("id", entryId)
     .eq("program_id", programId);
 
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyDbError(error) };
   revalidatePath(`/programs/${programId}`);
   return { ok: true };
 }
@@ -253,7 +253,7 @@ export async function deleteProgramEntry(entryId: string, programId: string): Pr
   if (!owned) return { error: "Not authorised" };
 
   const { error } = await supabase.from("program_entries").delete().eq("id", entryId).eq("program_id", programId);
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyDbError(error) };
   revalidatePath(`/programs/${programId}`);
   return { ok: true };
 }
@@ -314,7 +314,7 @@ export async function updateProgramBlocks(
   if (!owned) return { error: "Not authorised" };
 
   const { error } = await supabase.from("programs").update({ blocks }).eq("id", programId);
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyDbError(error) };
   revalidatePath(`/programs/${programId}`);
   return { ok: true };
 }
@@ -328,7 +328,7 @@ export async function setProgramStatus(
   if (!owned) return { error: "Not authorised" };
 
   const { error } = await supabase.from("programs").update({ status }).eq("id", programId);
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyDbError(error) };
   revalidatePath(`/programs/${programId}`);
   revalidatePath(`/programs/${programId}/calendar`);
   return { ok: true };

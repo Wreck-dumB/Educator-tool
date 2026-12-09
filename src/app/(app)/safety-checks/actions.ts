@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { friendlyDbError } from "@/lib/actionError";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
@@ -57,7 +58,7 @@ export async function saveSafetyCheck(formData: FormData) {
     error = insertErr;
   }
 
-  if (error) redirect(`/safety-checks?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/safety-checks?error=${encodeURIComponent(friendlyDbError(error))}`);
   revalidatePath("/safety-checks");
   redirect(`/safety-checks?date=${checkDate}`);
 }

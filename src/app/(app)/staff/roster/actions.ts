@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { getMyStaffRole } from "@/lib/supabase/staff";
 
+import { friendlyDbError } from "@/lib/actionError";
 export async function addShift(formData: FormData): Promise<{ error?: string }> {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -53,7 +54,7 @@ export async function addShift(formData: FormData): Promise<{ error?: string }> 
     notes,
   });
 
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyDbError(error) };
   revalidatePath("/staff/roster");
   return {};
 }
@@ -67,7 +68,7 @@ export async function deleteShift(id: string): Promise<{ error?: string }> {
   if (myRole !== "director" && myRole !== "2ic") return { error: "Insufficient permission" };
 
   const { error } = await supabase.from("staff_roster").delete().eq("id", id).eq("owner_user_id", ownerUserId);
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyDbError(error) };
   revalidatePath("/staff/roster");
   return {};
 }

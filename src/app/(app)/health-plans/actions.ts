@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { encryptField } from "@/lib/encryption";
-import { ensureSaved } from "@/lib/actionError";
+import { ensureSaved, friendlyDbError } from "@/lib/actionError";
 
 export async function createHealthPlan(formData: FormData) {
   const supabase = await createClient();
@@ -25,7 +25,7 @@ export async function createHealthPlan(formData: FormData) {
     review_date: reviewDateRaw || null,
   });
 
-  if (error) redirect(`/health-plans?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/health-plans?error=${encodeURIComponent(friendlyDbError(error))}`);
   redirect("/health-plans");
 }
 
@@ -48,7 +48,7 @@ export async function updateHealthPlan(formData: FormData) {
     })
     .eq("id", id);
 
-  if (error) redirect(`/health-plans?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/health-plans?error=${encodeURIComponent(friendlyDbError(error))}`);
   redirect("/health-plans");
 }
 

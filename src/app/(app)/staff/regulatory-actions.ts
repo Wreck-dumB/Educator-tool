@@ -1,6 +1,7 @@
 "use server";
 
 import { todayInCentre } from "@/lib/dates";
+import { friendlyDbError } from "@/lib/actionError";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireStaffContext } from "@/lib/supabase/regulatory";
@@ -18,7 +19,7 @@ export async function setEducationalLeader(formData: FormData) {
     await ctx.supabase.from("staff_memberships").update({ is_educational_leader: false }).eq("service_id", ctx.serviceId).neq("id", id);
   }
   const { error } = await ctx.supabase.from("staff_memberships").update({ is_educational_leader: value }).eq("id", id);
-  if (error) back(error.message);
+  if (error) back(friendlyDbError(error));
   revalidatePath("/staff");
   revalidatePath("/noticeboard");
 }
@@ -33,7 +34,7 @@ export async function updateStaffEmployment(formData: FormData) {
       engagement_type: (formData.get("engagement_type") as "direct") || "direct",
     })
     .eq("id", formData.get("id") as string);
-  if (error) back(error.message);
+  if (error) back(friendlyDbError(error));
   revalidatePath("/staff");
   revalidatePath("/compliance");
 }
@@ -42,7 +43,7 @@ export async function markWorkerRegisterUpdated() {
   const ctx = await requireStaffContext();
   if (!ctx.isDirector || !ctx.serviceId) back("Only the Director can confirm the worker register.");
   const { error } = await ctx.supabase.from("services").update({ worker_register_updated_at: new Date().toISOString() }).eq("id", ctx.serviceId!);
-  if (error) back(error.message);
+  if (error) back(friendlyDbError(error));
   revalidatePath("/staff");
   revalidatePath("/dashboard");
 }
@@ -61,7 +62,7 @@ export async function addRegulatorNotice(formData: FormData) {
     details: (formData.get("details") as string)?.trim() || null,
     recorded_by_user_id: ctx.user.id,
   });
-  if (error) back(error.message);
+  if (error) back(friendlyDbError(error));
   revalidatePath("/staff");
   revalidatePath("/staff/roster");
 }
@@ -73,6 +74,6 @@ export async function endRegulatorNotice(formData: FormData) {
     .from("staff_regulator_notices")
     .update({ effective_to: (formData.get("effective_to") as string) || todayInCentre() })
     .eq("id", formData.get("id") as string);
-  if (error) back(error.message);
+  if (error) back(friendlyDbError(error));
   revalidatePath("/staff");
 }

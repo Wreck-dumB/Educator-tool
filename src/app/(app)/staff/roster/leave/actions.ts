@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { getMyStaffRole } from "@/lib/supabase/staff";
 
+import { friendlyDbError } from "@/lib/actionError";
 const MAX_RANGE_DAYS = 60;
 const LEAVE_TYPES = ["annual", "sick", "public_holiday", "other"] as const;
 type LeaveType = (typeof LEAVE_TYPES)[number];
@@ -58,7 +59,7 @@ export async function addLeave(formData: FormData): Promise<{ error?: string }> 
     .from("staff_leave")
     .upsert(rows, { onConflict: "owner_user_id,staff_user_id,leave_date" });
 
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyDbError(error) };
   revalidatePath("/staff/roster/leave");
   return {};
 }
@@ -72,7 +73,7 @@ export async function deleteLeave(id: string): Promise<{ error?: string }> {
   if (myRole !== "director" && myRole !== "2ic") return { error: "Insufficient permission" };
 
   const { error } = await supabase.from("staff_leave").delete().eq("id", id).eq("owner_user_id", ownerUserId);
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyDbError(error) };
   revalidatePath("/staff/roster/leave");
   return {};
 }

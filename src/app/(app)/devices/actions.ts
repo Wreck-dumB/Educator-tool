@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { friendlyDbError } from "@/lib/actionError";
 import { revalidatePath } from "next/cache";
 import { requireStaffContext, addMonths } from "@/lib/supabase/regulatory";
 import { clearDeviceCookie, hashDeviceToken, newDeviceToken, setDeviceCookie } from "@/lib/devices";
@@ -28,7 +29,7 @@ export async function registerThisDevice(formData: FormData) {
     registered_by_user_id: ctx.user.id,
     registered_by_name: ctx.myName,
   });
-  if (error) back(error.message);
+  if (error) back(friendlyDbError(error));
   await setDeviceCookie(token);
   revalidatePath("/devices");
   back("This browser is now a registered centre device.", "ok");
@@ -44,7 +45,7 @@ export async function revokeDevice(formData: FormData) {
     .update({ revoked_at: new Date().toISOString(), revoked_by_user_id: ctx.user.id, revoked_reason: reason })
     .eq("id", id)
     .is("revoked_at", null);
-  if (error) back(error.message);
+  if (error) back(friendlyDbError(error));
   revalidatePath("/devices");
 }
 
@@ -72,7 +73,7 @@ export async function addPersonalDeviceAuthorisation(formData: FormData) {
     authorised_by_user_id: ctx.user.id,
     authorised_by_name: ctx.myName,
   });
-  if (error) back(error.message);
+  if (error) back(friendlyDbError(error));
   revalidatePath("/devices");
   back("Authorisation recorded. It never permits photos of children.", "ok");
 }
@@ -88,7 +89,7 @@ export async function revokePersonalDeviceAuthorisation(formData: FormData) {
       revoked_reason: (formData.get("reason") as string)?.trim() || "No longer needed",
     })
     .eq("id", formData.get("id") as string);
-  if (error) back(error.message);
+  if (error) back(friendlyDbError(error));
   revalidatePath("/devices");
 }
 
@@ -100,6 +101,6 @@ export async function reviewPersonalDeviceAuthorisation(formData: FormData) {
     .update({ review_due_on: addMonths(todayInCentre(), 3) })
     .eq("id", formData.get("id") as string)
     .is("revoked_at", null);
-  if (error) back(error.message);
+  if (error) back(friendlyDbError(error));
   revalidatePath("/devices");
 }

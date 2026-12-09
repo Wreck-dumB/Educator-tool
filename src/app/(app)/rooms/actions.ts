@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { getMyStaffRole } from "@/lib/supabase/staff";
-import { ensureSaved } from "@/lib/actionError";
+import { ensureSaved, friendlyDbError } from "@/lib/actionError";
 
 /** Room setup (add, rename, delete) is for the Director and 2IC. */
 async function requireRoomManager() {
@@ -35,7 +35,7 @@ export async function createRoom(formData: FormData) {
     sort_order: count ?? 0,
   });
 
-  if (error) redirect(`/rooms?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/rooms?error=${encodeURIComponent(friendlyDbError(error))}`);
 
   revalidatePath("/rooms");
   revalidatePath("/attendance");

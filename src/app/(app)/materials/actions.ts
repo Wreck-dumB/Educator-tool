@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import type { MaterialCategory } from "@/lib/types/database.types";
-import { ensureSaved } from "@/lib/actionError";
+import { ensureSaved, friendlyDbError } from "@/lib/actionError";
 
 export async function addMaterial(formData: FormData) {
   const supabase = await createClient();
@@ -39,7 +39,7 @@ export async function addMaterial(formData: FormData) {
   });
 
   if (error) {
-    redirect(`/materials?error=${encodeURIComponent(error.message)}`);
+    redirect(`/materials?error=${encodeURIComponent(friendlyDbError(error))}`);
   }
 
   revalidatePath("/materials");

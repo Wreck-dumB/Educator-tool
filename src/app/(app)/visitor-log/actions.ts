@@ -5,7 +5,7 @@ import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import type { VisitorType } from "@/lib/types/database.types";
-import { ensureSaved } from "@/lib/actionError";
+import { ensureSaved, friendlyDbError } from "@/lib/actionError";
 
 export async function signInVisitor(formData: FormData) {
   const supabase = await createClient();
@@ -51,7 +51,7 @@ export async function signInVisitor(formData: FormData) {
     date_of_birth: dateOfBirth,
   });
 
-  if (error) redirect(`/visitor-log?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/visitor-log?error=${encodeURIComponent(friendlyDbError(error))}`);
 
   revalidatePath("/visitor-log");
   redirect("/visitor-log");

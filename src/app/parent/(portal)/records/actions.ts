@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendEmail, escapeHtml } from "@/lib/email";
 
+import { friendlyDbError } from "@/lib/actionError";
 export async function requestRecords(formData: FormData) {
   const supabase = await createClient();
   const {
@@ -23,7 +24,7 @@ export async function requestRecords(formData: FormData) {
     requested_by_user_id: user.id,
     records_requested: what,
   });
-  if (error) redirect(`/parent/records?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/parent/records?error=${encodeURIComponent(friendlyDbError(error))}`);
   try {
     const admin = createAdminClient();
     const { data: dir } = await admin.auth.admin.getUserById(child.owner_user_id);

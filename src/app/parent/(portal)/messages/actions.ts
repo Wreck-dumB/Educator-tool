@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 
+import { friendlyDbError } from "@/lib/actionError";
 export async function sendMessageFromParent(formData: FormData) {
   const supabase = await createClient();
   const {
@@ -25,7 +26,7 @@ export async function sendMessageFromParent(formData: FormData) {
   });
 
   if (error) {
-    redirect(`/parent/messages/${conversationId}?error=${encodeURIComponent(error.message)}`);
+    redirect(`/parent/messages/${conversationId}?error=${encodeURIComponent(friendlyDbError(error))}`);
   }
 
   revalidatePath(`/parent/messages/${conversationId}`);

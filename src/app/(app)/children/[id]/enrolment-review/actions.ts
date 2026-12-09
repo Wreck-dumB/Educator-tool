@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyStaffRole } from "@/lib/supabase/staff";
 import { encryptField } from "@/lib/encryption";
-import { ensureSaved } from "@/lib/actionError";
+import { ensureSaved, friendlyDbError } from "@/lib/actionError";
 
 // RLS already restricts these UPDATEs to 2IC+ (see 0066's "2IC+ can review
 // ..." policies), but an app-level check runs first so a non-2IC gets a
@@ -74,7 +74,7 @@ export async function approveEnrolmentSubmission(formData: FormData) {
       dietary_restrictions: field(formData, "dietary_restrictions"),
     })
     .eq("id", childId);
-  if (error) redirect(`/children/${childId}/enrolment-review?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/children/${childId}/enrolment-review?error=${encodeURIComponent(friendlyDbError(error))}`);
 
   await ensureSaved(await supabase
     .from("child_enrolment_submissions")

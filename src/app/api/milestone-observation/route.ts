@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { todayInCentre } from "@/lib/dates";
 
+import { friendlyDbError } from "@/lib/actionError";
 export async function POST(request: Request) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -34,7 +35,7 @@ export async function POST(request: Request) {
     .select("*")
     .single();
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  if (error) return NextResponse.json({ error: friendlyDbError(error) }, { status: 500 });
   return NextResponse.json(data, { status: 201 });
 }
 

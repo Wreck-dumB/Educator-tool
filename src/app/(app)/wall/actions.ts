@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
-import { ensureSaved } from "@/lib/actionError";
+import { ensureSaved, friendlyDbError } from "@/lib/actionError";
 
 export async function postToWall(formData: FormData) {
   const supabase = await createClient();
@@ -31,7 +31,7 @@ export async function postToWall(formData: FormData) {
     moderated_at: new Date().toISOString(),
   });
 
-  if (error) redirect(`/wall?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/wall?error=${encodeURIComponent(friendlyDbError(error))}`);
 
   revalidatePath("/wall");
   redirect("/wall");

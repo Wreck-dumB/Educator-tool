@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import type { PosterImageSource, PosterTheme } from "@/lib/types/database.types";
-import { ensureSaved } from "@/lib/actionError";
+import { ensureSaved, friendlyDbError } from "@/lib/actionError";
 
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 const ALLOWED_UPLOAD_TYPES: Record<string, string> = {
@@ -127,7 +127,7 @@ export async function savePosterCanvas(
       .update({ title: input.title.trim(), canvas_json: input.canvasJson })
       .eq("id", input.existingId)
       .eq("owner_user_id", ownerUserId);
-    if (error) return { error: error.message };
+    if (error) return { error: friendlyDbError(error) };
     revalidatePath("/posters");
     return { id: input.existingId };
   }

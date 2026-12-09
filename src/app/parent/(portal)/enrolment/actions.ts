@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { encryptField } from "@/lib/encryption";
-import { ensureSaved } from "@/lib/actionError";
+import { ensureSaved, friendlyDbError } from "@/lib/actionError";
 
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 const ALLOWED_UPLOAD_TYPES: Record<string, string> = {
@@ -75,7 +75,7 @@ export async function submitEnrolmentUpdate(formData: FormData) {
     dietary_restrictions: field(formData, "dietary_restrictions"),
   });
 
-  if (error) redirect(`/parent/enrolment?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/parent/enrolment?error=${encodeURIComponent(friendlyDbError(error))}`);
 
   revalidatePath("/parent/enrolment");
   redirect("/parent/enrolment?message=Update submitted for review");
@@ -132,7 +132,7 @@ export async function uploadEnrolmentDocument(formData: FormData) {
 
   if (error) {
     await supabase.storage.from("enrolment-documents").remove([path]);
-    redirect(`/parent/enrolment?error=${encodeURIComponent(error.message)}`);
+    redirect(`/parent/enrolment?error=${encodeURIComponent(friendlyDbError(error))}`);
   }
 
   revalidatePath("/parent/enrolment");
@@ -187,7 +187,7 @@ export async function submitChildContactChange(formData: FormData) {
     notes: field(formData, "notes"),
   });
 
-  if (error) redirect(`/parent/enrolment?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/parent/enrolment?error=${encodeURIComponent(friendlyDbError(error))}`);
 
   revalidatePath("/parent/enrolment");
   redirect("/parent/enrolment?message=Contact change submitted for review");

@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import type { SessionPreference, WaitingListStatus } from "@/lib/types/database.types";
-import { ensureSaved, failBack } from "@/lib/actionError";
+import { ensureSaved, failBack, friendlyDbError } from "@/lib/actionError";
 
 export async function addEnquiry(formData: FormData) {
   const supabase = await createClient();
@@ -26,7 +26,7 @@ export async function addEnquiry(formData: FormData) {
     enquiry_date: (formData.get("enquiry_date") as string) || undefined,
   });
 
-  if (error) redirect(`/waiting-list?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/waiting-list?error=${encodeURIComponent(friendlyDbError(error))}`);
 
   revalidatePath("/waiting-list");
   redirect("/waiting-list");
