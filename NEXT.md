@@ -2,13 +2,22 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Two-step login (2026-12-09)
+Follow-up from the break-it pass (the one competitor gap left). Migration 0085 live, deployed, `playwright/qa-mfa.script.js` 23/23 on production (it generates real authenticator codes, no phone needed).
+- **Everyone:** `/security` (menu "Two-step login", family header "Security"): scan QR / type key, confirm a code, move to a new phone, turn off. Login then asks for the code at `/mfa`.
+- **Directors must have it** (`services.require_director_mfa`, default on; demo centres never; switched off for TEST / QA Test Centre A/B so automated tests can log in). They're sent to `/security?required=1` and can't turn it off.
+- **Enforced in the database:** RESTRICTIVE policy "Two-step login completed" (`mfa_ok()`) on every public table and on storage. A password-only session for someone with an authenticator gets no rows through the public API. **Rule: every new table needs this policy too** (copy the loop from 0085); check with the query in the 0085 header idea: no public table without it.
+- **Lost phone:** Director resets staff/2IC (2IC resets staff) on the Staff page, which also shows who has it on; logged in the audit log. Directors: platform owner at `/owner/two-step` after checking identity by phone.
+- Families now land on `/parent` after login (address bar used to say `/dashboard`).
+- **Optional for Dan:** turn on Supabase's "factor added/removed" notification emails (Auth → Emails) so people hear if someone changes their two-step login. Needs working email first.
+
 ## ✅ Break-it pass: attacked as outsiders, other centres, staff and parents (2026-12-09)
 Dan asked to try to break the app in every way and compare its integrity with competitors. Commit 2e2f8fe, migrations 0080–0084 live, deployed and re-checked on production.
 - **How:** `playwright/qa-attack.script.js` signs in as a brand-new outsider (made and deleted by the script), another centre's Director and a signed-out visitor, then reads every table (97), calls every function a signed-in user can call, tries inserts/updates as the TEST centre, and lists/downloads storage. `playwright/qa-escalate.script.js` tries staff self-promotion, audit-log tampering, timesheet edits, parent access to other families, etc. Both now pass (18/18, 27/27).
 - **No cross-centre data leak found.** No table, function or bucket let anyone see or change another centre's children, families, staff or fees.
 - **Fixed (real):** login/sign-up `?next=` open redirect (phishing: log in, land on a fake site) → `src/lib/safePath.ts` on every return address; educators could rewrite their own sign-in times or add past-day sign-ins (timesheet/ratio fraud) → trigger `guard_staff_attendance`, only Director/2IC correct times; any educator could add/resize/delete rooms → 2IC+; CSV exports ran formulas typed into names/notes → `src/lib/csv.ts`; kiosk could not sign in a child reported absent who then arrived (button did nothing); offline kiosk taps were stamped with the reconnect time → original tap time (same day, not future); "not authorised to collect" match now ignores case/spacing/punctuation; sleep checks and health plans deletable at any age, and deleting a signed permission slip wiped families' authorisations → retention locks; `rp_eligible` answered about anyone anywhere; public logo bucket listed every centre's folder; parent reasons/notes capped at 1,000 chars, repeat casual-day requests merge, Sydney "today" in those functions; AI prompt capped at 200k chars; exports max 400 days; demo sign-ups capped at 60/hour overall (per-IP limit already could not be faked); poster photos limited to 10 MB images.
 - **Checked and fine:** staff can't promote themselves, tick RP, invite a Director, edit settings, touch the audit log or attendance history, add credits, create invoices; parents can't re-point links, report another child absent, edit records or post to the wall; no `dangerouslySetInnerHTML`; every API route needs login or a secret; departed families lose access 14 days after enrolment ends (daily cron).
-- **Not done / ideas:** two-factor login (Supabase TOTP is free; Brightwheel only added it after public pressure) — worth doing before outside centres; observations can still be deleted by any educator (Reg 74 documentation; competitors allow it too).
+- **Not done / ideas:** ~~two-factor login~~ (done, see above); observations can still be deleted by any educator (Reg 74 documentation; competitors allow it too).
 
 ## ✅ Whole-app review: security, accessibility, time zones, speed (2026-12-09)
 Dan asked to keep reviewing every aspect from every standpoint.
