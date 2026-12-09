@@ -3274,6 +3274,14 @@ export interface Database {
         Args: { _owner_user_id: string; _user: string };
         Returns: boolean;
       };
+      record_incident_parent_notified: {
+        Args: { _report_id: string; _method: string };
+        Returns: undefined;
+      };
+      record_incident_parent_ack: {
+        Args: { _report_id: string; _name: string; _method: string };
+        Returns: undefined;
+      };
       staff_barred_on: {
         Args: { _owner_user_id: string; _user: string; _date: string };
         Returns: boolean;

@@ -200,14 +200,9 @@ export async function notifyParentOfIncident(formData: FormData): Promise<{ erro
   const { error: insertError } = await supabase.from("parent_notifications").insert(notifications);
   if (insertError) return { error: friendlyDbError(insertError) };
 
-  // Mark the incident as parent-notified
-  await ensureSaved(await supabase
-    .from("child_incident_reports")
-    .update({
-      parent_notified_at: new Date().toISOString(),
-      parent_notification_method: method,
-    })
-    .eq("id", incidentId).select("id"), { expectRows: true });
+  // Mark the incident as parent-notified (any educator on shift may, not
+  // only the author: migration 0087).
+  await ensureSaved(await supabase.rpc("record_incident_parent_notified", { _report_id: incidentId, _method: method }));
 
   revalidatePath("/incident-reports");
   return { count: links.length };
@@ -228,7 +223,7 @@ export async function directorCountersignIncident(formData: FormData): Promise<v
 
   if (!id || !typedName) redirect("/incident-reports");
 
-  await supabase
+  await ensureSaved(await supabase
     .from(table as "child_incident_reports")
     .update({
       director_signed_by: user.id,
@@ -236,7 +231,7 @@ export async function directorCountersignIncident(formData: FormData): Promise<v
       director_typed_name: typedName,
       director_notes: notes,
     })
-    .eq("id", id);
+    .eq("id", id).select("id"), { expectRows: true });
 
   revalidatePath("/incident-reports");
   redirect("/incident-reports");
@@ -253,14 +248,7 @@ export async function recordParentAcknowledgement(formData: FormData): Promise<v
 
   if (!id || !parentName || !method) redirect("/incident-reports");
 
-  await ensureSaved(await supabase
-    .from("child_incident_reports")
-    .update({
-      parent_acknowledged_at: new Date().toISOString(),
-      parent_acknowledged_by_name: parentName,
-      parent_acknowledgement_method: method,
-    })
-    .eq("id", id).select("id"), { expectRows: true });
+  await ensureSaved(await supabase.rpc("record_incident_parent_ack", { _report_id: id, _name: parentName, _method: method }));
 
   revalidatePath("/incident-reports");
   redirect("/incident-reports");
