@@ -3,6 +3,7 @@ import { Nunito, Fredoka } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import PwaRegister from "@/components/PwaRegister";
 import InstallPrompt from "@/components/InstallPrompt";
+import DoubleSubmitGuard from "@/components/DoubleSubmitGuard";
 import "./globals.css";
 
 const nunito = Nunito({
@@ -71,6 +72,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-cream text-ink">
         {children}
         <PwaRegister />
+        <DoubleSubmitGuard />
         <InstallPrompt />
         {/* The analytics script is only served by Vercel. Locally (the test
             suite's production build) the request gets an HTML page back and

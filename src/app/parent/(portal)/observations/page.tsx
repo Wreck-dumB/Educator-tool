@@ -14,15 +14,14 @@ export default async function ParentObservationsPage() {
   );
 
   // Collect all photo paths and resolve signed URLs in one pass
-  const photoPaths = observationsByChild
-    .flatMap(({ observations }) => observations)
-    .filter((o) => o.photo_url)
-    .map((o) => o.photo_url as string);
+  const photos = observationsByChild.flatMap(({ child, observations }) =>
+    observations.filter((o) => o.photo_url).map((o) => ({ path: o.photo_url as string, owner: child.owner_user_id })),
+  );
 
   const photoUrlMap = new Map<string, string>();
   await Promise.all(
-    photoPaths.map(async (path) => {
-      const url = await getSignedFamilyPhotoUrl(path);
+    photos.map(async ({ path, owner }) => {
+      const url = await getSignedFamilyPhotoUrl(path, owner);
       if (url) photoUrlMap.set(path, url);
     }),
   );

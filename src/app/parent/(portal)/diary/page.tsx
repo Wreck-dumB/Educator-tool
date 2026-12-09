@@ -151,7 +151,7 @@ export default async function ParentDiaryPage({
     observations
       .filter((o) => o.photo_url)
       .map(async (o) => {
-        const url = await getSignedFamilyPhotoUrl(o.photo_url!);
+        const url = await getSignedFamilyPhotoUrl(o.photo_url!, selectedChild.owner_user_id);
         if (url) photoUrls.set(o.id, url);
       }),
   );

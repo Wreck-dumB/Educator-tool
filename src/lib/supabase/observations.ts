@@ -20,7 +20,14 @@ export async function getSignedPhotoUrl(path: string): Promise<string | null> {
  * getSharedObservationsForParent() results: that RPC is what proves the
  * caller is a linked parent of a child the observation was shared for.
  */
-export async function getSignedFamilyPhotoUrl(path: string): Promise<string | null> {
+/**
+ * Signs a shared observation photo for a family with the admin key (families
+ * have no storage access of their own). `ownerUserId` is the child's centre:
+ * the photo must sit in that centre's folder, so a path typed into an
+ * observation can never be used to open another centre's photo.
+ */
+export async function getSignedFamilyPhotoUrl(path: string, ownerUserId: string): Promise<string | null> {
+  if (!ownerUserId || !path.startsWith(`${ownerUserId}/`) || path.includes("..")) return null;
   try {
     const admin = createAdminClient();
     const { data } = await admin.storage.from("observation-photos").createSignedUrl(path, 3600);

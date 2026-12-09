@@ -80,7 +80,8 @@ export async function logObservation(formData: FormData) {
   }
   if (photo && photo.size > 0 && photoDeviceId) {
     const ext = photo.type === "image/png" ? "png" : photo.type === "image/webp" ? "webp" : "jpg";
-    const path = `${ownerUserId}/${Date.now()}.${ext}`;
+    // Random name: a timestamp could be guessed from when the observation was made.
+    const path = `${ownerUserId}/${crypto.randomUUID()}.${ext}`;
     const arrayBuffer = await photo.arrayBuffer();
     const { error: uploadError } = await supabase.storage
       .from("observation-photos")
