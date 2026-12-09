@@ -11,13 +11,6 @@ Dan can't spend money yet (domain, Resend email and Supabase backups wait on cas
 - **Decision to confirm with Dan:** any Staff member on shift can read and reply to family messages (like Xplor/Storypark). Make it 2IC-only if he prefers.
 - **Next testing ideas:** client-side tools (kiosk, roster drag, meal planner, poster editor) and AI tools on the local $0 proxy.
 
-## ✅ The whole team can work with families, not just the Director (2026-12-09)
-A form-by-form test (every staff and family form filled and saved as Director, Staff and Parent) found four tables still using the old one-educator rules.
-- **Fixed (migration 0086, live):** when Staff or 2IC signed a child out, shared an observation, sent a notice or reported an incident, **no family was told** (the parent lookup came back empty). Staff couldn't post on the Community Wall, and the staff inbox was empty for everyone but the Director.
-- Now: Staff on shift see family links and messages, reply to families and post on the wall. 2IC and Director also invite families, remove access and approve/reject wall posts. A staff member who is also a parent never sees their own family's thread in the staff inbox. Messages can no longer be edited after sending (a parent could previously rewrite a centre message).
-- Database errors now show in plain English everywhere (`friendlyDbError` in `src/lib/actionError.ts`).
-- Test: `playwright/qa-forms.script.js <director|staff|parent>`; remove its test data with `node playwright/qa-forms-cleanup.mjs <sinceISO> --apply`.
-
 ## ✅ Every save now says when it didn't work (2026-12-09)
 Dan asked for another pass to find weak sections so every feature runs smoothly. Earlier passes today covered security, access, time zones and navigation, so this one checked whether saves and deletes really work.
 - **Database vs code:** every table, column and database function the code uses exists on the live database (automated scan of all 475 source files). No broken features from mismatched names.
