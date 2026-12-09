@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { getCurrentServiceDeviceId } from "@/lib/devices";
+import { safePath } from "@/lib/safePath";
 
 // returnTo can already carry its own query string (e.g. the program Today
 // view's `?date=`), so a naive `${returnTo}?error=...` would produce a
@@ -27,7 +28,7 @@ export async function logObservation(formData: FormData) {
   const programEntryId = (formData.get("program_entry_id") as string) || null;
   const noteText = (formData.get("note_text") as string)?.trim();
   const eylfCodes = formData.getAll("eylf_codes") as string[];
-  const returnTo = (formData.get("return_to") as string) || "/observations";
+  const returnTo = safePath(formData.get("return_to"), "/observations");
   const photo = formData.get("photo") as File | null;
   const observationType = (formData.get("observation_type") as string) || "anecdotal";
   const observationTitle = (formData.get("observation_title") as string)?.trim() || null;
@@ -209,7 +210,7 @@ export async function shareObservation(formData: FormData) {
   }
 
   revalidatePath("/observations");
-  const returnTo = (formData.get("return_to") as string) || "/observations";
+  const returnTo = safePath(formData.get("return_to"), "/observations");
   redirect(returnTo);
 }
 

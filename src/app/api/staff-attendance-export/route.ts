@@ -2,17 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { getMyStaffRole } from "@/lib/supabase/staff";
-
-function csvRow(cells: (string | number | null | undefined)[]): string {
-  return cells
-    .map((c) => {
-      const s = c == null ? "" : String(c);
-      return s.includes(",") || s.includes('"') || s.includes("\n")
-        ? `"${s.replace(/"/g, '""')}"`
-        : s;
-    })
-    .join(",");
-}
+import { csvRow, exportRangeTooLong, MAX_EXPORT_DAYS } from "@/lib/csv";
 
 function aestTime(isoStr: string | null): string {
   if (!isoStr) return "";
@@ -47,6 +37,9 @@ export async function GET(request: Request) {
 
   if (from > to) {
     return NextResponse.json({ error: "from must be before to" }, { status: 400 });
+  }
+  if (exportRangeTooLong(from, to)) {
+    return NextResponse.json({ error: `Export at most ${MAX_EXPORT_DAYS} days at a time` }, { status: 400 });
   }
 
   const { data: service } = await supabase.from("services").select("id, name").maybeSingle();

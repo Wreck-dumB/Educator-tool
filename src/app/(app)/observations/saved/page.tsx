@@ -8,6 +8,7 @@ import { addFollowUp } from "@/app/(app)/follow-ups/actions";
 import { cardClass, errorBannerClass, inputClass } from "@/lib/ui";
 import SuggestForHomeButton from "@/components/SuggestForHomeButton";
 import { todayInCentre } from "@/lib/dates";
+import { safePath } from "@/lib/safePath";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Saved · Observations · DR. SparkPlay" };
@@ -18,7 +19,7 @@ export default async function ObservationSavedPage({
   searchParams: Promise<{ obs?: string; activity?: string; from?: string; error?: string }>;
 }) {
   const { obs, activity: activityId, from: fromRaw, error } = await searchParams;
-  const fromUrl = fromRaw ? decodeURIComponent(fromRaw) : "/observations";
+  const fromUrl = safePath(fromRaw ? decodeURIComponent(fromRaw) : "", "/observations");
   const obsIds = (obs ?? "").split(",").filter(Boolean);
 
   if (obsIds.length === 0) redirect("/observations");

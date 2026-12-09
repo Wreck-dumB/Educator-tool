@@ -29,7 +29,15 @@ export function scrubPII(text: string): string {
     .replace(/\b\d(?:[\s-]?\d){8,}\b/g, "[number removed]");
 }
 
+/** Hard ceiling on what one request may send to the model (~50k tokens), so a
+ * forged request with megabytes of text can't run up the AI bill. */
+const MAX_PROMPT_CHARS = 200_000;
+
 function scrubMessages(messages: ChatMessage[]): ChatMessage[] {
+  const total = messages.reduce((n, m) => n + (typeof m.content === "string" ? m.content.length : 0), 0);
+  if (total > MAX_PROMPT_CHARS) {
+    throw new Error("AI_INPUT_TOO_LONG: that's more text than one request can take. Please shorten it and try again.");
+  }
   return messages.map((m) => (m.role === "user" ? { ...m, content: scrubPII(m.content) } : m));
 }
 

@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { encryptField } from "@/lib/encryption";
+import { safePath } from "@/lib/safePath";
 
 export async function createChild(formData: FormData) {
   const supabase = await createClient();
@@ -301,7 +302,7 @@ export async function updateChildInterests(formData: FormData) {
 
   const childId = formData.get("child_id") as string;
   const interests = (formData.get("interests") as string)?.trim() || null;
-  const returnTo = (formData.get("return_to") as string) || "/observations";
+  const returnTo = safePath(formData.get("return_to"), "/observations");
 
   await supabase.from("children").update({ current_interests: interests }).eq("id", childId);
 

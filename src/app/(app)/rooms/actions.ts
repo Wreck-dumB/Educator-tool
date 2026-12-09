@@ -4,8 +4,16 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
+import { getMyStaffRole } from "@/lib/supabase/staff";
+
+/** Room setup (add, rename, delete) is for the Director and 2IC. */
+async function requireRoomManager() {
+  const role = await getMyStaffRole();
+  if (role !== "director" && role !== "2ic") redirect("/rooms?error=Only the Director or 2IC can set up rooms");
+}
 
 export async function createRoom(formData: FormData) {
+  await requireRoomManager();
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
@@ -34,6 +42,7 @@ export async function createRoom(formData: FormData) {
 }
 
 export async function renameRoom(formData: FormData) {
+  await requireRoomManager();
   const supabase = await createClient();
   const id = formData.get("id") as string;
   const name = (formData.get("name") as string)?.trim();
@@ -47,6 +56,7 @@ export async function renameRoom(formData: FormData) {
 }
 
 export async function deleteRoom(formData: FormData) {
+  await requireRoomManager();
   const supabase = await createClient();
   const id = formData.get("id") as string;
 

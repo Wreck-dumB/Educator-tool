@@ -20,6 +20,10 @@ export async function POST(request: Request) {
   if (await isRateLimited(`demo-start:${ip}`, 5, 60 * 60 * 1000)) {
     return errorRedirect(request, "Too many demo requests from this network. Try again in an hour.");
   }
+  // Overall ceiling too, so a botnet with many addresses can't mass-create accounts.
+  if (await isRateLimited("demo-start:all", 60, 60 * 60 * 1000)) {
+    return errorRedirect(request, "The demo is very busy right now. Please try again in a little while.");
+  }
 
   let admin;
   try {

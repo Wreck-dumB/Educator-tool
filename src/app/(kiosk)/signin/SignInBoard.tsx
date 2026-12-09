@@ -429,8 +429,8 @@ export default function SignInBoard({ children, staff, visitors, currentUserId, 
       for (const action of queue) {
         try {
           switch (action.type) {
-            case "signInChild": await signInChild(action.childId, action.info); break;
-            case "signOutChild": await signOutChild(action.childId, action.info); break;
+            case "signInChild": await signInChild(action.childId, action.info, action.ts); break;
+            case "signOutChild": await signOutChild(action.childId, action.info, action.ts); break;
             case "signInStaff": await signInStaff(); break;
             case "signOutStaff": await signOutStaff(action.staffUserId); break;
             case "addVisitor": await addVisitor(action.name, action.company, action.reason); break;

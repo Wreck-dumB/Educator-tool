@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getChildren } from "@/lib/supabase/children";
 import { getSleepForDate } from "@/lib/supabase/dailyCare";
-import { cardClass, inputClass, primaryButtonClass } from "@/lib/ui";
+import { cardClass, errorBannerClass, inputClass, primaryButtonClass } from "@/lib/ui";
 import { addSleepRecord, updateSleepEnd, deleteSleepRecord } from "./actions";
 import { todayInCentre } from "@/lib/dates";
 
@@ -14,9 +14,9 @@ function todayLocal() {
 export default async function SleepPage({
   searchParams,
 }: {
-  searchParams: Promise<{ date?: string }>;
+  searchParams: Promise<{ date?: string; error?: string }>;
 }) {
-  const { date: rawDate } = await searchParams;
+  const { date: rawDate, error } = await searchParams;
   const date = /^\d{4}-\d{2}-\d{2}$/.test(rawDate ?? "") ? rawDate! : todayLocal();
   const isToday = date === todayLocal();
 
@@ -35,6 +35,7 @@ export default async function SleepPage({
         <h1 className="font-display text-3xl font-semibold text-coral-dark">Sleep Chart</h1>
         <p className="mt-1 text-sm text-ink/70">Record sleep and rest periods for each child.</p>
       </div>
+      {error && <p role="alert" className={errorBannerClass}>{error}</p>}
 
       {/* Date picker */}
       <div className={`mt-5 flex items-center gap-3 p-4 ${cardClass} print:hidden`}>

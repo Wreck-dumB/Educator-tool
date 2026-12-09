@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
+import { safePath } from "@/lib/safePath";
 
 export async function addFollowUp(formData: FormData) {
   const supabase = await createClient();
@@ -15,7 +16,7 @@ export async function addFollowUp(formData: FormData) {
   const childId = formData.get("child_id") as string;
   const note = (formData.get("note") as string)?.trim();
   const observationId = (formData.get("observation_id") as string) || null;
-  const returnTo = (formData.get("return_to") as string) || "/follow-ups";
+  const returnTo = safePath(formData.get("return_to"), "/follow-ups");
 
   if (!childId || !note) redirect(returnTo);
 
@@ -41,7 +42,7 @@ export async function markFollowUpDone(formData: FormData) {
   if (!user) redirect("/login");
 
   const id = formData.get("id") as string;
-  const returnTo = (formData.get("return_to") as string) || "/follow-ups";
+  const returnTo = safePath(formData.get("return_to"), "/follow-ups");
 
   await supabase
     .from("child_follow_ups")

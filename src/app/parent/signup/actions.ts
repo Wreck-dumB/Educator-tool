@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { safePath } from "@/lib/safePath";
 
 export async function parentSignup(formData: FormData) {
   const supabase = await createClient();
@@ -9,7 +10,7 @@ export async function parentSignup(formData: FormData) {
   const email = formData.get("email") as string;
   const password = formData.get("password") as string;
   const displayName = (formData.get("display_name") as string)?.trim();
-  const next = (formData.get("next") as string) || "/parent";
+  const next = safePath(formData.get("next"), "/parent");
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
   if (!displayName) {

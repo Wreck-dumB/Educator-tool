@@ -6,6 +6,7 @@ import { getChildIncidentReports } from "@/lib/supabase/incidents";
 import { cardClass, inputClass, primaryButtonClass, errorBannerClass } from "@/lib/ui";
 import { createRoom, renameRoom, deleteRoom, assignChildToRoom } from "./actions";
 import ConfirmDeleteButton from "@/components/ConfirmDeleteButton";
+import { getMyStaffRole } from "@/lib/supabase/staff";
 
 export const metadata: Metadata = { title: "Rooms · DR. SparkPlay" };
 
@@ -15,7 +16,9 @@ export default async function RoomsPage({
   searchParams: Promise<{ error?: string }>;
 }) {
   const { error } = await searchParams;
-  const [rooms, children, allIncidents] = await Promise.all([getRooms(), getChildren(), getChildIncidentReports()]);
+  const [rooms, children, allIncidents, role] = await Promise.all([getRooms(), getChildren(), getChildIncidentReports(), getMyStaffRole()]);
+  // Setting up rooms is for the Director and 2IC; educators move children between rooms.
+  const canManageRooms = role === "director" || role === "2ic";
 
   // eslint-disable-next-line react-hooks/purity
   const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
@@ -48,6 +51,7 @@ export default async function RoomsPage({
       {error && <p className={errorBannerClass}>{error}</p>}
 
       {/* Create new room */}
+      {canManageRooms && (
       <div className={`mt-6 p-5 ${cardClass}`}>
         <h2 className="font-display text-sm font-semibold text-ink">Add a room</h2>
         <form action={createRoom} className="mt-3 flex gap-2">
@@ -64,10 +68,11 @@ export default async function RoomsPage({
           </button>
         </form>
       </div>
+      )}
 
       {/* Room list */}
       {rooms.length === 0 ? (
-        <p className="mt-4 text-sm text-ink/70">No rooms yet — add one above.</p>
+        <p className="mt-4 text-sm text-ink/70">{canManageRooms ? "No rooms yet — add one above." : "No rooms yet. The Director or 2IC sets them up."}</p>
       ) : (
         <div className="mt-4 space-y-4">
           {rooms.map((room) => {
@@ -76,6 +81,7 @@ export default async function RoomsPage({
               <div key={room.id} className={cardClass}>
                 {/* Room header */}
                 <div className="flex items-center gap-3 border-b border-coral-light px-4 py-3">
+                  {canManageRooms ? (
                   <form action={renameRoom} className="flex flex-1 items-center gap-2">
                     <input type="hidden" name="id" value={room.id} />
                     <input
@@ -89,12 +95,16 @@ export default async function RoomsPage({
                       Save
                     </button>
                   </form>
+                  ) : (
+                    <h2 className="flex-1 text-sm font-semibold text-ink">{room.name}</h2>
+                  )}
                   <Link
                     href={`/rooms/${room.id}/daily-report`}
                     className="text-xs font-medium text-sage-dark hover:underline"
                   >
                     Daily report
                   </Link>
+                  {canManageRooms && (
                   <form action={deleteRoom}>
                     <input type="hidden" name="id" value={room.id} />
                     <ConfirmDeleteButton
@@ -102,6 +112,7 @@ export default async function RoomsPage({
                       className="text-xs text-coral-dark hover:underline"
                     />
                   </form>
+                  )}
                 </div>
 
                 {/* Children in this room */}

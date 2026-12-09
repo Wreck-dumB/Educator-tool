@@ -18,7 +18,21 @@ async function blockedCollector(supabase: Awaited<ReturnType<typeof createClient
     .select("full_name")
     .eq("child_id", childId)
     .eq("is_not_authorised_to_collect", true);
-  return (data ?? []).some((c) => c.full_name.trim().toLowerCase() === name.trim().toLowerCase());
+  // Compare loosely: "john  smith", "John Smith." and "JOHN SMITH" are the same person.
+  const norm = (v: string) => v.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  return (data ?? []).some((c) => norm(c.full_name) === norm(name));
+}
+
+/**
+ * When the tap actually happened. The kiosk queues taps while offline and
+ * sends them later, so it passes the original time; it is used only if it is
+ * earlier today (Sydney) and not in the future, otherwise "now".
+ */
+function tapTime(at?: number): string {
+  const now = Date.now();
+  if (typeof at !== "number" || !Number.isFinite(at) || at > now + 60_000 || now - at > 12 * 3600_000) return new Date(now).toISOString();
+  const day = (t: number) => new Date(t).toLocaleDateString("en-CA", { timeZone: "Australia/Sydney" });
+  return day(at) === day(now) ? new Date(Math.min(at, now)).toISOString() : new Date(now).toISOString();
 }
 
 function todayDate(): string {
@@ -27,7 +41,7 @@ function todayDate(): string {
 
 // ── Children ──────────────────────────────────────────────────────────────────
 
-export async function signInChild(childId: string, info?: HandoverInfo): Promise<{ error?: string }> {
+export async function signInChild(childId: string, info?: HandoverInfo, at?: number): Promise<{ error?: string }> {
   const supabase = await createClient();
   const ownerUserId = await getMyServiceOwnerId();
   if (!ownerUserId) return { error: "No active service" };
@@ -62,17 +76,19 @@ export async function signInChild(childId: string, info?: HandoverInfo): Promise
       child_id: childId,
       date,
       status: "signed_in",
-      signed_in_at: new Date().toISOString(),
+      signed_in_at: tapTime(at),
       signed_in_by: signedInBy,
       ...inExtra,
     });
     if (error) return { error: "Couldn't sign this child in. Please try again." };
-  } else if (existing.status === "signed_out") {
+  } else if (existing.status === "signed_out" || existing.status === "absent") {
+    // "absent" too: a child the family reported away can still turn up, and
+    // must then be on the roll (ratios, evacuation headcount).
     const { error } = await supabase
       .from("attendance_records")
       .update({
         status: "signed_in",
-        signed_in_at: new Date().toISOString(),
+        signed_in_at: tapTime(at),
         signed_in_by: signedInBy,
         ...inExtra,
         signed_out_at: null,
@@ -90,7 +106,7 @@ export async function signInChild(childId: string, info?: HandoverInfo): Promise
   return {};
 }
 
-export async function signOutChild(childId: string, info?: HandoverInfo): Promise<{ error?: string }> {
+export async function signOutChild(childId: string, info?: HandoverInfo, at?: number): Promise<{ error?: string }> {
   const supabase = await createClient();
   const ownerUserId = await getMyServiceOwnerId();
   if (!ownerUserId) return { error: "No active service" };
@@ -126,13 +142,15 @@ export async function signOutChild(childId: string, info?: HandoverInfo): Promis
       .from("attendance_records")
       .update({
         status: "signed_out",
-        signed_out_at: new Date().toISOString(),
+        signed_out_at: tapTime(at),
         signed_out_by: signedOutBy,
         signed_out_signature: cleanSignature(info?.signature),
         signed_out_relationship: info?.relationship ?? null,
       })
       .eq("id", existing.id);
     if (error) return { error: "Couldn't sign this child out. Please try again." };
+  } else if (existing?.status !== "signed_out") {
+    return { error: "This child isn't signed in today, so there's nothing to sign out." };
   }
 
   revalidatePath("/signin");
@@ -169,7 +187,10 @@ export async function signInStaff(): Promise<{ error?: string }> {
     { onConflict: "owner_user_id,user_id,date" }
   );
 
-  if (error) return { error: error.message };
+  if (error) {
+    if (/cannot change a sign-in time/i.test(error.message)) return { error: "You're already signed in for today." };
+    return { error: error.message };
+  }
 
   revalidatePath("/signin");
   revalidatePath("/onsite");

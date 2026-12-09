@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 
@@ -43,7 +44,9 @@ export async function deleteSleepRecord(formData: FormData) {
   const id = formData.get("id") as string;
   const date = formData.get("date") as string;
 
-  await supabase.from("daily_sleep").delete().eq("id", id);
+  const { error } = await supabase.from("daily_sleep").delete().eq("id", id);
+  // Sleep checks older than a day are kept by law; say so instead of failing silently.
+  if (error) redirect(`/sleep?date=${encodeURIComponent(date)}&error=${encodeURIComponent(error.message)}`);
 
   revalidatePath(`/sleep?date=${date}`);
 }
