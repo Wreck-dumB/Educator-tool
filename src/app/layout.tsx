@@ -72,7 +72,10 @@ export default function RootLayout({
         {children}
         <PwaRegister />
         <InstallPrompt />
-        <Analytics />
+        {/* The analytics script is only served by Vercel. Locally (the test
+            suite's production build) the request gets an HTML page back and
+            the browser throws "Unexpected token '<'", which Sentry emailed. */}
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );
