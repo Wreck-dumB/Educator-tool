@@ -3129,7 +3129,7 @@ export interface Database {
           id: string;
           owner_user_id: string;
           recipient_user_id: string;
-          type: "material_order_alert" | "birthday_reminder" | "immunisation_overdue" | "broadcast_message";
+          type: "material_order_alert" | "birthday_reminder" | "immunisation_overdue" | "broadcast_message" | "discussion_raised" | "discussion_decided";
           title: string;
           body: string | null;
           href: string | null;
@@ -3140,7 +3140,7 @@ export interface Database {
           id?: string;
           owner_user_id: string;
           recipient_user_id: string;
-          type: "material_order_alert" | "birthday_reminder" | "immunisation_overdue" | "broadcast_message";
+          type: "material_order_alert" | "birthday_reminder" | "immunisation_overdue" | "broadcast_message" | "discussion_raised" | "discussion_decided";
           title: string;
           body?: string | null;
           href?: string | null;
@@ -3386,6 +3386,14 @@ export interface Database {
       record_incident_parent_ack: {
         Args: { _report_id: string; _name: string; _method: string };
         Returns: undefined;
+      };
+      notify_team_of_proposal: {
+        Args: { _proposal_id: string };
+        Returns: number;
+      };
+      notify_proposal_decided: {
+        Args: { _proposal_id: string };
+        Returns: number;
       };
       staff_barred_on: {
         Args: { _owner_user_id: string; _user: string; _date: string };

@@ -7,7 +7,7 @@ import { cardClass } from "@/lib/ui";
 import PrintButton from "@/components/PrintButton";
 import QipGeneratorForm from "./QipGeneratorForm";
 import StatusSelect from "./StatusSelect";
-import { deleteQipItem, updateQipContextNotes } from "./actions";
+import { deleteQipItem, updateQipContextNotes, updateQipItemText } from "./actions";
 import { raiseQipDiscussion } from "../discussions/actions";
 import { getOpenDiscussionCount } from "@/lib/supabase/discussions";
 import { inputClass } from "@/lib/ui";
@@ -263,6 +263,44 @@ export default async function QipPage() {
                             <span className="rounded-full bg-sage-light px-2 py-0.5 text-xs font-medium text-sage-dark">
                               Strength
                             </span>
+                          )}
+                          {canManage && (
+                            <details className="text-right">
+                              <summary className="cursor-pointer text-xs text-coral-dark hover:underline">Edit</summary>
+                              <form action={updateQipItemText} className="mt-1 w-72 space-y-1 text-left">
+                                <input type="hidden" name="item_id" value={item.id} />
+                                <label className="block text-xs text-ink/70">
+                                  Description
+                                  <textarea name="description" required rows={3} maxLength={2000} defaultValue={item.description} className={inputClass} />
+                                </label>
+                                {item.item_type === "improvement" && (
+                                  <>
+                                    <label className="block text-xs text-ink/70">
+                                      Priority
+                                      <select name="priority" defaultValue={item.priority ?? ""} className={inputClass}>
+                                        <option value="">Not set</option>
+                                        <option value="low">Low</option>
+                                        <option value="medium">Medium</option>
+                                        <option value="high">High</option>
+                                      </select>
+                                    </label>
+                                    <label className="block text-xs text-ink/70">
+                                      How we&apos;ll know
+                                      <input name="success_measure" maxLength={1000} defaultValue={item.success_measure ?? ""} className={inputClass} />
+                                    </label>
+                                    <label className="block text-xs text-ink/70">
+                                      Timeframe
+                                      <input name="timeframe" maxLength={200} defaultValue={item.timeframe ?? ""} className={inputClass} />
+                                    </label>
+                                    <label className="block text-xs text-ink/70">
+                                      Steps (one per line)
+                                      <textarea name="steps" rows={3} defaultValue={item.steps.join("\n")} className={inputClass} />
+                                    </label>
+                                  </>
+                                )}
+                                <button className="rounded-full bg-coral-dark px-3 py-1 text-xs font-semibold text-white">Save</button>
+                              </form>
+                            </details>
                           )}
                           <details className="text-right">
                             <summary className="cursor-pointer text-xs text-coral-dark hover:underline">Suggest a change</summary>

@@ -7,6 +7,7 @@ import { applyPolicySnapshot } from "@/lib/supabase/policyChanges";
 import { cleanSnapshot } from "@/lib/policyEdits";
 import { ensureSaved, failBack, friendlyDbError } from "@/lib/actionError";
 import type { ChangeProposalKind } from "@/lib/types/database.types";
+import { notifyProposalDecided, notifyTeamOfProposal } from "@/lib/supabase/staffNotifications";
 
 function back(id: string, msg?: string, ok?: string): never {
   const q = msg ? `?error=${encodeURIComponent(msg)}` : ok ? `?ok=${encodeURIComponent(ok)}` : "";
@@ -39,6 +40,7 @@ export async function raiseQipDiscussion(formData: FormData) {
     .select("id")
     .single();
   if (error || !data) return failBack(friendlyDbError(error), "/qip");
+  await notifyTeamOfProposal(data.id);
   revalidatePath("/discussions");
   revalidatePath("/qip");
   redirect(`/discussions/${data.id}?ok=${encodeURIComponent("Raised for discussion. The team can now add comments.")}`);
@@ -123,6 +125,7 @@ export async function decideProposal(formData: FormData) {
 
   const r = await ctx.supabase.from("change_proposals").update({ status: decision, decision_note: note }).eq("id", id).eq("status", "open").select("id");
   if (r.error || !r.data?.length) back(id, r.error ? friendlyDbError(r.error) : "Couldn't record the decision.");
+  await notifyProposalDecided(id);
   revalidatePath("/discussions");
   revalidatePath("/qip");
   back(id, undefined, doneMsg);

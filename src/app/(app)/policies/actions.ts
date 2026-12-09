@@ -180,6 +180,8 @@ export async function proposePolicyEdits(
     .select("id")
     .single();
   if (error || !data) return { error: friendlyDbError(error) };
+  const { notifyTeamOfProposal } = await import("@/lib/supabase/staffNotifications");
+  await notifyTeamOfProposal(data.id);
   revalidatePath("/discussions");
   revalidatePath(`/policies/${policyId}`);
   return { id: data.id };

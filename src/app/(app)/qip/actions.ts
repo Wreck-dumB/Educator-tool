@@ -116,7 +116,7 @@ export async function saveQipCheckin(formData: FormData) {
   const toDiscuss = [1, 2, 3, 4, 5, 6, 7].filter((qa) => formData.get(`qa_${qa}_discuss`) === "on");
   if (toDiscuss.length > 0) {
     const byQa = new Map(responses.map((r) => [r.qa, r]));
-    await ensureSaved(await supabase.from("change_proposals").insert(
+    const raisedRes = await supabase.from("change_proposals").insert(
       toDiscuss.map((qa) => {
         const r = byQa.get(qa);
         return {
@@ -128,7 +128,11 @@ export async function saveQipCheckin(formData: FormData) {
           details: (r?.notes || overallNotes || QA_QUESTIONS[qa]).slice(0, 5000),
         };
       }),
-    ));
+    ).select("id");
+    await ensureSaved(raisedRes);
+    const raised = raisedRes.data;
+    const { notifyTeamOfProposal } = await import("@/lib/supabase/staffNotifications");
+    for (const row of raised ?? []) await notifyTeamOfProposal(row.id);
     revalidatePath("/discussions");
   }
 
@@ -150,5 +154,39 @@ export async function updateQipContextNotes(formData: FormData) {
     .update({ context_notes: contextNotes, updated_at: new Date().toISOString() })
     .eq("id", qipId).select("id"), { expectRows: true });
 
+  revalidatePath("/qip");
+}
+
+/** Director/2IC: change a QIP item's wording (RLS also limits updates to 2IC+). */
+export async function updateQipItemText(formData: FormData) {
+  const supabase = await createClient();
+  const itemId = formData.get("item_id") as string;
+  const description = ((formData.get("description") as string) ?? "").trim().slice(0, 2000);
+  if (!description) {
+    const { failBack } = await import("@/lib/actionError");
+    return failBack("The description can't be empty.", "/qip");
+  }
+  const priority = formData.get("priority") as string;
+  const steps = ((formData.get("steps") as string) ?? "")
+    .split(/\r?\n/)
+    .map((x) => x.replace(/^\s*(?:[-•*]|\d+[.)])\s+/, "").trim())
+    .filter(Boolean)
+    .slice(0, 30)
+    .map((x) => x.slice(0, 500));
+  await ensureSaved(
+    await supabase
+      .from("qip_items")
+      .update({
+        description,
+        priority: (["low", "medium", "high"] as const).includes(priority as "low") ? (priority as "low") : null,
+        success_measure: ((formData.get("success_measure") as string) ?? "").trim().slice(0, 1000) || null,
+        timeframe: ((formData.get("timeframe") as string) ?? "").trim().slice(0, 200) || null,
+        steps,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", itemId)
+      .select("id"),
+    { expectRows: true, fallback: "/qip" },
+  );
   revalidatePath("/qip");
 }
