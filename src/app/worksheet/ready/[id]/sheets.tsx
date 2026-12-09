@@ -12,6 +12,10 @@ import {
   PIXEL_COLOURS, PIXEL_DESIGNS, DOT_COPY_DESIGNS, PICTURE_SEQUENCES, SOUND_WORDS, SAME_SOUND,
 } from "@/lib/printables/designs";
 import { DOT_TO_DOT_SHAPES } from "@/lib/dotToDot";
+import {
+  PlayCardSheet, MiniCardsSheet, HuntSheet, TrackerSheet, WordSearchSheet, ProjectSheet, HighContrastSheet,
+  BigShapeSheet, WordTableSheet, FirstThenSheet,
+} from "./sheetsAllAges";
 
 // ─── Seeded randomness ────────────────────────────────────────────────────────
 function hashString(s: string): number {
@@ -56,25 +60,25 @@ function derange<T>(arr: T[], rng: () => number): T[] {
 const r1 = (n: number) => Math.round(n * 10) / 10;
 
 // ─── Shared page chrome ───────────────────────────────────────────────────────
-export function SheetPage({ title, instruction, name, children }: {
-  title: string; instruction: string; name: string; children: ReactNode;
+export function SheetPage({ title, instruction, name, children, showName = true, footer }: {
+  title: string; instruction: string; name: string; children: ReactNode; showName?: boolean; footer?: string;
 }) {
   return (
     <div className="mx-auto max-w-[820px] px-4 py-6 print:px-0 print:py-2">
       <div className="mb-3 flex items-end justify-between gap-4 rounded-xl bg-coral-light px-5 py-3">
         <h1 className="font-display text-2xl font-bold text-ink">{title}</h1>
-        <div className="flex shrink-0 items-end gap-2">
+        {showName && <div className="flex shrink-0 items-end gap-2">
           <span className="text-sm font-semibold text-ink/70">Name:</span>
           {name ? (
             <span className="min-w-[140px] border-b-2 border-ink/30 px-1 text-xl font-bold text-ink">{name}</span>
           ) : (
             <span className="inline-block h-6 w-44 border-b-2 border-dashed border-ink/30" />
           )}
-        </div>
+        </div>}
       </div>
       <p className="mb-4 text-center text-base font-semibold text-ink/70">{instruction}</p>
       {children}
-      <p className="mt-3 text-right text-xs text-ink/70">DR. SparkPlay</p>
+      <p className="mt-3 flex justify-between gap-4 text-xs text-ink/70"><span>{footer}</span><span>DR. SparkPlay</span></p>
     </div>
   );
 }
@@ -159,7 +163,7 @@ function regularPolygon(cx: number, cy: number, r: number, n: number, rot = -Mat
 }
 
 /** Closed outline of a shape centred at (cx, cy), roughly `size` across. */
-function shapePath(shape: TraceShape, cx: number, cy: number, size: number): { d: string; start: [number, number] } {
+export function shapePath(shape: TraceShape, cx: number, cy: number, size: number): { d: string; start: [number, number] } {
   const h = size / 2;
   switch (shape) {
     case "circle":
@@ -934,6 +938,22 @@ export function instructionFor(spec: SheetSpec, theme: PrintableTheme): string {
       return `🧭 Help the ${from.label} find the way to the ${to.label}.`;
     }
     case "draw_and_count": return "✏️ Draw that many things in each box — dots, balls, flowers, anything!";
+    case "play_card": return spec.card.returnSlip
+      ? "🏡 A play idea to try at home — no special toys needed. Have fun together!"
+      : "🧑‍🏫 Read it through, set up, then follow the children's lead.";
+    case "mini_cards": return spec.cards.every((c) => c.lines.length === 0)
+      ? "✂️ Picture cards: cut out, laminate and use to show, choose or talk."
+      : "✂️ Cut out the cards. Children can pick one, or keep the set on a ring.";
+    case "hunt": return spec.mode === "bingo"
+      ? "🔎 Find each one and colour or tick its square. Three in a row is bingo — can you fill the card?"
+      : "🔎 Find each one and tick the circle.";
+    case "tracker": return "✅ Tick or colour a box each time you do it.";
+    case "word_search": return "🔎 Find and circle each word. Tick it off the list.";
+    case "project": return "🛠️ Plan it, build it, test it, make it better. Work as a team!";
+    case "high_contrast": return "👶 Black-and-white cards for newborns and young babies to look at.";
+    case "big_shape": return "🖍️ Scribble, paint, dab or stick stickers inside the big shape.";
+    case "word_table": return "✏️ Fill in the table. Ask for help with any words.";
+    case "first_then": return "➜ Put a picture in each box: first we…, then we…";
   }
 }
 
@@ -958,5 +978,15 @@ export function SheetBody({ spec, ctx }: { spec: SheetSpec; ctx: Ctx }) {
     case "shape_hunt": return <ShapeHuntSheet shapes={spec.shapes} ctx={ctx} />;
     case "grid_maze": return <GridMazeSheet size={spec.size} seed={spec.seed} ctx={ctx} />;
     case "draw_and_count": return <DrawAndCountSheet numbers={spec.numbers} />;
+    case "play_card": return <PlayCardSheet card={spec.card} />;
+    case "mini_cards": return <MiniCardsSheet cards={spec.cards} note={spec.note} />;
+    case "hunt": return <HuntSheet mode={spec.mode} items={spec.items} note={spec.note} />;
+    case "tracker": return <TrackerSheet rows={spec.rows} columns={spec.columns} note={spec.note} />;
+    case "word_search": return <WordSearchSheet words={spec.words} size={spec.size} seed={ctx.seed} />;
+    case "project": return <ProjectSheet brief={spec.brief} />;
+    case "high_contrast": return <HighContrastSheet patterns={spec.patterns} />;
+    case "big_shape": return <BigShapeSheet shapes={spec.shapes} label={spec.label} />;
+    case "word_table": return <WordTableSheet columns={spec.columns} rows={spec.rows} note={spec.note} />;
+    case "first_then": return <FirstThenSheet />;
   }
 }

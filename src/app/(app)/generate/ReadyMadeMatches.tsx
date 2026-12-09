@@ -2,7 +2,7 @@
 
 import { useDeferredValue } from "react";
 import Link from "next/link";
-import { findPrintables, printableUrl } from "@/lib/printables/catalogue";
+import { ageLabel, findPrintables, printableUrl } from "@/lib/printables/catalogue";
 import { themeFromText } from "@/lib/printables/themes";
 
 // Shows free ready-made sheets that fit what the educator has typed, so they
@@ -21,7 +21,7 @@ export default function ReadyMadeMatches({ text }: { text: string }) {
         {matches.map((e) => (
           <li key={e.id}>
             <a href={printableUrl(e, { theme })} target="_blank" rel="noopener" className="text-sm text-sage-dark underline-offset-2 hover:underline">
-              🖨 {e.title} <span className="text-xs text-ink/70">(age {e.age})</span>
+              🖨 {e.title} <span className="text-xs text-ink/70">(age {ageLabel(e)})</span>
             </a>
           </li>
         ))}

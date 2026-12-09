@@ -17,6 +17,7 @@ import { PIXEL_DESIGNS, PICTURE_SEQUENCES, SOUND_GROUPS, isSymmetric, DOT_COPY_D
 import { DOT_TO_DOT_SHAPES } from "@/lib/dotToDot";
 import type { PrintTemplateType } from "@/lib/utils/printable";
 import { themeFromText } from "./themes";
+import { ALL_AGES_ENTRIES } from "./allAges";
 
 // ─── Spec types ───────────────────────────────────────────────────────────────
 export type StrokeKind =
@@ -52,7 +53,46 @@ export type SheetSpec =
   | { kind: "sticker_dots"; shapeId: string }
   | { kind: "shape_hunt"; shapes: TraceShape[] }
   | { kind: "grid_maze"; size: number; seed: number }
-  | { kind: "draw_and_count"; numbers: number[] };
+  | { kind: "draw_and_count"; numbers: number[] }
+  // ─── All-ages additions (babies → school age) ───
+  | { kind: "play_card"; card: PlayCardData }
+  | { kind: "mini_cards"; cards: MiniCard[]; note?: string }
+  | { kind: "hunt"; mode: "bingo" | "checklist"; items: HuntItem[]; note?: string }
+  | { kind: "tracker"; rows: HuntItem[]; columns: string[]; note?: string }
+  | { kind: "word_search"; words: string[]; size: number }
+  | { kind: "project"; brief: ProjectBrief }
+  | { kind: "high_contrast"; patterns: ContrastPattern[] }
+  | { kind: "big_shape"; shapes: TraceShape[]; label?: string }
+  | { kind: "word_table"; columns: string[]; rows: string[][]; note?: string }
+  | { kind: "first_then" };
+
+/** An adult-led activity card (educator play card or family take-home card). */
+export interface PlayCardData {
+  emoji: string;
+  need: string[];
+  steps: string[];
+  /** Words to say, questions to ask or a song to sing. */
+  say: string[];
+  /** What to look for: the learning / milestone you might notice. */
+  lookFor: string[];
+  easier?: string;
+  harder?: string;
+  safety?: string;
+  /** Family cards get a "how did it go?" slip to send back to the centre. */
+  returnSlip?: boolean;
+}
+
+export interface MiniCard { emoji: string; title: string; lines: string[] }
+export interface HuntItem { emoji: string; label: string }
+export interface ProjectBrief {
+  emoji: string;
+  challenge: string;
+  materials: string[];
+  rules: string[];
+  /** Columns for the "test it" record table (first column is always the try number). */
+  record: string[];
+}
+export type ContrastPattern = "stripes" | "bullseye" | "checks" | "spiral" | "dots" | "zigzag" | "face" | "star" | "waves";
 
 export type SheetKind = SheetSpec["kind"];
 
@@ -61,9 +101,18 @@ export const THEMEABLE_KINDS: SheetKind[] = [
   "strokes", "pattern", "ten_frame", "more_less", "count_scene", "shadow_match", "size_order", "grid_maze",
 ];
 
-export type CategoryId = "pre-writing" | "scissors" | "fine-motor" | "maths" | "thinking" | "literacy" | "wellbeing";
+export type CategoryId =
+  | "baby-play" | "toddler-play" | "songs-games" | "outdoors" | "family" | "inclusion" | "oshc"
+  | "pre-writing" | "scissors" | "fine-motor" | "maths" | "thinking" | "literacy" | "wellbeing";
 
 export const CATEGORIES: { id: CategoryId; label: string; emoji: string; blurb: string }[] = [
+  { id: "baby-play", label: "Baby play cards", emoji: "👶", blurb: "Adult-led play for 0–12 months: tummy time, high-contrast cards, sensory play, songs and serve-and-return talk." },
+  { id: "toddler-play", label: "Toddler & twos play", emoji: "🧸", blurb: "Play cards and big, chunky sheets for 1–3 year olds: posting, stacking, scribbling, dab-a-dot and pretend play." },
+  { id: "songs-games", label: "Songs, movement & group games", emoji: "🎵", blurb: "Cut-out song cards and group game cards for staff to keep on a ring — for every age." },
+  { id: "outdoors", label: "Outdoors & nature", emoji: "🌿", blurb: "Nature hunts, bingo and Caring for Country activities for the yard, the park or a walk." },
+  { id: "family", label: "Family & home play", emoji: "🏡", blurb: "Take-home play cards, parent–child challenges and trackers, with a slip that brings home learning back to the centre." },
+  { id: "inclusion", label: "Inclusion & routines", emoji: "🤝", blurb: "Visual routine cards, first–then boards, choice cards and home-language word sheets." },
+  { id: "oshc", label: "School age (OSHC)", emoji: "🛹", blurb: "My Time, Our Place: STEM challenges, puzzles, club planning, team games and projects for 5–12 year olds." },
   { id: "pre-writing", label: "Pre-writing & tracing", emoji: "✏️", blurb: "Lines, curves and shapes in the order children usually master them, then letters and numbers." },
   { id: "scissors", label: "Scissor skills", emoji: "✂️", blurb: "From snipping fringes to cutting curves and shapes." },
   { id: "fine-motor", label: "Fine motor & hands-on", emoji: "🖐️", blurb: "Playdough mats, sticker dots, dot copying, dot-to-dots and mazes." },
@@ -73,13 +122,65 @@ export const CATEGORIES: { id: CategoryId; label: string; emoji: string; blurb: 
   { id: "wellbeing", label: "Feelings & me", emoji: "💛", blurb: "Feelings, drawing about me and my world." },
 ];
 
-export type AgeBand = "3+" | "4+" | "5+";
+export type AgeBand = "0+" | "1+" | "2+" | "3+" | "4+" | "5+" | "6+" | "8+";
+
+/** The age groups an early childhood service plans for (EYLF birth–5, MTOP school age). */
+export type StageId = "babies" | "toddlers" | "twos" | "preschool" | "school-age";
+
+export const STAGES: { id: StageId; label: string; ages: string; emoji: string; framework: string }[] = [
+  { id: "babies", label: "Babies", ages: "0–12 months", emoji: "👶", framework: "EYLF" },
+  { id: "toddlers", label: "Toddlers", ages: "1–2 years", emoji: "🧸", framework: "EYLF" },
+  { id: "twos", label: "Twos", ages: "2–3 years", emoji: "🎨", framework: "EYLF" },
+  { id: "preschool", label: "Preschool / Kindy", ages: "3–5 years", emoji: "🎒", framework: "EYLF" },
+  { id: "school-age", label: "School age (OSHC)", ages: "5–12 years", emoji: "🛹", framework: "MTOP" },
+];
+
+/** Who uses the sheet: a child does it, an educator leads it, or a family takes it home. */
+export type Audience = "child" | "educator" | "family";
+
+export const AUDIENCES: { id: Audience; label: string; emoji: string }[] = [
+  { id: "child", label: "Children's sheets", emoji: "✏️" },
+  { id: "educator", label: "Educator play & game cards", emoji: "🧑‍🏫" },
+  { id: "family", label: "Family take-home", emoji: "🏡" },
+];
+
+const STAGE_FOR_AGE: Record<AgeBand, StageId> = {
+  "0+": "babies", "1+": "toddlers", "2+": "twos", "3+": "preschool", "4+": "preschool", "5+": "preschool",
+  "6+": "school-age", "8+": "school-age",
+};
+
+export const AGE_LABEL: Record<AgeBand, string> = {
+  "0+": "0–12 months", "1+": "1–2 years", "2+": "2–3 years", "3+": "3+", "4+": "4+", "5+": "5+", "6+": "6+", "8+": "8+",
+};
+
+export function stagesOf(entry: PrintableEntry): StageId[] {
+  return entry.stages ?? [STAGE_FOR_AGE[entry.age]];
+}
+
+export function audienceOf(entry: PrintableEntry): Audience {
+  return entry.audience ?? "child";
+}
+
+/** "0–12 months", "2–3 years · also preschool", "3+"... for cards and sheet footers. */
+export function ageLabel(entry: PrintableEntry): string {
+  const stages = stagesOf(entry);
+  if (stages.length > 1) {
+    const first = STAGES.find((s) => s.id === stages[0])!;
+    const last = STAGES.find((s) => s.id === stages[stages.length - 1])!;
+    return `${first.ages.split("–")[0]}–${last.ages.split("–")[1]}`;
+  }
+  return AGE_LABEL[entry.age];
+}
 
 interface EntryBase {
   id: string;
   title: string;
   category: CategoryId;
   age: AgeBand;
+  /** Age groups the sheet suits, youngest first. Defaults to the one the age falls in. */
+  stages?: StageId[];
+  /** Defaults to "child". */
+  audience?: Audience;
   skills: string[];
   /** One line for the educator: what the child does. */
   description: string;
@@ -110,6 +211,7 @@ export function isThemeable(entry: PrintableEntry): boolean {
 const CLASSIC_NAME_TEMPLATES: PrintTemplateType[] = ["letter_colouring", "drawing_frame", "writing_lines", "name_trace", "name_colouring", "name_label"];
 
 export function supportsNames(entry: PrintableEntry): boolean {
+  if (audienceOf(entry) === "educator") return false;
   return entry.source === "sheet" || CLASSIC_NAME_TEMPLATES.includes(entry.template);
 }
 
@@ -247,7 +349,7 @@ CUT_LEVELS.forEach((c) => {
 // ═══ FINE MOTOR & HANDS-ON ═══════════════════════════════════════════════════
 for (let n = 0; n <= 10; n++) {
   sheet({
-    id: `playdough-number-${n}`, title: `Playdough mat: number ${n}`, category: "fine-motor", age: "3+",
+    id: `playdough-number-${n}`, title: `Playdough mat: number ${n}`, category: "fine-motor", age: "3+", stages: n <= 5 ? ["twos", "preschool"] : undefined,
     skills: ["fine motor", "hand strength", "counting"],
     description: n === 0
       ? "Roll a playdough snake to make 0 — zero balls to roll!"
@@ -268,7 +370,7 @@ ALPHABET.forEach((L) => {
 
 DOT_TO_DOT_SHAPES.forEach((shape) => {
   sheet({
-    id: `sticker-dots-${shape.id}`, title: `Sticker dots: ${shape.label.toLowerCase()}`, category: "fine-motor", age: "3+",
+    id: `sticker-dots-${shape.id}`, title: `Sticker dots: ${shape.label.toLowerCase()}`, category: "fine-motor", age: "3+", stages: ["twos", "preschool"],
     skills: ["pincer grip", "fine motor", "hand–eye coordination"],
     description: "Put a small sticker, a dab of paint or a pom-pom on every dot to make the picture.",
     eylf: ["3.2", "4.2"],
@@ -647,6 +749,9 @@ classic({
   eylf: ["5.1", "5.4"],
   template: "writing_lines", params: { title: "My news" },
 });
+
+// ═══ ALL AGES: babies, toddlers, twos, school age, families, inclusion ═══════
+ALL_AGES_ENTRIES.forEach((e) => entries.push(e));
 
 // ─── Exports ──────────────────────────────────────────────────────────────────
 export const PRINTABLE_LIBRARY: PrintableEntry[] = entries;

@@ -2,12 +2,18 @@
 
 import { useMemo, useState } from "react";
 import {
-  CATEGORIES, PRINTABLE_LIBRARY, isThemeable, printableUrl, supportsNames,
-  type AgeBand, type CategoryId, type PrintableEntry,
+  AUDIENCES, CATEGORIES, PRINTABLE_LIBRARY, STAGES, ageLabel, audienceOf, isThemeable, printableUrl, stagesOf, supportsNames,
+  type AgeBand, type Audience, type CategoryId, type PrintableEntry, type StageId,
 } from "@/lib/printables/catalogue";
 import { PRINTABLE_THEMES } from "@/lib/printables/themes";
 
-const AGES: AgeBand[] = ["3+", "4+", "5+"];
+const PRESCHOOL_AGES: AgeBand[] = ["3+", "4+", "5+"];
+
+const AUDIENCE_BADGE: Record<Audience, { label: string; cls: string } | null> = {
+  child: null,
+  educator: { label: "🧑‍🏫 educator card", cls: "bg-purple-50 text-purple-800" },
+  family: { label: "🏡 take home", cls: "bg-orange-50 text-orange-800" },
+};
 
 function matches(entry: PrintableEntry, q: string): boolean {
   if (!q) return true;
@@ -18,6 +24,8 @@ function matches(entry: PrintableEntry, q: string): boolean {
 export default function ReadyLibrary() {
   const [category, setCategory] = useState<CategoryId | "all">("all");
   const [age, setAge] = useState<AgeBand | "all">("all");
+  const [stage, setStage] = useState<StageId | "all">("all");
+  const [audience, setAudience] = useState<Audience | "all">("all");
   const [query, setQuery] = useState("");
   const [namesText, setNamesText] = useState("");
   const [theme, setTheme] = useState<string>("");
@@ -28,10 +36,20 @@ export default function ReadyLibrary() {
   const filtered = useMemo(
     () => PRINTABLE_LIBRARY.filter((e) =>
       (category === "all" || e.category === category) &&
-      (age === "all" || e.age === age) &&
+      (stage === "all" || stagesOf(e).includes(stage)) &&
+      (stage !== "preschool" || age === "all" || e.age === age) &&
+      (audience === "all" || audienceOf(e) === audience) &&
       matches(e, q)),
-    [category, age, q],
+    [category, stage, age, audience, q],
   );
+  const stageCount = useMemo(() => {
+    const counts = new Map<StageId, number>();
+    PRINTABLE_LIBRARY.forEach((e) => stagesOf(e).forEach((s) => counts.set(s, (counts.get(s) ?? 0) + 1)));
+    return counts;
+  }, []);
+  // Only show category chips that have sheets for the chosen age group
+  const visibleCategories = CATEGORIES.filter((c) =>
+    PRINTABLE_LIBRARY.some((e) => e.category === c.id && (stage === "all" || stagesOf(e).includes(stage))));
 
   const grouped = CATEGORIES
     .map((c) => ({ ...c, entries: filtered.filter((e) => e.category === c.id) }))
@@ -73,9 +91,34 @@ export default function ReadyLibrary() {
       </div>
 
       {/* Filters */}
-      <div className="mt-5 flex flex-wrap gap-2">
+      <div className="mt-5" role="group" aria-label="Age group">
+        <p className="mb-2 text-sm font-semibold text-ink">Age group</p>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={() => { setStage("all"); setAge("all"); }} className={chip(stage === "all")}>All ages</button>
+          {STAGES.map((st) => (
+            <button key={st.id} type="button" onClick={() => { setStage(st.id); setAge("all"); setCategory("all"); }} className={chip(stage === st.id)}>
+              {st.emoji} {st.label} <span>· {st.ages} ({stageCount.get(st.id) ?? 0})</span>
+            </button>
+          ))}
+        </div>
+        {stage !== "all" && (
+          <p className="mt-2 text-xs text-ink/70">
+            {STAGES.find((st) => st.id === stage)?.framework === "MTOP"
+              ? "School age sheets link to My Time, Our Place (MTOP) V2.0 outcomes."
+              : "Sheets link to Early Years Learning Framework (EYLF) V2.0 outcomes."}
+          </p>
+        )}
+      </div>
+      <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Who it's for">
+        <span className="text-sm font-semibold text-ink">Who it&apos;s for:</span>
+        <button type="button" onClick={() => setAudience("all")} className={chip(audience === "all")}>Everyone</button>
+        {AUDIENCES.map((a) => (
+          <button key={a.id} type="button" onClick={() => setAudience(a.id)} className={chip(audience === a.id)}>{a.emoji} {a.label}</button>
+        ))}
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Category">
         <button type="button" onClick={() => setCategory("all")} className={chip(category === "all")}>All</button>
-        {CATEGORIES.map((c) => (
+        {visibleCategories.map((c) => (
           <button key={c.id} type="button" onClick={() => setCategory(c.id)} className={chip(category === c.id)}>
             {c.emoji} {c.label}
           </button>
@@ -86,15 +129,19 @@ export default function ReadyLibrary() {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search: circles, kangaroo, letter s, scissors…"
+          placeholder="Search: tummy time, bingo, kangaroo, letter s, STEM…"
           aria-label="Search ready-to-print sheets"
           className="min-w-[240px] flex-1 rounded-full border border-ink/15 bg-white px-4 py-2 text-sm focus:border-coral focus:outline-none focus:ring-1 focus:ring-coral"
         />
-        <span className="text-sm text-ink/70">Age:</span>
-        <button type="button" onClick={() => setAge("all")} className={chip(age === "all")}>Any</button>
-        {AGES.map((a) => (
-          <button key={a} type="button" onClick={() => setAge(a)} className={chip(age === a)}>{a}</button>
-        ))}
+        {stage === "preschool" && (
+          <>
+            <span className="text-sm text-ink/70">Age:</span>
+            <button type="button" onClick={() => setAge("all")} className={chip(age === "all")}>Any</button>
+            {PRESCHOOL_AGES.map((a) => (
+              <button key={a} type="button" onClick={() => setAge(a)} className={chip(age === a)}>{a}</button>
+            ))}
+          </>
+        )}
       </div>
 
       <p className="mt-4 text-sm text-ink/70">{filtered.length} sheet{filtered.length === 1 ? "" : "s"}</p>
@@ -115,7 +162,8 @@ export default function ReadyLibrary() {
                 <span className="font-semibold text-ink group-hover:text-coral-dark">{e.title}</span>
                 <span className="mt-1 flex-1 text-sm text-ink/70">{e.description}</span>
                 <span className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
-                  <span className="rounded-full bg-sage-light px-2 py-0.5 font-medium text-sage-dark">Age {e.age}</span>
+                  <span className="rounded-full bg-sage-light px-2 py-0.5 font-medium text-sage-dark">Age {ageLabel(e)}</span>
+                  {AUDIENCE_BADGE[audienceOf(e)] && <span className={`rounded-full px-2 py-0.5 ${AUDIENCE_BADGE[audienceOf(e)]!.cls}`}>{AUDIENCE_BADGE[audienceOf(e)]!.label}</span>}
                   {isThemeable(e) && <span className="rounded-full bg-amber-50 px-2 py-0.5 text-amber-700" title="Picture theme can be changed">🎨 themeable</span>}
                   {supportsNames(e) && <span className="rounded-full bg-blue-50 px-2 py-0.5 text-blue-700" title="Prints one sheet per child name">✏️ names</span>}
                   <span className="text-ink/70">{e.skills.slice(0, 2).join(" · ")}</span>

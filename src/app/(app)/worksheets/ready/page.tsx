@@ -12,9 +12,9 @@ export default function ReadyPrintablesPage() {
         <div>
           <h1 className="font-display text-3xl font-semibold text-coral-dark">Ready-to-print Sheets</h1>
           <p className="mt-1 max-w-2xl text-sm text-ink/70">
-            {PRINTABLE_LIBRARY.length} ready-made activity sheets for Kindy and school readiness: pre-writing, scissor skills,
-            fine motor, early maths, thinking puzzles, letters and sounds. Add children&apos;s names and pick a picture theme,
-            then print. <strong>These never use AI credits.</strong>
+            {PRINTABLE_LIBRARY.length} ready-made sheets for every age, from babies to school age: play cards for educators,
+            take-home ideas for families, group games, outdoor hunts, Kindy and school-readiness sheets, and OSHC challenges.
+            Add children&apos;s names and pick a picture theme, then print. <strong>These never use AI credits.</strong>
           </p>
         </div>
         <Link href="/worksheets" className="text-sm font-medium text-coral-dark hover:underline">
