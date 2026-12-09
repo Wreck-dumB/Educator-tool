@@ -6,6 +6,9 @@ import PolicySteps from "@/components/PolicySteps";
 import { markPolicyReviewed, notifyFamiliesOfPolicyChange } from "../actions";
 import { errorBannerClass, successBannerClass, inputClass } from "@/lib/ui";
 import type { Metadata } from "next";
+import { createClient } from "@/lib/supabase/server";
+import { namesFor } from "@/lib/supabase/discussions";
+import PolicySnapshotView from "@/components/PolicySnapshotView";
 
 export const metadata: Metadata = { title: "Policies details · DR. SparkPlay" };
 
@@ -20,6 +23,12 @@ export default async function PolicyDetailPage({
   const { error, ok } = await searchParams;
   const policy = await getPolicy(id);
   if (!policy) notFound();
+  const supabase = await createClient();
+  const [{ data: versions }, { data: openProposals }] = await Promise.all([
+    supabase.from("policy_versions").select("*").eq("policy_id", id).order("created_at", { ascending: false }).limit(50),
+    supabase.from("change_proposals").select("id, title, created_at").eq("policy_id", id).eq("status", "open").order("created_at", { ascending: false }),
+  ]);
+  const names = await namesFor((versions ?? []).map((v) => v.changed_by));
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 print:px-0 print:py-0">
@@ -27,7 +36,13 @@ export default async function PolicyDetailPage({
         <Link href="/policies" className="text-sm text-coral-dark hover:underline">
           ← Back
         </Link>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href={`/policies/${policy.id}/edit`}
+            className="rounded-full bg-coral-dark px-4 py-2 text-sm font-semibold text-white hover:bg-coral-deep"
+          >
+            ✏️ Change wording
+          </Link>
           <a
             href={`/api/policies/${policy.id}/export-docx`}
             className="rounded-full border-2 border-sage px-4 py-2 text-sm font-semibold text-sage-dark transition-colors hover:bg-sage-light"
@@ -42,8 +57,22 @@ export default async function PolicyDetailPage({
         <p className="text-xs font-medium uppercase tracking-wide text-sage-dark print:text-black">{policy.category}</p>
         <h1 className="font-display text-2xl font-semibold text-coral-dark print:text-black">{policy.title}</h1>
         <p className="mt-1 text-sm text-ink/70 print:text-black">
-          Drafted {new Date(policy.created_at).toLocaleDateString()}
+          Drafted {new Date(policy.created_at).toLocaleDateString("en-AU")}
+          {policy.updated_at ? ` · Last changed ${new Date(policy.updated_at).toLocaleDateString("en-AU")} (version ${policy.version})` : ""}
         </p>
+
+        {(openProposals ?? []).length > 0 && (
+          <div className="mt-3 rounded-xl border border-amber-dark/30 bg-amber-light p-3 text-sm text-amber-dark print:hidden">
+            <p className="font-semibold">Proposed changes being discussed</p>
+            <ul className="mt-1 list-disc pl-4">
+              {(openProposals ?? []).map((pr) => (
+                <li key={pr.id}>
+                  <Link href={`/discussions/${pr.id}`} className="underline">{pr.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <p className="mt-4 rounded-xl bg-amber-light p-3 text-xs text-amber-dark print:rounded-none print:border print:border-black print:bg-white print:text-black">
           This is a <strong>starting draft</strong>. It must be reviewed, customised, and formally approved
@@ -113,6 +142,25 @@ export default async function PolicyDetailPage({
             <button className="rounded-full bg-coral-dark px-4 py-1.5 text-xs font-semibold text-white">Notify all families</button>
           </form>
         </details>
+        {(versions ?? []).length > 0 && (
+          <details className="mt-4 rounded-xl border border-coral-light p-3 print:hidden">
+            <summary className="cursor-pointer text-sm font-semibold text-ink">Version history ({(versions ?? []).length} earlier version{(versions ?? []).length === 1 ? "" : "s"})</summary>
+            <ul className="mt-2 space-y-2">
+              {(versions ?? []).map((v) => (
+                <li key={v.id}>
+                  <details className="rounded-lg bg-cream p-2">
+                    <summary className="cursor-pointer text-xs text-ink/80">
+                      Replaced {new Date(v.created_at).toLocaleString("en-AU", { timeZone: "Australia/Sydney", dateStyle: "medium", timeStyle: "short" })} by {names.get(v.changed_by) ?? "a team member"}
+                      {v.change_note ? `: ${v.change_note}` : ""}
+                    </summary>
+                    <p className="mt-2 text-xs text-ink/70">The policy as it was before that change:</p>
+                    <PolicySnapshotView snapshot={v.snapshot} />
+                  </details>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
         <details className="mt-4 print:hidden">
           <summary className="cursor-pointer text-xs text-ink/70">What was originally described</summary>
           <p className="mt-1 text-xs text-ink/70">{policy.your_input}</p>

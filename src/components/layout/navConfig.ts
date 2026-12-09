@@ -129,6 +129,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/safe-work-procedures", label: "Safe Work", keywords: "whs swp" },
       { href: "/qip", label: "QIP", keywords: "quality improvement plan" },
       { href: "/qip/checkin", label: "QIP Check-in" },
+      { href: "/discussions", label: "For discussion", keywords: "proposals proposed changes team decision policy qip" },
       { href: "/nqs", label: "NQS Self-Assessment", manager: true, keywords: "national quality standard rating" },
       { href: "/compliance", label: "Compliance Tracker", manager: true, keywords: "wwcc first aid training certificates expiry" },
       { href: "/devices", label: "Centre Devices", keywords: "ipad tablet phones photos personal device" },

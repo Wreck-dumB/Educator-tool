@@ -109,11 +109,35 @@ export async function saveQipCheckin(formData: FormData) {
     { onConflict: "owner_user_id,checkin_date" },
   ));
 
+  // Points ticked "raise for team discussion" go to /discussions, where the
+  // team comments and the Director/2IC makes the final decision.
+  const ANSWER_LABEL = { yes: "Yes", mostly: "Mostly", no: "Needs attention" } as const;
+  const AREA = ["", "Educational program and practice", "Children's health and safety", "Physical environment", "Staffing arrangements", "Relationships with children", "Collaborative partnerships with families", "Governance and leadership"];
+  const toDiscuss = [1, 2, 3, 4, 5, 6, 7].filter((qa) => formData.get(`qa_${qa}_discuss`) === "on");
+  if (toDiscuss.length > 0) {
+    const byQa = new Map(responses.map((r) => [r.qa, r]));
+    await ensureSaved(await supabase.from("change_proposals").insert(
+      toDiscuss.map((qa) => {
+        const r = byQa.get(qa);
+        return {
+          owner_user_id: ownerUserId,
+          kind: "qip_checkin" as const,
+          quality_area_number: qa,
+          checkin_date: checkinDate,
+          title: `QA${qa} ${AREA[qa]}${r ? `: ${ANSWER_LABEL[r.answer]}` : ""}`.slice(0, 300),
+          details: (r?.notes || overallNotes || QA_QUESTIONS[qa]).slice(0, 5000),
+        };
+      }),
+    ));
+    revalidatePath("/discussions");
+  }
+
   revalidatePath("/qip");
   revalidatePath("/qip/checkin");
   revalidatePath("/dashboard");
   const flagParam = flaggedAreas.length > 0 ? `&flagged=${flaggedAreas.join(",")}` : "";
-  redirect(`/qip/checkin?date=${checkinDate}&saved=1${flagParam}`);
+  const discussParam = toDiscuss.length > 0 ? `&discussed=${toDiscuss.length}` : "";
+  redirect(`/qip/checkin?date=${checkinDate}&saved=1${flagParam}${discussParam}`);
 }
 
 export async function updateQipContextNotes(formData: FormData) {

@@ -68,9 +68,9 @@ function todayLocal() {
 export default async function QipCheckinPage({
   searchParams,
 }: {
-  searchParams: Promise<{ date?: string; saved?: string; flagged?: string }>;
+  searchParams: Promise<{ date?: string; saved?: string; flagged?: string; discussed?: string }>;
 }) {
-  const { date: dateParam, saved, flagged } = await searchParams;
+  const { date: dateParam, saved, flagged, discussed } = await searchParams;
   const date = dateParam ?? todayLocal();
   const isToday = date === todayLocal();
   const displayDate = new Date(date + "T12:00:00").toLocaleDateString("en-AU", {
@@ -138,6 +138,12 @@ export default async function QipCheckinPage({
       {saved && (
         <div className={`mt-4 ${successBannerClass}`}>
           <p className="font-semibold">Check-in recorded for {displayDate}.</p>
+          {Number(discussed) > 0 && (
+            <p className="mt-1 text-sm">
+              {discussed} point{discussed === "1" ? "" : "s"} raised for team discussion.{" "}
+              <Link href="/discussions" className="underline">Open For discussion</Link>
+            </p>
+          )}
           {flaggedQAs.length > 0 && (
             <p className="mt-1 text-sm">
               Quality Areas {flaggedQAs.join(", ")} flagged — consider adding improvement items to your{" "}
@@ -206,6 +212,10 @@ export default async function QipCheckinPage({
                   placeholder="Notes (optional) — what happened, what you observed, what was done…"
                   className="mt-2 w-full resize-none rounded-xl border border-coral-light/60 bg-white/60 px-3 py-1.5 text-xs text-ink placeholder-ink/25 focus:border-coral focus:outline-none focus:bg-white"
                 />
+                <label className="mt-1.5 flex items-center gap-2 text-xs text-ink/70">
+                  <input type="checkbox" name={`qa_${qa}_discuss`} />
+                  Raise this for team discussion (the Director or 2IC decides what happens)
+                </label>
               </div>
             </div>
           );

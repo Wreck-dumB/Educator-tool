@@ -95,6 +95,23 @@ export interface PolicyStep {
   text: string;
 }
 
+/** The editable content of a policy, as saved in policy_versions / proposals. */
+export interface PolicySnapshot {
+  title: string;
+  purpose: string | null;
+  scope: string | null;
+  procedure_steps: PolicyStep[];
+  related_legislation: string[];
+}
+
+export type ChangeProposalKind = "policy" | "qip_item" | "qip_checkin" | "qip_general";
+export type ChangeProposalStatus = "open" | "accepted" | "declined" | "withdrawn";
+
+/** policy: the full proposed policy (and what it was based on, for the side-by-side view). qip_item: a status to apply if accepted. */
+export type ChangeProposalPayload =
+  | { policy: PolicySnapshot; base: PolicySnapshot }
+  | { status: "not_started" | "in_progress" | "achieved" };
+
 export interface Database {
   public: {
     Tables: {
@@ -909,6 +926,8 @@ export interface Database {
           families_notified_at: string | null;
           change_effective_from: string | null;
           change_summary: string | null;
+          updated_at: string | null;
+          version: number;
         };
         Insert: {
           id?: string;
@@ -926,8 +945,94 @@ export interface Database {
           families_notified_at?: string | null;
           change_effective_from?: string | null;
           change_summary?: string | null;
+          updated_at?: string | null;
+          version?: number;
         };
         Update: Partial<Database["public"]["Tables"]["policies"]["Insert"]>;
+        Relationships: [];
+      };
+      policy_versions: {
+        Row: {
+          id: string;
+          policy_id: string;
+          owner_user_id: string;
+          snapshot: PolicySnapshot;
+          change_note: string | null;
+          changed_by: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          policy_id: string;
+          owner_user_id: string;
+          snapshot: PolicySnapshot;
+          change_note?: string | null;
+          changed_by?: string;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["policy_versions"]["Insert"]>;
+        Relationships: [];
+      };
+      change_proposals: {
+        Row: {
+          id: string;
+          owner_user_id: string;
+          kind: ChangeProposalKind;
+          policy_id: string | null;
+          qip_item_id: string | null;
+          quality_area_number: number | null;
+          checkin_date: string | null;
+          title: string;
+          details: string | null;
+          proposed: ChangeProposalPayload | null;
+          base_version: number | null;
+          status: ChangeProposalStatus;
+          created_by: string;
+          created_at: string;
+          decided_by: string | null;
+          decided_at: string | null;
+          decision_note: string | null;
+        };
+        Insert: {
+          id?: string;
+          owner_user_id: string;
+          kind: ChangeProposalKind;
+          policy_id?: string | null;
+          qip_item_id?: string | null;
+          quality_area_number?: number | null;
+          checkin_date?: string | null;
+          title: string;
+          details?: string | null;
+          proposed?: ChangeProposalPayload | null;
+          base_version?: number | null;
+          status?: ChangeProposalStatus;
+          created_by?: string;
+          created_at?: string;
+          decided_by?: string | null;
+          decided_at?: string | null;
+          decision_note?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["change_proposals"]["Insert"]>;
+        Relationships: [];
+      };
+      change_proposal_comments: {
+        Row: {
+          id: string;
+          proposal_id: string;
+          owner_user_id: string;
+          author_user_id: string;
+          body: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          proposal_id: string;
+          owner_user_id: string;
+          author_user_id?: string;
+          body: string;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["change_proposal_comments"]["Insert"]>;
         Relationships: [];
       };
       programs: {

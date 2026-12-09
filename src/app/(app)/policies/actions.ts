@@ -5,6 +5,8 @@ import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import type { PolicySuggestion } from "@/lib/types/domain";
 import { ensureSaved } from "@/lib/actionError";
+import type { PolicySnapshot } from "@/lib/types/database.types";
+import { applyPolicySnapshot } from "@/lib/supabase/policyChanges";
 
 export async function savePolicy(
   category: string,
@@ -109,3 +111,77 @@ export async function notifyFamiliesOfPolicyChange(formData: FormData) {
   revalidatePath(`/policies/${id}`);
   redirect(`/policies/${id}?ok=${encodeURIComponent(`${parents.length} families notified.`)}`);
 }
+
+// ---------------------------------------------------------------------------
+// Editing a centre's own policy (wording changes, AI tracked changes).
+
+
+/**
+ * Saves new wording now (Director/2IC). The policy as it was is kept in
+ * policy_versions first. `baseVersion` stops two people overwriting each other.
+ */
+export async function savePolicyEdits(
+  policyId: string,
+  draft: PolicySnapshot,
+  changeNote: string,
+  baseVersion: number,
+): Promise<{ ok: true } | { error: string }> {
+  const { cleanSnapshot } = await import("@/lib/policyEdits");
+  const { requireStaffContext } = await import("@/lib/supabase/regulatory");
+  const ctx = await requireStaffContext();
+  if (!ctx.isManager) return { error: "Only the Director or 2IC can change a policy straight away. Use “Send to the team for discussion” instead." };
+  const next = cleanSnapshot(draft);
+  if (!next) return { error: "The policy needs a title." };
+
+  const { data: current } = await ctx.supabase.from("policies").select("*").eq("id", policyId).eq("owner_user_id", ctx.ownerUserId).maybeSingle();
+  if (!current) return { error: "Policy not found." };
+  if ((current.version ?? 1) !== baseVersion) {
+    return { error: "Someone else changed this policy while you were editing. Your changes weren't saved: copy anything you need, then reload the page." };
+  }
+  return applyPolicySnapshot(ctx.supabase, current, next, changeNote.trim().slice(0, 2000) || null);
+}
+
+/** Anyone on staff: put proposed wording to the team before the Director/2IC decides. */
+export async function proposePolicyEdits(
+  policyId: string,
+  draft: PolicySnapshot,
+  summary: string,
+  details: string,
+  baseVersion: number,
+): Promise<{ id: string } | { error: string }> {
+  const { cleanSnapshot, snapshotOf } = await import("@/lib/policyEdits");
+  const { requireStaffContext } = await import("@/lib/supabase/regulatory");
+  const { friendlyDbError } = await import("@/lib/actionError");
+  const ctx = await requireStaffContext();
+  const next = cleanSnapshot(draft);
+  if (!next) return { error: "The policy needs a title." };
+  const title = summary.trim().slice(0, 300);
+  if (!title) return { error: "Give the change a short summary so the team knows what it's about." };
+
+  const { data: current } = await ctx.supabase.from("policies").select("*").eq("id", policyId).eq("owner_user_id", ctx.ownerUserId).maybeSingle();
+  if (!current) return { error: "Policy not found." };
+  if ((current.version ?? 1) !== baseVersion) {
+    return { error: "This policy was changed while you were editing. Reload the page, then make your change again." };
+  }
+  const base = snapshotOf(current);
+  if (JSON.stringify(base) === JSON.stringify(next)) return { error: "Nothing has changed yet." };
+
+  const { data, error } = await ctx.supabase
+    .from("change_proposals")
+    .insert({
+      owner_user_id: ctx.ownerUserId,
+      kind: "policy",
+      policy_id: policyId,
+      title,
+      details: details.trim().slice(0, 5000) || null,
+      proposed: { policy: next, base },
+      base_version: current.version ?? 1,
+    })
+    .select("id")
+    .single();
+  if (error || !data) return { error: friendlyDbError(error) };
+  revalidatePath("/discussions");
+  revalidatePath(`/policies/${policyId}`);
+  return { id: data.id };
+}
+

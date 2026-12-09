@@ -8,6 +8,9 @@ import PrintButton from "@/components/PrintButton";
 import QipGeneratorForm from "./QipGeneratorForm";
 import StatusSelect from "./StatusSelect";
 import { deleteQipItem, updateQipContextNotes } from "./actions";
+import { raiseQipDiscussion } from "../discussions/actions";
+import { getOpenDiscussionCount } from "@/lib/supabase/discussions";
+import { inputClass } from "@/lib/ui";
 import type { QipItem } from "@/lib/types/domain";
 import { todayInCentre } from "@/lib/dates";
 import type { Metadata } from "next";
@@ -43,7 +46,7 @@ export default async function QipPage() {
   const today = todayInCentre();
   const supabase = await createClient();
 
-  const [items, standards, { data: todayCheckin }, { data: recentCheckins }] = await Promise.all([
+  const [items, standards, { data: todayCheckin }, { data: recentCheckins }, openDiscussions] = await Promise.all([
     getQipItems(qip.id),
     getNqsStandards(),
     supabase
@@ -58,6 +61,7 @@ export default async function QipPage() {
       .eq("owner_user_id", ownerUserId ?? "")
       .order("checkin_date", { ascending: false })
       .limit(7),
+    getOpenDiscussionCount({ qip: true }),
   ]);
   const standardTitleByCode = new Map(standards.map((s) => [s.code, s.standard_title]));
 
@@ -141,6 +145,44 @@ export default async function QipPage() {
         )}
       </div>
 
+      {/* Team discussion before decisions */}
+      <div className={`mt-6 p-4 print:hidden ${cardClass}`}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-sm font-semibold text-ink">
+            Team discussion{" "}
+            <span className="font-normal text-ink/70">
+              · {openDiscussions} QIP point{openDiscussions === 1 ? "" : "s"} open
+            </span>
+          </p>
+          <Link href="/discussions" className="text-xs font-semibold text-coral-dark hover:underline">Open For discussion →</Link>
+        </div>
+        <details className="mt-2">
+          <summary className="cursor-pointer text-sm font-medium text-coral-dark">+ Raise something for the team to discuss</summary>
+          <form action={raiseQipDiscussion} className="mt-2 space-y-2">
+            <input type="hidden" name="kind" value="qip_general" />
+            <label className="block text-xs text-ink/70">
+              Quality Area
+              <select name="quality_area_number" className={inputClass} defaultValue="">
+                <option value="">Not specific</option>
+                {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+                  <option key={n} value={n}>QA{n} {QUALITY_AREA_TITLES[n]}</option>
+                ))}
+              </select>
+            </label>
+            <label className="block text-xs text-ink/70">
+              What should change, or what needs deciding?
+              <input name="title" required maxLength={300} className={inputClass} placeholder="e.g. Move nappy checks to every 2 hours" />
+            </label>
+            <label className="block text-xs text-ink/70">
+              Details (optional)
+              <textarea name="details" rows={2} maxLength={5000} className={inputClass} />
+            </label>
+            <button className="rounded-full bg-coral-dark px-4 py-1.5 text-xs font-semibold text-white">Raise for discussion</button>
+            <p className="text-xs text-ink/70">The team can comment; the Director or 2IC makes the final decision and can add it to this plan.</p>
+          </form>
+        </details>
+      </div>
+
       {canManage && (
         <div className={`mt-6 p-4 print:hidden ${cardClass}`}>
           <form action={updateQipContextNotes}>
@@ -222,6 +264,34 @@ export default async function QipPage() {
                               Strength
                             </span>
                           )}
+                          <details className="text-right">
+                            <summary className="cursor-pointer text-xs text-coral-dark hover:underline">Suggest a change</summary>
+                            <form action={raiseQipDiscussion} className="mt-1 w-64 space-y-1 text-left">
+                              <input type="hidden" name="kind" value="qip_item" />
+                              <input type="hidden" name="qip_item_id" value={item.id} />
+                              <input type="hidden" name="quality_area_number" value={item.quality_area_number} />
+                              <label className="block text-xs text-ink/70">
+                                What should change?
+                                <input name="title" required maxLength={300} className={inputClass} />
+                              </label>
+                              <label className="block text-xs text-ink/70">
+                                Why (optional)
+                                <textarea name="details" rows={2} maxLength={5000} className={inputClass} />
+                              </label>
+                              {item.item_type === "improvement" && (
+                                <label className="block text-xs text-ink/70">
+                                  Suggested status (optional)
+                                  <select name="proposed_status" defaultValue="" className={inputClass}>
+                                    <option value="">No change</option>
+                                    <option value="not_started">Not started</option>
+                                    <option value="in_progress">In progress</option>
+                                    <option value="achieved">Achieved</option>
+                                  </select>
+                                </label>
+                              )}
+                              <button className="rounded-full bg-coral-dark px-3 py-1 text-xs font-semibold text-white">Send to the team</button>
+                            </form>
+                          </details>
                           {isDirector && (
                             <form action={deleteQipItem}>
                               <input type="hidden" name="item_id" value={item.id} />

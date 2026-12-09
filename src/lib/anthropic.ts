@@ -1107,11 +1107,20 @@ export async function regeneratePolicyFromReview(
   documentText: string,
   priorReview: PriorDocumentReview,
   amendmentNotes: string,
+  onlyMyChanges = false,
 ): Promise<RawPolicy> {
   const blocks = splitIntoBlocks(documentText);
   const numberedBlocks = blocks
     .map((b, i) => `[${i + 1}] (${b.type}${b.level > 0 ? `, level ${b.level}` : ""}) ${b.text}`)
     .join("\n\n");
+
+  const onlyModeText =
+    "MODE: ONLY THE EDUCATOR'S CHANGES. Do NOT address review gaps or make any other improvement. Every procedure block that the instructions below don't touch MUST be a number reference. Keep the title, purpose and scope exactly as written in the document unless the instructions ask to change them (copy them word for word). Put anything else you'd recommend in suggested_additions instead of changing the policy.";
+  const gapsText = `Gaps previously identified in this document:
+${priorReview.gaps.length > 0 ? priorReview.gaps.map((g) => `- ${g}`).join("\n") : "(none)"}
+
+Suggestions previously given for this document:
+${priorReview.suggestions.length > 0 ? priorReview.suggestions.map((s) => `- ${s}`).join("\n") : "(none)"}`;
 
   const userPrompt = `Policy category: ${category}
 Document type previously detected: ${priorReview.documentTypeDetected}
@@ -1120,11 +1129,7 @@ Document type previously detected: ${priorReview.documentTypeDetected}
 ${numberedBlocks}
 --- END NUMBERED BLOCKS ---
 
-Gaps previously identified in this document:
-${priorReview.gaps.length > 0 ? priorReview.gaps.map((g) => `- ${g}`).join("\n") : "(none)"}
-
-Suggestions previously given for this document:
-${priorReview.suggestions.length > 0 ? priorReview.suggestions.map((s) => `- ${s}`).join("\n") : "(none)"}
+${onlyMyChanges ? onlyModeText : gapsText}
 
 What the educator wants added or amended:
 ${amendmentNotes || "(no specific amendments requested — just address the gaps above)"}
@@ -2499,4 +2504,107 @@ export async function generateHomeIdea(input: HomeIdeaInput, outcomes: EylfOutco
     safety_note: optional(raw.safety_note),
     eylf_codes: strings(raw.eylf_codes, "home idea EYLF codes"),
   };
+}
+
+// =========================================
+// Amend a centre's OWN saved policy: small, targeted wording changes only.
+// Returns a list of edits (never a rewritten policy), so nothing the educator
+// didn't ask about can change. Each edit is shown to them side by side and
+// they tick which to keep (src/app/(app)/policies/[id]/edit).
+// =========================================
+export type PolicyEditTarget = "title" | "purpose" | "scope" | "step" | "legislation";
+
+export interface PolicyEdit {
+  target: PolicyEditTarget;
+  /** 1-based step / legislation line number (for step/legislation targets). */
+  number?: number;
+  action: "replace" | "insert_after" | "delete";
+  new_text?: string;
+  new_type?: "heading" | "list_item" | "paragraph";
+  reason: string;
+}
+
+export interface PolicyAmendResult {
+  edits: PolicyEdit[];
+  /** Things the AI didn't do (unclear, conflicts with regulations, would need a bigger rewrite). */
+  notes: string[];
+}
+
+const AMEND_POLICY_SYSTEM_PROMPT = `You are helping an Australian early childhood education and care service make a SMALL, SPECIFIC change to THEIR OWN existing policy. This is their document, in their words. Your job is like a careful editor using tracked changes, not a writer.
+
+Rules:
+- Change ONLY what the educator's instruction asks for. Do not improve, tidy, modernise, reorder, re-title or "fix" anything else, even if you think it could be better.
+- Keep every unchanged word exactly as it is. When you replace a line, copy it and alter only the words that must change (e.g. "nominated supervisor" -> "Responsible Person" changes just those words; the rest of the sentence stays identical, including punctuation and spelling style).
+- If the instruction says to change a word or phrase "everywhere"/"throughout", return a separate replace edit for EVERY line that contains it, and only those lines.
+- Add a new line (insert_after) only when the instruction asks for something new. Write it in the same voice, terms and sentence style as the surrounding lines. number 0 with insert_after means "before the first step".
+- Delete only when asked.
+- Prefer the fewest edits that do what was asked.
+- If the instruction conflicts with the Education and Care Services National Law/Regulations, or is unclear, do NOT guess: make no edit for that part and explain in notes. Never invent regulation numbers.
+- Policies must stay generic: never add a real child's name or a specific real incident.
+- Every edit needs a short plain-English reason tied to the instruction.`;
+
+const AMEND_POLICY_TOOL: Anthropic.Tool = {
+  name: "propose_policy_edits",
+  description: "Return the minimal list of tracked-change style edits that carry out the educator's instruction on their existing policy.",
+  input_schema: {
+    type: "object",
+    required: ["edits", "notes"],
+    properties: {
+      edits: {
+        type: "array",
+        items: {
+          type: "object",
+          required: ["target", "action", "reason"],
+          properties: {
+            target: { type: "string", enum: ["title", "purpose", "scope", "step", "legislation"] },
+            number: { type: "integer", description: "For step/legislation: the line number shown in [brackets]. For insert_after, 0 = before the first line." },
+            action: { type: "string", enum: ["replace", "insert_after", "delete"] },
+            new_text: { type: "string", description: "The full new text of the line (for replace / insert_after). For replace, identical to the original except for the words that must change." },
+            new_type: { type: "string", enum: ["heading", "list_item", "paragraph"], description: "Only for a new step (insert_after). Match the surrounding steps." },
+            reason: { type: "string" },
+          },
+        },
+      },
+      notes: { type: "array", items: { type: "string" }, description: "Anything you did not change and why. Empty if everything was done." },
+    },
+  },
+};
+
+export async function amendPolicyText(
+  policy: { title: string; purpose: string | null; scope: string | null; procedure_steps: PolicyStep[]; related_legislation: string[] },
+  instruction: string,
+): Promise<PolicyAmendResult> {
+  const steps = policy.procedure_steps
+    .map((s, i) => `[${i + 1}] (${s.type}${s.level > 0 ? ", indented" : ""}) ${s.text}`)
+    .join("\n");
+  const legislation = policy.related_legislation.map((l, i) => `[${i + 1}] ${l}`).join("\n");
+  const userPrompt = `TITLE: ${policy.title}
+PURPOSE: ${policy.purpose ?? "(none)"}
+SCOPE: ${policy.scope ?? "(none)"}
+
+PROCEDURE STEPS:
+${steps || "(none)"}
+
+RELATED LEGISLATION LINES:
+${legislation || "(none)"}
+
+THE EDUCATOR'S INSTRUCTION (do only this):
+${instruction}
+
+Return the edits with the propose_policy_edits tool.`;
+
+  const raw = await callTool<{ edits?: unknown; notes?: unknown }>(AMEND_POLICY_SYSTEM_PROMPT, userPrompt, AMEND_POLICY_TOOL, 8000);
+  const edits: PolicyEdit[] = (Array.isArray(raw.edits) ? raw.edits : [])
+    .filter((e): e is Record<string, unknown> => !!e && typeof e === "object")
+    .map((e) => ({
+      target: e.target as PolicyEditTarget,
+      number: typeof e.number === "number" ? e.number : undefined,
+      action: e.action as PolicyEdit["action"],
+      new_text: typeof e.new_text === "string" ? e.new_text.trim() : undefined,
+      new_type: (["heading", "list_item", "paragraph"] as const).includes(e.new_type as "heading") ? (e.new_type as PolicyEdit["new_type"]) : undefined,
+      reason: typeof e.reason === "string" ? e.reason : "",
+    }))
+    .filter((e) => ["title", "purpose", "scope", "step", "legislation"].includes(e.target) && ["replace", "insert_after", "delete"].includes(e.action));
+  const notes = (Array.isArray(raw.notes) ? raw.notes : []).filter((n): n is string => typeof n === "string" && n.trim().length > 0);
+  return { edits, notes };
 }

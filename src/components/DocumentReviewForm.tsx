@@ -63,6 +63,8 @@ export default function DocumentReviewForm({ canManage }: { canManage: boolean }
   const inputRef = useRef<HTMLInputElement>(null);
 
   const [amendmentNotes, setAmendmentNotes] = useState("");
+  // Default: only the changes the educator typed. Fixing every gap the review found rewrote whole policies.
+  const [fixGapsToo, setFixGapsToo] = useState(false);
   const [regenerating, startRegenerating] = useTransition();
   const [regenError, setRegenError] = useState<string | null>(null);
   const [regenerated, setRegenerated] = useState<RegenerateResponse | null>(null);
@@ -130,6 +132,7 @@ export default function DocumentReviewForm({ canManage }: { canManage: boolean }
       fd.append("file", file);
       fd.append("category", category);
       fd.append("amendmentNotes", amendmentNotes);
+      fd.append("mode", fixGapsToo ? "fix_gaps" : "only_my_changes");
       fd.append(
         "priorReview",
         JSON.stringify({
@@ -332,9 +335,10 @@ export default function DocumentReviewForm({ canManage }: { canManage: boolean }
             <section className="rounded-2xl border border-coral-light bg-white p-5">
               <h3 className="font-display text-sm font-semibold text-ink">Generate an updated policy</h3>
               <p className="mt-1 text-xs text-ink/70">
-                Describe anything you&apos;d like added or amended, and DR. SparkPlay will draft a complete
-                updated version — addressing the gaps above plus your notes. Saving takes you straight to
-                the full document, ready to print/save as PDF or download as an editable Word file.
+                Describe what you&apos;d like added or amended. DR. SparkPlay keeps your document&apos;s
+                wording and changes only what you ask for (tick the box below to also fix the gaps above).
+                Saving takes you to the full document, where you can keep changing the wording, print it or
+                download it as an editable Word file.
               </p>
               <textarea
                 rows={3}
@@ -343,6 +347,12 @@ export default function DocumentReviewForm({ canManage }: { canManage: boolean }
                 placeholder="e.g. Add a step for notifying the nominated supervisor within 24 hours, and reference our new incident register."
                 className={inputClass}
               />
+              <label className="mt-2 flex items-start gap-2 text-xs text-ink/80">
+                <input type="checkbox" checked={fixGapsToo} onChange={(e) => setFixGapsToo(e.target.checked)} className="mt-0.5" />
+                <span>
+                  Also fix the gaps the review found. <span className="text-ink/70">Leave unticked to keep your policy as it is apart from the changes you describe.</span>
+                </span>
+              </label>
 
               {regenError && <p className={errorBannerClass}>{regenError}</p>}
 

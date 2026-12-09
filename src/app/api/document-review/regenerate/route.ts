@@ -59,9 +59,13 @@ export async function POST(request: Request) {
   const category = (formData.get("category") as string | null) ?? "other";
   const amendmentNotes = ((formData.get("amendmentNotes") as string | null) ?? "").trim().slice(0, 3000);
   const priorReviewRaw = formData.get("priorReview") as string | null;
+  const onlyMyChanges = formData.get("mode") !== "fix_gaps";
 
   if (!file || file.size === 0) {
     return NextResponse.json({ error: "No file provided" }, { status: 400 });
+  }
+  if (onlyMyChanges && !amendmentNotes) {
+    return NextResponse.json({ error: "Describe the changes you want, or tick “Also fix the gaps the review found”." }, { status: 400 });
   }
 
   let priorReview: PriorDocumentReview;
@@ -119,7 +123,7 @@ export async function POST(request: Request) {
 
   let revised;
   try {
-    revised = await regeneratePolicyFromReview(category, documentText, priorReview, amendmentNotes);
+    revised = await regeneratePolicyFromReview(category, documentText, priorReview, amendmentNotes, onlyMyChanges);
   } catch (err) {
     console.error("Policy regeneration failed:", err);
     const truncated = err instanceof Error && err.message.startsWith("AI_RESPONSE_TRUNCATED");
@@ -142,8 +146,10 @@ export async function POST(request: Request) {
         qualityAreaNumber: resolved.qualityAreaNumber,
         standardCode: resolved.standardCode,
         description: [
-          `Updated "${revised.title}" to address gaps identified during AI document review` +
-            (priorReview.gaps.length > 0 ? `: ${priorReview.gaps.slice(0, 5).join("; ")}` : "."),
+          onlyMyChanges
+            ? `Amended "${revised.title}".`
+            : `Updated "${revised.title}" to address gaps identified during AI document review` +
+              (priorReview.gaps.length > 0 ? `: ${priorReview.gaps.slice(0, 5).join("; ")}` : "."),
           amendmentNotes ? `Also incorporated: ${amendmentNotes}` : null,
         ]
           .filter(Boolean)
