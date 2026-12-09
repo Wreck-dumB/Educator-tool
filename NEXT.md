@@ -11,6 +11,16 @@ Educators will use tablets on the floor and parents use phones; every earlier pa
 - **Note:** the suite reads the menu from this folder's `navConfig.ts`. If another session has an uncommitted new page, the live run fails on it until that page is deployed.
 - **Deploy from a clean copy when other sessions are mid-work:** `vercel deploy` uploads the whole folder, including their unfinished files. Use `git worktree add --detach <dir> origin/main`, copy `.vercel/`, deploy from there.
 
+## ✅ Policies: change your own wording; team discussion before decisions (2026-12-09)
+- **Problem Dan raised:** AI editing rewrote whole policies when a centre only needed an amendment or a word changed; QIP changes had nowhere to be discussed before a decision.
+- **Change wording** (`/policies/[id]/edit`): edit any line by hand, or ask the AI for a specific change. The AI returns tracked-change edits only (`amendPolicyText` in `src/lib/anthropic.ts`), never a rewrite; each is shown word by word (red struck / green underlined) with a tick box, and untouched lines stay identical. Tested live: "nominated supervisor → Responsible Person everywhere" changed exactly the 3 lines containing it.
+- **Save now** (Director/2IC) keeps the old wording in `policy_versions` (shown as Version history on the policy) and marks it as needing review again. **Send to the team for discussion** works for any staff member.
+- **For discussion** (`/discussions`, menu: Compliance & Quality): policy wording changes, suggested QIP item changes, and check-in points ticked "Raise this for team discussion". Staff comment; Director/2IC accept or decline (reason required). Accepting applies the wording / QIP status, or adds the point to the QIP. Proposals can't be rewritten once raised (comment or withdraw instead).
+- **Upload flow** (Import → document review): now defaults to "only my changes"; fixing every review gap is an opt-in tick box.
+- **Bug found:** today's QIP check-in couldn't be updated before ~11am (rule compared against the UTC date). Fixed in migration 0090.
+- Migration 0090 live, commit 7824813 deployed; tested live as Director + Staff, API attacks all refused, suite 501/501.
+- **Ideas not built:** Director/2IC editing a QIP item's text directly (now: status only, or via discussion); notifying staff when something new is raised for discussion.
+
 ## ✅ Break-it round 2: photos, giant text, double taps, fake attendance (2026-12-09)
 - **Family photo links (commit 10c4b95, deployed):** the photo-link maker used the admin key with no folder check. Now it only signs photos inside the child's own centre folder, and new photos get random names instead of guessable timestamps.
 - **Giant text (migration 0088 live):** a parent account could save a 2,000,000-character records request straight through the API (enough repeats fill the free 500 MB database). Every text column families can write now has a length cap, and enrolment uploads are capped at 25 per child.
