@@ -2,6 +2,15 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Break-it round 2: photos, giant text, double taps, fake attendance (2026-12-09)
+- **Family photo links (commit 10c4b95, deployed):** the photo-link maker used the admin key with no folder check. Now it only signs photos inside the child's own centre folder, and new photos get random names instead of guessable timestamps.
+- **Giant text (migration 0088 live):** a parent account could save a 2,000,000-character records request straight through the API (enough repeats fill the free 500 MB database). Every text column families can write now has a length cap, and enrolment uploads are capped at 25 per child.
+- **Double tap on Save (10c4b95, deployed, checked on production):** double-clicking Add on sleep, food, nappy and handover saved everything twice. `src/components/DoubleSubmitGuard.tsx` (root layout) drops a repeat submit of the same form within 2.5 s; two separate saves still both land.
+- **Fake attendance (migration 0089 live, commit 2e4a707):** Staff could write a child's attendance for tomorrow, or a sign-in time hours ahead. Child, staff and visitor sign-in tables now refuse future dates/times and sign-outs before sign-ins. Backdated corrections still work (and are logged).
+- Checked and fine: every other admin-key use checks who's asking; no raw HTML anywhere; every storage bucket limits size and file type. Full suite 257/257 on production afterwards.
+- **Deploy rule while two sessions share this folder:** deploy only from a clean copy of origin/main (`git worktree add --detach ../sparkplay-clean origin/main`), never from the shared working tree, which may hold another session's unfinished edits.
+- **Not covered yet:** kiosk offline queue, roster drag, meal planner, poster editor; AI tools on the local $0 proxy.
+
 ## ✅ Automatic checks before and after every deploy (2026-12-09)
 Dan asked for everything to work "top tier", so this adds one suite that proves the app still works, instead of one-off test scripts.
 - **Run it:** `npm run test:suite:live` (live site) or `npm run test:suite` (local, `PLAYWRIGHT_BASE_URL` to change). 257 checks, about 1.5 minutes, read-only, no AI credits, no emails. Files: `playwright.suite.config.ts`, `playwright/suite/`.
