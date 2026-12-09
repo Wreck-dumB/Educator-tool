@@ -40,12 +40,28 @@ function todayDate(): string {
   return new Date().toLocaleDateString("en-CA", { timeZone: "Australia/Sydney" });
 }
 
+/**
+ * A queued tap from an earlier day (kiosk offline overnight). Saving it would
+ * put the child on TODAY's roll at the current time, which is wrong for the
+ * legal attendance record and for ratios, so it is refused and shown on the
+ * kiosk for staff to enter on Roll Call with the right date.
+ */
+function earlierDayTap(at?: number): string | null {
+  if (typeof at !== "number" || !Number.isFinite(at)) return null;
+  const day = new Date(at).toLocaleDateString("en-CA", { timeZone: "Australia/Sydney" });
+  if (day >= todayDate()) return null;
+  const when = new Date(at).toLocaleString("en-AU", { timeZone: "Australia/Sydney", weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+  return `This was tapped offline on ${when} and not sent until today. It wasn't saved: enter it on Roll Call for that day.`;
+}
+
 // ── Children ──────────────────────────────────────────────────────────────────
 
 export async function signInChild(childId: string, info?: HandoverInfo, at?: number): Promise<{ error?: string }> {
   const supabase = await createClient();
   const ownerUserId = await getMyServiceOwnerId();
   if (!ownerUserId) return { error: "No active service" };
+  const stale = earlierDayTap(at);
+  if (stale) return { error: stale };
 
   const {
     data: { user },
@@ -111,6 +127,8 @@ export async function signOutChild(childId: string, info?: HandoverInfo, at?: nu
   const supabase = await createClient();
   const ownerUserId = await getMyServiceOwnerId();
   if (!ownerUserId) return { error: "No active service" };
+  const stale = earlierDayTap(at);
+  if (stale) return { error: stale };
 
   const {
     data: { user },
@@ -225,11 +243,14 @@ export async function signOutStaff(staffUserId: string): Promise<{ error?: strin
 export async function addVisitor(
   name: string,
   company: string,
-  reason: string
+  reason: string,
+  at?: number,
 ): Promise<{ error?: string }> {
   const supabase = await createClient();
   const ownerUserId = await getMyServiceOwnerId();
   if (!ownerUserId) return { error: "No active service" };
+  const stale = earlierDayTap(at);
+  if (stale) return { error: stale.replace("on Roll Call", "in the visitor log") };
 
   const {
     data: { user },
@@ -248,6 +269,8 @@ export async function addVisitor(
     reason: reason.trim(),
     signed_in_by: user.id,
     date,
+    // When they actually arrived, if this was queued while the kiosk was offline.
+    signed_in_at: tapTime(at),
   });
 
   if (error) return { error: friendlyDbError(error) };
@@ -257,14 +280,16 @@ export async function addVisitor(
   return {};
 }
 
-export async function signOutVisitor(visitorId: string): Promise<{ error?: string }> {
+export async function signOutVisitor(visitorId: string, at?: number): Promise<{ error?: string }> {
   const supabase = await createClient();
   const ownerUserId = await getMyServiceOwnerId();
   if (!ownerUserId) return { error: "No active service" };
+  const stale = earlierDayTap(at);
+  if (stale) return { error: stale.replace("on Roll Call", "in the visitor log") };
 
   const { error } = await supabase
     .from("visitors")
-    .update({ signed_out_at: new Date().toISOString() })
+    .update({ signed_out_at: tapTime(at) })
     .eq("id", visitorId)
     .eq("owner_user_id", ownerUserId)
     .is("signed_out_at", null);

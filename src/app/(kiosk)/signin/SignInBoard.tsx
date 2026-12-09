@@ -478,8 +478,8 @@ export default function SignInBoard({ children, staff, visitors, currentUserId, 
             case "signOutChild": result = await signOutChild(action.childId, action.info, action.ts); break;
             case "signInStaff": result = await signInStaff(); break;
             case "signOutStaff": result = await signOutStaff(action.staffUserId); break;
-            case "addVisitor": result = await addVisitor(action.name, action.company, action.reason); break;
-            case "signOutVisitor": result = await signOutVisitor(action.visitorId); break;
+            case "addVisitor": result = await addVisitor(action.name, action.company, action.reason, action.ts); break;
+            case "signOutVisitor": result = await signOutVisitor(action.visitorId, action.ts); break;
           }
         } catch {
           result = { error: "Couldn't reach the server." };
@@ -487,6 +487,10 @@ export default function SignInBoard({ children, staff, visitors, currentUserId, 
         // Signing in someone already signed in is harmless; anything else is a lost record.
         if (result.error && !/already signed in/i.test(result.error)) {
           failures.push(`${label(action)}: ${result.error}`);
+        } else if (!result.error && (action.type === "signInStaff" || action.type === "signOutStaff") && Date.now() - action.ts > 5 * 60_000) {
+          // Staff times can only be set to "now" by the kiosk (no back-dating your own hours).
+          const tapped = new Date(action.ts).toLocaleTimeString("en-AU", { hour: "numeric", minute: "2-digit" });
+          failures.push(`${label(action)}: tapped at ${tapped} while offline but saved at the time the connection came back. Ask the Director or 2IC to correct the time.`);
         }
       }
       if (failures.length > 0) setReplayFailures((prev) => [...prev, ...failures]);
@@ -565,7 +569,7 @@ export default function SignInBoard({ children, staff, visitors, currentUserId, 
       {replayFailures.length > 0 && (
         <div role="alert" className="mb-3 rounded-2xl border border-coral bg-coral/10 px-4 py-3">
           <p className="text-sm font-semibold text-coral-dark">
-            {replayFailures.length === 1 ? "1 offline tap didn't save" : `${replayFailures.length} offline taps didn't save`}. Fix these on the Attendance page:
+            {replayFailures.length === 1 ? "1 offline tap needs checking" : `${replayFailures.length} offline taps need checking`}:
           </p>
           <ul className="mt-1 list-disc pl-5 text-xs text-ink/80">
             {replayFailures.map((f, i) => <li key={i}>{f}</li>)}
