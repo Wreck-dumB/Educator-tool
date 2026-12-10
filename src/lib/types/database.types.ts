@@ -104,6 +104,8 @@ export interface PolicySnapshot {
   related_legislation: string[];
 }
 
+export type SleepPosition = "back" | "side" | "tummy" | "upright";
+
 export type ChangeProposalKind = "policy" | "qip_item" | "qip_checkin" | "qip_general";
 export type ChangeProposalStatus = "open" | "accepted" | "declined" | "withdrawn";
 
@@ -1679,6 +1681,7 @@ export interface Database {
           jurisdiction: "national" | "nsw" | "vic" | "qld" | "wa" | "sa" | "tas" | "act" | "nt";
           is_demo: boolean;
           require_director_mfa: boolean;
+          sleep_check_minutes: number;
           created_at: string;
           worker_register_updated_at: string | null;
           emergency_procedures_reviewed_on: string | null;
@@ -1703,6 +1706,7 @@ export interface Database {
           jurisdiction?: "national" | "nsw" | "vic" | "qld" | "wa" | "sa" | "tas" | "act" | "nt";
           is_demo?: boolean;
           require_director_mfa?: boolean;
+          sleep_check_minutes?: number;
           created_at?: string;
           worker_register_updated_at?: string | null;
           emergency_procedures_reviewed_on?: string | null;
@@ -1927,6 +1931,34 @@ export interface Database {
           client_action_id?: string | null;
         };
         Update: Partial<Database["public"]["Tables"]["attendance_records"]["Insert"]>;
+        Relationships: [];
+      };
+      sleep_checks: {
+        Row: {
+          id: string;
+          owner_user_id: string;
+          sleep_id: string;
+          child_id: string;
+          checked_at: string;
+          checked_by: string;
+          position: SleepPosition;
+          breathing_ok: boolean;
+          skin_ok: boolean;
+          note: string | null;
+        };
+        Insert: {
+          id?: string;
+          owner_user_id: string;
+          sleep_id: string;
+          child_id: string;
+          checked_at?: string;
+          checked_by?: string;
+          position: SleepPosition;
+          breathing_ok: boolean;
+          skin_ok: boolean;
+          note?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["sleep_checks"]["Insert"]>;
         Relationships: [];
       };
       daily_sleep: {
