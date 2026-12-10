@@ -144,7 +144,7 @@ export const NAV_GROUPS: NavGroup[] = [
     label: "Team",
     icon: "🧑‍🏫",
     items: [
-      { href: "/staff", label: "Staff", manager: true, keywords: "educators team worker register educational leader" },
+      { href: "/staff", label: "Staff", manager: true, keywords: "educators team worker register educational leader recruitment induction referees screening" },
       { href: "/staff/roster", label: "Staff Roster", keywords: "shifts rota" },
       { href: "/staff/roster/leave", label: "Leave Calendar", keywords: "holidays" },
       { href: "/reflections", label: "Reflections", keywords: "critical reflection" },

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { getMyService, getStaffMembers, getStaffInvites } from "@/lib/supabase/staff";
 import { inputClass, cardClass, primaryButtonClass, errorBannerClass, successBannerClass } from "@/lib/ui";
@@ -58,6 +59,11 @@ export default async function StaffPage({
       </p>
 
       {error && <p className={errorBannerClass}>{error}</p>}
+      <p className="mt-3 text-sm">
+        <Link href="/staff/screening" className="font-semibold text-coral-dark underline">
+          {canManage ? "Recruitment and induction checks →" : "My induction →"}
+        </Link>
+      </p>
       {reset && <p className={successBannerClass}>Two-step login was reset. They can log in with their password and set it up again.</p>}
 
       {invited && emailFailed && token && (

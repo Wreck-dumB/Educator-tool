@@ -1933,6 +1933,30 @@ export interface Database {
         Update: Partial<Database["public"]["Tables"]["attendance_records"]["Insert"]>;
         Relationships: [];
       };
+      staff_screening: {
+        Row: {
+          id: string;
+          owner_user_id: string;
+          staff_user_id: string;
+          checks: Record<string, { done_on: string; by: string; note?: string }>;
+          referees: { name: string; relationship: string; recent_supervisor: boolean; method: "verbal" | "written"; contacted_on: string; topics: string[]; concerns: string; by: string }[];
+          induction: Record<string, { done_on: string; by: string; note?: string }>;
+          updated_at: string;
+          updated_by: string | null;
+        };
+        Insert: {
+          id?: string;
+          owner_user_id: string;
+          staff_user_id: string;
+          checks?: Record<string, { done_on: string; by: string; note?: string }>;
+          referees?: { name: string; relationship: string; recent_supervisor: boolean; method: "verbal" | "written"; contacted_on: string; topics: string[]; concerns: string; by: string }[];
+          induction?: Record<string, { done_on: string; by: string; note?: string }>;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["staff_screening"]["Insert"]>;
+        Relationships: [];
+      };
       sleep_risk_assessments: {
         Row: {
           id: string;

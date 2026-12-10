@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { timeLeftLabel, addMonths } from "@/lib/supabase/regulatory";
 import { todayInCentre } from "@/lib/dates";
 import { sleepRiskDue } from "@/lib/sleepRisk";
+import { screeningProgress } from "@/lib/staffScreening";
 
 /** Legal deadlines that need someone's attention, shown on the dashboard. */
 export default async function ComplianceAlerts({ ownerUserId }: { ownerUserId: string }) {
@@ -25,6 +26,25 @@ export default async function ComplianceAlerts({ ownerUserId }: { ownerUserId: s
     alerts.push({ href: "/drills", text: lastDrill ? "Emergency drill overdue (every 3 months, Reg 97)" : "No emergency drill recorded yet (every 3 months, Reg 97)", severe: true });
   } else if (drillDue <= addMonths(today, 1).slice(0, 10) && drillDue >= today) {
     alerts.push({ href: "/drills", text: `Next emergency drill due by ${new Date(drillDue + "T00:00:00").toLocaleDateString("en-AU")}`, severe: false });
+  }
+  // New staff (last 90 days) not yet screened and inducted to work with children.
+  const since = new Date(Date.now() - 90 * 86400000).toISOString();
+  const [{ data: svc }, { data: screening }] = await Promise.all([
+    supabase.from("services").select("id").eq("director_user_id", ownerUserId).maybeSingle(),
+    supabase.from("staff_screening").select("staff_user_id, checks, referees, induction").eq("owner_user_id", ownerUserId),
+  ]);
+  const { data: { user: me } } = await supabase.auth.getUser();
+  const { data: myRole } = svc && me
+    ? await supabase.from("staff_memberships").select("role").eq("service_id", svc.id).eq("user_id", me.id).eq("status", "active").maybeSingle()
+    : { data: null };
+  const isManager = myRole?.role === "director" || myRole?.role === "2ic";
+  const { data: newStaff } = svc && isManager
+    ? await supabase.from("staff_memberships").select("user_id, role, created_at").eq("service_id", svc.id).eq("status", "active").neq("role", "director").gte("created_at", since)
+    : { data: [] as { user_id: string; role: string; created_at: string }[] };
+  const scr = new Map((screening ?? []).map((r) => [r.staff_user_id, r]));
+  const notReady = (newStaff ?? []).filter((m) => !screeningProgress(scr.get(m.user_id)).readyForChildren).length;
+  if (notReady > 0) {
+    alerts.push({ href: "/staff/screening", text: `${notReady} new staff member${notReady === 1 ? "" : "s"} not yet fully screened and inducted`, severe: false });
   }
   const sleepRisk = sleepRiskDue(lastSleepRisk?.assessed_on ?? null, today);
   if (sleepRisk.overdue) {
