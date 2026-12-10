@@ -75,7 +75,7 @@ export default async function ProgrammingPage({
           {[14, 30, 60].map((d) => (
             <Link
               key={d}
-              href={`/programming?window=${d}`}
+              href={`/programming?window=${d}${roomFilter ? `&room=${roomFilter}` : ""}`}
               className={`rounded-full border px-3 py-1 font-medium transition-colors ${
                 windowDays === d
                   ? "border-coral bg-coral-light text-coral-dark"
