@@ -2,6 +2,13 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Award roster check, four eyes, fee schedule (2026-12-10)
+Gap report Q4, Q10, Q5 (Dan at work; built, deployed and tested live autonomously).
+- **Award check on the roster (f98e534):** `src/lib/awardRules.ts`, from the Children's Services Award MA000120 (text to 1 Jul 2026): >8 h / >10 h a day (cl 21.2), 6:00–18:30 span (21.3), 2-hour minimum shift (10.4(e)/10.5(c)), broken shift spread >12 h and allowance (21.3/15.1), 10 h break between shifts, 8 by agreement (22.3), >38 h a week, educational leader 2 h non-contact a week (21.5; shift with no room + "non-contact" in notes). Adding a shift within 7 days shows the cl 21.7 notice reminder. Guidance only, not payroll.
+- **Four eyes (632d871, 0099):** Rapid Child Safety Review 2025 rec 14 (two adults with children wherever possible). Roster and Reg 151 record list times an educator is rostered alone in a room. Nappy log records who changed (automatic) and optionally "other adult in sight"; the list shows "with X" or "1 adult".
+- **Fee schedule (ff63c0e, 0100):** /fees (Director/2IC/RP). Each fee keeps every rate with the date families are first charged; saved rates can't be edited, only not-yet-started ones removed. Reg 172: tell-families-by date and <14 days' notice flagged. Worker Retention Payment toggle (Director) checks each fee against 4.4% / 4.2% / 5.8% caps (`src/lib/feeCaps.ts`; add future caps there).
+- Tested live: award flags (12 h day, 1 h shift, early start), short-notice message; four-eyes periods 7–9 and 15–17; nappy "with Test Staff"; fees 3.8% within 4.2%, 11.1% over 5.8% flagged, past rate edit/delete refused, Staff/Parent can't read fees. All test data removed.
+
 ## ✅ Reg 151 record: rooms on the roster + daily educator record (2026-12-10)
 Gap report Q9. NSW (from 24 Apr 2026): the record of educators working directly with children must show each educator's room/group, times and WWCC number; a detailed roster counts. The roster had a room column but the form never set it.
 - **Roster (f19b64f):** Add shift has a Room picker ("not in a room" for office/kitchen); each shift card shows its room or "no room"; a second line records a room move.
@@ -23,7 +30,7 @@ Gap report items Q7 (photo half) and Q14.
 - **Photos lose their hidden location (7ebf109):** phone photos carry GPS (the centre, or a family's home on enrolment-document photos), the time taken, phone make/model and a thumbnail of the uncropped original. Observation photos, poster images, centre logos and parent enrolment photos are re-encoded with `sharp` before storage (`src/lib/stripImageMetadata.ts`): rotation baked in, everything else dropped except the colour profile. PDF and HEIC stored as sent. Live test: uploaded a JPEG with GPS + phone model, the stored copy had neither. All 11 images already in storage were clean.
 - **Recruitment and induction (0097, 0712f3d):** /staff/screening, from ACECQA's Model Code for Recruitment (Feb 2026, voluntary) and QLD's guidance (Dec 2026). Per person: identity, prohibited persons register, declarations, qualification authenticity, interview, Worker Register; referee checks (2+, most recent supervisor, spoken to, what they confirmed, concerns); 11 induction items, 9 to cover before working with children. Director/2IC record; Staff see "My induction" (no referee details). Dashboard alert (managers only) for staff who joined in the last 90 days and aren't ready yet. WWCC verification and training stay on /compliance.
 - **Bug fixed app-wide (c43109a):** after a failed save, a later save that succeeded without reloading left "Not saved." on screen. Submitting any form now clears the old message; a new failure shows again.
-- **Still open from the gap report:** Q7 consent scopes and blur for untagged children; Q4 award roster warnings; Q5 fee history + 5.8% cap check; Q10 lone-working flags.
+- **Still open from the gap report:** Q7 consent scopes and blur for untagged children.
 
 ## ✅ Safe sleep: sleep check register + yearly sleep and rest risk assessment (2026-12-10)
 Researched ACECQA (Regs 84A–84D, Aug 2026 risk assessment template), NSW safe sleep guidance and Red Nose. The Sleep Chart only recorded fell asleep / woke up.
