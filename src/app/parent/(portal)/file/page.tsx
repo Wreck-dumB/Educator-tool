@@ -150,12 +150,14 @@ export default async function ParentFilePage() {
           {myProfile.media_consent_withdrawn_at ? (
             <p className="mt-1 text-sm text-ink/70">
               You withdrew consent on {new Date(myProfile.media_consent_withdrawn_at).toLocaleDateString("en-AU")}.
-              Contact the service if you have questions.
+              Educators can&apos;t attach photos of your child while consent is withdrawn.{" "}
+              <a href="/accept-media-consent?next=/parent" className="font-semibold text-coral-dark underline">Give consent again</a>
             </p>
           ) : (
             <>
               <p className="mt-1 text-sm text-ink/70">
                 You accepted photo/media consent on {new Date(myProfile.media_consent_at).toLocaleDateString("en-AU")}.
+                If you withdraw it, educators can no longer attach photos of your child.
               </p>
               <div className="mt-3">
                 <WithdrawConsentButton />

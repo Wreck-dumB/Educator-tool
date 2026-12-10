@@ -1,6 +1,7 @@
 "use server";
 
 import { stripImageMetadata } from "@/lib/stripImageMetadata";
+import { getChildPhotoConsent } from "@/lib/supabase/photoConsent";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
@@ -75,7 +76,18 @@ export async function logObservation(formData: FormData) {
   let photoDeviceId: string | null = null;
   // Photos of children may only come from a registered service device
   // (National Law Part 6A). Personal phones save the note without the photo.
+  // A photo is only kept when every child in it has current photo consent
+  // (a parent withdrew / family said no / nothing recorded / over 12 months).
+  let photoNoConsent: string | null = null;
   if (photo && photo.size > 0) {
+    const consent = await getChildPhotoConsent(childIds);
+    const missing = childIds.filter((id) => consent.get(id) !== "given");
+    if (missing.length > 0) {
+      const { data: kids } = await supabase.from("children").select("id, first_name").in("id", missing);
+      photoNoConsent = (kids ?? []).map((k) => k.first_name).join(", ") || `${missing.length} child(ren)`;
+    }
+  }
+  if (photo && photo.size > 0 && !photoNoConsent) {
     photoDeviceId = await getCurrentServiceDeviceId(ownerUserId);
     if (!photoDeviceId) photoBlocked = true;
   }
@@ -151,6 +163,9 @@ export async function logObservation(formData: FormData) {
   const activityParam = activityId ? `&activity=${encodeURIComponent(activityId)}` : "";
   const savedUrl = `/observations/saved?obs=${obsIds}${activityParam}&from=${encodeURIComponent(returnTo)}`;
 
+  if (photoNoConsent) {
+    redirect(`${savedUrl}&error=${encodeURIComponent(`Observation saved without the photo: no current photo consent for ${photoNoConsent}. Check their file (Children → their name → Photo consent).`)}`);
+  }
   if (photoBlocked) {
     redirect(`${savedUrl}&error=${encodeURIComponent("Observation saved without the photo: photos of children can only be taken on a registered centre device (Compliance & Quality → Centre Devices)")}`);
   }

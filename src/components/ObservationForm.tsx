@@ -30,6 +30,8 @@ interface Props {
   childInterests?: string;
   /** False on a device that isn't a registered service device: no photo picker. */
   photosAllowed?: boolean;
+  /** Children without current photo consent: a photo with any of them won't be kept. */
+  noPhotoConsentIds?: string[];
 }
 
 export type ObservationTypeName =
@@ -153,6 +155,7 @@ export default function ObservationForm({
   enabledTypes,
   childInterests,
   photosAllowed = true,
+  noPhotoConsentIds = [],
 }: Props) {
   // Multiple ObservationForm instances can render on one page (e.g. one per
   // activity card on /programs/[id]/today) - a fixed "obs_note_text" id
@@ -385,6 +388,11 @@ export default function ObservationForm({
                     <span className={checked ? "font-semibold text-ink" : "text-ink/70"}>
                       {c.first_name}
                     </span>
+                    {noPhotoConsentIds.includes(c.id) && (
+                      <span className="ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-900" title="No current photo consent">
+                        no photos
+                      </span>
+                    )}
                   </label>
                 );
               })}
@@ -504,6 +512,13 @@ export default function ObservationForm({
             <span className="font-normal text-ink/70">(optional)</span>
           )}
         </p>
+        {selectedChildren.some((c) => noPhotoConsentIds.includes(c.id)) && (
+          <p role="note" className="mt-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            No current photo consent for{" "}
+            <strong>{selectedChildren.filter((c) => noPhotoConsentIds.includes(c.id)).map((c) => c.first_name).join(", ")}</strong>.
+            The note will be saved, but a photo won&apos;t be kept.
+          </p>
+        )}
         {!photosAllowed ? (
           <p className="mt-2 rounded-xl border border-dashed border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
             Photos of children can only be taken on a registered centre device (the law since 27 Feb 2026 bans

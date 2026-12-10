@@ -30,6 +30,7 @@ import PrintButton from "@/components/PrintButton";
 import { logAuditEvent } from "@/lib/supabase/auditLog";
 import { getDevelopmentalMilestones } from "@/lib/supabase/milestones";
 import MilestoneObservations from "./MilestoneObservations";
+import PhotoConsentPanel from "./PhotoConsentPanel";
 import HomeLearningPanel from "@/components/HomeLearningPanel";
 import { AUTHORISATION_LABELS } from "@/lib/childContactLabels";
 import { getEnrolmentDocuments } from "@/lib/supabase/enrolmentSubmissions";
@@ -765,6 +766,8 @@ export default async function ChildDetailPage({
           </button>
         </form>
       </div>
+
+      <PhotoConsentPanel child={child} canEdit={canManage} />
 
       <div className={`mt-6 print:hidden ${cardClass}`}>
         <div className="border-b border-coral-light px-4 py-3">

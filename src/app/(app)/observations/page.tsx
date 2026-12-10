@@ -1,4 +1,5 @@
 /* eslint-disable react/no-children-prop */
+import { getChildPhotoConsent } from "@/lib/supabase/photoConsent";
 import Link from "next/link";
 import { countObservations, getObservations, getSignedPhotoUrl } from "@/lib/supabase/observations";
 
@@ -48,6 +49,8 @@ export default async function ObservationsPage({
     getEylfOutcomes(),
     getServiceObservationTypes(),
   ]);
+  const photoConsent = await getChildPhotoConsent(children.map((c) => c.id));
+  const noPhotoConsentIds = [...photoConsent].filter(([, v]) => v !== "given").map(([k]) => k);
 
   // Resolve signed photo URLs for observations that have photos
   const photoUrlMap = new Map<string, string>();
@@ -101,6 +104,7 @@ export default async function ObservationsPage({
           <div className="mt-4">
             <ObservationForm
                 photosAllowed={photosAllowed}
+                noPhotoConsentIds={noPhotoConsentIds}
               action={logObservation}
               children={children}
               outcomes={outcomes}

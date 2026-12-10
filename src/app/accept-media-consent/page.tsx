@@ -22,13 +22,14 @@ export default async function AcceptMediaConsentPage({
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("role, media_consent_at")
+    .select("role, media_consent_at, media_consent_withdrawn_at")
     .eq("id", user.id)
     .maybeSingle();
 
   // Already given (and less than 12 months old) — don't show the gate again.
   const expired = mediaConsentExpired(profile?.media_consent_at);
-  if (profile?.media_consent_at && !expired) {
+  const withdrawn = !!profile?.media_consent_withdrawn_at;
+  if (profile?.media_consent_at && !expired && !withdrawn) {
     redirect(toFamily || profile.role === "parent" ? "/parent" : "/dashboard");
   }
 
@@ -40,7 +41,9 @@ export default async function AcceptMediaConsentPage({
         <span className="font-display text-2xl font-semibold text-coral-dark">DR. SparkPlay</span>
         <h1 className="mt-2 text-xl font-semibold text-ink">Photo &amp; media consent</h1>
         <p className="mt-1 text-sm text-ink/70">
-          {expired
+          {withdrawn
+            ? "You withdrew consent earlier. If you'd like to give it again, read and accept below."
+            : expired
             ? "It's been a year since you gave consent. Please read it again and confirm it's still OK."
             : "Please read and accept the following to use the app."}
         </p>

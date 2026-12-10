@@ -170,6 +170,9 @@ export interface Database {
           cwa_confirmed_by_name: string | null;
           cwa_reference: string | null;
           family_access_revoked_at: string | null;
+          media_consent_on: string | null;
+          media_consent_refused: boolean;
+          media_consent_note: string | null;
         };
         Insert: {
           id?: string;
@@ -203,6 +206,9 @@ export interface Database {
           cwa_confirmed_by_name?: string | null;
           cwa_reference?: string | null;
           family_access_revoked_at?: string | null;
+          media_consent_on?: string | null;
+          media_consent_refused?: boolean;
+          media_consent_note?: string | null;
         };
         Update: Partial<Database["public"]["Tables"]["children"]["Insert"]>;
         Relationships: [];
@@ -3620,6 +3626,10 @@ export interface Database {
       increment_rate_limit: {
         Args: { p_key: string; p_window_start: string };
         Returns: number;
+      };
+      child_photo_consent: {
+        Args: { _child_ids: string[] };
+        Returns: { child_id: string; status: string; detail: string | null }[];
       };
     };
   };

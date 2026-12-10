@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getChildPhotoConsent } from "@/lib/supabase/photoConsent";
 import { notFound } from "next/navigation";
 import { getProgram } from "@/lib/supabase/programs";
 import { getActivitiesByIds } from "@/lib/supabase/activities";
@@ -54,6 +55,8 @@ export default async function ProgramTodayPage({
     getEylfOutcomes(),
     getServiceObservationTypes(),
   ]);
+  const photoConsent = await getChildPhotoConsent(children.map((c) => c.id));
+  const noPhotoConsentIds = [...photoConsent].filter(([, v]) => v !== "given").map(([k]) => k);
 
   const dayEntries = selectedDate ? program.entries.filter((e) => e.day_date === selectedDate) : [];
   const activityIds = [...new Set(dayEntries.filter((e) => e.activity_id).map((e) => e.activity_id!))];
@@ -127,7 +130,8 @@ export default async function ProgramTodayPage({
                   outcomes={outcomes}
                   enabledObsTypes={enabledObsTypes}
                   returnTo={returnTo}
-                  photosAllowed={photosAllowed}
+                    photosAllowed={photosAllowed}
+                  noPhotoConsentIds={noPhotoConsentIds}
                 />
               ))}
             </div>
@@ -147,6 +151,7 @@ function EntryCard({
   enabledObsTypes,
   returnTo,
   photosAllowed,
+  noPhotoConsentIds,
 }: {
   entry: ProgramEntry;
   activity: ActivityWithOutcomes | null;
@@ -156,6 +161,7 @@ function EntryCard({
   enabledObsTypes: string[];
   returnTo: string;
   photosAllowed: boolean;
+  noPhotoConsentIds: string[];
 }) {
   const hasCustomSteps = !activity && entry.steps.length > 0;
 
