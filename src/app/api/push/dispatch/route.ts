@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { timingSafeEqual } from "crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { pushText, safeHref, sendPushToUser } from "@/lib/push";
+import { pushText, safeHref, sendPushDetailed } from "@/lib/push";
 
 // Called by the database (migration 0107) after a notification row is saved.
 // No user session: it proves itself with the shared secret.
@@ -27,11 +27,12 @@ export async function POST(request: Request) {
     : await admin.from("staff_notifications").select(cols).eq("id", id).maybeSingle();
   if (!row || row.read_at) return NextResponse.json({ sent: 0 });
 
-  const sent = await sendPushToUser(row.recipient_user_id, {
+  // The reply is only seen by the database (net._http_response), for checking deliveries.
+  const result = await sendPushDetailed(row.recipient_user_id, {
     title: "DR. SparkPlay",
     body: pushText(table, row.type),
     url: safeHref(row.href, table),
     tag: `${table}:${row.id}`,
   });
-  return NextResponse.json({ sent });
+  return NextResponse.json(result);
 }

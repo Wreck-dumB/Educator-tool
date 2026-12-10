@@ -52,7 +52,13 @@ export interface PushMessage { title: string; body: string; url: string; tag?: s
 
 /** Send to every device a person has switched on. Returns how many got it. */
 export async function sendPushToUser(userId: string, msg: PushMessage): Promise<number> {
-  if (!configure()) return 0;
+  return (await sendPushDetailed(userId, msg)).sent;
+}
+
+/** As sendPushToUser, plus the push services' refusal codes (for the dispatch log). */
+export async function sendPushDetailed(userId: string, msg: PushMessage): Promise<{ sent: number; failed: string[] }> {
+  const failed: string[] = [];
+  if (!configure()) return { sent: 0, failed: ["not-configured"] };
   const admin = createAdminClient();
   const { data: subs } = await admin.from("push_subscriptions").select("id, endpoint, p256dh, auth").eq("user_id", userId);
   let sent = 0;
@@ -66,11 +72,13 @@ export async function sendPushToUser(userId: string, msg: PushMessage): Promise<
       sent++;
       await admin.from("push_subscriptions").update({ last_sent_at: new Date().toISOString() }).eq("id", s.id);
     } catch (err) {
-      const code = (err as { statusCode?: number }).statusCode;
+      const e = err as { statusCode?: number; body?: string };
+      const code = e.statusCode;
+      failed.push(`${code ?? "error"} ${new URL(s.endpoint).host} ${String(e.body ?? "").slice(0, 120)}`);
       // Gone or invalid: the browser unsubscribed or the app was removed.
       if (code === 404 || code === 410 || code === 403) await admin.from("push_subscriptions").delete().eq("id", s.id);
       else console.error("push send failed", code);
     }
   }
-  return sent;
+  return { sent, failed };
 }
