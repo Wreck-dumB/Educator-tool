@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import ClearSubmittedDrafts from "@/components/ClearSubmittedDrafts";
 import { createClient } from "@/lib/supabase/server";
 import { shareObservation } from "@/app/(app)/observations/actions";
 import { updateChildInterests } from "@/app/(app)/children/actions";
@@ -73,6 +74,7 @@ export default async function ObservationSavedPage({
 
   return (
     <div className="mx-auto max-w-xl">
+      <ClearSubmittedDrafts />
       <div className="mb-6 flex items-center gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-full bg-sage-light text-xl">
           ✓

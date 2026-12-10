@@ -183,6 +183,57 @@ export default function ObservationForm({
   const visibleTypes = enabledTypes ?? ALL_TYPES;
   const typeConfig = OBSERVATION_TYPES[obsType];
 
+  // Draft kept on this device while typing, so a dropped connection or a
+  // refused save never loses the note. Cleared by the saved page
+  // (ClearSubmittedDrafts) after a successful save; expires after 12 hours.
+  const draftKey = `sp-obs-draft:${returnTo}|${activityId ?? ""}|${programEntryId ?? ""}|${defaultChildId ?? ""}`;
+  const [restoredAt, setRestoredAt] = useState<string | null>(null);
+  const draftReady = useRef(false);
+  useEffect(() => {
+    try {
+      sessionStorage.removeItem(`${draftKey}:submitted`);
+      const raw = localStorage.getItem(draftKey);
+      if (!raw) return;
+      const d = JSON.parse(raw) as { t: number; note: string; ids?: string[]; type?: ObservationTypeName };
+      if (!d.note || Date.now() - d.t > 12 * 3600 * 1000) {
+        localStorage.removeItem(draftKey);
+        return;
+      }
+      // Restoring from device storage can only happen after hydration.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setNoteText(d.note);
+      const ids = (d.ids ?? []).filter((id) => children.some((c) => c.id === id));
+      if (ids.length) setSelectedIds(new Set(ids));
+      if (d.type && visibleTypes.includes(d.type)) setObsType(d.type);
+      setRestoredAt(new Date(d.t).toLocaleTimeString("en-AU", { hour: "numeric", minute: "2-digit" }));
+    } catch {
+      /* storage blocked or bad data: start blank */
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [draftKey]);
+  useEffect(() => {
+    if (!draftReady.current) {
+      draftReady.current = true;
+      return;
+    }
+    try {
+      if (noteText.trim()) {
+        localStorage.setItem(draftKey, JSON.stringify({ t: Date.now(), note: noteText, ids: [...selectedIds], type: obsType }));
+      } else {
+        localStorage.removeItem(draftKey);
+      }
+    } catch {
+      /* storage full or blocked */
+    }
+  }, [draftKey, noteText, selectedIds, obsType]);
+  function discardDraft() {
+    try {
+      localStorage.removeItem(draftKey);
+    } catch {}
+    setNoteText("");
+    setRestoredAt(null);
+  }
+
   function handleExpandClick() {
     setExpandError(null);
     const selectedChild = children.find((c) => selectedIds.has(c.id));
@@ -290,7 +341,22 @@ export default function ObservationForm({
       : selectedChildren.map((c) => c.first_name).join(", ");
 
   return (
-    <form action={action} encType="multipart/form-data" className="space-y-4">
+    <form
+      action={action}
+      encType="multipart/form-data"
+      className="space-y-4"
+      onSubmit={() => {
+        try {
+          sessionStorage.setItem(`${draftKey}:submitted`, "1");
+        } catch {}
+      }}
+    >
+      {restoredAt && (
+        <p role="status" className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-sage-light px-3 py-2 text-sm text-sage-dark">
+          <span>Your unsaved note from {restoredAt} was brought back.</span>
+          <button type="button" onClick={discardDraft} className="min-h-7 text-xs font-semibold underline">Discard it</button>
+        </p>
+      )}
       {activityId && <input type="hidden" name="activity_id" value={activityId} />}
       {programEntryId && <input type="hidden" name="program_entry_id" value={programEntryId} />}
       <input type="hidden" name="return_to" value={returnTo} />
