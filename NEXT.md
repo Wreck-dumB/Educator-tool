@@ -2,6 +2,12 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Worksheet pictures (2026-12-10)
+- Found: Pollinations changed. Our pk_ key no longer authenticates; servers need a secret sk_ key (enter.pollinations.ai/keys), paid per image (flux ~US$0.002). Without it: 1 picture / 45 s per server, so most pictures failed (2 of 9 in a live test).
+- Now: library pictures first for plain subjects in colour AND outline (7 of 9 in the same test); clear "busy" message; card sets wait and retry. An sk_ POLLINATIONS_API_TOKEN in Vercel switches to gen.pollinations.ai flux automatically.
+- Free AI pictures are poor (blurry fire truck in front of a box; "circle, square, triangle" came back as rings; watermark). Library outline lines are thin.
+- **Dan decides:** get a Pollinations secret key + small top-up (~$5 = ~2,500 pictures) when there's cash. Free meanwhile: Claude draws more library pictures (AU animals, vehicles, food, shapes).
+
 ## ✅ Kiosk lock (2026-12-10)
 - Found: the kiosk was just /signin in a logged-in browser. Anyone at the door could type /children (or tap "Exit kiosk") and get the whole app as that account.
 - Now: "🔒 Lock as kiosk" on the board sets a per-device cookie (sp_kiosk); proxy sends every other page to /signin (APIs 403, even after the session expires). "Staff unlock" needs the logged-in account's password (checked on a throwaway session, signOut scope "local" - the default "global" logged the kiosk out too).
