@@ -413,9 +413,11 @@ interface Props {
   visitors: VisitorSignInRow[];
   currentUserId: string;
   today: string;
+  /** Staff login that isn't on shift: the database hides children until they sign in. */
+  childrenHidden?: boolean;
 }
 
-export default function SignInBoard({ children, staff, visitors, currentUserId, today }: Props) {
+export default function SignInBoard({ children, staff, visitors, currentUserId, today, childrenHidden }: Props) {
   const [tab, setTab] = useState<Tab>("children");
   const router = useRouter();
   const isOnline = useSyncExternalStore(subscribeOnline, () => navigator.onLine, () => true);
@@ -626,7 +628,19 @@ export default function SignInBoard({ children, staff, visitors, currentUserId, 
         {tab === "children" && (
           <div className="flex flex-col gap-4">
             {roomGroups.length === 0 ? (
-              <p className="text-center text-sm text-ink/70 py-8">No children enrolled yet.</p>
+              childrenHidden ? (
+                <div className="mx-auto max-w-md rounded-2xl border border-coral-light bg-white p-5 text-center">
+                  <p className="font-semibold text-ink">Children appear once you&apos;re signed in for a shift.</p>
+                  <p className="mt-1 text-sm text-ink/70">
+                    For privacy, the account logged in here only sees children while on shift. Open the Staff tab and sign in, or log this screen in with the Director&apos;s or a Responsible Person&apos;s account.
+                  </p>
+                  <button type="button" onClick={() => setTab("staff")} className="mt-3 rounded-full bg-coral-dark px-4 py-2 text-sm font-semibold text-white">
+                    Go to Staff
+                  </button>
+                </div>
+              ) : (
+                <p className="text-center text-sm text-ink/70 py-8">No children enrolled yet.</p>
+              )
             ) : (
               roomGroups.map((group) => (
                 <div key={group.roomId ?? "unassigned"}>

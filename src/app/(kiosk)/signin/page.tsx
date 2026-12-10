@@ -8,6 +8,7 @@ import {
   getVisitorsForDate,
 } from "@/lib/supabase/signinBoard";
 import SignInBoard from "./SignInBoard";
+import { getShiftAccess } from "@/lib/supabase/shiftAccess";
 
 function todayAEST(): string {
   return new Date().toLocaleDateString("en-CA", { timeZone: "Australia/Sydney" });
@@ -25,10 +26,11 @@ export default async function SignInPage() {
 
   const today = todayAEST();
 
-  const [children, staff, visitors] = await Promise.all([
+  const [children, staff, visitors, access] = await Promise.all([
     getChildrenForSignIn(today),
     getStaffForSignIn(today, ownerUserId),
     getVisitorsForDate(today, ownerUserId),
+    getShiftAccess(),
   ]);
 
   return (
@@ -39,6 +41,7 @@ export default async function SignInPage() {
         visitors={visitors}
         currentUserId={user.id}
         today={today}
+        childrenHidden={access.restricted && !access.allowed}
       />
     </div>
   );

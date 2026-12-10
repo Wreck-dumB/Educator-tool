@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'sparkplay-v1';
+const CACHE_VERSION = 'sparkplay-v2';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const PAGES_CACHE = `${CACHE_VERSION}-pages`;
 
@@ -59,7 +59,14 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigation requests: network-first, fall back to offline page
+  // Navigation requests: network-first. Only the kiosk sign-in board is kept
+  // for offline use (it queues taps). Other pages hold children's records and
+  // must not sit in this device's cache after logout (v1 cached every page;
+  // bumping the version deletes that cache on activate).
+  if (request.mode === 'navigate' && url.pathname !== '/signin') {
+    event.respondWith(fetch(request).catch(() => caches.match('/offline')));
+    return;
+  }
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)

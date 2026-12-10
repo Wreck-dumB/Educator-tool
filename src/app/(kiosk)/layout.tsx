@@ -2,6 +2,9 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
 import Image from "next/image";
+import { cookies } from "next/headers";
+import { KIOSK_COOKIE } from "@/lib/kiosk";
+import { lockKiosk } from "./signin/kioskLock";
 
 export default async function KioskLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
@@ -21,6 +24,7 @@ export default async function KioskLayout({ children }: { children: React.ReactN
     ? `${supabaseUrl}/storage/v1/object/public/service-logos/${service.logo_path}`
     : null;
   const centreName = service?.display_name ?? service?.name ?? null;
+  const locked = (await cookies()).get(KIOSK_COOKIE)?.value === "1";
 
   return (
     <div className="flex min-h-screen flex-col bg-cream">
@@ -64,13 +68,27 @@ export default async function KioskLayout({ children }: { children: React.ReactN
           )}
         </div>
 
-        {/* Discreet exit — intentionally low contrast so visitors don't see it */}
-        <Link
-          href="/dashboard"
-          className="text-xs text-ink/70 transition-colors hover:text-ink/70"
-        >
-          Exit kiosk
-        </Link>
+        {locked ? (
+          /* Discreet: visitors don't need it, staff know where it is. */
+          <Link href="/signin/unlock" className="min-h-7 px-2 py-1 text-xs text-ink/70 hover:text-ink">
+            🔒 Staff unlock
+          </Link>
+        ) : (
+          <div className="flex items-center gap-2">
+            <form action={lockKiosk}>
+              <button
+                type="submit"
+                className="rounded-full bg-coral-dark px-4 py-2 text-sm font-semibold text-white"
+                title="Families and visitors at this screen won't be able to open anything else. Unlocking needs your password."
+              >
+                🔒 Lock as kiosk
+              </button>
+            </form>
+            <Link href="/dashboard" className="min-h-7 px-2 py-1 text-sm text-ink/70 hover:text-ink">
+              Back to app
+            </Link>
+          </div>
+        )}
       </div>
 
       <main className="flex-1 overflow-y-auto">

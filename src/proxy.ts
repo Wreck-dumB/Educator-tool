@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { KIOSK_COOKIE, kioskAllows } from "@/lib/kiosk";
 
 const PUBLIC_PATHS = ["/", "/login", "/signup", "/auth", "/tour", "/faq", "/about", "/privacy", "/terms", "/demo", "/api/demo", "/parent/signup", "/parent/accept-invite", "/forgot-password", "/onboarding/accept-invite", "/accept-media-consent",
   // Fetched by browsers without a session (PWA install, offline fallback,
@@ -41,6 +42,20 @@ export async function proxy(request: NextRequest) {
   const isPublic = PUBLIC_PATHS.some(
     (p) => path === p || path.startsWith(`${p}/`),
   );
+
+  // ── Locked kiosk ────────────────────────────────────────────────────────
+  // A device locked to the sign-in board opens nothing else, whoever is
+  // logged in on it (see lib/kiosk.ts). Checked before anything else so a
+  // parent at the door can't type /children into the address bar.
+  if (request.cookies.get(KIOSK_COOKIE)?.value === "1" && !kioskAllows(path)) {
+    if (path.startsWith("/api/")) {
+      return NextResponse.json({ error: "This screen is locked to the sign-in board" }, { status: 403 });
+    }
+    const url = request.nextUrl.clone();
+    url.pathname = user ? "/signin" : "/login";
+    url.search = "";
+    return NextResponse.redirect(url);
+  }
 
   if (!user && !isPublic) {
     const url = request.nextUrl.clone();
@@ -119,6 +134,7 @@ export async function proxy(request: NextRequest) {
     const isParentRoute = path.startsWith("/parent") && !isParentInvitePage;
 
     if (isAuthPage) {
+      if (request.cookies.get(KIOSK_COOKIE)?.value === "1") return redirectTo("/signin");
       if (startsAsParent && !(await isStaff())) return redirectTo("/parent");
       return redirectTo("/dashboard");
     }

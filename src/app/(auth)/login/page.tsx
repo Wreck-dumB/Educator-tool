@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ClearPageCache from "@/components/ClearPageCache";
 import { login } from "@/app/auth/actions";
 
 const inputClass =
@@ -13,6 +14,7 @@ export default async function LoginPage({
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-cream px-4">
+      <ClearPageCache />
       <div className="w-full max-w-sm space-y-6 rounded-2xl border border-coral-light bg-white p-8 shadow-sm">
         <div className="text-center">
           <span className="text-3xl" aria-hidden>
