@@ -2,6 +2,14 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Phone notifications (2026-12-11, migration 0107)
+- Per-device switch on /security ("Login & notifications" in the menu) and a prompt on the parent home until it's on. iPhone/iPad: must Add to Home Screen first (Apple's rule; the card says so).
+- How: any parent_notifications / staff_notifications insert → trigger private.push_notify → pg_net POST /api/push/dispatch (Bearer secret in Vault: push_dispatch_url, push_dispatch_secret; also PUSH_DISPATCH_SECRET + VAPID keys in .env.local and Vercel) → web-push to the person's devices. Every existing notification source reaches phones with no per-feature code.
+- Lock-screen text is generic per type (src/lib/push.ts), never names. Logging out (login page) unsubscribes the browser. Dead subscriptions deleted on 404/410/403. Max 10 devices/person. Test push 10/hour.
+- Delivery log: `select status_code, content, created from net._http_response order by created desc` (reply lists push-service refusals).
+- Test: `node playwright/qa-push.script.js` (needs installed Google Chrome; plain Chromium drops subscriptions at random). 11/11, 4 runs in a row. Suite 599 + 1 flaky.
+- Not yet: staff don't get a push for parent messages (no staff_notifications type for that yet); no per-type on/off; no SMS.
+
 ## ✅ Picture library 127 → 183 (2026-12-11, batch 3)
 - Capital letters A-Z (built from src/lib/utils/singleLineFont.ts, same shapes as name tracing; generator script kept out of repo), numbers 0-10 with counting dots, 12 feelings faces, magpie, possum, blue-tongue lizard, dingo, galah, flying fox, cassowary. Letters/Numbers/Feelings tabs on Posters.
 - Matcher keeps digits; a feeling word describing a thing ("a happy cat") picks the thing.

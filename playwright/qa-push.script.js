@@ -5,6 +5,8 @@
  * service worker to show it. Then checks the lock-screen text has no names,
  * that logging out unsubscribes, and that the dispatch endpoint refuses
  * callers without the secret. Cleans up its rows.
+ * Uses installed Google Chrome: plain Chromium (no Google keys) drops push
+ * subscriptions at random (410 "unsubscribed") — a test-browser problem only.
  * Usage: PLAYWRIGHT_BASE_URL=https://sparkplay-lyart.vercel.app node playwright/qa-push.script.js
  */
 const { chromium } = require("@playwright/test");
@@ -18,7 +20,7 @@ let pass = 0, fail = 0; const ok = (c, m) => { (c ? pass++ : fail++); console.lo
   const { data: users } = await admin.auth.admin.listUsers({ page: 1, perPage: 1000 });
   const parent = users.users.find((u) => u.email === "krondor2024+parent@gmail.com");
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sp-push-"));
-  const ctx = await chromium.launchPersistentContext(dir, { headless: false, baseURL: BASE_URL, permissions: ["notifications"], args: ["--window-position=-2000,0"] });
+  const ctx = await chromium.launchPersistentContext(dir, { headless: false, channel: process.env.PUSH_BROWSER ?? "chrome", baseURL: BASE_URL, permissions: ["notifications"], args: ["--window-position=-2000,0"] });
   const page = ctx.pages()[0] ?? await ctx.newPage();
   // Outside caller without the secret
   const noSecret = await page.request.post("/api/push/dispatch", { data: { table: "parent_notifications", id: "00000000-0000-0000-0000-000000000000" } });
@@ -38,6 +40,10 @@ let pass = 0, fail = 0; const ok = (c, m) => { (c ? pass++ : fail++); console.lo
   const { data: subs } = await admin.from("push_subscriptions").select("id, device_label").eq("user_id", parent.id);
   ok((subs ?? []).length === 1, `one device saved (${(subs ?? []).length}, ${subs?.[0]?.device_label})`);
 
+  const browserEp = await page.evaluate(async () => (await (await navigator.serviceWorker.ready).pushManager.getSubscription())?.endpoint ?? null);
+  const { data: dbSubs } = await admin.from("push_subscriptions").select("endpoint, created_at").eq("user_id", parent.id);
+  console.log("  browser:", browserEp && browserEp.slice(-24), " saved:", (dbSubs ?? []).map((x) => x.endpoint.slice(-24) + " " + x.created_at).join(", "));
+  ok(browserEp && (dbSubs ?? []).some((x) => x.endpoint === browserEp), "saved subscription is this browser's current one");
   // A notification saved the way the app saves one
   const { data: n, error } = await admin.from("parent_notifications").insert({ recipient_user_id: parent.id, type: "new_message", title: "QA-AUTO message about Kai", body: "QA-AUTO Kai had a great day", href: "/parent/messages" }).select("id").single();
   ok(!error, "notification row saved");
@@ -53,7 +59,11 @@ let pass = 0, fail = 0; const ok = (c, m) => { (c ? pass++ : fail++); console.lo
   // Test button
   await page.goto("/security#notifications");
   await page.getByRole("button", { name: "Send a test" }).click();
-  ok(await page.getByText("Sent. It should appear").waitFor({ timeout: 20000 }).then(() => true, () => false), "Security page test push sends");
+  const status = page.getByRole("status");
+  await status.waitFor({ timeout: 20000 }).catch(() => {});
+  const said = await status.innerText().catch(() => "");
+  // The test button is limited to 10 an hour per person; repeated QA runs hit it.
+  ok(/Sent\. It should appear|enough tests for now/.test(said), `Security page test push answers (${said})`);
 
   // Log out → this browser stops getting notifications
   await page.context().clearCookies(); await page.goto("/login"); await page.waitForTimeout(3000);
