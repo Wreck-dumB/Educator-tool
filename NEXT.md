@@ -2,12 +2,22 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Photo consent applies to each child and is enforced (2026-12-10)
+Gap report Q7 (second half). Consent lived on each parent's account and nothing checked it: withdrawing only emailed the Director, and educators could still attach photos of that child.
+- **Per-child status (0098, fa684ee):** database function `child_photo_consent` gives each child given / withdrawn / refused / expired / unknown, from linked parents' in-app consent (yearly) or a signed paper form recorded on the child. Any parent's withdrawal stops photos.
+- **Enforced:** observation photos are only stored when every child in the photo has consent; the note still saves and says why. The observation form tags "no photos" children and warns before saving.
+- **Child page → Photo consent:** status for everyone; Director/2IC record the paper form date, "family said no" and a note.
+- **Parents who withdrew can give consent again** (was blocked for a year); "Give consent again" on My File.
+- Tested live: Ruby (no consent) note saved without photo; paper consent flipped her to given; Test Parent withdraw → Kai withdrawn → re-consent → given; anon refused, parents see nothing, Staff can't record.
+- **Heads-up for real use:** any child whose family hasn't accepted in the app or signed a paper form now gets no observation photos. Record paper consent for existing families first.
+- **Still open:** consent scopes (in-app vs centre wall vs social media), auto-blur for untagged children.
+
 ## ✅ Photo location stripping, recruitment and induction records, stale error banner (2026-12-10)
 Gap report items Q7 (photo half) and Q14.
 - **Photos lose their hidden location (7ebf109):** phone photos carry GPS (the centre, or a family's home on enrolment-document photos), the time taken, phone make/model and a thumbnail of the uncropped original. Observation photos, poster images, centre logos and parent enrolment photos are re-encoded with `sharp` before storage (`src/lib/stripImageMetadata.ts`): rotation baked in, everything else dropped except the colour profile. PDF and HEIC stored as sent. Live test: uploaded a JPEG with GPS + phone model, the stored copy had neither. All 11 images already in storage were clean.
 - **Recruitment and induction (0097, 0712f3d):** /staff/screening, from ACECQA's Model Code for Recruitment (Feb 2026, voluntary) and QLD's guidance (Dec 2026). Per person: identity, prohibited persons register, declarations, qualification authenticity, interview, Worker Register; referee checks (2+, most recent supervisor, spoken to, what they confirmed, concerns); 11 induction items, 9 to cover before working with children. Director/2IC record; Staff see "My induction" (no referee details). Dashboard alert (managers only) for staff who joined in the last 90 days and aren't ready yet. WWCC verification and training stay on /compliance.
 - **Bug fixed app-wide (c43109a):** after a failed save, a later save that succeeded without reloading left "Not saved." on screen. Submitting any form now clears the old message; a new failure shows again.
-- **Still open from the gap report:** Q7 media consent scopes with 12-month review and blur for untagged children; Q4 award roster warnings; Q5 fee history + 5.8% cap check; Q9 NSW Reg 151 room records; Q10 lone-working flags.
+- **Still open from the gap report:** Q7 consent scopes and blur for untagged children; Q4 award roster warnings; Q5 fee history + 5.8% cap check; Q9 NSW Reg 151 room records; Q10 lone-working flags.
 
 ## ✅ Safe sleep: sleep check register + yearly sleep and rest risk assessment (2026-12-10)
 Researched ACECQA (Regs 84A–84D, Aug 2026 risk assessment template), NSW safe sleep guidance and Red Nose. The Sleep Chart only recorded fell asleep / woke up.
