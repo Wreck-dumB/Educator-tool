@@ -1,5 +1,6 @@
 "use server";
 
+import { stripImageMetadata } from "@/lib/stripImageMetadata";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { ensureSaved, friendlyDbError } from "@/lib/actionError";
@@ -33,6 +34,12 @@ export async function uploadServiceLogo(
   const ext = ALLOWED_TYPES[file.type];
   if (!ext) return { error: "Use a JPEG, PNG, or WebP image" };
 
+  let clean: Buffer;
+  try {
+    clean = (await stripImageMetadata(await file.arrayBuffer(), file.type)).data;
+  } catch (e) {
+    return { error: (e as Error).message };
+  }
   const path = `${user.id}/logo.${ext}`;
 
   // Remove any existing logo files for this service before uploading
@@ -47,7 +54,7 @@ export async function uploadServiceLogo(
 
   const { error: uploadError } = await supabase.storage
     .from("service-logos")
-    .upload(path, file, { contentType: file.type, upsert: true });
+    .upload(path, clean, { contentType: file.type, upsert: true });
   if (uploadError) return { error: uploadError.message };
 
   const { error: updateError } = await supabase

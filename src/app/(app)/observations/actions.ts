@@ -1,5 +1,6 @@
 "use server";
 
+import { stripImageMetadata } from "@/lib/stripImageMetadata";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
@@ -82,10 +83,16 @@ export async function logObservation(formData: FormData) {
     const ext = photo.type === "image/png" ? "png" : photo.type === "image/webp" ? "webp" : "jpg";
     // Random name: a timestamp could be guessed from when the observation was made.
     const path = `${ownerUserId}/${crypto.randomUUID()}.${ext}`;
-    const arrayBuffer = await photo.arrayBuffer();
-    const { error: uploadError } = await supabase.storage
-      .from("observation-photos")
-      .upload(path, arrayBuffer, { contentType: photo.type, upsert: false });
+    // Strip GPS location, time taken and phone details before storing.
+    let clean: Buffer | null = null;
+    try {
+      clean = (await stripImageMetadata(await photo.arrayBuffer(), photo.type)).data;
+    } catch {
+      clean = null;
+    }
+    const { error: uploadError } = clean
+      ? await supabase.storage.from("observation-photos").upload(path, clean, { contentType: photo.type, upsert: false })
+      : { error: new Error("unreadable photo") };
 
     if (uploadError) {
       console.error("Observation photo upload failed:", uploadError);

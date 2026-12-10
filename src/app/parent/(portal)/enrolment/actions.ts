@@ -1,5 +1,6 @@
 "use server";
 
+import { stripImageMetadata } from "@/lib/stripImageMetadata";
 import { randomUUID } from "crypto";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -112,10 +113,18 @@ export async function uploadEnrolmentDocument(formData: FormData) {
     redirect("/parent/enrolment?error=Use a PDF, JPEG, PNG, WebP, or HEIC file");
   }
 
+  // Photos of documents: strip GPS location (often the family's home) and phone details.
+  // PDFs and HEIC are stored as sent.
+  let body: Buffer | File = file;
+  try {
+    body = (await stripImageMetadata(await file.arrayBuffer(), file.type)).data;
+  } catch (e) {
+    redirect(`/parent/enrolment?error=${encodeURIComponent((e as Error).message)}`);
+  }
   const path = `${childId}/${randomUUID()}.${ext}`;
   const { error: uploadError } = await supabase.storage
     .from("enrolment-documents")
-    .upload(path, file, { contentType: file.type });
+    .upload(path, body, { contentType: file.type });
   if (uploadError) redirect(`/parent/enrolment?error=${encodeURIComponent(uploadError.message)}`);
 
   const { error } = await supabase.from("child_enrolment_documents").insert({

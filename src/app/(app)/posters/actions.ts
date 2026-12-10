@@ -1,5 +1,6 @@
 "use server";
 
+import { stripImageMetadata } from "@/lib/stripImageMetadata";
 import { randomUUID } from "crypto";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
@@ -38,10 +39,16 @@ export async function uploadPosterImage(
     return { error: "Use a JPEG, PNG, or WebP image" };
   }
 
+  let clean: Buffer;
+  try {
+    clean = (await stripImageMetadata(await file.arrayBuffer(), file.type)).data;
+  } catch (e) {
+    return { error: (e as Error).message };
+  }
   const path = `${ownerUserId}/${randomUUID()}.${ext}`;
   const { error } = await supabase.storage
     .from("poster-images")
-    .upload(path, file, { contentType: file.type });
+    .upload(path, clean, { contentType: file.type });
   if (error) {
     return { error: error.message };
   }
