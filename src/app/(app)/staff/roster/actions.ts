@@ -63,7 +63,7 @@ export async function addShift(formData: FormData): Promise<{ error?: string; no
   // Award cl 21.7: 7 days' notice of roster changes, unless the employee agrees (recorded) or it's an emergency.
   const days = noticeDays(rosterDate, todayInCentre());
   if (days >= 0 && days < 7) {
-    return { notice: `Shift added with ${days} day${days === 1 ? "" : "s"}' notice. Under the award, changes need 7 days' notice unless the employee agrees (record it in the shift notes) or it's an emergency; otherwise overtime applies until 7 days have passed (cl 21.7).` };
+    return { notice: `Shift added with ${days === 0 ? "no" : days === 1 ? "1 day's" : `${days} days'`} notice. Under the award, changes need 7 days' notice unless the employee agrees (record it in the shift notes) or it's an emergency; otherwise overtime applies until 7 days have passed (cl 21.7).` };
   }
   return {};
 }

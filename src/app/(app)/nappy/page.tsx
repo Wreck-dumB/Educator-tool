@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { getServiceStaff, requireStaffContext } from "@/lib/supabase/regulatory";
+import { namesFor } from "@/lib/supabase/discussions";
 import { getChildren } from "@/lib/supabase/children";
 import { getRooms } from "@/lib/supabase/rooms";
 import { RoomPicker, pickRoom } from "@/components/RoomPicker";
@@ -49,6 +51,12 @@ export default async function NappyPage({
   const selectedRoom = pickRoom(rooms, roomParam);
   const children = selectedRoom ? allChildren.filter((c) => c.room_id === selectedRoom.id) : allChildren;
 
+  const ctx = await requireStaffContext();
+  const [staffList, changerNames] = await Promise.all([
+    getServiceStaff(ctx.serviceId),
+    namesFor(records.map((r) => r.changed_by).filter((x): x is string => !!x)),
+  ]);
+  const staffNames = staffList.map((s) => s.name).filter((n) => n && n !== "(no profile)");
   const byChild = new Map<string, typeof records>();
   for (const r of records) {
     const arr = byChild.get(r.child_id) ?? [];
@@ -93,6 +101,12 @@ export default async function NappyPage({
         <p className="mt-6 text-sm text-ink/70">Add children first to use the nappy chart.</p>
       )}
 
+      <datalist id="nappy-staff">
+        {staffNames.map((n) => <option key={n} value={n} />)}
+      </datalist>
+      <p className="mt-3 text-xs text-ink/70 print:hidden">
+        Four eyes: where you can, change nappies where another adult can see you, and note who (Rapid Child Safety Review 2025). Your name is recorded automatically.
+      </p>
       <div className="mt-4 space-y-4">
         {children.map((child) => {
           const childRecords = byChild.get(child.id) ?? [];
@@ -116,6 +130,10 @@ export default async function NappyPage({
                         <span className="font-medium tabular-nums text-ink">{r.changed_at}</span>
                         <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${nappyBadgeClass(r.nappy_type)}`}>
                           {typeInfo?.label ?? r.nappy_type}
+                        </span>
+                        <span className="text-xs text-ink/70" title="Changed by / other adult who could see (four eyes)">
+                          {r.changed_by && changerNames.get(r.changed_by) ? changerNames.get(r.changed_by) : ""}
+                          {r.second_adult ? ` · with ${r.second_adult}` : r.changed_by ? " · 1 adult" : ""}
                         </span>
                         {r.notes && <span className="ml-auto text-xs text-ink/70">{r.notes}</span>}
                         <form action={deleteNappyRecord}>
@@ -151,6 +169,10 @@ export default async function NappyPage({
                       <option key={t.value} value={t.value}>{t.label}</option>
                     ))}
                   </select>
+                </div>
+                <div className="min-w-36">
+                  <label className="block text-xs font-medium text-ink/70">Other adult in sight</label>
+                  <input aria-label="Other adult in sight" type="text" name="second_adult" list="nappy-staff" maxLength={100} placeholder="optional" className={`${inputClass} py-1`} />
                 </div>
                 <div className="flex-1 min-w-28">
                   <label className="block text-xs font-medium text-ink/70">Notes</label>

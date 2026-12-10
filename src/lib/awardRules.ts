@@ -125,3 +125,37 @@ export function awardWarnings(
 export function noticeDays(rosterDate: string, today: string) {
   return dayDiff(today, rosterDate);
 }
+
+/**
+ * "Four eyes" (Rapid Child Safety Review 2025, rec 14): periods when a room
+ * has exactly one educator rostered, so that adult would be alone with the
+ * children. Not a legal limit: a prompt to plan a second adult or sightlines.
+ */
+export function soloRoomPeriods(shifts: Pick<RosterShift, "roster_date" | "room_id" | "shift_start" | "shift_end" | "staff_user_id">[]) {
+  const out: { date: string; roomId: string; from: string; to: string; staffUserId: string }[] = [];
+  const groups = new Map<string, typeof shifts>();
+  for (const s of shifts) {
+    if (!s.room_id) continue;
+    const k = `${s.roster_date}|${s.room_id}`;
+    const arr = groups.get(k) ?? [];
+    arr.push(s);
+    groups.set(k, arr);
+  }
+  const fmt = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+  for (const [k, list] of groups) {
+    const [date, roomId] = k.split("|");
+    const points = [...new Set(list.flatMap((s) => [mins(s.shift_start), mins(s.shift_end)]))].sort((a, b) => a - b);
+    for (let i = 0; i < points.length - 1; i++) {
+      const a = points[i], b = points[i + 1];
+      const on = list.filter((s) => mins(s.shift_start) <= a && mins(s.shift_end) >= b);
+      const people = new Set(on.map((s) => s.staff_user_id));
+      if (people.size === 1) {
+        const who = [...people][0];
+        const last = out[out.length - 1];
+        if (last && last.date === date && last.roomId === roomId && last.staffUserId === who && last.to === fmt(a)) last.to = fmt(b);
+        else out.push({ date, roomId, from: fmt(a), to: fmt(b), staffUserId: who });
+      }
+    }
+  }
+  return out.sort((x, y) => (x.date + x.from).localeCompare(y.date + y.from));
+}

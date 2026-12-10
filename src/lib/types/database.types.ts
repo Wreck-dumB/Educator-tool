@@ -2462,6 +2462,8 @@ export interface Database {
           nappy_type: "wet" | "dirty" | "both" | "dry" | "na";
           notes: string | null;
           created_at: string;
+          changed_by: string | null;
+          second_adult: string | null;
         };
         Insert: {
           id?: string;
@@ -2472,6 +2474,8 @@ export interface Database {
           nappy_type: "wet" | "dirty" | "both" | "dry" | "na";
           notes?: string | null;
           created_at?: string;
+          changed_by?: string | null;
+          second_adult?: string | null;
         };
         Update: Partial<Database["public"]["Tables"]["daily_nappy"]["Insert"]>;
         Relationships: [];

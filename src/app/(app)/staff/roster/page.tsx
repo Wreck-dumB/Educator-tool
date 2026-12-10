@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { awardWarnings } from "@/lib/awardRules";
+import { awardWarnings, soloRoomPeriods } from "@/lib/awardRules";
 import { getRooms } from "@/lib/supabase/rooms";
 import { todayInCentre } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
@@ -68,6 +68,7 @@ export default async function StaffRosterPage({
         educationalLeaderIds: staffMembers.filter((m) => m.is_educational_leader && m.status === "active").map((m) => m.user_id),
       })
     : [];
+  const solo = canEdit ? soloRoomPeriods(shifts ?? []) : [];
 
   const staffById = new Map(activeStaff.map((s) => [s.user_id, s.displayName]));
   const rooms = await getRooms();
@@ -132,6 +133,25 @@ export default async function StaffRosterPage({
           <p className="mt-2 text-xs text-ink/60">
             Also: an unpaid 30–60 min meal break within every 5 hours worked, and paid 10-min rest breaks (cl 22.1–22.2). Changes with less than 7 days&apos; notice need the employee&apos;s agreement, recorded, or overtime applies (cl 21.7).
             A guide from the roster only, not payroll advice: check your award interpretation or payroll system.
+          </p>
+        </details>
+      )}
+
+      {canEdit && solo.length > 0 && (
+        <details className={cardClass + " p-4"}>
+          <summary className="cursor-pointer text-sm font-semibold text-ink">
+            Four eyes: {solo.length} time{solo.length === 1 ? "" : "s"} an educator is rostered alone in a room
+          </summary>
+          <ul className="mt-2 space-y-1 text-sm text-ink/80">
+            {solo.map((p, i) => (
+              <li key={i}>
+                {new Date(p.date + "T00:00:00Z").toLocaleDateString("en-AU", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" })} · {roomById.get(p.roomId) ?? "Room"} {p.from}–{p.to}: {staffById.get(p.staffUserId) ?? "Staff"} alone
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-xs text-ink/60">
+            The Rapid Child Safety Review (2025) recommends at least two adults with children wherever possible. Where that can&apos;t happen
+            (opening and closing, small rooms), plan sightlines to another room or a floater, and keep doors and windows clear.
           </p>
         </details>
       )}

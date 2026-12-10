@@ -15,6 +15,7 @@ export async function addNappyRecord(formData: FormData) {
   const changedAt = formData.get("changed_at") as string;
   const nappyType = formData.get("nappy_type") as string;
   const notes = (formData.get("notes") as string).trim() || null;
+  const secondAdult = ((formData.get("second_adult") as string) ?? "").trim().slice(0, 100) || null;
 
   await ensureSaved(await supabase.from("daily_nappy").insert({
     owner_user_id: ownerUserId,
@@ -23,6 +24,7 @@ export async function addNappyRecord(formData: FormData) {
     changed_at: changedAt,
     nappy_type: nappyType as "wet" | "dirty" | "both" | "dry" | "na",
     notes,
+    second_adult: secondAdult,
   }));
 
   revalidatePath(`/nappy?date=${date}`);

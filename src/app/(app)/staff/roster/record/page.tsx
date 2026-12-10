@@ -6,6 +6,7 @@ import { getRooms } from "@/lib/supabase/rooms";
 import { todayInCentre } from "@/lib/dates";
 import { cardClass } from "@/lib/ui";
 import PrintButton from "@/components/PrintButton";
+import { soloRoomPeriods } from "@/lib/awardRules";
 
 export const metadata: Metadata = { title: "Educators working with children (Reg 151) · DR. SparkPlay" };
 
@@ -57,6 +58,7 @@ export default async function Reg151RecordPage({ searchParams }: { searchParams:
   const rostered = new Set((shifts ?? []).map((s) => s.staff_user_id));
   const unrostered = [...signIns.keys()].filter((u) => !rostered.has(u));
   const noRoom = (shifts ?? []).filter((s) => !s.room_id).length;
+  const solo = soloRoomPeriods(shifts ?? []);
   const noWwcc = [...rostered].filter((u) => !wwccOf.get(u)?.reference_number);
 
   const prevDay = new Date(new Date(date + "T00:00:00Z").getTime() - 86400000).toISOString().slice(0, 10);
@@ -85,10 +87,11 @@ export default async function Reg151RecordPage({ searchParams }: { searchParams:
         <PrintButton />
       </div>
 
-      {(noRoom > 0 || unrostered.length > 0 || noWwcc.length > 0) && (
+      {(noRoom > 0 || unrostered.length > 0 || noWwcc.length > 0 || solo.length > 0) && (
         <ul className="mt-3 space-y-1 rounded-xl bg-amber-50 px-4 py-2 text-sm text-amber-900 print:hidden" role="note">
           {noRoom > 0 && <li>{noRoom} shift{noRoom === 1 ? " has" : "s have"} no room. If they were with children, add the room on the roster.</li>}
           {unrostered.length > 0 && <li>Signed in but not rostered: {unrostered.map((u) => nameOf.get(u) ?? "Staff").join(", ")}. Add their room and times on the roster.</li>}
+          {solo.map((p, i) => <li key={i}>Four eyes: {nameOf.get(p.staffUserId) ?? "Staff"} alone in {roomOf.get(p.roomId) ?? "a room"} {p.from}–{p.to}.</li>)}
           {noWwcc.length > 0 && <li>No WWCC number on file: {noWwcc.map((u) => nameOf.get(u) ?? "Staff").join(", ")} (Compliance).</li>}
         </ul>
       )}
