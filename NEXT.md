@@ -10,6 +10,7 @@ Gap report Q4, Q10, Q5 (Dan at work; built, deployed and tested live autonomousl
 - **Photo consent scopes (04a66e3, 0101):** families choose separately: group photos other families see (ENFORCED on group observations, form warns first), centre displays, website/social (shown on the child's file). Set on the consent screen (v1.1) and in My File; managers record paper-form scopes. Any parent saying no wins.
 - **Educator-led AI (Q3):** AI room daily report is editable in place before printing and prints an "AI-assisted, checked by educators" line; policy drafting has one-click starters for an AI-use policy and a photos/devices policy. No AI route sends images (checked).
 - **Second carer (Q13, 0102):** parents ask on My File for another carer to get access; Director/2IC see it on the child's Family access card + dashboard alert, approve → normal invite link. Parents can't link anyone themselves; duplicates blocked; decisions final.
+- **Each child by outcome (Q2):** /programming now has a children × EYLF outcomes 1–5 grid for the window, last-observed date, "no observations in N days" list and room filter (allRows, so busy centres aren't cut at 1,000).
 - Tested live: award flags (12 h day, 1 h shift, early start), short-notice message; four-eyes periods 7–9 and 15–17; nappy "with Test Staff"; fees 3.8% within 4.2%, 11.1% over 5.8% flagged, past rate edit/delete refused, Staff/Parent can't read fees. All test data removed.
 
 ## ✅ Reg 151 record: rooms on the roster + daily educator record (2026-12-10)
