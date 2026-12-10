@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
 <rect x="10" y="56" width="36" height="36" rx="3" fill="#E74C3C"/><rect x="54" y="56" width="36" height="36" rx="3" fill="#3498DB"/><rect x="32" y="18" width="36" height="36" rx="3" fill="#F9D71C"/>
-<text x="28" y="84" font-family="Arial, sans-serif" font-weight="bold" font-size="26" text-anchor="middle" fill="#FDFEFE">A</text>
-<text x="72" y="84" font-family="Arial, sans-serif" font-weight="bold" font-size="26" text-anchor="middle" fill="#FDFEFE">B</text>
-<text x="50" y="46" font-family="Arial, sans-serif" font-weight="bold" font-size="26" text-anchor="middle" fill="#B7950B">C</text>
+<path d="M20 86 L28 62 L36 86 M23.5 78 L32.5 78" fill="none" stroke="#FDFEFE" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 62 L65 86 M65 62 L73 62 Q79 62 79 68 Q79 74 73 74 L65 74 M65 74 L74 74 Q80 74 80 80 Q80 86 74 86 L65 86" fill="none" stroke="#FDFEFE" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M59 28 Q51 21 44 27 Q38 36 44 45 Q51 51 59 44" fill="none" stroke="#B7950B" stroke-width="4.5" stroke-linecap="round"/>
 </svg>
