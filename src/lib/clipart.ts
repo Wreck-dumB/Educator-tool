@@ -20,6 +20,9 @@ export const CLIPART_CATEGORIES = [
   { id: "people", label: "🧒 People" },
   { id: "everyday", label: "🎒 Everyday" },
   { id: "holidays", label: "🎄 Holidays" },
+  { id: "letters", label: "🔤 Letters" },
+  { id: "numbers", label: "🔢 Numbers" },
+  { id: "feelings", label: "😊 Feelings" },
 ] as const;
 
 export const CLIPART_ITEMS: ClipArtItem[] = [
@@ -159,6 +162,63 @@ export const CLIPART_ITEMS: ClipArtItem[] = [
   { id: "sunflower", label: "Sunflower", category: "nature", src: "/clipart/nature/sunflower.svg", keywords: ["sunflower"] },
   { id: "gum-leaf", label: "Gum Leaf", category: "nature", src: "/clipart/nature/gum-leaf.svg", keywords: ["gum leaf", "eucalyptus", "gumleaf"] },
   { id: "star-night", label: "Night Stars", category: "nature", src: "/clipart/nature/star-night.svg", keywords: ["night sky", "stars at night", "starry night"] },
+  // Added 2026-12-10 (batch 3): letters, numbers with counting dots, feelings faces, more Australian wildlife
+  { id: "letter-a", label: "Letter A", category: "letters", src: "/clipart/letters/letter-a.svg", keywords: ["letter a", "the letter a", "capital a", "uppercase a"] },
+  { id: "letter-b", label: "Letter B", category: "letters", src: "/clipart/letters/letter-b.svg", keywords: ["letter b", "the letter b", "capital b", "uppercase b"] },
+  { id: "letter-c", label: "Letter C", category: "letters", src: "/clipart/letters/letter-c.svg", keywords: ["letter c", "the letter c", "capital c", "uppercase c"] },
+  { id: "letter-d", label: "Letter D", category: "letters", src: "/clipart/letters/letter-d.svg", keywords: ["letter d", "the letter d", "capital d", "uppercase d"] },
+  { id: "letter-e", label: "Letter E", category: "letters", src: "/clipart/letters/letter-e.svg", keywords: ["letter e", "the letter e", "capital e", "uppercase e"] },
+  { id: "letter-f", label: "Letter F", category: "letters", src: "/clipart/letters/letter-f.svg", keywords: ["letter f", "the letter f", "capital f", "uppercase f"] },
+  { id: "letter-g", label: "Letter G", category: "letters", src: "/clipart/letters/letter-g.svg", keywords: ["letter g", "the letter g", "capital g", "uppercase g"] },
+  { id: "letter-h", label: "Letter H", category: "letters", src: "/clipart/letters/letter-h.svg", keywords: ["letter h", "the letter h", "capital h", "uppercase h"] },
+  { id: "letter-i", label: "Letter I", category: "letters", src: "/clipart/letters/letter-i.svg", keywords: ["letter i", "the letter i", "capital i", "uppercase i"] },
+  { id: "letter-j", label: "Letter J", category: "letters", src: "/clipart/letters/letter-j.svg", keywords: ["letter j", "the letter j", "capital j", "uppercase j"] },
+  { id: "letter-k", label: "Letter K", category: "letters", src: "/clipart/letters/letter-k.svg", keywords: ["letter k", "the letter k", "capital k", "uppercase k"] },
+  { id: "letter-l", label: "Letter L", category: "letters", src: "/clipart/letters/letter-l.svg", keywords: ["letter l", "the letter l", "capital l", "uppercase l"] },
+  { id: "letter-m", label: "Letter M", category: "letters", src: "/clipart/letters/letter-m.svg", keywords: ["letter m", "the letter m", "capital m", "uppercase m"] },
+  { id: "letter-n", label: "Letter N", category: "letters", src: "/clipart/letters/letter-n.svg", keywords: ["letter n", "the letter n", "capital n", "uppercase n"] },
+  { id: "letter-o", label: "Letter O", category: "letters", src: "/clipart/letters/letter-o.svg", keywords: ["letter o", "the letter o", "capital o", "uppercase o"] },
+  { id: "letter-p", label: "Letter P", category: "letters", src: "/clipart/letters/letter-p.svg", keywords: ["letter p", "the letter p", "capital p", "uppercase p"] },
+  { id: "letter-q", label: "Letter Q", category: "letters", src: "/clipart/letters/letter-q.svg", keywords: ["letter q", "the letter q", "capital q", "uppercase q"] },
+  { id: "letter-r", label: "Letter R", category: "letters", src: "/clipart/letters/letter-r.svg", keywords: ["letter r", "the letter r", "capital r", "uppercase r"] },
+  { id: "letter-s", label: "Letter S", category: "letters", src: "/clipart/letters/letter-s.svg", keywords: ["letter s", "the letter s", "capital s", "uppercase s"] },
+  { id: "letter-t", label: "Letter T", category: "letters", src: "/clipart/letters/letter-t.svg", keywords: ["letter t", "the letter t", "capital t", "uppercase t"] },
+  { id: "letter-u", label: "Letter U", category: "letters", src: "/clipart/letters/letter-u.svg", keywords: ["letter u", "the letter u", "capital u", "uppercase u"] },
+  { id: "letter-v", label: "Letter V", category: "letters", src: "/clipart/letters/letter-v.svg", keywords: ["letter v", "the letter v", "capital v", "uppercase v"] },
+  { id: "letter-w", label: "Letter W", category: "letters", src: "/clipart/letters/letter-w.svg", keywords: ["letter w", "the letter w", "capital w", "uppercase w"] },
+  { id: "letter-x", label: "Letter X", category: "letters", src: "/clipart/letters/letter-x.svg", keywords: ["letter x", "the letter x", "capital x", "uppercase x"] },
+  { id: "letter-y", label: "Letter Y", category: "letters", src: "/clipart/letters/letter-y.svg", keywords: ["letter y", "the letter y", "capital y", "uppercase y"] },
+  { id: "letter-z", label: "Letter Z", category: "letters", src: "/clipart/letters/letter-z.svg", keywords: ["letter z", "the letter z", "capital z", "uppercase z"] },
+  { id: "number-0", label: "Number 0", category: "numbers", src: "/clipart/numbers/number-0.svg", keywords: ["number 0", "number zero", "the number 0", "the number zero", "numeral 0"] },
+  { id: "number-1", label: "Number 1", category: "numbers", src: "/clipart/numbers/number-1.svg", keywords: ["number 1", "number one", "the number 1", "the number one", "numeral 1"] },
+  { id: "number-2", label: "Number 2", category: "numbers", src: "/clipart/numbers/number-2.svg", keywords: ["number 2", "number two", "the number 2", "the number two", "numeral 2"] },
+  { id: "number-3", label: "Number 3", category: "numbers", src: "/clipart/numbers/number-3.svg", keywords: ["number 3", "number three", "the number 3", "the number three", "numeral 3"] },
+  { id: "number-4", label: "Number 4", category: "numbers", src: "/clipart/numbers/number-4.svg", keywords: ["number 4", "number four", "the number 4", "the number four", "numeral 4"] },
+  { id: "number-5", label: "Number 5", category: "numbers", src: "/clipart/numbers/number-5.svg", keywords: ["number 5", "number five", "the number 5", "the number five", "numeral 5"] },
+  { id: "number-6", label: "Number 6", category: "numbers", src: "/clipart/numbers/number-6.svg", keywords: ["number 6", "number six", "the number 6", "the number six", "numeral 6"] },
+  { id: "number-7", label: "Number 7", category: "numbers", src: "/clipart/numbers/number-7.svg", keywords: ["number 7", "number seven", "the number 7", "the number seven", "numeral 7"] },
+  { id: "number-8", label: "Number 8", category: "numbers", src: "/clipart/numbers/number-8.svg", keywords: ["number 8", "number eight", "the number 8", "the number eight", "numeral 8"] },
+  { id: "number-9", label: "Number 9", category: "numbers", src: "/clipart/numbers/number-9.svg", keywords: ["number 9", "number nine", "the number 9", "the number nine", "numeral 9"] },
+  { id: "number-10", label: "Number 10", category: "numbers", src: "/clipart/numbers/number-10.svg", keywords: ["number 10", "number ten", "the number 10", "the number ten", "numeral 10"] },
+  { id: "feeling-happy", label: "Happy face", category: "feelings", src: "/clipart/feelings/happy.svg", keywords: ["happy face", "happy", "joy"] },
+  { id: "feeling-sad", label: "Sad face", category: "feelings", src: "/clipart/feelings/sad.svg", keywords: ["sad face", "sad", "upset", "crying"] },
+  { id: "feeling-angry", label: "Angry face", category: "feelings", src: "/clipart/feelings/angry.svg", keywords: ["angry face", "angry", "cross", "mad"] },
+  { id: "feeling-scared", label: "Scared face", category: "feelings", src: "/clipart/feelings/scared.svg", keywords: ["scared face", "scared", "afraid", "frightened"] },
+  { id: "feeling-surprised", label: "Surprised face", category: "feelings", src: "/clipart/feelings/surprised.svg", keywords: ["surprised face", "surprised", "shocked"] },
+  { id: "feeling-tired", label: "Tired face", category: "feelings", src: "/clipart/feelings/tired.svg", keywords: ["tired face", "tired", "sleepy"] },
+  { id: "feeling-silly", label: "Silly face", category: "feelings", src: "/clipart/feelings/silly.svg", keywords: ["silly face", "silly", "cheeky"] },
+  { id: "feeling-calm", label: "Calm face", category: "feelings", src: "/clipart/feelings/calm.svg", keywords: ["calm face", "calm", "relaxed", "peaceful"] },
+  { id: "feeling-worried", label: "Worried face", category: "feelings", src: "/clipart/feelings/worried.svg", keywords: ["worried face", "worried", "nervous", "anxious"] },
+  { id: "feeling-excited", label: "Excited face", category: "feelings", src: "/clipart/feelings/excited.svg", keywords: ["excited face", "excited"] },
+  { id: "feeling-loved", label: "Loved face", category: "feelings", src: "/clipart/feelings/loved.svg", keywords: ["loved", "love", "in love", "heart eyes"] },
+  { id: "feeling-shy", label: "Shy face", category: "feelings", src: "/clipart/feelings/shy.svg", keywords: ["shy face", "shy", "embarrassed"] },
+  { id: "magpie", label: "Magpie", category: "animals", src: "/clipart/animals/magpie.svg", keywords: ["magpie"] },
+  { id: "possum", label: "Possum", category: "animals", src: "/clipart/animals/possum.svg", keywords: ["possum", "ringtail", "brushtail"] },
+  { id: "blue-tongue-lizard", label: "Blue-tongue Lizard", category: "animals", src: "/clipart/animals/blue-tongue-lizard.svg", keywords: ["blue tongue", "blue-tongue", "blue tongue lizard", "blue-tongue lizard", "lizard", "skink"] },
+  { id: "dingo", label: "Dingo", category: "animals", src: "/clipart/animals/dingo.svg", keywords: ["dingo"] },
+  { id: "galah", label: "Galah", category: "animals", src: "/clipart/animals/galah.svg", keywords: ["galah"] },
+  { id: "flying-fox", label: "Flying Fox", category: "animals", src: "/clipart/animals/flying-fox.svg", keywords: ["flying fox", "fruit bat", "bat"] },
+  { id: "cassowary", label: "Cassowary", category: "animals", src: "/clipart/animals/cassowary.svg", keywords: ["cassowary"] },
 ];
 
 /**
@@ -167,7 +227,7 @@ export const CLIPART_ITEMS: ClipArtItem[] = [
  * cat and a dog" or "a cat wearing a crown" still goes to the AI.
  */
 export function matchClipart(subject: string): ClipArtItem | null {
-  const text = ` ${subject.toLowerCase().replace(/[^a-z\s-]/g, " ").replace(/\s+/g, " ")} `;
+  const text = ` ${subject.toLowerCase().replace(/[^a-z0-9\s-]/g, " ").replace(/\s+/g, " ")} `;
   // Each item's longest matching phrase. Where one item's phrase sits inside
   // another's ("hat" in "party hat", "egg" in "easter egg"), the longer wins.
   const hits = CLIPART_ITEMS.map((item) => ({
@@ -175,7 +235,9 @@ export function matchClipart(subject: string): ClipArtItem | null {
     phrase: item.keywords.filter((k) => text.includes(` ${k} `)).sort((a, b) => b.length - a.length)[0],
   })).filter((h): h is { id: string; phrase: string } => !!h.phrase);
   const kept = hits.filter((h) => !hits.some((o) => o !== h && o.phrase.length > h.phrase.length && ` ${o.phrase} `.includes(` ${h.phrase} `)));
-  const ids = new Set(kept.map((h) => h.id));
+  // "a happy cat", "love heart": the feeling word describes the thing, so the thing wins.
+  const things = kept.filter((h) => !h.id.startsWith("feeling-"));
+  const ids = new Set((things.length ? things : kept).map((h) => h.id));
   if (ids.has("balloons")) ids.delete("balloon");
   if (ids.size !== 1) return null;
   // Too much else going on (e.g. "a cat riding a bicycle in the rain"): let the AI try.

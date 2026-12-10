@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<g transform="translate(8 6) scale(0.86)">
+<path d="M78 46 Q94 36 92 22 Q86 34 76 40 Z" fill="#D68910"/>
+<rect x="30" y="42" width="50" height="26" rx="12" fill="#E59866"/>
+<rect x="32" y="62" width="7" height="28" rx="3" fill="#E59866"/><rect x="32" y="86" width="7" height="5" rx="2" fill="#FDEBD0"/><rect x="44" y="62" width="7" height="28" rx="3" fill="#E59866"/><rect x="44" y="86" width="7" height="5" rx="2" fill="#FDEBD0"/><rect x="66" y="62" width="7" height="28" rx="3" fill="#E59866"/><rect x="66" y="86" width="7" height="5" rx="2" fill="#FDEBD0"/><rect x="74" y="62" width="7" height="28" rx="3" fill="#E59866"/><rect x="74" y="86" width="7" height="5" rx="2" fill="#FDEBD0"/>
+<path d="M34 50 Q30 34 24 30 L34 26 Z" fill="#E59866"/>
+<circle cx="24" cy="34" r="13" fill="#E59866"/>
+<polygon points="14,26 16,10 24,22" fill="#E59866"/><polygon points="26,22 34,10 34,26" fill="#E59866"/>
+<polygon points="17,22 18,14 22,20" fill="#F5CBA7"/><polygon points="28,21 32,15 32,23" fill="#F5CBA7"/>
+<path d="M12 36 Q4 40 8 44 L18 44 Z" fill="#FDEBD0"/><circle cx="6" cy="40" r="2.5" fill="#2C3E50"/>
+<circle cx="22" cy="32" r="2.6" fill="#2C3E50"/><circle cx="22.91" cy="31.09" r="0.9099999999999999" fill="white"/>
+<path d="M38 56 Q56 64 76 56 L76 66 L38 66 Z" fill="#FDEBD0"/>
+</g>
+</svg>
