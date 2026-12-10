@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<path d="M16 30 Q22 76 76 80 Q90 80 92 72 Q50 74 30 26 Z" fill="#F9D71C"/>
+<path d="M30 26 Q50 70 92 72 Q86 66 78 66 Q46 62 34 24 Z" fill="#E6C200"/>
+<rect x="12" y="22" width="12" height="9" rx="3" fill="#6D4C41" transform="rotate(-20 18 26)"/>
+</svg>

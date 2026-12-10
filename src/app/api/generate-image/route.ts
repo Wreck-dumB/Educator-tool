@@ -5,6 +5,7 @@ import path from "node:path";
 import { createClient } from "@/lib/supabase/server";
 import { isRateLimited } from "@/lib/rateLimit";
 import { CLIPART_ITEMS, matchClipart } from "@/lib/clipart";
+import { vectorToLineArt } from "@/lib/lineArt";
 
 // Edge-detect + threshold pipeline: greyscale -> slight blur (denoise) ->
 // Laplacian edge kernel -> invert -> normalise -> hard threshold. Produces a
@@ -123,7 +124,7 @@ export async function POST(request: Request) {
       try {
         const svgPath = path.join(process.cwd(), "public", item.src);
         const svgBuf = await readFile(svgPath);
-        const lineArt = await toLineArt(svgBuf);
+        const lineArt = await vectorToLineArt(svgBuf);
         return NextResponse.json({ imageUrl: `data:image/png;base64,${lineArt.toString("base64")}`, source: "library" });
       } catch (err) {
         // Fall through to AI generation below rather than fail the request.
