@@ -26,6 +26,7 @@ export async function getServiceObservationTypes(): Promise<string[]> {
   const { data } = await supabase
     .from("services")
     .select("preferred_observation_types")
+    .eq("director_user_id", (await supabase.rpc("my_service_owner_id")).data ?? "")
     .maybeSingle();
   return data?.preferred_observation_types ?? ["anecdotal", "learning_story", "jotting"];
 }

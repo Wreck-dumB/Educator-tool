@@ -43,7 +43,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: `Export at most ${MAX_EXPORT_DAYS} days at a time` }, { status: 400 });
   }
 
-  const { data: service } = await supabase.from("services").select("id, name").maybeSingle();
+  const { data: service } = await supabase.from("services").select("id, name").eq("director_user_id", ownerUserId).maybeSingle();
   if (!service) return NextResponse.json({ error: "Service not found" }, { status: 404 });
 
   const [{ data: attendance }, { data: memberships }, { data: profiles }] = await Promise.all([
@@ -72,7 +72,7 @@ export async function GET(request: Request) {
   const nameByUser = new Map((profiles ?? []).map((p) => [p.id, p.display_name]));
 
   const rows: string[] = [
-    csvRow(["Date", "Staff Name", "Role", "Sign-in Time (AEST)", "Sign-out Time (AEST)", "Hours Worked"]),
+    csvRow(["Date", "Staff Name", "Role", "Sign-in (Sydney time)", "Sign-out (Sydney time)", "Hours Worked"]),
   ];
 
   for (const row of attendance ?? []) {

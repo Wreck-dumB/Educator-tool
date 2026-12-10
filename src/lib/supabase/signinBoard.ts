@@ -110,6 +110,7 @@ export async function getStaffForSignIn(date: string, ownerUserId: string): Prom
   const { data: service } = await supabase
     .from("services")
     .select("id")
+    .eq("director_user_id", ownerUserId)
     .maybeSingle();
   if (!service) return [];
 
@@ -197,7 +198,7 @@ export async function getOnsiteData(date: string, ownerUserId: string) {
   const { data: rooms } = await supabase.from("rooms").select("id, name");
   const roomById = new Map((rooms ?? []).map((r) => [r.id, r.name]));
 
-  const { data: service } = await supabase.from("services").select("id").maybeSingle();
+  const { data: service } = await supabase.from("services").select("id").eq("director_user_id", ownerUserId).maybeSingle();
   let staffList: { user_id: string; display_name: string; role: string; signed_in_at: string }[] = [];
   if (service) {
     const { data: memberships } = await supabase

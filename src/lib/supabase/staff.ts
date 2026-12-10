@@ -3,7 +3,10 @@ import type { StaffMembership, StaffInvite, Service } from "@/lib/types/domain";
 
 export async function getMyService(): Promise<Service | null> {
   const supabase = await createClient();
-  const { data } = await supabase.from("services").select("*").maybeSingle();
+  // Staff of more than one centre can see each; use the one they're working in.
+  const { data: owner } = await supabase.rpc("my_service_owner_id");
+  if (!owner) return null;
+  const { data } = await supabase.from("services").select("*").eq("director_user_id", owner).maybeSingle();
   return data ?? null;
 }
 

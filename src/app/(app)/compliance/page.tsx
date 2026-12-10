@@ -59,7 +59,7 @@ export default async function CompliancePage({
       ? supabase
           .from("staff_memberships")
           .select("user_id, role, created_at, started_on, engagement_type")
-          .eq("service_id", (await supabase.from("services").select("id").maybeSingle()).data?.id ?? "")
+          .eq("service_id", (await supabase.from("services").select("id").eq("director_user_id", ownerUserId).maybeSingle()).data?.id ?? "")
           .eq("status", "active")
       : { data: [] },
     supabase.from("profiles").select("id, display_name"),

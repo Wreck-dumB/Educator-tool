@@ -13,6 +13,7 @@ export default async function KioskLayout({ children }: { children: React.ReactN
   const { data: service } = await supabase
     .from("services")
     .select("name, display_name, logo_path")
+    .eq("director_user_id", (await supabase.rpc("my_service_owner_id")).data ?? "")
     .maybeSingle();
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
