@@ -154,7 +154,9 @@ async function allIds(table, col, value) {
           else if (p.type === "date") args[p.name] = "2026-01-01";
         }
         const r = await a.c.rpc(f.name, args);
-        const truthy = !r.error && r.data !== null && r.data !== false && !(Array.isArray(r.data) && r.data.length === 0);
+        let truthy = !r.error && r.data !== null && r.data !== false && r.data !== 0 && !(Array.isArray(r.data) && r.data.length === 0);
+        // A list of ids that doesn't include the TEST centre is the attacker's own (e.g. service_owner_ids).
+        if (truthy && Array.isArray(r.data) && r.data.every((x) => typeof x === "string") && !r.data.includes(T)) truthy = false;
         if (truthy) rpcOk.push(`${f.name}=${JSON.stringify(r.data).slice(0, 80)}`);
       }
       log({ case: `${a.name}: functions return nothing useful for the TEST centre`, rpcOk, ok: rpcOk.length === 0 });
