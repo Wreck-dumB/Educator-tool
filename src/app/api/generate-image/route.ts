@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { createClient } from "@/lib/supabase/server";
 import { isRateLimited } from "@/lib/rateLimit";
-import { CLIPART_ITEMS } from "@/lib/clipart";
+import { CLIPART_ITEMS, matchClipart } from "@/lib/clipart";
 
 // Edge-detect + threshold pipeline: greyscale -> slight blur (denoise) ->
 // Laplacian edge kernel -> invert -> normalise -> hard threshold. Produces a
@@ -105,14 +105,26 @@ export async function POST(request: Request) {
   // same edge-detect pipeline below gave consistently good, recognisable
   // hollow-interior line art in testing — unlike AI photos, which ranged from
   // fine to illegible/scary depending on the subject.
-  if (style === "outline" && clipartId) {
-    const item = CLIPART_ITEMS.find((i) => i.id === clipartId);
-    if (item) {
+  // A plain subject the library already has ("a cat", "Sun") uses the library
+  // picture in either style: free, instant and always right. Colour returns
+  // the SVG as drawn.
+  const libraryItem = clipartId ? CLIPART_ITEMS.find((i) => i.id === clipartId) : matchClipart(subject);
+  if (style === "colour" && libraryItem) {
+    try {
+      const svg = await readFile(path.join(process.cwd(), "public", libraryItem.src));
+      return NextResponse.json({ imageUrl: `data:image/svg+xml;base64,${svg.toString("base64")}`, source: "library" });
+    } catch (err) {
+      console.error(`clipart read failed for "${libraryItem.id}"`, err);
+    }
+  }
+  if (style === "outline" && libraryItem) {
+    const item = libraryItem;
+    {
       try {
         const svgPath = path.join(process.cwd(), "public", item.src);
         const svgBuf = await readFile(svgPath);
         const lineArt = await toLineArt(svgBuf);
-        return NextResponse.json({ imageUrl: `data:image/png;base64,${lineArt.toString("base64")}` });
+        return NextResponse.json({ imageUrl: `data:image/png;base64,${lineArt.toString("base64")}`, source: "library" });
       } catch (err) {
         // Fall through to AI generation below rather than fail the request.
         console.error(`clipart svgToLineArt failed for "${clipartId}"`, err);
@@ -138,29 +150,36 @@ export async function POST(request: Request) {
     }
     ({ buf, contentType } = gemini);
   } else {
-    // nofeed=true prevents the image appearing in Pollinations' public gallery.
-    // model=flux requires Pollinations auth and times out/429s for anonymous
-    // callers; every other model name (including omitting it) currently
-    // resolves to their free "sana" model, so request that explicitly.
-    const pollinationsUrl =
-      `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}` +
-      `?width=1024&height=1024&nologo=true&nofeed=true&model=sana&seed=${seed}`;
+    // Pollinations changed in late 2026: servers need a SECRET key (sk_...,
+    // from enter.pollinations.ai/keys) on gen.pollinations.ai, paid per image
+    // (flux ~US$0.002). The old publishable pk_ key no longer authenticates,
+    // and without a secret key the free host allows one image every 45
+    // seconds per server IP. With no sk_ key we use that free host.
+    const token = process.env.POLLINATIONS_API_TOKEN ?? "";
+    const secret = token.startsWith("sk_");
+    const pollinationsUrl = secret
+      ? `https://gen.pollinations.ai/image/${encodeURIComponent(prompt)}?width=1024&height=1024&nologo=true&model=flux&seed=${seed}`
+      : `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}` +
+        `?width=1024&height=1024&nologo=true&nofeed=true&model=sana&seed=${seed}`;
 
-    const token = process.env.POLLINATIONS_API_TOKEN;
     let imgRes: Response;
     try {
       imgRes = await fetch(pollinationsUrl, {
-        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+        headers: secret ? { Authorization: `Bearer ${token}` } : undefined,
       });
     } catch {
       return NextResponse.json({ error: "Could not reach the image service" }, { status: 502 });
     }
 
     if (!imgRes.ok) {
-      const status = imgRes.status === 429 ? 429 : 502;
+      const limited = imgRes.status === 429 || imgRes.status === 402;
       return NextResponse.json(
-        { error: imgRes.status === 429 ? "Image service is busy — try again shortly." : "Image generation failed" },
-        { status },
+        {
+          error: limited
+            ? "The free picture service only allows one new picture about every 45 seconds. Wait a minute and try again, or pick a picture from the library."
+            : "Image generation failed",
+        },
+        { status: limited ? 429 : 502 },
       );
     }
 

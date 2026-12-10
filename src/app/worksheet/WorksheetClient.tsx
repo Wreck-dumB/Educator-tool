@@ -524,6 +524,11 @@ const CARD_IMAGE_STAGGER_MS = 4000;
 // to recover from.
 const MAX_AUTO_RETRIES = 2;
 const AUTO_RETRY_DELAY_MS = 6000;
+// Free picture service: one new picture about every 45 s per server. When it
+// says "busy" (429), wait that long and keep the card loading, rather than
+// giving up after two quick retries.
+const LIMITED_RETRY_DELAY_MS = 50_000;
+const MAX_LIMITED_RETRIES = 20;
 
 function CardSetTemplate({ items, title, pairs = true }: { items: string[]; title: string; pairs?: boolean }) {
   // One fetch per unique item — a matching pair reuses the same image so the
@@ -539,11 +544,11 @@ function CardSetTemplate({ items, title, pairs = true }: { items: string[]; titl
   // so a Pollinations-side failure surfaces here) and the <img> tag itself
   // (kept as a defensive fallback, though a data URL practically never fails
   // to render once it's been handed to the browser).
-  function retryOrGiveUp(i: number) {
+  function retryOrGiveUp(i: number, limited = false) {
     setImages((prev) => {
       const attempt = prev[i].attempt + 1;
-      if (attempt <= MAX_AUTO_RETRIES) {
-        setTimeout(() => fetchCardImage(i, items[i]), AUTO_RETRY_DELAY_MS * attempt);
+      if (attempt <= (limited ? MAX_LIMITED_RETRIES : MAX_AUTO_RETRIES)) {
+        setTimeout(() => fetchCardImage(i, items[i]), limited ? LIMITED_RETRY_DELAY_MS + Math.random() * 10_000 : AUTO_RETRY_DELAY_MS * attempt);
         return prev.map((c, idx) => (idx === i ? { ...c, loading: true, error: false, attempt } : c));
       }
       return prev.map((c, idx) => (idx === i ? { ...c, loading: false, error: true } : c));
@@ -557,10 +562,10 @@ function CardSetTemplate({ items, title, pairs = true }: { items: string[]; titl
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ prompt: label, style: "colour" }),
     })
-      .then((res) => res.json().then((data) => ({ ok: res.ok, data })))
-      .then(({ ok, data }) => {
+      .then((res) => res.json().then((data) => ({ ok: res.ok, data, limited: res.status === 429 })))
+      .then(({ ok, data, limited }) => {
         if (!ok) {
-          retryOrGiveUp(i);
+          retryOrGiveUp(i, limited);
         } else {
           setImages((prev) => prev.map((c, idx) => (idx === i ? { ...c, imageUrl: data.imageUrl, loading: true, error: false } : c)));
         }

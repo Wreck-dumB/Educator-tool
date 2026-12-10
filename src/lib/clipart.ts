@@ -65,3 +65,21 @@ export const CLIPART_ITEMS: ClipArtItem[] = [
   { id: "ball", label: "Ball", category: "fun", src: "/clipart/fun/ball.svg", keywords: ["ball", "beach ball"] },
   { id: "car", label: "Car", category: "fun", src: "/clipart/fun/car.svg", keywords: ["car"] },
 ];
+
+/**
+ * The library picture a plain subject like "a happy cat" or "Sun" asks for,
+ * or null. Only when exactly one library item matches (whole words), so "a
+ * cat and a dog" or "a cat wearing a crown" still goes to the AI.
+ */
+export function matchClipart(subject: string): ClipArtItem | null {
+  const text = ` ${subject.toLowerCase().replace(/[^a-z\s-]/g, " ").replace(/\s+/g, " ")} `;
+  const hits = CLIPART_ITEMS.filter((item) => item.keywords.some((k) => text.includes(` ${k} `)));
+  // "balloon" vs "balloons", "star" etc: keep the most specific if several are one family.
+  const ids = new Set(hits.map((h) => h.id));
+  if (ids.has("balloons")) ids.delete("balloon");
+  if (ids.size !== 1) return null;
+  // Too much else going on (e.g. "a cat riding a bicycle in the rain"): let the AI try.
+  const words = text.trim().split(" ").filter((w) => !["a", "an", "the", "one", "single", "happy", "cute", "little", "big", "small", "smiling", "friendly", "cartoon", "simple", "picture", "of"].includes(w));
+  if (words.length > 3) return null;
+  return CLIPART_ITEMS.find((i) => i.id === [...ids][0]) ?? null;
+}
