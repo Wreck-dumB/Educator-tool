@@ -2,6 +2,12 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Picture library 40 → 80 (2026-12-10)
+- 40 new hand-drawn SVGs: AU animals (kangaroo, koala, wombat, emu, platypus, echidna, kookaburra, cockatoo), farm/garden (duck, pig, cow, sheep, turtle, snail, ladybird, owl, penguin), transport (fire truck, bus, train, tractor, boat, plane, bicycle, helicopter), food (apple, banana, carrot, strawberry, watermelon, cupcake, pizza, egg), weather/nature (rain, umbrella, snowflake, moon, lightning, mushroom, cactus). New Transport + Food tabs on Posters.
+- New outline tool `src/lib/lineArt.ts` (vectorToLineArt) for library pictures: colour + transparency edges, thick lines. Pale subjects no longer vanish. AI photos still use the old toLineArt.
+- Live check: every test subject answered from the library in under 1.3 s.
+- Next free batch idea: people/family, body parts, clothes, seasons/holidays (Easter, Christmas, NAIDOC-appropriate symbols need care), more shapes/numbers.
+
 ## ✅ Worksheet pictures (2026-12-10)
 - Found: Pollinations changed. Our pk_ key no longer authenticates; servers need a secret sk_ key (enter.pollinations.ai/keys), paid per image (flux ~US$0.002). Without it: 1 picture / 45 s per server, so most pictures failed (2 of 9 in a live test).
 - Now: library pictures first for plain subjects in colour AND outline (7 of 9 in the same test); clear "busy" message; card sets wait and retry. An sk_ POLLINATIONS_API_TOKEN in Vercel switches to gen.pollinations.ai flux automatically.
