@@ -11,6 +11,8 @@ import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { getMyStaffRole } from "@/lib/supabase/staff";
 import { namesFor } from "@/lib/supabase/discussions";
 import { successBannerClass } from "@/lib/ui";
+import Link from "next/link";
+import { sleepRiskDue } from "@/lib/sleepRisk";
 
 const POSITION_LABEL: Record<string, string> = { back: "Back", side: "Side", tummy: "Tummy", upright: "Upright" };
 
@@ -49,6 +51,8 @@ export default async function SleepPage({
     getMyStaffRole(),
   ]);
   const intervalMinutes = service?.sleep_check_minutes ?? 10;
+  const { data: lastRisk } = await supabase.from("sleep_risk_assessments").select("assessed_on").eq("owner_user_id", ownerUserId ?? "").order("assessed_on", { ascending: false }).limit(1).maybeSingle();
+  const riskStatus = sleepRiskDue(lastRisk?.assessed_on ?? null, todayLocal());
   const checksBySleep = new Map<string, NonNullable<typeof checks>>();
   for (const c of checks ?? []) {
     const arr = checksBySleep.get(c.sleep_id) ?? [];
@@ -131,6 +135,17 @@ export default async function SleepPage({
       </div>
 
       <RoomPicker path="/sleep" rooms={rooms} selectedRoomId={selectedRoom?.id ?? null} keep={{ date: isToday ? undefined : date }} />
+
+      <p className={`mt-4 rounded-xl px-3 py-2 text-sm print:hidden ${riskStatus.overdue ? "bg-coral-light font-semibold text-coral-dark" : riskStatus.due ? "bg-amber-50 text-amber-900" : "text-ink/70"}`}>
+        {riskStatus.nextDue === null
+          ? "No sleep and rest risk assessment recorded (Reg 84C, required yearly). "
+          : riskStatus.overdue
+            ? "Sleep and rest risk assessment is overdue (Reg 84C). "
+            : riskStatus.due
+              ? `Sleep and rest risk assessment due by ${riskStatus.nextDue}. `
+              : "Sleep and rest risk assessment is up to date. "}
+        <Link href="/sleep/risk-assessment" className="underline">Risk assessment</Link>
+      </p>
 
       <SleepCheckBoard children={sleeping} intervalMinutes={intervalMinutes} back={backPath} />
       {isToday && sleeping.length === 0 && records.length > 0 && (
