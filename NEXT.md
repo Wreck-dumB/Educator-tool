@@ -2,6 +2,12 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Reg 151 record: rooms on the roster + daily educator record (2026-12-10)
+Gap report Q9. NSW (from 24 Apr 2026): the record of educators working directly with children must show each educator's room/group, times and WWCC number; a detailed roster counts. The roster had a room column but the form never set it.
+- **Roster (f19b64f):** Add shift has a Room picker ("not in a room" for office/kitchen); each shift card shows its room or "no room"; a second line records a room move.
+- **/staff/roster/record:** printable daily record (Director/2IC): educator, WWCC number (last 4 shown; "Show full WWCC numbers" for an authorised officer), room, rostered times, actual sign-in/out. Flags shifts with no room, people signed in without a roster line, and missing WWCC numbers.
+- Tested live on a future Monday: Test Staff Nursery 7–11 then Kindy 11–3, Director no room → record and flags correct; Staff redirected away. Test rows removed.
+
 ## ✅ Photo consent applies to each child and is enforced (2026-12-10)
 Gap report Q7 (second half). Consent lived on each parent's account and nothing checked it: withdrawing only emailed the Director, and educators could still attach photos of that child.
 - **Per-child status (0098, fa684ee):** database function `child_photo_consent` gives each child given / withdrawn / refused / expired / unknown, from linked parents' in-app consent (yearly) or a signed paper form recorded on the child. Any parent's withdrawal stops photos.
@@ -17,7 +23,7 @@ Gap report items Q7 (photo half) and Q14.
 - **Photos lose their hidden location (7ebf109):** phone photos carry GPS (the centre, or a family's home on enrolment-document photos), the time taken, phone make/model and a thumbnail of the uncropped original. Observation photos, poster images, centre logos and parent enrolment photos are re-encoded with `sharp` before storage (`src/lib/stripImageMetadata.ts`): rotation baked in, everything else dropped except the colour profile. PDF and HEIC stored as sent. Live test: uploaded a JPEG with GPS + phone model, the stored copy had neither. All 11 images already in storage were clean.
 - **Recruitment and induction (0097, 0712f3d):** /staff/screening, from ACECQA's Model Code for Recruitment (Feb 2026, voluntary) and QLD's guidance (Dec 2026). Per person: identity, prohibited persons register, declarations, qualification authenticity, interview, Worker Register; referee checks (2+, most recent supervisor, spoken to, what they confirmed, concerns); 11 induction items, 9 to cover before working with children. Director/2IC record; Staff see "My induction" (no referee details). Dashboard alert (managers only) for staff who joined in the last 90 days and aren't ready yet. WWCC verification and training stay on /compliance.
 - **Bug fixed app-wide (c43109a):** after a failed save, a later save that succeeded without reloading left "Not saved." on screen. Submitting any form now clears the old message; a new failure shows again.
-- **Still open from the gap report:** Q7 consent scopes and blur for untagged children; Q4 award roster warnings; Q5 fee history + 5.8% cap check; Q9 NSW Reg 151 room records; Q10 lone-working flags.
+- **Still open from the gap report:** Q7 consent scopes and blur for untagged children; Q4 award roster warnings; Q5 fee history + 5.8% cap check; Q10 lone-working flags.
 
 ## ✅ Safe sleep: sleep check register + yearly sleep and rest risk assessment (2026-12-10)
 Researched ACECQA (Regs 84A–84D, Aug 2026 risk assessment template), NSW safe sleep guidance and Red Nose. The Sleep Chart only recorded fell asleep / woke up.
