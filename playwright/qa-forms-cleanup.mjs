@@ -35,6 +35,8 @@ const body = `
 declare r record; n int; has_created boolean; out text := '';
 begin
   ${apply ? "set local sparkplay.purge_ok = 'on';" : ""}
+  -- A test sleep can't be removed while checks point at it: remove the test sleeps' checks first.
+  ${apply ? `delete from public.sleep_checks where sleep_id in (select id from public.daily_sleep where (notes like 'QA-AUTO%%' or notes = 'qa-auto@example.com') and created_at >= '${since}'::timestamptz);` : ""}
   for r in
     select c.table_name t, c.column_name col, c.is_nullable nullable
     from information_schema.columns c join information_schema.tables tb on tb.table_name=c.table_name and tb.table_schema='public' and tb.table_type='BASE TABLE'
