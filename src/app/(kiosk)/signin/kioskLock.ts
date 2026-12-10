@@ -44,7 +44,9 @@ export async function unlockKiosk(_prev: { error?: string } | undefined, formDat
     await new Promise((r) => setTimeout(r, 1500));
     return { error: "That password isn't right." };
   }
-  await check.auth.signOut().catch(() => {});
+  // "local": end only this check's own session. The default ("global")
+  // would log this account out everywhere, the kiosk included.
+  await check.auth.signOut({ scope: "local" }).catch(() => {});
 
   (await cookies()).delete(KIOSK_COOKIE);
   redirect("/dashboard");
