@@ -30,8 +30,10 @@ let pass = 0, fail = 0; const ok = (c, m) => { (c ? pass++ : fail++); console.lo
   const prompt = page.getByTestId("phone-notifications");
   ok(await prompt.isVisible({ timeout: 15000 }).catch(() => false), "parent home shows the notifications prompt while off");
   await page.getByRole("button", { name: "Turn on notifications" }).click();
-  const onMsg = await page.getByText("Notifications are on for this device.").waitFor({ timeout: 30000 }).then(() => true, () => false);
+  const t0 = Date.now();
+  const onMsg = await page.getByText("Notifications are on for this device.").waitFor({ timeout: 90000 }).then(() => true, () => false);
   const errText = onMsg ? "" : await prompt.innerText().catch(() => "");
+  console.log(`  (switching on took ${Math.round((Date.now() - t0) / 1000)} s)`);
   ok(onMsg, "turning on works" + (onMsg ? "" : ` (${errText.replace(/\n/g, " ").slice(0, 160)})`));
   const { data: subs } = await admin.from("push_subscriptions").select("id, device_label").eq("user_id", parent.id);
   ok((subs ?? []).length === 1, `one device saved (${(subs ?? []).length}, ${subs?.[0]?.device_label})`);

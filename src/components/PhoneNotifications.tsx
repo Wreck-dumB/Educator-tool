@@ -109,7 +109,7 @@ export default function PhoneNotifications({ compact = false }: { compact?: bool
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {state === "off" ? (
-              <button type="button" onClick={turnOn} disabled={busy} className={`${button} bg-coral-dark text-white`}>Turn on notifications</button>
+              <button type="button" onClick={turnOn} disabled={busy} className={`${button} bg-coral-dark text-white`}>{busy ? "Turning on…" : "Turn on notifications"}</button>
             ) : (
               <>
                 <button type="button" onClick={test} disabled={busy} className={`${button} bg-coral-dark text-white`}>Send a test</button>
