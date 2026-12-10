@@ -1688,6 +1688,7 @@ export interface Database {
           is_demo: boolean;
           require_director_mfa: boolean;
           sleep_check_minutes: number;
+          receives_wrp: boolean;
           created_at: string;
           worker_register_updated_at: string | null;
           emergency_procedures_reviewed_on: string | null;
@@ -1713,6 +1714,7 @@ export interface Database {
           is_demo?: boolean;
           require_director_mfa?: boolean;
           sleep_check_minutes?: number;
+          receives_wrp?: boolean;
           created_at?: string;
           worker_register_updated_at?: string | null;
           emergency_procedures_reviewed_on?: string | null;
@@ -1937,6 +1939,34 @@ export interface Database {
           client_action_id?: string | null;
         };
         Update: Partial<Database["public"]["Tables"]["attendance_records"]["Insert"]>;
+        Relationships: [];
+      };
+      fee_rates: {
+        Row: {
+          id: string;
+          owner_user_id: string;
+          fee_name: string;
+          unit: "day" | "half_day" | "hour" | "week" | "session";
+          amount_cents: number;
+          effective_from: string;
+          families_notified_on: string | null;
+          notes: string | null;
+          created_by: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          owner_user_id: string;
+          fee_name: string;
+          unit: "day" | "half_day" | "hour" | "week" | "session";
+          amount_cents: number;
+          effective_from: string;
+          families_notified_on?: string | null;
+          notes?: string | null;
+          created_by?: string;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["fee_rates"]["Insert"]>;
         Relationships: [];
       };
       staff_screening: {

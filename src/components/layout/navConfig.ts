@@ -158,6 +158,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { href: "/closures", label: "Service Closures", keywords: "public holidays" },
       { href: "/invoices", label: "Invoices", manager: true, responsiblePerson: true, keywords: "fees payments" },
+      { href: "/fees", label: "Fee Schedule", manager: true, responsiblePerson: true, keywords: "fees rates increase cap worker retention payment notice" },
       { href: "/ccs-estimator", label: "CCS Estimator", manager: true, keywords: "child care subsidy" },
       { href: "/settings/sparkplay-learning", label: "SparkPlay Learning", manager: true, keywords: "ai credits budget" },
       { href: "/billing", label: "Billing", manager: true, director: true, keywords: "subscription plan" },
