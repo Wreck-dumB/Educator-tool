@@ -23,7 +23,7 @@ let pass = 0, fail = 0; const ok = (c, m) => { (c ? pass++ : fail++); console.lo
     if (role === "staff") ok(await page.getByText("Children appear once you're signed in for a shift").isVisible(), `${role}: off-shift board explains why it's empty`);
     ok(await page.getByRole("link", { name: "Back to app" }).isVisible(), `${role}: unlocked board has Back to app`);
     await page.getByRole("button", { name: /Lock as kiosk/ }).click();
-    await page.waitForURL("**/signin"); await page.waitForLoadState("networkidle");
+    await page.getByRole("link", { name: /Staff unlock/ }).waitFor({ timeout: 30000 });
     ok(await page.getByRole("link", { name: /Staff unlock/ }).isVisible(), `${role}: locked board shows only Staff unlock`);
     ok(!(await page.getByRole("link", { name: "Back to app" }).count()), `${role}: no Back to app link when locked`);
     for (const p of ["/dashboard", "/children", "/staff", "/incidents/new", "/settings", "/parent", "/fees", "/audit", "/"]) {

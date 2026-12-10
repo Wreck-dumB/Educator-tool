@@ -2,6 +2,13 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Kiosk lock (2026-12-10)
+- Found: the kiosk was just /signin in a logged-in browser. Anyone at the door could type /children (or tap "Exit kiosk") and get the whole app as that account.
+- Now: "🔒 Lock as kiosk" on the board sets a per-device cookie (sp_kiosk); proxy sends every other page to /signin (APIs 403, even after the session expires). "Staff unlock" needs the logged-in account's password (checked on a throwaway session, signOut scope "local" - the default "global" logged the kiosk out too).
+- Offline helper (sw.js v2) no longer caches every page (children's records sat on the device after logout); only /signin, cleared at /login.
+- Board explains an off-shift staff login's empty list; court-order note no longer announced to the person at the screen.
+- Test: `node playwright/qa-kiosk.script.js` (42 checks). Suite 600/600, attack 18/18, escalate 27/27.
+
 ## ✅ Resume check (2026-12-10, later)
 - Nothing was left half-done: repo clean and in sync, live site current, no QA-AUTO data left (form-tester dry run: nothing found). Reset photo-consent choices the form tester had ticked on test logins. Suite 597 passed + 3 flaky (pass on retry), 0 failed.
 
