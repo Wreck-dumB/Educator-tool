@@ -1,5 +1,6 @@
 import { createClient } from "./server";
 import { getMyServiceOwnerId } from "./services";
+import { getCurrentServiceDeviceId } from "@/lib/devices";
 
 export type AuditAction =
   | "view_incident_reports"
@@ -18,6 +19,8 @@ export interface AuditEntry {
   target_id: string | null;
   target_label: string | null;
   created_at: string;
+  device_id: string | null;
+  device_label: string | null;
   actor_email?: string;
 }
 
@@ -33,7 +36,9 @@ export async function logAuditEvent(
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return;
 
+    const deviceId = await getCurrentServiceDeviceId(ownerUserId).catch(() => null);
     await supabase.from("audit_log").insert({
+      device_id: deviceId,
       owner_user_id: ownerUserId,
       actor_user_id: user.id,
       action,

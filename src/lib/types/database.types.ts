@@ -1169,6 +1169,8 @@ export interface Database {
           target_id: string | null;
           target_label: string | null;
           created_at: string;
+          device_id: string | null;
+          device_label: string | null;
         };
         Insert: {
           id?: string;
@@ -1179,6 +1181,8 @@ export interface Database {
           target_id?: string | null;
           target_label?: string | null;
           created_at?: string;
+          device_id?: string | null;
+          device_label?: string | null;
         };
         Update: Partial<Database["public"]["Tables"]["audit_log"]["Insert"]>;
         Relationships: [];
