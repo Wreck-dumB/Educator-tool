@@ -118,7 +118,7 @@ export default async function SleepRiskAssessmentPage({ searchParams }: { search
             </fieldset>
           </div>
           <label className="block text-sm">
-            If something changed, what? <span className="text-ink/60">(e.g. new sleep room, new cots, a baby with reflux enrolled)</span>
+            If something changed, what? <span className="text-ink/70">(e.g. new sleep room, new cots, a baby with reflux enrolled)</span>
             <textarea name="change_details" rows={2} maxLength={2000} className={inputClass} />
           </label>
 

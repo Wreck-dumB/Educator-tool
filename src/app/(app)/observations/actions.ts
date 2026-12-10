@@ -89,7 +89,7 @@ export async function logObservation(formData: FormData) {
       const name = (ids: string[]) => (kids ?? []).filter((k) => ids.includes(k.id)).map((k) => k.first_name).join(", ");
       photoNoConsent = [
         missing.length ? `no current photo consent for ${name(missing)}` : null,
-        noGroup.length ? `no consent for group photos seen by other families for ${name(noGroup)} (blur them, or photograph separately)` : null,
+        noGroup.length ? `no consent for group photos seen by other families for ${name(noGroup)} (photograph them separately)` : null,
       ].filter(Boolean).join("; ");
     }
   }

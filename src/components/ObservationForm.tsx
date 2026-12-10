@@ -526,7 +526,8 @@ export default function ObservationForm({
           <p role="note" className="mt-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
             Group photo: every family in the group sees it, and{" "}
             <strong>{selectedChildren.filter((c) => noGroupPhotoIds.includes(c.id) && !noPhotoConsentIds.includes(c.id)).map((c) => c.first_name).join(", ")}</strong>{" "}
-            {"don't have consent for that. Photograph them separately, or leave them out of this group observation."}
+            {selectedChildren.filter((c) => noGroupPhotoIds.includes(c.id) && !noPhotoConsentIds.includes(c.id)).length === 1 ? "doesn't" : "don't"}{" "}
+            have consent for that. Photograph them separately, or leave them out of this group observation.
           </p>
         )}
         {!photosAllowed ? (

@@ -156,7 +156,7 @@ export default async function FeesPage({ searchParams }: { searchParams: Promise
           <button className={`${primaryButtonClass} sm:col-span-2`}>Save rate</button>
         </form>
       )}
-      <p className="mt-4 text-xs text-ink/60">
+      <p className="mt-4 text-xs text-ink/70">
         Fee caps from the Department of Education&apos;s Worker Retention Payment guidance (4.4% 2024–25, 4.2% 2025–26, 5.8% 8 Aug 2026 – 7 Aug 2027;
         services joining from Dec 2026 are measured from 17 Jun 2026). Check the current grant guidelines before relying on this.
       </p>

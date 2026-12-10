@@ -69,7 +69,7 @@ export default async function StaffScreeningPage({ searchParams }: { searchParam
             return (
               <li key={s.user_id}>
                 <Link href={`/staff/screening?user=${s.user_id}`} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 hover:bg-coral-light/30">
-                  <span className="font-medium text-ink">{s.name} <span className="text-xs font-normal text-ink/60">{s.role === "2ic" ? "2IC" : s.role}</span></span>
+                  <span className="font-medium text-ink">{s.name} <span className="text-xs font-normal text-ink/70">{s.role === "2ic" ? "2IC" : s.role}</span></span>
                   <span className="flex flex-wrap gap-1">
                     <Pill ok={p.checks === p.checksTotal}>Checks {p.checks}/{p.checksTotal}</Pill>
                     <Pill ok={p.refs >= 2 && p.recentSupervisor}>Referees {p.refs}/2</Pill>
@@ -98,7 +98,7 @@ export default async function StaffScreeningPage({ searchParams }: { searchParam
                 <input name={`${prefix}_${key}_note`} defaultValue={val?.note ?? ""} maxLength={500} className={`${inputClass} py-1`} />
               </label>
             </div>
-            {val && <p className="mt-0.5 text-xs text-ink/60">Recorded by {val.by}</p>}
+            {val && <p className="mt-0.5 text-xs text-ink/70">Recorded by {val.by}</p>}
           </li>
         );
         return (

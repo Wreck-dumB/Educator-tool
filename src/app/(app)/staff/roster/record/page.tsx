@@ -120,11 +120,11 @@ export default async function Reg151RecordPage({ searchParams }: { searchParams:
                   <td className="px-3 py-2 font-medium text-ink">{nameOf.get(s.staff_user_id) ?? "Former staff"}</td>
                   <td className="px-3 py-2 tabular-nums">
                     {mask(w?.reference_number, showFull) ?? <span className="text-coral-dark">none on file</span>}
-                    {w?.expiry_date && <span className="block text-xs text-ink/60">exp {w.expiry_date}</span>}
+                    {w?.expiry_date && <span className="block text-xs text-ink/70">exp {w.expiry_date}</span>}
                   </td>
                   <td className="px-3 py-2">{s.room_id ? roomOf.get(s.room_id) ?? "Room" : <span className="text-amber-800">No room</span>}</td>
                   <td className="px-3 py-2 tabular-nums">{s.shift_start.slice(0, 5)}–{s.shift_end.slice(0, 5)}</td>
-                  <td className="px-3 py-2 tabular-nums">{ins.length ? ins.map((i, k) => <span key={k} className="block">{timeFmt(i.in)}–{timeFmt(i.out)}</span>) : <span className="text-ink/60">not signed in</span>}</td>
+                  <td className="px-3 py-2 tabular-nums">{ins.length ? ins.map((i, k) => <span key={k} className="block">{timeFmt(i.in)}–{timeFmt(i.out)}</span>) : <span className="text-ink/70">not signed in</span>}</td>
                   <td className="px-3 py-2 text-xs text-ink/80">{s.notes ?? ""}</td>
                 </tr>
               );

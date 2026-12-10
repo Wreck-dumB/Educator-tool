@@ -125,12 +125,12 @@ export default async function StaffRosterPage({
                   <li key={i} className={w.level === "warn" ? "text-coral-dark" : "text-ink/80"}>
                     <strong>{staffById.get(w.staffUserId) ?? "Staff"}</strong>
                     {w.date ? ` · ${new Date(w.date + "T00:00:00Z").toLocaleDateString("en-AU", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" })}` : " · this week"}: {w.text}{" "}
-                    <span className="text-xs text-ink/60">({w.clause})</span>
+                    <span className="text-xs text-ink/70">({w.clause})</span>
                   </li>
                 ))}
             </ul>
           )}
-          <p className="mt-2 text-xs text-ink/60">
+          <p className="mt-2 text-xs text-ink/70">
             Also: an unpaid 30–60 min meal break within every 5 hours worked, and paid 10-min rest breaks (cl 22.1–22.2). Changes with less than 7 days&apos; notice need the employee&apos;s agreement, recorded, or overtime applies (cl 21.7).
             A guide from the roster only, not payroll advice: check your award interpretation or payroll system.
           </p>
@@ -149,7 +149,7 @@ export default async function StaffRosterPage({
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-xs text-ink/60">
+          <p className="mt-2 text-xs text-ink/70">
             The Rapid Child Safety Review (2025) recommends at least two adults with children wherever possible. Where that can&apos;t happen
             (opening and closing, small rooms), plan sightlines to another room or a floater, and keep doors and windows clear.
           </p>
