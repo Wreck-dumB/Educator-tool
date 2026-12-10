@@ -6,6 +6,7 @@ import { logout } from "@/app/auth/actions";
 import { cardClass, errorBannerClass, successBannerClass } from "@/lib/ui";
 import ConfirmDeleteButton from "@/components/ConfirmDeleteButton";
 import SetupFlow from "./SetupFlow";
+import PhoneNotifications from "@/components/PhoneNotifications";
 import { turnOff } from "./actions";
 
 export const metadata: Metadata = { title: "Two-step login · DR. SparkPlay" };
@@ -73,6 +74,12 @@ export default async function SecurityPage({
           </div>
         )}
       </div>
+
+      {!(required && !on) && (
+        <div className={`mt-6 p-5 ${cardClass}`} id="notifications">
+          <PhoneNotifications />
+        </div>
+      )}
 
       <div className="mt-6 flex items-center justify-between text-sm">
         {required && !on ? (

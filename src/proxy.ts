@@ -8,7 +8,9 @@ const PUBLIC_PATHS = ["/", "/login", "/signup", "/auth", "/tour", "/faq", "/abou
   "/offline", "/manifest.webmanifest", "/sw.js", "/robots.txt", "/sitemap.xml",
   // Vercel Cron jobs: no session cookie, they check Bearer CRON_SECRET
   // themselves. Without this the proxy sent them to /login and they never ran.
-  "/api/material-alerts", "/api/compliance-cron"];
+  "/api/material-alerts", "/api/compliance-cron",
+  // Called by the database when a notification is saved (Bearer secret).
+  "/api/push/dispatch"];
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });

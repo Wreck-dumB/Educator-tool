@@ -6,6 +6,7 @@ import { cardClass } from "@/lib/ui";
 import { markAllNotificationsRead, setHomeIdeaState } from "./actions";
 import { getSentIdeasForParent } from "@/lib/supabase/homeLearning";
 import HomeIdeaCard from "@/components/HomeIdeaCard";
+import PhoneNotifications from "@/components/PhoneNotifications";
 
 const NOTIF_ICONS: Record<string, string> = {
   daily_summary: "📋",
@@ -100,6 +101,8 @@ export default async function ParentDashboardPage() {
 
   return (
     <div className="space-y-6">
+      {/* Shown only while this device has notifications off */}
+      <PhoneNotifications compact />
       {/* SparkPlay at Home: play ideas from educators, the first thing families see */}
       <section id="sparkplay-at-home" className="rounded-3xl bg-coral-light/30 p-5">
         <h2 className="font-display text-2xl font-semibold text-coral-dark">✨ SparkPlay at Home</h2>

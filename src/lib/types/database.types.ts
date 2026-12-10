@@ -3018,6 +3018,30 @@ export interface Database {
         Update: Partial<Database["public"]["Tables"]["visitor_log"]["Insert"]>;
         Relationships: [];
       };
+      push_subscriptions: {
+        Row: {
+          id: string;
+          user_id: string;
+          endpoint: string;
+          p256dh: string;
+          auth: string;
+          device_label: string | null;
+          created_at: string;
+          last_sent_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          user_id?: string;
+          endpoint: string;
+          p256dh: string;
+          auth: string;
+          device_label?: string | null;
+          created_at?: string;
+          last_sent_at?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["push_subscriptions"]["Insert"]>;
+        Relationships: [];
+      };
       parent_notifications: {
         Row: {
           id: string;
