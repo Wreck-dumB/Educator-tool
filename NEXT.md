@@ -2,6 +2,12 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Picture library 80 → 127 (2026-12-10, batch 2)
+- 47 more: people (boy, girl, baby, educator, hand, foot), clothes, school/home things, holidays (Christmas tree, Easter egg, pumpkin, snowman, birthday cake, sandcastle, bucket and spade, sunglasses), sea/bush animals (crab, octopus, whale, shark, clownfish, snake, crocodile, monkey, giraffe, zebra, horse, chicken, spider), shell, sunflower, gum leaf, night stars. People/Everyday/Holidays tabs on Posters.
+- Matcher: longer overlapping phrase wins ("party hat" not "hat", "easter egg" not "egg").
+- GOTCHA: no fonts on the Vercel server: never use <text> in a library SVG (letters render as boxes). Draw letters as paths.
+- Next free batch idea: numbers 0-10 and letters as pictures for counting/alphabet sheets, more AU (magpie, possum, lizard, frog exists), feelings faces.
+
 ## ✅ Picture library 40 → 80 (2026-12-10)
 - 40 new hand-drawn SVGs: AU animals (kangaroo, koala, wombat, emu, platypus, echidna, kookaburra, cockatoo), farm/garden (duck, pig, cow, sheep, turtle, snail, ladybird, owl, penguin), transport (fire truck, bus, train, tractor, boat, plane, bicycle, helicopter), food (apple, banana, carrot, strawberry, watermelon, cupcake, pizza, egg), weather/nature (rain, umbrella, snowflake, moon, lightning, mushroom, cactus). New Transport + Food tabs on Posters.
 - New outline tool `src/lib/lineArt.ts` (vectorToLineArt) for library pictures: colour + transparency edges, thick lines. Pale subjects no longer vanish. AI photos still use the old toLineArt.
