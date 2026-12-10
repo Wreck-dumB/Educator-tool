@@ -22,6 +22,7 @@ export async function addShift(formData: FormData): Promise<{ error?: string }> 
   const shiftStart = formData.get("shift_start") as string;
   const shiftEnd = formData.get("shift_end") as string;
   const notes = (formData.get("notes") as string)?.trim() || null;
+  const roomId = ((formData.get("room_id") as string) || "").trim() || null;
 
   if (!staffUserId || !rosterDate || !shiftStart || !shiftEnd) return { error: "Staff member, date, start and end time are all required" };
   if (shiftStart >= shiftEnd) return { error: "End time must be after start time" };
@@ -51,6 +52,7 @@ export async function addShift(formData: FormData): Promise<{ error?: string }> 
     roster_date: rosterDate,
     shift_start: shiftStart,
     shift_end: shiftEnd,
+    room_id: roomId,
     notes,
   });
 

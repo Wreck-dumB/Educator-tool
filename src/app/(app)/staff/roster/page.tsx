@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { getRooms } from "@/lib/supabase/rooms";
 import { todayInCentre } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
@@ -61,6 +62,8 @@ export default async function StaffRosterPage({
   const weekDates = Array.from({ length: 7 }, (_, i) => addDays(monday, i));
 
   const staffById = new Map(activeStaff.map((s) => [s.user_id, s.displayName]));
+  const rooms = await getRooms();
+  const roomById = new Map(rooms.map((r) => [r.id, r.name]));
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
@@ -68,6 +71,11 @@ export default async function StaffRosterPage({
         <div>
           <h1 className="font-display text-2xl font-bold text-ink">Staff Roster</h1>
           <p className="mt-1 text-sm text-ink/70">Plan and view staff shifts for the week.</p>
+          {canEdit && (
+            <a href="/staff/roster/record" className="mt-1 inline-block text-sm font-semibold text-coral-dark underline">
+              Daily record of educators working with children (Reg 151) →
+            </a>
+          )}
         </div>
         <div className="flex gap-2">
           <a
@@ -117,6 +125,7 @@ export default async function StaffRosterPage({
                       <li key={s.id} className="rounded-lg bg-white px-1.5 py-1 text-[10px] leading-tight">
                         <p className="font-semibold text-ink truncate">{staffById.get(s.staff_user_id) ?? "Staff"}</p>
                         <p className="text-ink/70">{s.shift_start.slice(0, 5)}–{s.shift_end.slice(0, 5)}</p>
+                        <p className={s.room_id ? "truncate text-ink/70" : "text-amber-800"}>{s.room_id ? roomById.get(s.room_id) ?? "Room" : "no room"}</p>
                         {canEdit && (
                           <form action={async () => { "use server"; await deleteShift(s.id); }}>
                             <button type="submit" aria-label="Remove shift" className="mt-0.5 inline-flex h-7 min-w-7 items-center justify-center rounded text-xs text-coral-dark hover:bg-coral-light">✕</button>
@@ -159,6 +168,14 @@ export default async function StaffRosterPage({
               <div>
                 <label className="block text-sm font-medium text-ink/70 mb-1">End time</label>
                 <input aria-label="End time" type="time" name="shift_end" required className={inputClass} />
+              </div>
+              <div className="col-span-2">
+                <label className="block text-sm font-medium text-ink/70 mb-1">Room</label>
+                <select aria-label="Room" name="room_id" className={inputClass}>
+                  <option value="">Not in a room (office, kitchen, non-contact)</option>
+                  {rooms.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
+                </select>
+                <p className="mt-1 text-xs text-ink/70">Moving rooms part-way through the day? Add a second shift for the new room and times (Reg 151 record).</p>
               </div>
               <div className="col-span-2">
                 <label className="block text-sm font-medium text-ink/70 mb-1">Notes (optional)</label>
