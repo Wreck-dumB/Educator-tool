@@ -2,6 +2,14 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Safe sleep: sleep check register + yearly sleep and rest risk assessment (2026-12-10)
+Researched ACECQA (Regs 84A–84D, Aug 2026 risk assessment template), NSW safe sleep guidance and Red Nose. The Sleep Chart only recorded fell asleep / woke up.
+- **Sleep checks (0095, 04ead84):** a "Sleeping now" board on /sleep for every child asleep, with a timer since their last physical check: amber when due, red + tab title "⚠ sleep check overdue" when late. Educators tick position (back/side/tummy/upright), breathing, skin and lips, optional note, and save the whole room at once. The time is always the server's clock (no back-filling); checks can't be edited or deleted; a sleep with checks can't be removed. Under-12-month babies get the back-sleeping reminder. A check marked "not breathing normally" or "skin colour concern" shows an **Act now** banner (airway, 000/CPR, tell the Responsible Person, incident report). Register table under each sleep. Director sets the interval (3–10 min, default 10). Parents can read their own child's checks.
+- **Dashboard (2c15677):** red "Sleep check overdue: Amara (15 min) — Check now" banner, or "😴 3 asleep, checks up to date".
+- **Sleep and rest risk assessment (0096, 04b1a96):** /sleep/risk-assessment covers every Reg 84C matter (children, needs, staffing, training, location, cots/bedding, hazards, temperature/light/ventilation, overnight care), with risk level, actions, who, by when. Children's numbers and ages are pre-filled from the roll; other answers carry over from last time. Director/2IC record it, Staff can read; records can't be changed or deleted; no future dates. Yearly due/overdue shows on the Sleep Chart and dashboard alerts. Tick box for "sleep policy updated" (Reg 84B).
+- Tested live: overdue timer, normal check, concern banner, delete blocked, back-dated check stamped with the real time, edits/deletes refused, parents and Staff refused where they should be. Test data removed.
+- **Not done:** dashboard sleep alert refreshes on page load only (the Sleep Chart itself updates live); no sound alarm.
+
 ## ✅ Discussions notify the team; Staff can dismiss notifications; QIP item editing (2026-12-10)
 - **Notifications:** raising something for discussion (policy wording, QIP point, check-in point) puts a 💬 card on everyone else's dashboard; the person who raised it gets a card with the decision and the reason. Functions `notify_team_of_proposal` / `notify_proposal_decided` (only the raiser / the decider can call them, once each).
 - **Bug: Staff couldn't dismiss dashboard notifications.** Only Director/2IC could mark them read, and the page didn't refresh after Dismiss, so the card never went away. Any recipient can now (only `read_at` can change), and the card disappears straight away.
