@@ -173,6 +173,9 @@ export interface Database {
           media_consent_on: string | null;
           media_consent_refused: boolean;
           media_consent_note: string | null;
+          media_consent_group: boolean;
+          media_consent_display: boolean;
+          media_consent_public: boolean;
         };
         Insert: {
           id?: string;
@@ -209,6 +212,9 @@ export interface Database {
           media_consent_on?: string | null;
           media_consent_refused?: boolean;
           media_consent_note?: string | null;
+          media_consent_group?: boolean;
+          media_consent_display?: boolean;
+          media_consent_public?: boolean;
         };
         Update: Partial<Database["public"]["Tables"]["children"]["Insert"]>;
         Relationships: [];
@@ -1132,6 +1138,9 @@ export interface Database {
           media_consent_at: string | null;
           media_consent_version: string | null;
           media_consent_withdrawn_at: string | null;
+          media_consent_group: boolean;
+          media_consent_display: boolean;
+          media_consent_public: boolean;
         };
         Insert: {
           id: string;
@@ -1143,6 +1152,9 @@ export interface Database {
           media_consent_at?: string | null;
           media_consent_version?: string | null;
           media_consent_withdrawn_at?: string | null;
+          media_consent_group?: boolean;
+          media_consent_display?: boolean;
+          media_consent_public?: boolean;
         };
         Update: Partial<Database["public"]["Tables"]["profiles"]["Insert"]>;
         Relationships: [];
@@ -3663,7 +3675,11 @@ export interface Database {
       };
       child_photo_consent: {
         Args: { _child_ids: string[] };
-        Returns: { child_id: string; status: string; detail: string | null }[];
+        Returns: { child_id: string; status: string; detail: string | null; group_ok: boolean; display_ok: boolean; public_ok: boolean }[];
+      };
+      set_media_consent_scopes: {
+        Args: { _group: boolean; _display: boolean; _public: boolean };
+        Returns: undefined;
       };
     };
   };

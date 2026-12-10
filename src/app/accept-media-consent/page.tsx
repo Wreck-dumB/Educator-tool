@@ -91,7 +91,7 @@ export default async function AcceptMediaConsentPage({
         )}
 
         <div className="border-t border-ink/10 pt-4 text-ink/70">
-          Media consent version 1.0. This consent is required to use DR. SparkPlay. See our{" "}
+          Media consent version 1.1. This consent is required to use DR. SparkPlay. See our{" "}
           <a href="/privacy" target="_blank" className="text-coral-dark underline">Privacy Policy</a>{" "}
           for how personal information is handled.
         </div>
@@ -99,6 +99,15 @@ export default async function AcceptMediaConsentPage({
 
       <form action={acceptMediaConsent} className="mt-5">
         {toFamily && <input type="hidden" name="next" value="/parent" />}
+        {isParent && (
+          <fieldset className="mb-4 space-y-2 rounded-2xl border border-ink/10 bg-white p-4 text-sm">
+            <legend className="px-1 font-semibold text-ink">You can also choose (all optional, change any time in My File):</legend>
+            <input type="hidden" name="scopes_shown" value="1" />
+            <label className="flex items-start gap-2"><input type="checkbox" name="scope_group" className="mt-0.5 h-5 w-5" /> <span>My child may appear in <strong>group photos</strong> that the other families in that group also see.</span></label>
+            <label className="flex items-start gap-2"><input type="checkbox" name="scope_display" className="mt-0.5 h-5 w-5" /> <span>Photos may be <strong>displayed inside the centre</strong> (e.g. on room walls).</span></label>
+            <label className="flex items-start gap-2"><input type="checkbox" name="scope_public" className="mt-0.5 h-5 w-5" /> <span>Photos may be used on the centre&apos;s <strong>website or social media</strong>.</span></label>
+          </fieldset>
+        )}
         <button
           type="submit"
           className="w-full rounded-2xl bg-coral-dark px-6 py-3 font-semibold text-white hover:bg-coral-deep focus:outline-none focus:ring-2 focus:ring-coral focus:ring-offset-2"

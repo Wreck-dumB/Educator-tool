@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { updateMediaConsentScopes } from "@/app/accept-media-consent/actions";
 import { createClient } from "@/lib/supabase/server";
 import { getMyLinkedChildren } from "@/lib/supabase/children";
 import { cardClass } from "@/lib/ui";
@@ -46,7 +47,7 @@ export default async function ParentFilePage() {
 
   const { data: myProfile } = await supabase
     .from("profiles")
-    .select("media_consent_at, media_consent_withdrawn_at")
+    .select("media_consent_at, media_consent_withdrawn_at, media_consent_group, media_consent_display, media_consent_public")
     .eq("id", user.id)
     .maybeSingle();
 
@@ -145,7 +146,7 @@ export default async function ParentFilePage() {
       </p>
 
       {myProfile?.media_consent_at && (
-        <div className={`p-5 print:hidden ${cardClass}`}>
+        <div id="photo-consent" className={`p-5 print:hidden ${cardClass}`}>
           <h2 className="font-display text-sm font-semibold text-ink">Photo &amp; media consent</h2>
           {myProfile.media_consent_withdrawn_at ? (
             <p className="mt-1 text-sm text-ink/70">
@@ -159,6 +160,13 @@ export default async function ParentFilePage() {
                 You accepted photo/media consent on {new Date(myProfile.media_consent_at).toLocaleDateString("en-AU")}.
                 If you withdraw it, educators can no longer attach photos of your child.
               </p>
+              <form action={updateMediaConsentScopes} className="mt-3 space-y-2 text-sm">
+                <p className="font-medium text-ink">Your consent also covers:</p>
+                <label className="flex items-start gap-2"><input type="checkbox" name="scope_group" defaultChecked={myProfile.media_consent_group} className="mt-0.5 h-5 w-5" /> <span>Group photos that the other families in that group also see</span></label>
+                <label className="flex items-start gap-2"><input type="checkbox" name="scope_display" defaultChecked={myProfile.media_consent_display} className="mt-0.5 h-5 w-5" /> <span>Photos displayed inside the centre</span></label>
+                <label className="flex items-start gap-2"><input type="checkbox" name="scope_public" defaultChecked={myProfile.media_consent_public} className="mt-0.5 h-5 w-5" /> <span>The centre&apos;s website or social media</span></label>
+                <button className="rounded-full bg-coral-light px-4 py-1.5 text-xs font-semibold text-coral-dark hover:bg-coral/20">Save choices</button>
+              </form>
               <div className="mt-3">
                 <WithdrawConsentButton />
               </div>

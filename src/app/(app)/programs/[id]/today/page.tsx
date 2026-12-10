@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getChildPhotoConsent } from "@/lib/supabase/photoConsent";
+import { getChildPhotoConsentDetail } from "@/lib/supabase/photoConsent";
 import { notFound } from "next/navigation";
 import { getProgram } from "@/lib/supabase/programs";
 import { getActivitiesByIds } from "@/lib/supabase/activities";
@@ -55,8 +55,9 @@ export default async function ProgramTodayPage({
     getEylfOutcomes(),
     getServiceObservationTypes(),
   ]);
-  const photoConsent = await getChildPhotoConsent(children.map((c) => c.id));
-  const noPhotoConsentIds = [...photoConsent].filter(([, v]) => v !== "given").map(([k]) => k);
+  const photoConsent = await getChildPhotoConsentDetail(children.map((c) => c.id));
+  const noPhotoConsentIds = [...photoConsent].filter(([, v]) => v.status !== "given").map(([k]) => k);
+  const noGroupPhotoIds = [...photoConsent].filter(([, v]) => !v.group).map(([k]) => k);
 
   const dayEntries = selectedDate ? program.entries.filter((e) => e.day_date === selectedDate) : [];
   const activityIds = [...new Set(dayEntries.filter((e) => e.activity_id).map((e) => e.activity_id!))];
@@ -132,6 +133,7 @@ export default async function ProgramTodayPage({
                   returnTo={returnTo}
                     photosAllowed={photosAllowed}
                   noPhotoConsentIds={noPhotoConsentIds}
+                noGroupPhotoIds={noGroupPhotoIds}
                 />
               ))}
             </div>
@@ -152,6 +154,7 @@ function EntryCard({
   returnTo,
   photosAllowed,
   noPhotoConsentIds,
+  noGroupPhotoIds,
 }: {
   entry: ProgramEntry;
   activity: ActivityWithOutcomes | null;
@@ -162,6 +165,7 @@ function EntryCard({
   returnTo: string;
   photosAllowed: boolean;
   noPhotoConsentIds: string[];
+  noGroupPhotoIds: string[];
 }) {
   const hasCustomSteps = !activity && entry.steps.length > 0;
 

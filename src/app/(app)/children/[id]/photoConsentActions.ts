@@ -18,7 +18,14 @@ export async function saveChildPhotoConsent(formData: FormData) {
   await ensureSaved(
     await ctx.supabase
       .from("children")
-      .update({ media_consent_on: on || null, media_consent_refused: refused, media_consent_note: note })
+      .update({
+        media_consent_on: on || null,
+        media_consent_refused: refused,
+        media_consent_note: note,
+        media_consent_group: formData.get("media_consent_group") === "on",
+        media_consent_display: formData.get("media_consent_display") === "on",
+        media_consent_public: formData.get("media_consent_public") === "on",
+      })
       .eq("id", childId)
       .eq("owner_user_id", ctx.ownerUserId)
       .select("id"),

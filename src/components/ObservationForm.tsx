@@ -32,6 +32,8 @@ interface Props {
   photosAllowed?: boolean;
   /** Children without current photo consent: a photo with any of them won't be kept. */
   noPhotoConsentIds?: string[];
+  /** Children without consent to group photos other families see. */
+  noGroupPhotoIds?: string[];
 }
 
 export type ObservationTypeName =
@@ -156,6 +158,7 @@ export default function ObservationForm({
   childInterests,
   photosAllowed = true,
   noPhotoConsentIds = [],
+  noGroupPhotoIds = [],
 }: Props) {
   // Multiple ObservationForm instances can render on one page (e.g. one per
   // activity card on /programs/[id]/today) - a fixed "obs_note_text" id
@@ -517,6 +520,13 @@ export default function ObservationForm({
             No current photo consent for{" "}
             <strong>{selectedChildren.filter((c) => noPhotoConsentIds.includes(c.id)).map((c) => c.first_name).join(", ")}</strong>.
             The note will be saved, but a photo won&apos;t be kept.
+          </p>
+        )}
+        {selectedChildren.length > 1 && selectedChildren.some((c) => noGroupPhotoIds.includes(c.id) && !noPhotoConsentIds.includes(c.id)) && (
+          <p role="note" className="mt-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            Group photo: every family in the group sees it, and{" "}
+            <strong>{selectedChildren.filter((c) => noGroupPhotoIds.includes(c.id) && !noPhotoConsentIds.includes(c.id)).map((c) => c.first_name).join(", ")}</strong>{" "}
+            {"don't have consent for that. Photograph them separately, or leave them out of this group observation."}
           </p>
         )}
         {!photosAllowed ? (

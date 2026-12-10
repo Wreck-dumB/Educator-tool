@@ -14,7 +14,14 @@ export async function acceptMediaConsent(formData?: FormData) {
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  await supabase.rpc("accept_media_consent", { _version: "1.0" });
+  await supabase.rpc("accept_media_consent", { _version: "1.1" });
+  if (formData?.get("scopes_shown") === "1") {
+    await supabase.rpc("set_media_consent_scopes", {
+      _group: formData.get("scope_group") === "on",
+      _display: formData.get("scope_display") === "on",
+      _public: formData.get("scope_public") === "on",
+    });
+  }
 
   const { data: profile } = await supabase
     .from("profiles")
@@ -78,4 +85,20 @@ export async function withdrawMediaConsent(): Promise<{ error?: string; success?
   revalidatePath("/parent/file");
   revalidatePath("/settings");
   return { success: true };
+}
+
+/** Parents change what their photo consent covers (My File). */
+export async function updateMediaConsentScopes(formData: FormData) {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+  await supabase.rpc("set_media_consent_scopes", {
+    _group: formData.get("scope_group") === "on",
+    _display: formData.get("scope_display") === "on",
+    _public: formData.get("scope_public") === "on",
+  });
+  revalidatePath("/parent/file");
+  redirect("/parent/file?consent=saved#photo-consent");
 }

@@ -1,7 +1,7 @@
 "use server";
 
 import { stripImageMetadata } from "@/lib/stripImageMetadata";
-import { getChildPhotoConsent } from "@/lib/supabase/photoConsent";
+import { getChildPhotoConsentDetail } from "@/lib/supabase/photoConsent";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
@@ -80,11 +80,17 @@ export async function logObservation(formData: FormData) {
   // (a parent withdrew / family said no / nothing recorded / over 12 months).
   let photoNoConsent: string | null = null;
   if (photo && photo.size > 0) {
-    const consent = await getChildPhotoConsent(childIds);
-    const missing = childIds.filter((id) => consent.get(id) !== "given");
-    if (missing.length > 0) {
-      const { data: kids } = await supabase.from("children").select("id, first_name").in("id", missing);
-      photoNoConsent = (kids ?? []).map((k) => k.first_name).join(", ") || `${missing.length} child(ren)`;
+    const consent = await getChildPhotoConsentDetail(childIds);
+    const missing = childIds.filter((id) => consent.get(id)?.status !== "given");
+    // A group photo is seen by every family in the group: each child needs group consent.
+    const noGroup = childIds.length > 1 ? childIds.filter((id) => consent.get(id)?.status === "given" && !consent.get(id)?.group) : [];
+    if (missing.length > 0 || noGroup.length > 0) {
+      const { data: kids } = await supabase.from("children").select("id, first_name").in("id", [...missing, ...noGroup]);
+      const name = (ids: string[]) => (kids ?? []).filter((k) => ids.includes(k.id)).map((k) => k.first_name).join(", ");
+      photoNoConsent = [
+        missing.length ? `no current photo consent for ${name(missing)}` : null,
+        noGroup.length ? `no consent for group photos seen by other families for ${name(noGroup)} (blur them, or photograph separately)` : null,
+      ].filter(Boolean).join("; ");
     }
   }
   if (photo && photo.size > 0 && !photoNoConsent) {
@@ -164,7 +170,7 @@ export async function logObservation(formData: FormData) {
   const savedUrl = `/observations/saved?obs=${obsIds}${activityParam}&from=${encodeURIComponent(returnTo)}`;
 
   if (photoNoConsent) {
-    redirect(`${savedUrl}&error=${encodeURIComponent(`Observation saved without the photo: no current photo consent for ${photoNoConsent}. Check their file (Children → their name → Photo consent).`)}`);
+    redirect(`${savedUrl}&error=${encodeURIComponent(`Observation saved without the photo: ${photoNoConsent}. Check their file (Children → their name → Photo consent).`)}`);
   }
   if (photoBlocked) {
     redirect(`${savedUrl}&error=${encodeURIComponent("Observation saved without the photo: photos of children can only be taken on a registered centre device (Compliance & Quality → Centre Devices)")}`);

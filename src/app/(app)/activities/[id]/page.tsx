@@ -1,5 +1,5 @@
 /* eslint-disable react/no-children-prop */
-import { getChildPhotoConsent } from "@/lib/supabase/photoConsent";
+import { getChildPhotoConsentDetail } from "@/lib/supabase/photoConsent";
 import { notFound } from "next/navigation";
 import { getActivity } from "@/lib/supabase/activities";
 import { getChildren } from "@/lib/supabase/children";
@@ -52,8 +52,9 @@ export default async function ActivityDetailPage({
     getMaterials(),
     getSubmissionForActivity(activity.id),
   ]);
-  const photoConsent = await getChildPhotoConsent(children.map((c) => c.id));
-  const noPhotoConsentIds = [...photoConsent].filter(([, v]) => v !== "given").map(([k]) => k);
+  const photoConsent = await getChildPhotoConsentDetail(children.map((c) => c.id));
+  const noPhotoConsentIds = [...photoConsent].filter(([, v]) => v.status !== "given").map(([k]) => k);
+  const noGroupPhotoIds = [...photoConsent].filter(([, v]) => !v.group).map(([k]) => k);
 
   const materialStatuses = activity.materials_used.length > 0
     ? getMaterialStatuses(activity.materials_used, inventory)
@@ -207,6 +208,7 @@ export default async function ActivityDetailPage({
             <ObservationForm
                 photosAllowed={photosAllowed}
                 noPhotoConsentIds={noPhotoConsentIds}
+                noGroupPhotoIds={noGroupPhotoIds}
               action={logObservation}
               children={children.map(({ id, first_name }) => ({ id, first_name }))}
               outcomes={outcomes}
