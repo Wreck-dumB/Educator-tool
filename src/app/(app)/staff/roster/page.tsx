@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { awardWarnings } from "@/lib/awardRules";
 import { getRooms } from "@/lib/supabase/rooms";
 import { todayInCentre } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
@@ -29,9 +30,9 @@ const DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 export default async function StaffRosterPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; week?: string }>;
+  searchParams: Promise<{ error?: string; week?: string; notice?: string }>;
 }) {
-  const { error, week } = await searchParams;
+  const { error, week, notice } = await searchParams;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
@@ -60,6 +61,13 @@ export default async function StaffRosterPage({
     .order("shift_start");
 
   const weekDates = Array.from({ length: 7 }, (_, i) => addDays(monday, i));
+  const { data: prevSunday } = await supabase.from("staff_roster").select("*").eq("owner_user_id", ownerUserId).eq("roster_date", addDays(monday, -1));
+  const warnings = canEdit
+    ? awardWarnings(shifts ?? [], {
+        previousDayShifts: prevSunday ?? [],
+        educationalLeaderIds: staffMembers.filter((m) => m.is_educational_leader && m.status === "active").map((m) => m.user_id),
+      })
+    : [];
 
   const staffById = new Map(activeStaff.map((s) => [s.user_id, s.displayName]));
   const rooms = await getRooms();
@@ -98,6 +106,35 @@ export default async function StaffRosterPage({
           </a>
         </div>
       </div>
+
+      {notice && <p role="status" className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">{notice}</p>}
+
+      {canEdit && (shifts ?? []).length > 0 && (
+        <details className={cardClass + " p-4"} open={warnings.some((w) => w.level === "warn")}>
+          <summary className="cursor-pointer text-sm font-semibold text-ink">
+            Award check (Children&apos;s Services Award): {warnings.filter((w) => w.level === "warn").length} to fix, {warnings.filter((w) => w.level === "info").length} to check
+          </summary>
+          {warnings.length === 0 ? (
+            <p className="mt-2 text-sm text-sage-dark">Nothing flagged for this week.</p>
+          ) : (
+            <ul className="mt-2 space-y-1 text-sm">
+              {warnings
+                .sort((a, b) => (a.level === b.level ? (a.date ?? "").localeCompare(b.date ?? "") : a.level === "warn" ? -1 : 1))
+                .map((w, i) => (
+                  <li key={i} className={w.level === "warn" ? "text-coral-dark" : "text-ink/80"}>
+                    <strong>{staffById.get(w.staffUserId) ?? "Staff"}</strong>
+                    {w.date ? ` · ${new Date(w.date + "T00:00:00Z").toLocaleDateString("en-AU", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" })}` : " · this week"}: {w.text}{" "}
+                    <span className="text-xs text-ink/60">({w.clause})</span>
+                  </li>
+                ))}
+            </ul>
+          )}
+          <p className="mt-2 text-xs text-ink/60">
+            Also: an unpaid 30–60 min meal break within every 5 hours worked, and paid 10-min rest breaks (cl 22.1–22.2). Changes with less than 7 days&apos; notice need the employee&apos;s agreement, recorded, or overtime applies (cl 21.7).
+            A guide from the roster only, not payroll advice: check your award interpretation or payroll system.
+          </p>
+        </details>
+      )}
 
       {/* Week grid */}
       <div className={cardClass + " p-4 overflow-x-auto"}>
@@ -146,7 +183,7 @@ export default async function StaffRosterPage({
         <div className={cardClass + " p-5"}>
           <h2 className="font-display text-base font-semibold text-ink mb-4">Add shift</h2>
           {error && <p className={`mb-3 ${errorBannerClass}`}>{error}</p>}
-          <form action={async (fd: FormData) => { "use server"; const r = await addShift(fd); if (r.error) redirect(`/staff/roster?error=${encodeURIComponent(r.error)}`); }} className="space-y-4">
+          <form action={async (fd: FormData) => { "use server"; const r = await addShift(fd); if (r.error) redirect(`/staff/roster?error=${encodeURIComponent(r.error)}`); if (r.notice) redirect(`/staff/roster?notice=${encodeURIComponent(r.notice)}`); }} className="space-y-4">
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-sm font-medium text-ink/70 mb-1">Staff member</label>

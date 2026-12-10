@@ -1,12 +1,14 @@
 "use server";
 
+import { todayInCentre } from "@/lib/dates";
+import { noticeDays } from "@/lib/awardRules";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { getMyStaffRole } from "@/lib/supabase/staff";
 
 import { friendlyDbError } from "@/lib/actionError";
-export async function addShift(formData: FormData): Promise<{ error?: string }> {
+export async function addShift(formData: FormData): Promise<{ error?: string; notice?: string }> {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { error: "Not authenticated" };
@@ -58,6 +60,11 @@ export async function addShift(formData: FormData): Promise<{ error?: string }> 
 
   if (error) return { error: friendlyDbError(error) };
   revalidatePath("/staff/roster");
+  // Award cl 21.7: 7 days' notice of roster changes, unless the employee agrees (recorded) or it's an emergency.
+  const days = noticeDays(rosterDate, todayInCentre());
+  if (days >= 0 && days < 7) {
+    return { notice: `Shift added with ${days} day${days === 1 ? "" : "s"}' notice. Under the award, changes need 7 days' notice unless the employee agrees (record it in the shift notes) or it's an emergency; otherwise overtime applies until 7 days have passed (cl 21.7).` };
+  }
   return {};
 }
 
