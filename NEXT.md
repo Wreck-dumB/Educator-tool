@@ -2,6 +2,13 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Full test pass + break-it round 3 + drafts + audit device (2026-12-10, Dan at work)
+- **Every test run against live:** suite 598/600 (+2 flaky, pass on retry); qa-attack 18/18 (script fixed: a 0 count or the attacker's own centre ids aren't leaks); qa-escalate 27/27; qa-mfa 5/5; qa-regulatory 24/24; qa-save-errors 7/7; qa-dual-role all cases correct; qa-roles staff/2ic/director/parent no crashes or console errors (billing 503 = Stripe not set up, expected); link crawl director 74 / staff 60 / parent 17 pages, 0 broken. NB these scripts need `PLAYWRIGHT_BASE_URL=https://sparkplay-lyart.vercel.app` or they hit localhost.
+- **Fixed (0103):** `enrolment_folder_file_count` was callable through the API (count another family's enrolment files) → moved to a `private` schema only the storage policy uses (parent uploads re-tested OK). Nappy "changed by" could be rewritten by an edit → now kept.
+- **Break-tested new features:** fees (negative/letters/huge/bad dates/future notice/300-char name/XSS/duplicate date: all refused or made safe; 2IC can't flip WRP), roster end-before-start refused, carer duplicates blocked case-insensitively, parent can't self-approve or ask for an unlinked child.
+- **Observation drafts (Q11):** note, children and type kept on the device while typing; restored after reload / dropped connection / refused save; cleared on the saved page; 12 h expiry; Discard button. Tested offline → restored.
+- **Audit device (Q8, 0104):** audit entries store the registered centre device (validated by trigger, label snapshot); audit page shows device or "Not a centre device", staff names instead of ids.
+
 ## ✅ Award roster check, four eyes, fee schedule (2026-12-10)
 Gap report Q4, Q10, Q5 (Dan at work; built, deployed and tested live autonomously).
 - **Award check on the roster (f98e534):** `src/lib/awardRules.ts`, from the Children's Services Award MA000120 (text to 1 Jul 2026): >8 h / >10 h a day (cl 21.2), 6:00–18:30 span (21.3), 2-hour minimum shift (10.4(e)/10.5(c)), broken shift spread >12 h and allowance (21.3/15.1), 10 h break between shifts, 8 by agreement (22.3), >38 h a week, educational leader 2 h non-contact a week (21.5; shift with no room + "non-contact" in notes). Adding a shift within 7 days shows the cl 21.7 notice reminder. Guidance only, not payroll.
