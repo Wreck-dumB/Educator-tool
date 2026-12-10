@@ -242,7 +242,7 @@ export default async function ProgrammingPage({
                 {gridRows.map((r) => (
                   <tr key={r.childId} className="border-t border-coral-light/50">
                     <td className="py-1.5 pr-2">
-                      <Link href={`/children/${r.childId}/portfolio`} className="inline-block py-1 font-medium text-ink hover:text-coral-dark hover:underline">{r.name}</Link>
+                      <Link href={`/children/${r.childId}/portfolio`} className="inline-block min-w-11 py-1 font-medium text-ink hover:text-coral-dark hover:underline">{r.name}</Link>
                     </td>
                     {r.byOutcome.map((c, i) => (
                       <td key={i} className="px-1 py-1.5 text-center">
