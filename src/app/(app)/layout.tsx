@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getServiceAccess, isPlatformOwner } from "@/lib/supabase/serviceAccess";
 import NavBar, { type NavRole } from "@/components/layout/NavBar";
+import WorkingCentreSwitcher from "@/components/layout/WorkingCentreSwitcher";
 import PageTrail from "@/components/layout/PageTrail";
 import ActionFailedBanner from "@/components/layout/ActionFailedBanner";
 import { Suspense } from "react";
@@ -45,12 +46,28 @@ export default async function AppLayout({
   // never gated. Fails open — see getServiceAccess.
   // The menu shows regular staff a shorter list (manager-only tools hidden).
   // UX only: every manager-only page still checks the role itself.
-  const { data: memberships } = await supabase
-    .from("staff_memberships")
-    .select("role, is_responsible_person")
-    .eq("user_id", user.id)
-    .eq("status", "active");
-  const memberRoles = (memberships ?? []).map((m) => m.role as string);
+  const [{ data: allMemberships }, { data: currentOwner }] = await Promise.all([
+    supabase
+      .from("staff_memberships")
+      .select("role, is_responsible_person, service_id")
+      .eq("user_id", user.id)
+      .eq("status", "active"),
+    supabase.rpc("my_service_owner_id"),
+  ]);
+  // Someone at more than one centre: menus follow the centre they're working in.
+  const { data: myServices } = (allMemberships ?? []).length > 1
+    ? await supabase.from("services").select("id, name, display_name, director_user_id").in("id", (allMemberships ?? []).map((m) => m.service_id))
+    : { data: null };
+  const serviceById = new Map((myServices ?? []).map((sv) => [sv.id, sv]));
+  const currentMembership = myServices
+    ? (allMemberships ?? []).find((m) => serviceById.get(m.service_id)?.director_user_id === currentOwner)
+    : undefined;
+  const memberships = currentMembership ? [currentMembership] : (allMemberships ?? []);
+  const centres = (allMemberships ?? []).map((m) => ({
+    id: m.service_id,
+    name: serviceById.get(m.service_id)?.display_name || serviceById.get(m.service_id)?.name || "Centre",
+  }));
+  const memberRoles = memberships.map((m) => m.role as string);
   const navRole: NavRole = memberRoles.includes("director")
     ? "director"
     : memberRoles.includes("2ic")
@@ -92,6 +109,7 @@ export default async function AppLayout({
                 .{hasFamilyView ? " Your own family view is still available from the menu." : ""}
               </div>
             )}
+            <WorkingCentreSwitcher centres={centres} currentServiceId={currentMembership?.service_id ?? null} />
             <PageTrail />
             <Suspense fallback={null}>
               <ActionFailedBanner />

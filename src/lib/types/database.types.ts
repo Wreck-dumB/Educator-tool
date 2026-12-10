@@ -3711,6 +3711,10 @@ export interface Database {
         Args: { _child_ids: string[] };
         Returns: { child_id: string; status: string; detail: string | null; group_ok: boolean; display_ok: boolean; public_ok: boolean }[];
       };
+      set_working_centre: {
+        Args: { _service_id: string };
+        Returns: boolean;
+      };
       set_media_consent_scopes: {
         Args: { _group: boolean; _display: boolean; _public: boolean };
         Returns: undefined;
