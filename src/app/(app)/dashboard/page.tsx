@@ -248,8 +248,8 @@ export default async function DashboardPage() {
                     const { revalidatePath } = await import("next/cache");
                     revalidatePath("/dashboard");
                   }}>
-                    <button type="submit" className="shrink-0 rounded-full bg-sage/20 px-3 py-2 text-xs font-semibold text-sage-dark hover:bg-sage/40">
-                      Ack
+                    <button type="submit" className="shrink-0 rounded-full bg-sage-dark px-3 py-2 text-xs font-semibold text-white hover:bg-sage-dark/90">
+                      Seen
                     </button>
                   </form>
                 )}
