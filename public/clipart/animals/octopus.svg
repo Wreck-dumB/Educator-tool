@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<path d="M30 58 Q18 78 12 92" fill="none" stroke="#9B59B6" stroke-width="8" stroke-linecap="round"/><path d="M42 58 Q30 78 36 92" fill="none" stroke="#9B59B6" stroke-width="8" stroke-linecap="round"/><path d="M54 58 Q42 78 36 92" fill="none" stroke="#9B59B6" stroke-width="8" stroke-linecap="round"/><path d="M46 58 Q58 78 64 92" fill="none" stroke="#9B59B6" stroke-width="8" stroke-linecap="round"/><path d="M58 58 Q70 78 64 92" fill="none" stroke="#9B59B6" stroke-width="8" stroke-linecap="round"/><path d="M70 58 Q82 78 88 92" fill="none" stroke="#9B59B6" stroke-width="8" stroke-linecap="round"/>
+<ellipse cx="50" cy="40" rx="30" ry="30" fill="#AF7AC5"/>
+<circle cx="40" cy="42" r="4.5" fill="#2C3E50"/><circle cx="41.575" cy="40.425" r="1.575" fill="white"/><circle cx="60" cy="42" r="4.5" fill="#2C3E50"/><circle cx="61.575" cy="40.425" r="1.575" fill="white"/><path d="M44 54 Q50 58.8 56 54" fill="none" stroke="#2C3E50" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="40" cy="22" r="4" fill="#D2B4DE"/><circle cx="60" cy="18" r="3" fill="#D2B4DE"/>
+</svg>

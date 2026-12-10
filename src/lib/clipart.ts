@@ -17,6 +17,9 @@ export const CLIPART_CATEGORIES = [
   { id: "fun", label: "🎨 Fun" },
   { id: "transport", label: "🚒 Transport" },
   { id: "food", label: "🍎 Food" },
+  { id: "people", label: "🧒 People" },
+  { id: "everyday", label: "🎒 Everyday" },
+  { id: "holidays", label: "🎄 Holidays" },
 ] as const;
 
 export const CLIPART_ITEMS: ClipArtItem[] = [
@@ -108,6 +111,54 @@ export const CLIPART_ITEMS: ClipArtItem[] = [
   { id: "lightning", label: "Lightning", category: "nature", src: "/clipart/nature/lightning.svg", keywords: ["lightning", "thunder", "storm"] },
   { id: "mushroom", label: "Mushroom", category: "nature", src: "/clipart/nature/mushroom.svg", keywords: ["mushroom", "toadstool"] },
   { id: "cactus", label: "Cactus", category: "nature", src: "/clipart/nature/cactus.svg", keywords: ["cactus"] },
+  // Added 2026-12-10 (batch 2): people, clothes, school/home, holidays, sea/bush animals
+  { id: "boy", label: "Boy", category: "people", src: "/clipart/people/boy.svg", keywords: ["boy", "child", "kid"] },
+  { id: "girl", label: "Girl", category: "people", src: "/clipart/people/girl.svg", keywords: ["girl"] },
+  { id: "baby", label: "Baby", category: "people", src: "/clipart/people/baby.svg", keywords: ["baby", "newborn"] },
+  { id: "teacher", label: "Educator", category: "people", src: "/clipart/people/teacher.svg", keywords: ["teacher", "educator", "adult"] },
+  { id: "hand", label: "Hand", category: "people", src: "/clipart/body/hand.svg", keywords: ["hand", "hands", "handprint"] },
+  { id: "foot", label: "Foot", category: "people", src: "/clipart/body/foot.svg", keywords: ["foot", "feet", "footprint"] },
+  { id: "hat", label: "Sun Hat", category: "everyday", src: "/clipart/clothes/hat.svg", keywords: ["hat", "sun hat", "sunhat"] },
+  { id: "t-shirt", label: "T-shirt", category: "everyday", src: "/clipart/clothes/t-shirt.svg", keywords: ["t-shirt", "tshirt", "shirt"] },
+  { id: "dress", label: "Dress", category: "everyday", src: "/clipart/clothes/dress.svg", keywords: ["dress"] },
+  { id: "shoe", label: "Shoe", category: "everyday", src: "/clipart/clothes/shoe.svg", keywords: ["shoe", "shoes", "sneaker", "runner"] },
+  { id: "sock", label: "Sock", category: "everyday", src: "/clipart/clothes/sock.svg", keywords: ["sock", "socks"] },
+  { id: "jumper", label: "Jumper", category: "everyday", src: "/clipart/clothes/jumper.svg", keywords: ["jumper", "sweater"] },
+  { id: "backpack", label: "Backpack", category: "everyday", src: "/clipart/school/backpack.svg", keywords: ["backpack", "school bag", "bag"] },
+  { id: "scissors", label: "Scissors", category: "everyday", src: "/clipart/school/scissors.svg", keywords: ["scissors"] },
+  { id: "paintbrush", label: "Paintbrush", category: "everyday", src: "/clipart/school/paintbrush.svg", keywords: ["paintbrush", "paint brush", "brush"] },
+  { id: "crayon", label: "Crayon", category: "everyday", src: "/clipart/school/crayon.svg", keywords: ["crayon", "crayons"] },
+  { id: "paint-palette", label: "Paint Palette", category: "everyday", src: "/clipart/school/paint-palette.svg", keywords: ["palette", "paint", "painting", "paints"] },
+  { id: "blocks", label: "Blocks", category: "everyday", src: "/clipart/school/blocks.svg", keywords: ["blocks", "block", "abc blocks", "letter blocks"] },
+  { id: "toothbrush", label: "Toothbrush", category: "everyday", src: "/clipart/home/toothbrush.svg", keywords: ["toothbrush", "teeth"] },
+  { id: "cup", label: "Cup", category: "everyday", src: "/clipart/home/cup.svg", keywords: ["cup", "mug"] },
+  { id: "bed", label: "Bed", category: "everyday", src: "/clipart/home/bed.svg", keywords: ["bed", "bedtime", "sleep"] },
+  { id: "chair", label: "Chair", category: "everyday", src: "/clipart/home/chair.svg", keywords: ["chair"] },
+  { id: "christmas-tree", label: "Christmas Tree", category: "holidays", src: "/clipart/holidays/christmas-tree.svg", keywords: ["christmas tree", "christmas"] },
+  { id: "easter-egg", label: "Easter Egg", category: "holidays", src: "/clipart/holidays/easter-egg.svg", keywords: ["easter egg", "easter"] },
+  { id: "pumpkin", label: "Pumpkin", category: "holidays", src: "/clipart/holidays/pumpkin.svg", keywords: ["pumpkin"] },
+  { id: "snowman", label: "Snowman", category: "holidays", src: "/clipart/holidays/snowman.svg", keywords: ["snowman"] },
+  { id: "birthday-cake", label: "Birthday Cake", category: "holidays", src: "/clipart/holidays/birthday-cake.svg", keywords: ["birthday cake", "birthday"] },
+  { id: "sandcastle", label: "Sandcastle", category: "holidays", src: "/clipart/holidays/sandcastle.svg", keywords: ["sandcastle", "sand castle", "beach"] },
+  { id: "bucket-spade", label: "Bucket and Spade", category: "holidays", src: "/clipart/holidays/bucket-spade.svg", keywords: ["bucket and spade", "bucket", "spade"] },
+  { id: "sunglasses", label: "Sunglasses", category: "holidays", src: "/clipart/holidays/sunglasses.svg", keywords: ["sunglasses"] },
+  { id: "crab", label: "Crab", category: "animals", src: "/clipart/animals/crab.svg", keywords: ["crab"] },
+  { id: "octopus", label: "Octopus", category: "animals", src: "/clipart/animals/octopus.svg", keywords: ["octopus"] },
+  { id: "whale", label: "Whale", category: "animals", src: "/clipart/animals/whale.svg", keywords: ["whale"] },
+  { id: "shark", label: "Shark", category: "animals", src: "/clipart/animals/shark.svg", keywords: ["shark"] },
+  { id: "fish-tropical", label: "Clownfish", category: "animals", src: "/clipart/animals/fish-tropical.svg", keywords: ["clownfish", "tropical fish", "reef fish"] },
+  { id: "snake", label: "Snake", category: "animals", src: "/clipart/animals/snake.svg", keywords: ["snake"] },
+  { id: "crocodile", label: "Crocodile", category: "animals", src: "/clipart/animals/crocodile.svg", keywords: ["crocodile", "croc", "alligator"] },
+  { id: "monkey", label: "Monkey", category: "animals", src: "/clipart/animals/monkey.svg", keywords: ["monkey"] },
+  { id: "giraffe", label: "Giraffe", category: "animals", src: "/clipart/animals/giraffe.svg", keywords: ["giraffe"] },
+  { id: "zebra", label: "Zebra", category: "animals", src: "/clipart/animals/zebra.svg", keywords: ["zebra"] },
+  { id: "horse", label: "Horse", category: "animals", src: "/clipart/animals/horse.svg", keywords: ["horse", "pony"] },
+  { id: "chicken", label: "Chicken", category: "animals", src: "/clipart/animals/chicken.svg", keywords: ["chicken", "hen", "chook"] },
+  { id: "spider", label: "Spider", category: "animals", src: "/clipart/animals/spider.svg", keywords: ["spider"] },
+  { id: "sea-shell", label: "Shell", category: "nature", src: "/clipart/nature/sea-shell.svg", keywords: ["shell", "seashell", "sea shell"] },
+  { id: "sunflower", label: "Sunflower", category: "nature", src: "/clipart/nature/sunflower.svg", keywords: ["sunflower"] },
+  { id: "gum-leaf", label: "Gum Leaf", category: "nature", src: "/clipart/nature/gum-leaf.svg", keywords: ["gum leaf", "eucalyptus", "gumleaf"] },
+  { id: "star-night", label: "Night Stars", category: "nature", src: "/clipart/nature/star-night.svg", keywords: ["night sky", "stars at night", "starry night"] },
 ];
 
 /**
@@ -117,9 +168,14 @@ export const CLIPART_ITEMS: ClipArtItem[] = [
  */
 export function matchClipart(subject: string): ClipArtItem | null {
   const text = ` ${subject.toLowerCase().replace(/[^a-z\s-]/g, " ").replace(/\s+/g, " ")} `;
-  const hits = CLIPART_ITEMS.filter((item) => item.keywords.some((k) => text.includes(` ${k} `)));
-  // "balloon" vs "balloons", "star" etc: keep the most specific if several are one family.
-  const ids = new Set(hits.map((h) => h.id));
+  // Each item's longest matching phrase. Where one item's phrase sits inside
+  // another's ("hat" in "party hat", "egg" in "easter egg"), the longer wins.
+  const hits = CLIPART_ITEMS.map((item) => ({
+    id: item.id,
+    phrase: item.keywords.filter((k) => text.includes(` ${k} `)).sort((a, b) => b.length - a.length)[0],
+  })).filter((h): h is { id: string; phrase: string } => !!h.phrase);
+  const kept = hits.filter((h) => !hits.some((o) => o !== h && o.phrase.length > h.phrase.length && ` ${o.phrase} `.includes(` ${h.phrase} `)));
+  const ids = new Set(kept.map((h) => h.id));
   if (ids.has("balloons")) ids.delete("balloon");
   if (ids.size !== 1) return null;
   // Too much else going on (e.g. "a cat riding a bicycle in the rain"): let the AI try.
