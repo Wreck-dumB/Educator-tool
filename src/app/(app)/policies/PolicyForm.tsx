@@ -6,6 +6,27 @@ import { inputClass, primaryButtonClass, secondaryButtonClass, errorBannerClass 
 import PolicySteps from "@/components/PolicySteps";
 import { savePolicy } from "./actions";
 
+const STARTERS: { label: string; category: string; text: string }[] = [
+  {
+    label: "Using AI tools",
+    category: "Use of Artificial Intelligence (AI) Tools",
+    text:
+      "Educators may use the AI features in our planning app to draft activities, observations wording, policies and family updates. " +
+      "AI drafts are always written from the educator's own notes and the child's own words, and an educator reads, edits and takes responsibility for anything before it is used or shared. " +
+      "Children's photos, full names, health or family details are never put into AI tools. Personal or free AI accounts are not used for anything about children. " +
+      "Anything shared with families that was drafted with AI help is labelled as AI-assisted. Families can ask how AI is used and can ask for it not to be used for their child's records. " +
+      "The Director reviews this policy each year and when tools change.",
+  },
+  {
+    label: "Photos, media and devices",
+    category: "Photography, Media and Personal Devices",
+    text:
+      "Only service-owned devices are used to take photos or video of children; personal phones are kept in lockers during work hours (National Model Code). " +
+      "Photos are taken only for documenting learning and sharing with that child's family, and only where the family has given current consent. Families choose separately whether their child can appear in group photos seen by other families, on centre displays, and on our website or social media. " +
+      "Photos are uploaded to the app, location data is stripped, and nothing is kept on device storage. Consent is reviewed yearly and can be withdrawn at any time.",
+  },
+];
+
 export default function PolicyForm() {
   const [category, setCategory] = useState("");
   const [userInput, setUserInput] = useState("");
@@ -57,6 +78,23 @@ export default function PolicyForm() {
 
   return (
     <div className="rounded-2xl border border-coral-light bg-white p-5 shadow-sm">
+      <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
+        <span className="text-ink/70">Start from:</span>
+        {STARTERS.map((st) => (
+          <button
+            key={st.label}
+            type="button"
+            onClick={() => {
+              setCategory(st.category);
+              setUserInput(st.text);
+            }}
+            className="rounded-full border border-coral-light px-3 py-1 font-semibold text-coral-dark hover:bg-coral-light"
+          >
+            {st.label}
+          </button>
+        ))}
+        <span className="text-ink/70">then edit it to match how your centre really works.</span>
+      </div>
       <div>
         <label htmlFor="category" className="block text-sm font-medium text-ink/70">
           Policy category

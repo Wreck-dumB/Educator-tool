@@ -107,7 +107,7 @@ export default function RoomDailyReportPanel({ roomId, roomName }: { roomId: str
       <div className="rounded-2xl border border-coral-light bg-white p-5 shadow-sm space-y-5 print:border-0 print:shadow-none print:p-0">
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-widest text-ink/70">Attendance</h3>
-          <p className="mt-1 text-sm text-ink/80">{report.attendance_summary}</p>
+          <p contentEditable suppressContentEditableWarning spellCheck className="mt-1 text-sm text-ink/80 rounded hover:bg-coral-light/30 focus:bg-coral-light/30 focus:outline-none focus:ring-2 focus:ring-coral print:bg-transparent">{report.attendance_summary}</p>
         </div>
 
         <div>
@@ -116,7 +116,7 @@ export default function RoomDailyReportPanel({ roomId, roomName }: { roomId: str
             {report.highlights.map((h, i) => (
               <li key={i} className="flex gap-2 text-sm text-ink/80">
                 <span className="mt-0.5 shrink-0 text-coral-dark">•</span>
-                <span>{h}</span>
+                <span contentEditable suppressContentEditableWarning spellCheck className="rounded hover:bg-coral-light/30 focus:bg-coral-light/30 focus:outline-none focus:ring-2 focus:ring-coral print:bg-transparent">{h}</span>
               </li>
             ))}
           </ul>
@@ -124,12 +124,12 @@ export default function RoomDailyReportPanel({ roomId, roomName }: { roomId: str
 
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-widest text-ink/70">Learning &amp; development</h3>
-          <p className="mt-1 text-sm text-ink/80">{report.learning_and_development}</p>
+          <p contentEditable suppressContentEditableWarning spellCheck className="mt-1 text-sm text-ink/80 rounded hover:bg-coral-light/30 focus:bg-coral-light/30 focus:outline-none focus:ring-2 focus:ring-coral print:bg-transparent">{report.learning_and_development}</p>
         </div>
 
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-widest text-ink/70">Care &amp; wellbeing</h3>
-          <p className="mt-1 text-sm text-ink/80">{report.care_and_wellbeing}</p>
+          <p contentEditable suppressContentEditableWarning spellCheck className="mt-1 text-sm text-ink/80 rounded hover:bg-coral-light/30 focus:bg-coral-light/30 focus:outline-none focus:ring-2 focus:ring-coral print:bg-transparent">{report.care_and_wellbeing}</p>
         </div>
 
         {report.suggestions_for_tomorrow.length > 0 && (
@@ -139,7 +139,7 @@ export default function RoomDailyReportPanel({ roomId, roomName }: { roomId: str
               {report.suggestions_for_tomorrow.map((s, i) => (
                 <li key={i} className="flex gap-2 text-sm text-ink/80">
                   <span className="mt-0.5 shrink-0 text-sage-dark">→</span>
-                  <span>{s}</span>
+                  <span contentEditable suppressContentEditableWarning spellCheck className="rounded hover:bg-coral-light/30 focus:bg-coral-light/30 focus:outline-none focus:ring-2 focus:ring-coral print:bg-transparent">{s}</span>
                 </li>
               ))}
             </ul>
@@ -147,13 +147,15 @@ export default function RoomDailyReportPanel({ roomId, roomName }: { roomId: str
         )}
 
         <div className="rounded-xl bg-sage-light px-4 py-3">
-          <p className="text-sm italic text-sage-dark">{report.closing_note}</p>
+          <p contentEditable suppressContentEditableWarning spellCheck className="text-sm italic text-sage-dark rounded hover:bg-coral-light/30 focus:bg-coral-light/30 focus:outline-none focus:ring-2 focus:ring-coral print:bg-transparent">{report.closing_note}</p>
         </div>
       </div>
 
       <p className="text-xs text-ink/70 print:hidden">
-        AI-generated from today&apos;s attendance, observations, and incident data. Review before sharing.
+        AI-assisted draft from today&apos;s attendance, observations and incident records (no photos are sent to the AI).
+        Click any text to correct or reword it before you print or share. Edits aren&apos;t saved: print once it reads right.
       </p>
+      <p className="hidden text-xs text-gray-500 print:block">Drafted with AI assistance and checked by the room&apos;s educators.</p>
     </div>
   );
 }
