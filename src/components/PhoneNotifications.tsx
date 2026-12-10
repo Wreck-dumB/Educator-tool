@@ -83,7 +83,8 @@ export default function PhoneNotifications({ compact = false }: { compact?: bool
     setBusy(false);
   }
 
-  if (compact && (state === "checking" || state === "on" || state === "unsupported" || state === "denied")) return null;
+  // Compact: hide once on, but keep the confirmation visible right after.
+  if (compact && !note && (state === "checking" || state === "on" || state === "unsupported" || state === "denied")) return null;
 
   const button = "rounded-full px-4 py-2 text-sm font-semibold disabled:opacity-60";
   return (
