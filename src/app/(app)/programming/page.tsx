@@ -3,6 +3,8 @@ import Link from "next/link";
 import { getOutcomeCoverage } from "@/lib/supabase/eylf";
 import { countObservations, getObservations } from "@/lib/supabase/observations";
 import { cardClass } from "@/lib/ui";
+import { getChildOutcomeGrid } from "@/lib/supabase/childOutcomeGrid";
+import { getRooms } from "@/lib/supabase/rooms";
 
 export const metadata: Metadata = { title: "Programming Workspace · DR. SparkPlay" };
 
@@ -29,16 +31,21 @@ function coverageBar(count: number, max: number): number {
 export default async function ProgrammingPage({
   searchParams,
 }: {
-  searchParams: Promise<{ window?: string }>;
+  searchParams: Promise<{ window?: string; room?: string }>;
 }) {
   const params = await searchParams;
   const windowDays = parseInt(params.window ?? "30", 10) || 30;
 
-  const [coverage, recentObsSlice, totalObservations] = await Promise.all([
+  const [coverage, recentObsSlice, totalObservations, childGrid, rooms] = await Promise.all([
     getOutcomeCoverage(windowDays),
     getObservations(undefined, { limit: 15 }),
     countObservations(),
+    getChildOutcomeGrid(windowDays),
+    getRooms(),
   ]);
+  const roomFilter = params.room && rooms.some((r) => r.id === params.room) ? params.room : null;
+  const gridRows = childGrid.filter((r) => !roomFilter || r.roomId === roomFilter);
+  const notObserved = gridRows.filter((r) => r.total === 0);
 
   const maxCoverage = Math.max(...coverage.map((c) => c.timesCovered), 1);
   const totalObs = coverage.reduce((sum, c) => sum + c.timesCovered, 0);
@@ -200,6 +207,59 @@ export default async function ProgrammingPage({
           })}
         </div>
       </div>
+
+      {/* Per-child outcome grid */}
+      <section className={`mt-6 ${cardClass}`} aria-labelledby="child-grid">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-coral-light px-4 py-3">
+          <h2 id="child-grid" className="font-display text-sm font-semibold text-ink">Each child, by outcome ({windowDays} days)</h2>
+          <div className="flex flex-wrap gap-1 text-xs">
+            <Link href={`/programming?window=${windowDays}`} className={`rounded-full border px-2.5 py-0.5 ${!roomFilter ? "border-coral bg-coral-light text-coral-dark" : "border-coral-light text-ink/70"}`}>All rooms</Link>
+            {rooms.map((r) => (
+              <Link key={r.id} href={`/programming?window=${windowDays}&room=${r.id}`} className={`rounded-full border px-2.5 py-0.5 ${roomFilter === r.id ? "border-coral bg-coral-light text-coral-dark" : "border-coral-light text-ink/70"}`}>{r.name}</Link>
+            ))}
+          </div>
+        </div>
+        {notObserved.length > 0 && (
+          <p role="note" className="mx-4 mt-3 rounded-xl bg-coral-light px-3 py-2 text-sm text-coral-dark">
+            No observations in {windowDays} days: <strong>{notObserved.map((r) => r.name).join(", ")}</strong>.
+          </p>
+        )}
+        {gridRows.length === 0 ? (
+          <p className="px-4 py-4 text-sm text-ink/70">No enrolled children{roomFilter ? " in this room" : ""}.</p>
+        ) : (
+          <div className="overflow-x-auto px-4 py-3">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="text-left text-xs text-ink/70">
+                  <th className="py-1 pr-2 font-medium">Child</th>
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <th key={n} className="px-1 py-1 text-center font-medium" title={OUTCOME_TITLES[n]}>Outcome {n}</th>
+                  ))}
+                  <th className="py-1 pl-2 font-medium">Last observed</th>
+                </tr>
+              </thead>
+              <tbody>
+                {gridRows.map((r) => (
+                  <tr key={r.childId} className="border-t border-coral-light/50">
+                    <td className="py-1.5 pr-2">
+                      <Link href={`/children/${r.childId}/portfolio`} className="font-medium text-ink hover:text-coral-dark hover:underline">{r.name}</Link>
+                    </td>
+                    {r.byOutcome.map((c, i) => (
+                      <td key={i} className="px-1 py-1.5 text-center">
+                        <span className={`inline-block min-w-8 rounded-md border px-1.5 text-xs font-semibold ${coverageColor(c)}`} aria-label={`Outcome ${i + 1}: ${c}`}>{c}</span>
+                      </td>
+                    ))}
+                    <td className="py-1.5 pl-2 text-xs text-ink/70">
+                      {r.lastObserved ? new Date(r.lastObserved).toLocaleDateString("en-AU", { timeZone: "Australia/Sydney", day: "numeric", month: "short" }) : "—"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-2 text-xs text-ink/70">Counts are observations linked to each outcome. Click a name for their portfolio.</p>
+          </div>
+        )}
+      </section>
 
       {/* Recent observations for context */}
       {recentObsSlice.length > 0 && (
