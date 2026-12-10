@@ -101,7 +101,7 @@ export default function HandoverDialog({
         </h2>
         {child.court_orders_held && (
           <p className="mt-2 rounded-xl bg-coral/10 px-3 py-2 text-xs font-semibold text-coral-dark">
-            ⚠ Court orders are on file for {child.first_name}. Check them before releasing.
+            ⚠ Educator check needed before {child.first_name} goes home. Families: please see an educator.
           </p>
         )}
         <p className="mt-3 text-sm font-medium text-ink/70">{mode === "in" ? "Who is dropping off?" : "Who is collecting?"}</p>
