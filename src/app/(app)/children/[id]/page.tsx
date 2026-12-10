@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { namesFor } from "@/lib/supabase/discussions";
 import Link from "next/link";
 import { getChild, getChildInvites, getChildContacts } from "@/lib/supabase/children";
 import { getShiftAccess } from "@/lib/supabase/shiftAccess";
@@ -7,6 +8,7 @@ import {
   updateChild,
   deleteChild,
   createChildInvite,
+  decideCarerAccessRequest,
   revokeChildInvite,
   removeFamilyAccess,
   updateChildEnrolment,
@@ -95,6 +97,13 @@ export default async function ChildDetailPage({
     supabase.from("child_enrolment_documents").select("id", { count: "exact", head: true }).eq("child_id", id).eq("status", "pending"),
     supabase.from("child_contact_submissions").select("id", { count: "exact", head: true }).eq("child_id", id).eq("status", "pending"),
   ]);
+  const { data: carerRequestRows } = await supabase
+    .from("carer_access_requests")
+    .select("id, carer_name, carer_email, relationship, requested_by")
+    .eq("child_id", id)
+    .eq("status", "pending");
+  const carerRequests = carerRequestRows ?? [];
+  const requesterNames = await namesFor(carerRequests.map((r) => r.requested_by));
   const pendingEnrolmentReviewCount =
     (pendingSubmissionCount ?? 0) + (pendingDocumentCount ?? 0) + (pendingContactCount ?? 0);
 
@@ -786,6 +795,31 @@ export default async function ChildDetailPage({
             </p>
           ) : (
           <>
+          {carerRequests.length > 0 && (
+            <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900" role="note">
+              <p className="font-semibold">A family has asked for another carer to get access</p>
+              <p className="text-xs">Check the enrolment record (authorised nominees, court orders) before approving. Approving creates an invite link below.</p>
+              <ul className="mt-2 space-y-2">
+                {carerRequests.map((r) => (
+                  <li key={r.id} className="flex flex-wrap items-center justify-between gap-2">
+                    <span>{r.carer_name} ({r.relationship}) · {r.carer_email} · asked by {requesterNames.get(r.requested_by) ?? "a parent"}</span>
+                    <span className="flex gap-2">
+                      {(["approve", "decline"] as const).map((d) => (
+                        <form key={d} action={decideCarerAccessRequest}>
+                          <input type="hidden" name="id" value={r.id} />
+                          <input type="hidden" name="child_id" value={child.id} />
+                          <input type="hidden" name="decision" value={d} />
+                          <button className={d === "approve" ? "rounded-full bg-sage px-3 py-1 text-xs font-semibold text-white" : "rounded-full border border-ink/20 px-3 py-1 text-xs font-semibold text-ink"}>
+                            {d === "approve" ? "Approve & create invite" : "Decline"}
+                          </button>
+                        </form>
+                      ))}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <form action={createChildInvite} className="mt-3 flex gap-2">
             <input type="hidden" name="child_id" value={child.id} />
             <input

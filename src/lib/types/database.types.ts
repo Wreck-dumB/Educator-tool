@@ -1953,6 +1953,36 @@ export interface Database {
         Update: Partial<Database["public"]["Tables"]["attendance_records"]["Insert"]>;
         Relationships: [];
       };
+      carer_access_requests: {
+        Row: {
+          id: string;
+          owner_user_id: string;
+          child_id: string;
+          requested_by: string;
+          carer_name: string;
+          carer_email: string;
+          relationship: string;
+          status: "pending" | "approved" | "declined";
+          decided_by: string | null;
+          decided_at: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          owner_user_id?: string;
+          child_id: string;
+          requested_by?: string;
+          carer_name: string;
+          carer_email: string;
+          relationship: string;
+          status?: "pending" | "approved" | "declined";
+          decided_by?: string | null;
+          decided_at?: string | null;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["carer_access_requests"]["Insert"]>;
+        Relationships: [];
+      };
       fee_rates: {
         Row: {
           id: string;

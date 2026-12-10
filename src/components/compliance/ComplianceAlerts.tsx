@@ -46,6 +46,13 @@ export default async function ComplianceAlerts({ ownerUserId }: { ownerUserId: s
   if (notReady > 0) {
     alerts.push({ href: "/staff/screening", text: `${notReady} new staff member${notReady === 1 ? "" : "s"} not yet fully screened and inducted`, severe: false });
   }
+  if (isManager) {
+    // RLS limits this to managers; parents asking for another carer to get access.
+    const { data: carerReqs } = await supabase.from("carer_access_requests").select("child_id").eq("owner_user_id", ownerUserId).eq("status", "pending").limit(20);
+    if ((carerReqs ?? []).length > 0) {
+      alerts.push({ href: `/children/${carerReqs![0].child_id}`, text: `${carerReqs!.length} family request${carerReqs!.length === 1 ? "" : "s"} for another carer to get app access`, severe: false });
+    }
+  }
   const sleepRisk = sleepRiskDue(lastSleepRisk?.assessed_on ?? null, today);
   if (sleepRisk.overdue) {
     alerts.push({ href: "/sleep/risk-assessment", text: lastSleepRisk ? "Sleep and rest risk assessment overdue (yearly, Reg 84C)" : "No sleep and rest risk assessment recorded (yearly, Reg 84C)", severe: true });

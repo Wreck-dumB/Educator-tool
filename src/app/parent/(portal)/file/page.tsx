@@ -5,6 +5,7 @@ import { getMyLinkedChildren } from "@/lib/supabase/children";
 import { cardClass } from "@/lib/ui";
 import PrintButton from "./PrintButton";
 import WithdrawConsentButton from "@/components/WithdrawConsentButton";
+import { cancelCarerAccessRequest, requestCarerAccess } from "../actions";
 
 const IMMUNISATION_LABELS: Record<string, string> = {
   up_to_date: "Up to date",
@@ -36,7 +37,8 @@ function Field({ label, value }: { label: string; value: string | null | undefin
   );
 }
 
-export default async function ParentFilePage() {
+export default async function ParentFilePage({ searchParams }: { searchParams: Promise<{ carer?: string }> }) {
+  const { carer } = await searchParams;
   const supabase = await createClient();
   const {
     data: { user },
@@ -50,6 +52,13 @@ export default async function ParentFilePage() {
     .select("media_consent_at, media_consent_withdrawn_at, media_consent_group, media_consent_display, media_consent_public")
     .eq("id", user.id)
     .maybeSingle();
+
+  const { data: carerRequests } = await supabase
+    .from("carer_access_requests")
+    .select("id, child_id, carer_name, carer_email, relationship, status, created_at")
+    .eq("requested_by", user.id)
+    .order("created_at", { ascending: false })
+    .limit(20);
 
   return (
     <div className="space-y-6">
@@ -144,6 +153,52 @@ export default async function ParentFilePage() {
         documents — are available on the other tabs. This page shows the enrolment and health
         information held on file.
       </p>
+
+      {children.length > 0 && (
+        <div id="carer-access" className={`p-5 print:hidden ${cardClass}`}>
+          <h2 className="font-display text-sm font-semibold text-ink">Another parent or carer</h2>
+          <p className="mt-1 text-sm text-ink/70">
+            Ask the centre to give someone else their own login (another parent, a grandparent who does pick-ups).
+            The Director or 2IC checks it against your enrolment details and any court orders before they get an invite.
+          </p>
+          {carer === "sent" ? (
+            <p role="status" className="mt-2 rounded-xl bg-sage-light px-3 py-2 text-sm text-sage-dark">Sent. The centre will check it and send them an invite.</p>
+          ) : carer ? (
+            <p role="alert" className="mt-2 rounded-xl bg-coral-light px-3 py-2 text-sm text-coral-dark">{carer}</p>
+          ) : null}
+          <form action={requestCarerAccess} className="mt-3 grid gap-2 sm:grid-cols-2">
+            {children.length > 1 ? (
+              <label className="text-xs text-ink/70 sm:col-span-2">
+                For
+                <select name="child_id" className="mt-1 block w-full rounded-xl border border-coral-light px-3 py-2 text-sm">
+                  {children.map((c) => <option key={c.id} value={c.id}>{c.first_name}</option>)}
+                </select>
+              </label>
+            ) : (
+              <input type="hidden" name="child_id" value={children[0].id} />
+            )}
+            <label className="text-xs text-ink/70">Their name<input name="carer_name" required maxLength={120} className="mt-1 block w-full rounded-xl border border-coral-light px-3 py-2 text-sm" /></label>
+            <label className="text-xs text-ink/70">Relationship to your child<input name="relationship" required maxLength={60} placeholder="e.g. Dad, Grandma" className="mt-1 block w-full rounded-xl border border-coral-light px-3 py-2 text-sm" /></label>
+            <label className="text-xs text-ink/70 sm:col-span-2">Their email<input type="email" name="carer_email" required maxLength={254} className="mt-1 block w-full rounded-xl border border-coral-light px-3 py-2 text-sm" /></label>
+            <button className="rounded-full bg-coral-dark px-4 py-2 text-sm font-semibold text-white hover:bg-coral-deep sm:col-span-2 sm:justify-self-start">Ask the centre</button>
+          </form>
+          {(carerRequests ?? []).length > 0 && (
+            <ul className="mt-3 divide-y divide-coral-light text-sm">
+              {(carerRequests ?? []).map((r) => (
+                <li key={r.id} className="flex items-center justify-between gap-2 py-2">
+                  <span>{r.carer_name} ({r.relationship}) · {r.status === "pending" ? "waiting for the centre" : r.status === "approved" ? "approved: invite sent" : "not approved: talk to the centre"}</span>
+                  {r.status === "pending" && (
+                    <form action={cancelCarerAccessRequest}>
+                      <input type="hidden" name="id" value={r.id} />
+                      <button className="text-xs text-coral-dark underline">Cancel</button>
+                    </form>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
 
       {myProfile?.media_consent_at && (
         <div id="photo-consent" className={`p-5 print:hidden ${cardClass}`}>

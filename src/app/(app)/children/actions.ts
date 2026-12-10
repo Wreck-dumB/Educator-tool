@@ -409,3 +409,30 @@ export async function revokeDepartedFamilyAccessNow(formData: FormData) {
   revalidatePath(`/children/${id}`);
   redirect(`/children/${id}`);
 }
+
+/** Director/2IC decide a parent's request to give another carer access. */
+export async function decideCarerAccessRequest(formData: FormData) {
+  const supabase = await createClient();
+  const id = String(formData.get("id"));
+  const childId = String(formData.get("child_id"));
+  const approve = formData.get("decision") === "approve";
+  const back = `/children/${childId}`;
+  const { data: req } = await supabase
+    .from("carer_access_requests")
+    .update({ status: approve ? "approved" : "declined" })
+    .eq("id", id)
+    .eq("status", "pending")
+    .select("carer_email, owner_user_id")
+    .maybeSingle();
+  if (!req) {
+    redirect(`${back}?failed=${encodeURIComponent("That request was already decided, or only the Director or 2IC can decide it.")}`);
+  }
+  if (approve) {
+    await ensureSaved(
+      await supabase.from("child_invites").insert({ child_id: childId, educator_user_id: req.owner_user_id, invited_email: req.carer_email }),
+      { fallback: back },
+    );
+  }
+  revalidatePath(back);
+  redirect(back);
+}
