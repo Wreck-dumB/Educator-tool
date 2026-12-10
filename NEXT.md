@@ -2,6 +2,9 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Resume check (2026-12-10, later)
+- Nothing was left half-done: repo clean and in sync, live site current, no QA-AUTO data left (form-tester dry run: nothing found). Reset photo-consent choices the form tester had ticked on test logins. Suite 597 passed + 3 flaky (pass on retry), 0 failed.
+
 ## ✅ Full test pass + break-it round 3 + drafts + audit device (2026-12-10, Dan at work)
 - **Every test run against live:** suite 598/600 (+2 flaky, pass on retry); qa-attack 18/18 (script fixed: a 0 count or the attacker's own centre ids aren't leaks); qa-escalate 27/27; qa-mfa 5/5; qa-regulatory 24/24; qa-save-errors 7/7; qa-dual-role all cases correct; qa-roles staff/2ic/director/parent no crashes or console errors (billing 503 = Stripe not set up, expected); link crawl director 74 / staff 60 / parent 17 pages, 0 broken. NB these scripts need `PLAYWRIGHT_BASE_URL=https://sparkplay-lyart.vercel.app` or they hit localhost.
 - **Fixed (0103):** `enrolment_folder_file_count` was callable through the API (count another family's enrolment files) → moved to a `private` schema only the storage policy uses (parent uploads re-tested OK). Nappy "changed by" could be rewritten by an edit → now kept.
