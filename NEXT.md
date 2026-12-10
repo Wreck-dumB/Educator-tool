@@ -2,6 +2,11 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Picture library 127 → 183 (2026-12-11, batch 3)
+- Capital letters A-Z (built from src/lib/utils/singleLineFont.ts, same shapes as name tracing; generator script kept out of repo), numbers 0-10 with counting dots, 12 feelings faces, magpie, possum, blue-tongue lizard, dingo, galah, flying fox, cassowary. Letters/Numbers/Feelings tabs on Posters.
+- Matcher keeps digits; a feeling word describing a thing ("a happy cat") picks the thing.
+- Library is now the full planned set. Further ideas only if asked: lowercase letters, more foods/vehicles, AU landmarks (careful: no Aboriginal/Torres Strait Islander flags or cultural symbols without community guidance).
+
 ## ✅ Picture library 80 → 127 (2026-12-10, batch 2)
 - 47 more: people (boy, girl, baby, educator, hand, foot), clothes, school/home things, holidays (Christmas tree, Easter egg, pumpkin, snowman, birthday cake, sandcastle, bucket and spade, sunglasses), sea/bush animals (crab, octopus, whale, shark, clownfish, snake, crocodile, monkey, giraffe, zebra, horse, chicken, spider), shell, sunflower, gum leaf, night stars. People/Everyday/Holidays tabs on Posters.
 - Matcher: longer overlapping phrase wins ("party hat" not "hat", "easter egg" not "egg").
