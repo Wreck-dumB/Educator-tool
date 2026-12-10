@@ -2,6 +2,14 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Discussions notify the team; Staff can dismiss notifications; QIP item editing (2026-12-10)
+- **Notifications:** raising something for discussion (policy wording, QIP point, check-in point) puts a 💬 card on everyone else's dashboard; the person who raised it gets a card with the decision and the reason. Functions `notify_team_of_proposal` / `notify_proposal_decided` (only the raiser / the decider can call them, once each).
+- **Bug: Staff couldn't dismiss dashboard notifications.** Only Director/2IC could mark them read, and the page didn't refresh after Dismiss, so the card never went away. Any recipient can now (only `read_at` can change), and the card disappears straight away.
+- **Off-shift staff can raise and comment on discussions** (0094): no child records in them, and reading was already allowed any time. Dashboard notifications still follow the shift lock (some name children), so off-shift staff see them once they sign in.
+- **QIP item editing:** Director/2IC have **Edit** on each QIP item (description, priority, how we'll know, timeframe, steps). Staff keep **Suggest a change**.
+- **Reg 168 checklist** now matches whole words: "Incident Management" no longer ticks "Governance and management", "Interests" no longer ticks "Sleep and rest". Checked the list against Reg 168(2), incl. the 2025 safe use of digital technologies policy.
+- Migrations 0093–0094 live; commits 20eb990, d74ce8f deployed; tested live as Director and Staff; API attacks refused.
+
 ## ✅ Backups, database advisors, offline saving, accessibility, SparkPlay at Home roles (2026-12-10)
 - **Backups ($0):** the free Supabase plan keeps no backups you can download. `npm run backup` saves every table, the sign-in accounts and all uploaded files to `D:/Backups/sparkplay/<date-time>` (about 2 min, 3.3 MB). `npm run restore-drill -- <folder>` loads a backup into a throwaway schema and checks every row and id. First drill: 108 tables, 59,589 rows, all matched. **Keep FIELD_ENCRYPTION_KEY safe as well**: health fields stay encrypted in the backup. Backups hold children's data: never put them in git or cloud storage unencrypted. Run one weekly once real centres are on (Dan to decide where it's kept).
 - **Migration 0092 (from Supabase's own advisors):** food/nappy/sleep tables had no index, so one day's food chart scanned 23,700 rows (452 ms, now 7–26 ms). 94 policies re-ran `auth.uid()` per row (now once per query). Data-changing functions (`accept_terms`, `start_new_service`, `take_charge`, …) can no longer be called signed out. Rows visible to 10 logins identical before and after. **New policies: write `(select auth.uid())`, never bare `auth.uid()`.**
