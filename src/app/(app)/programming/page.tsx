@@ -213,9 +213,9 @@ export default async function ProgrammingPage({
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-coral-light px-4 py-3">
           <h2 id="child-grid" className="font-display text-sm font-semibold text-ink">Each child, by outcome ({windowDays} days)</h2>
           <div className="flex flex-wrap gap-1 text-xs">
-            <Link href={`/programming?window=${windowDays}`} className={`rounded-full border px-2.5 py-0.5 ${!roomFilter ? "border-coral bg-coral-light text-coral-dark" : "border-coral-light text-ink/70"}`}>All rooms</Link>
+            <Link href={`/programming?window=${windowDays}`} className={`inline-flex min-h-7 items-center rounded-full border px-2.5 py-1 ${!roomFilter ? "border-coral bg-coral-light text-coral-dark" : "border-coral-light text-ink/70"}`}>All rooms</Link>
             {rooms.map((r) => (
-              <Link key={r.id} href={`/programming?window=${windowDays}&room=${r.id}`} className={`rounded-full border px-2.5 py-0.5 ${roomFilter === r.id ? "border-coral bg-coral-light text-coral-dark" : "border-coral-light text-ink/70"}`}>{r.name}</Link>
+              <Link key={r.id} href={`/programming?window=${windowDays}&room=${r.id}`} className={`inline-flex min-h-7 items-center rounded-full border px-2.5 py-1 ${roomFilter === r.id ? "border-coral bg-coral-light text-coral-dark" : "border-coral-light text-ink/70"}`}>{r.name}</Link>
             ))}
           </div>
         </div>
@@ -242,7 +242,7 @@ export default async function ProgrammingPage({
                 {gridRows.map((r) => (
                   <tr key={r.childId} className="border-t border-coral-light/50">
                     <td className="py-1.5 pr-2">
-                      <Link href={`/children/${r.childId}/portfolio`} className="font-medium text-ink hover:text-coral-dark hover:underline">{r.name}</Link>
+                      <Link href={`/children/${r.childId}/portfolio`} className="inline-block py-1 font-medium text-ink hover:text-coral-dark hover:underline">{r.name}</Link>
                     </td>
                     {r.byOutcome.map((c, i) => (
                       <td key={i} className="px-1 py-1.5 text-center">
