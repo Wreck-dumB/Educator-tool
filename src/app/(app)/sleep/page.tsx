@@ -14,25 +14,11 @@ import { successBannerClass } from "@/lib/ui";
 
 const POSITION_LABEL: Record<string, string> = { back: "Back", side: "Side", tummy: "Tummy", upright: "Upright" };
 
-/** "2026-12-10" + "13:05:00" in Sydney time -> ISO instant (works whatever the server's time zone). */
-function sydneyToIso(date: string, time: string): string {
-  const [y, mo, d] = date.split("-").map(Number);
-  const [h, mi] = time.split(":").map(Number);
-  const guess = Date.UTC(y, mo - 1, d, h, mi);
-  const parts = Object.fromEntries(
-    new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })
-      .formatToParts(new Date(guess))
-      .map((p) => [p.type, p.value]),
-  );
-  const asSydney = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day), Number(parts.hour), Number(parts.minute));
-  return new Date(guess - (asSydney - guess)).toISOString();
-}
-
 function initials(name: string | undefined) {
   if (!name) return "?";
   return name.split(/\s+/).filter(Boolean).map((w) => w[0]!.toUpperCase()).join("").slice(0, 3);
 }
-import { todayInCentre } from "@/lib/dates";
+import { todayInCentre, sydneyToIso } from "@/lib/dates";
 
 export const metadata: Metadata = { title: "Sleep Chart · DR. SparkPlay" };
 

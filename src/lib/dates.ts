@@ -15,3 +15,18 @@ export function mediaConsentExpired(consentAt: string | null | undefined): boole
   if (!consentAt) return false;
   return Date.now() - new Date(consentAt).getTime() > 365 * 86400000;
 }
+
+/** "2026-12-10" + "13:05:00" in Sydney time -> ISO instant (works whatever the server's time zone). */
+export function sydneyToIso(date: string, time: string): string {
+  const [y, mo, d] = date.split("-").map(Number);
+  const [h, mi] = time.split(":").map(Number);
+  const guess = Date.UTC(y, mo - 1, d, h, mi);
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })
+      .formatToParts(new Date(guess))
+      .map((p) => [p.type, p.value]),
+  );
+  const asSydney = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day), Number(parts.hour), Number(parts.minute));
+  return new Date(guess - (asSydney - guess)).toISOString();
+}
+

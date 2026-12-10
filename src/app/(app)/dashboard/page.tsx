@@ -10,6 +10,7 @@ import { getExpiringHealthPlans } from "@/lib/supabase/healthPlans";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import InChargeBar from "@/components/compliance/InChargeBar";
 import ComplianceAlerts from "@/components/compliance/ComplianceAlerts";
+import SleepCheckAlert from "@/components/compliance/SleepCheckAlert";
 import { getUnreadStaffNotifications, markStaffNotificationsRead } from "@/lib/supabase/staffNotifications";
 import { cardClass } from "@/lib/ui";
 import { getRatioTiers, requiredEducators } from "@/lib/nqf";
@@ -91,6 +92,7 @@ export default async function DashboardPage() {
           <div className="mb-4">
             <InChargeBar ownerUserId={ownerUserId} />
           </div>
+          <SleepCheckAlert ownerUserId={ownerUserId} />
           <ComplianceAlerts ownerUserId={ownerUserId} />
         </>
       )}
