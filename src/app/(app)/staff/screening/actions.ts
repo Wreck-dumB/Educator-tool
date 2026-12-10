@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { requireStaffContext } from "@/lib/supabase/regulatory";
 import { ensureSaved, failBack } from "@/lib/actionError";
 import { todayInCentre } from "@/lib/dates";
@@ -27,6 +28,8 @@ async function save(ctx: Awaited<ReturnType<typeof requireStaffContext>>, staffU
   );
   revalidatePath("/staff/screening");
   revalidatePath("/staff");
+  // Clean URL: drops any earlier error message.
+  redirect(`${back}&saved=1`);
 }
 
 /** Saves the screening checks and induction ticks in one go. */

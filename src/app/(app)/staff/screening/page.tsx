@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getServiceStaff, requireStaffContext } from "@/lib/supabase/regulatory";
-import { cardClass, errorBannerClass, inputClass, primaryButtonClass } from "@/lib/ui";
+import { cardClass, errorBannerClass, inputClass, primaryButtonClass, successBannerClass } from "@/lib/ui";
 import { todayInCentre } from "@/lib/dates";
 import { INDUCTION_ITEMS, REFEREE_TOPICS, SCREENING_CHECKS, screeningProgress, type Referee, type ScreeningCheck } from "@/lib/staffScreening";
 import { addReferee, saveScreeningChecklist } from "./actions";
@@ -18,8 +18,8 @@ function Pill({ ok, children }: { ok: boolean; children: React.ReactNode }) {
   return <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${ok ? "bg-sage-light text-sage-dark" : "bg-amber-100 text-amber-900"}`}>{children}</span>;
 }
 
-export default async function StaffScreeningPage({ searchParams }: { searchParams: Promise<{ user?: string; failed?: string; error?: string }> }) {
-  const { user: selected, failed, error } = await searchParams;
+export default async function StaffScreeningPage({ searchParams }: { searchParams: Promise<{ user?: string; failed?: string; error?: string; saved?: string }> }) {
+  const { user: selected, failed, error, saved } = await searchParams;
   const ctx = await requireStaffContext();
   const today = todayInCentre();
   const staff = ctx.isManager ? await getServiceStaff(ctx.serviceId) : [];
@@ -58,7 +58,8 @@ export default async function StaffScreeningPage({ searchParams }: { searchParam
         Child-safe screening and induction for each person, following ACECQA&apos;s Model Code for Recruitment and the QLD regulator&apos;s guidance.
         WWCC verification, first aid and child safety training are on <Link href="/compliance" className="underline">Compliance</Link>.
       </p>
-      {(failed || error) && <p role="alert" className={errorBannerClass}>{failed || error}</p>}
+      {error && <p role="alert" className={errorBannerClass}>{error}</p>}
+      {saved && !failed && <p role="status" className={successBannerClass}>Saved.</p>}
 
       {!person && (
         <ul className={`mt-4 divide-y divide-coral-light ${cardClass}`}>
@@ -106,7 +107,7 @@ export default async function StaffScreeningPage({ searchParams }: { searchParam
               <h2 className="font-display text-xl font-semibold text-ink">{person.name}</h2>
               <Link href="/staff/screening" className="text-sm text-coral-dark underline">All staff</Link>
             </div>
-            <p className={`mt-2 rounded-xl px-3 py-2 text-sm ${p.complete ? "bg-sage-light text-sage-dark" : p.readyForChildren ? "bg-sky-50 text-sky-900" : "bg-amber-50 text-amber-900"}`}>
+            <p data-testid="screening-status" className={`mt-2 rounded-xl px-3 py-2 text-sm ${p.complete ? "bg-sage-light text-sage-dark" : p.readyForChildren ? "bg-sky-50 text-sky-900" : "bg-amber-50 text-amber-900"}`}>
               {p.complete
                 ? "Screening and induction complete."
                 : p.readyForChildren

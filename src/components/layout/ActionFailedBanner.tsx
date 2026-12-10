@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 
 /**
@@ -23,8 +23,6 @@ export default function ActionFailedBanner() {
   const [dismissedFor, setDismissedFor] = useState<string | null>(null);
   if (!failed && dismissedFor !== null) setDismissedFor(null);
 
-  if (!failed || dismissedFor === failed) return null;
-
   function dismiss() {
     setDismissedFor(failed);
     const next = new URLSearchParams(params.toString());
@@ -32,6 +30,20 @@ export default function ActionFailedBanner() {
     const qs = next.toString();
     window.history.replaceState(null, "", qs ? `${pathname}?${qs}` : pathname);
   }
+
+  // Submitting any form is a new attempt: clear the old failure first.
+  // Otherwise a save that succeeds without redirecting left "Not saved." on
+  // screen (found 2026-12-10). If the new attempt fails, failBack adds a
+  // fresh ?failed= and the banner comes back.
+  useEffect(() => {
+    if (!failed) return;
+    const onSubmit = () => dismiss();
+    document.addEventListener("submit", onSubmit, true);
+    return () => document.removeEventListener("submit", onSubmit, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [failed]);
+
+  if (!failed || dismissedFor === failed) return null;
 
   return (
     <div
