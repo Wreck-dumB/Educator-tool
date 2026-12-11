@@ -2,6 +2,13 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Craft templates (2026-12-11) — 98 new ready-to-print sheets (library now 524)
+- Two new categories in /worksheets/ready: "Craft templates" (61) and "Occasions & celebrations" (37). Data: src/lib/printables/crafts.ts; drawings: src/app/worksheet/ready/[id]/sheetsCraft.tsx (spec kind "craft", 24 craft types).
+- 16 animal masks, 6 crowns + 10 headbands (print each child's name via {name}), 4 glasses (incl. Slip Slop Slap sunnies), stick/finger puppets, stand-ups, fold-up dice/story/feelings/blank cubes, house, car/bus/fire truck, pinwheel, paper helicopters (OSHC STEM), toilet-roll rocket, medals, bookmarks, 14 occasion cards, 2 pop-up cards, Christmas/Easter/heart decorations, lantern, diya, red envelope, post-office envelope, baskets, Harmony Day people chain, 7 paper chains incl. 24→1 countdown.
+- Pictures = colour-in outlines of the hand-drawn library via /api/clipart/outline/[id] (login required). That PNG is OPAQUE WHITE: keep its square inside any cut line.
+- Drawing kit: `Union` (pieces → one outline), `tab()` glue tabs (walk shapes clockwise → tab lands outside), `Fold`, `Cut`. Checked every sheet fits one A4 page (rendered at 718px, footer visible) on live.
+- No First Nations crafts on purpose (inclusion sheets point to local community).
+
 ## ✅ Phone notifications (2026-12-11, migration 0107)
 - Per-device switch on /security ("Login & notifications" in the menu) and a prompt on the parent home until it's on. iPhone/iPad: must Add to Home Screen first (Apple's rule; the card says so).
 - How: any parent_notifications / staff_notifications insert → trigger private.push_notify → pg_net POST /api/push/dispatch (Bearer secret in Vault: push_dispatch_url, push_dispatch_secret; also PUSH_DISPATCH_SECRET + VAPID keys in .env.local and Vercel) → web-push to the person's devices. Every existing notification source reaches phones with no per-feature code.
