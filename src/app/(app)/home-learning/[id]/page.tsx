@@ -14,6 +14,8 @@ import {
 } from "@/lib/ui";
 import { discardHomeIdea, saveHomeIdea } from "../actions";
 import HomeIdeaCard from "@/components/HomeIdeaCard";
+import FromHomePost from "@/components/FromHomePost";
+import { getTriesForIdeas } from "@/lib/supabase/homeLearningTries";
 
 export const metadata: Metadata = { title: "SparkPlay Learning idea · DR. SparkPlay" };
 
@@ -22,10 +24,10 @@ export default async function HomeLearningIdeaPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ error?: string; saved?: string; sent?: string }>;
+  searchParams: Promise<{ error?: string; saved?: string; sent?: string; replied?: string }>;
 }) {
   const { id } = await params;
-  const { error, saved, sent } = await searchParams;
+  const { error, saved, sent, replied } = await searchParams;
 
   const access = await getShiftAccess();
   if (access.restricted && !access.allowed) return <ShiftLockedNotice />;
@@ -45,6 +47,7 @@ export default async function HomeLearningIdeaPage({
   const hasFamily = (familyCount ?? 0) > 0;
 
   if (idea.status === "sent") {
+    const posts = await getTriesForIdeas([idea.id], "staff");
     return (
       <div className="mx-auto max-w-2xl">
         <Link href={`/children/${idea.child_id}`} className="text-sm text-coral-dark hover:underline">
@@ -57,6 +60,22 @@ export default async function HomeLearningIdeaPage({
           {idea.family_saved_at && " The family saved it for later."}
           {idea.family_dismissed_at && " The family marked it as not for them."}
         </p>
+        <section id="from-home" className="mt-6 rounded-3xl bg-coral-light/30 p-5">
+          <h2 className="font-display text-2xl font-semibold text-coral-dark">📸 From home</h2>
+          {replied && <p className={successBannerClass}>Saved. The family can see it.</p>}
+          {posts.length === 0 ? (
+            <p className="mt-2 text-sm text-ink/70">
+              Nothing yet. When {childName}&apos;s family taps <strong>We tried it!</strong>, their note and photo show
+              here and you&apos;ll get a notification.
+            </p>
+          ) : (
+            <div className="mt-3 space-y-3">
+              {posts.map((p) => (
+                <FromHomePost key={p.id} post={p} childName={childName} returnTo={`/home-learning/${idea.id}`} />
+              ))}
+            </div>
+          )}
+        </section>
         <div className="mt-6">
           <HomeIdeaCard idea={idea} childName={childName} open />
         </div>

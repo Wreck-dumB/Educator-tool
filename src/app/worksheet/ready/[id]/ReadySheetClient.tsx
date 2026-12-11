@@ -12,12 +12,14 @@ function splitNames(text: string): string[] {
   return text.split(/[,\n]/).map((n) => n.trim()).filter(Boolean).slice(0, 100);
 }
 
-export default function ReadySheetClient({ entry, initialNames, initialThemeId, initialPictures = null }: {
+export default function ReadySheetClient({ entry, initialNames, initialThemeId, initialPictures = null, family = false }: {
   entry: SheetEntry;
   initialNames: string[];
   initialThemeId: string | null;
   /** Pictures chosen for a craft template (from ?pic=), if any. */
   initialPictures?: string[] | null;
+  /** Opened from the parent app: family wording and a link back to Play at home. */
+  family?: boolean;
 }) {
   const slots = pictureSlots(entry.spec);
   const [pictures, setPictures] = useState<string[] | null>(initialPictures ?? slots?.slots ?? null);
@@ -44,10 +46,10 @@ export default function ReadySheetClient({ entry, initialNames, initialThemeId, 
   return (
     <div className="min-h-screen bg-white">
       <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-ink/10 bg-white px-4 py-2 shadow-sm print:hidden">
-        <Link href="/worksheets/ready" className="text-sm font-medium text-coral-dark hover:underline">
-          ← Ready-to-print library
+        <Link href={family ? "/parent/play" : "/worksheets/ready"} className="text-sm font-medium text-coral-dark hover:underline">
+          {family ? "← Play at home" : "← Ready-to-print library"}
         </Link>
-        <span className="hidden text-sm text-ink/70 sm:inline">No credits used</span>
+        <span className="hidden text-sm text-ink/70 sm:inline">{family ? "Free to print" : "No credits used"}</span>
         <button
           type="button"
           onClick={() => window.print()}
@@ -61,7 +63,7 @@ export default function ReadySheetClient({ entry, initialNames, initialThemeId, 
         <div className="mt-6 space-y-4 rounded-2xl border-2 border-dashed border-coral-light bg-coral-light/30 px-5 py-4">
           {showNames && <div>
             <label htmlFor="ready-names" className="mb-1 block text-sm font-semibold text-coral-dark">
-              ✏️ Personalise with names (optional) — one sheet prints per child
+              {family ? "✏️ Add your child's name (optional) — add more names for brothers and sisters" : "✏️ Personalise with names (optional) — one sheet prints per child"}
             </label>
             <textarea
               id="ready-names"

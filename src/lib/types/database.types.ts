@@ -751,6 +751,35 @@ export interface Database {
         Update: Partial<Database["public"]["Tables"]["sparkplay_learning_settings"]["Insert"]>;
         Relationships: [];
       };
+      home_learning_tries: {
+        Row: {
+          id: string;
+          idea_id: string;
+          owner_user_id: string;
+          child_id: string;
+          created_by: string;
+          note: string;
+          photo_path: string | null;
+          staff_seen_at: string | null;
+          staff_seen_by: string | null;
+          staff_reply: string | null;
+          staff_reply_at: string | null;
+          created_at: string;
+        };
+        Insert: {
+          idea_id: string;
+          note?: string;
+          photo_path?: string | null;
+          owner_user_id?: string;
+          child_id?: string;
+          created_by?: string;
+        };
+        Update: {
+          staff_seen_at?: string | null;
+          staff_reply?: string | null;
+        };
+        Relationships: [];
+      };
       home_learning_ideas: {
         Row: {
           id: string;
@@ -3046,7 +3075,7 @@ export interface Database {
         Row: {
           id: string;
           recipient_user_id: string;
-          type: "observation_shared" | "new_message" | "permission_slip" | "wall_post_approved" | "absence_acknowledged" | "broadcast_message" | "incident_update" | "daily_summary" | "enrolment_update_reviewed" | "home_learning_idea";
+          type: "observation_shared" | "new_message" | "permission_slip" | "wall_post_approved" | "absence_acknowledged" | "broadcast_message" | "incident_update" | "daily_summary" | "enrolment_update_reviewed" | "home_learning_idea" | "home_learning_reply";
           title: string;
           body: string | null;
           href: string | null;
@@ -3056,7 +3085,7 @@ export interface Database {
         Insert: {
           id?: string;
           recipient_user_id: string;
-          type: "observation_shared" | "new_message" | "permission_slip" | "wall_post_approved" | "absence_acknowledged" | "broadcast_message" | "incident_update" | "daily_summary" | "enrolment_update_reviewed" | "home_learning_idea";
+          type: "observation_shared" | "new_message" | "permission_slip" | "wall_post_approved" | "absence_acknowledged" | "broadcast_message" | "incident_update" | "daily_summary" | "enrolment_update_reviewed" | "home_learning_idea" | "home_learning_reply";
           title: string;
           body?: string | null;
           href?: string | null;
@@ -3323,7 +3352,7 @@ export interface Database {
           id: string;
           owner_user_id: string;
           recipient_user_id: string;
-          type: "material_order_alert" | "birthday_reminder" | "immunisation_overdue" | "broadcast_message" | "discussion_raised" | "discussion_decided";
+          type: "material_order_alert" | "birthday_reminder" | "immunisation_overdue" | "broadcast_message" | "discussion_raised" | "discussion_decided" | "home_learning_tried";
           title: string;
           body: string | null;
           href: string | null;
@@ -3334,7 +3363,7 @@ export interface Database {
           id?: string;
           owner_user_id: string;
           recipient_user_id: string;
-          type: "material_order_alert" | "birthday_reminder" | "immunisation_overdue" | "broadcast_message" | "discussion_raised" | "discussion_decided";
+          type: "material_order_alert" | "birthday_reminder" | "immunisation_overdue" | "broadcast_message" | "discussion_raised" | "discussion_decided" | "home_learning_tried";
           title: string;
           body?: string | null;
           href?: string | null;

@@ -33,7 +33,7 @@ export default function HomeIdeaCard({
             <div>
               <h3 className="font-display text-lg font-semibold text-ink">🎈 {idea.title}</h3>
               {idea.why_this_idea && (
-                <p className="mt-1 text-sm text-ink/70">{idea.why_this_idea.replaceAll("your child", childName)}</p>
+                <p className="mt-1 text-sm text-ink/70">{idea.why_this_idea.replace(/\byour child\b/gi, childName)}</p>
               )}
             </div>
             <span className="shrink-0 text-xs font-medium text-coral-dark group-open:hidden">Show me →</span>

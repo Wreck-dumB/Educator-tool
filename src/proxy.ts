@@ -92,6 +92,9 @@ export async function proxy(request: NextRequest) {
     // Both pages work for staff and families alike.
     // Setting a new password after a reset link: same for staff and families.
     if (isMfaPage || isSecurityPage || path === "/reset-password") return response;
+    // The picture library's line drawings are the same for everyone; family
+    // printables use them too.
+    if (path.startsWith("/api/clipart/")) return response;
 
     // Role-based routing is UX only -- the real security boundary is the
     // RLS policies and security-definer functions, not this redirect.

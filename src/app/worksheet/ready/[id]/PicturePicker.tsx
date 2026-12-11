@@ -40,7 +40,7 @@ export default function PicturePicker({ pictures, original, allowBlank, noun, on
   return (
     <div data-testid="picture-picker">
       <p className="mb-2 text-sm font-semibold text-coral-dark">
-        🖼 Choose the {single ? "picture" : "pictures"} — any picture from the library, still no credits
+        🖼 Choose the {single ? "picture" : "pictures"} — any picture from the library, free
       </p>
       {!single && (
         <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label={`${noun}s on this sheet`}>

@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 // so the right tab stays highlighted on the page a family lands on from a
 // notification link, not just on the section's own hub page.
 const SECTIONS = [
-  { href: "/parent", label: "Home", icon: "🏠", matches: [] as string[] },
+  { href: "/parent", label: "Home", icon: "🏠", matches: ["/parent/play", "/parent/ideas"] },
   {
     href: "/parent/our-day",
     label: "Our day",
@@ -30,7 +30,9 @@ const SECTIONS = [
 ];
 
 function isActive(pathname: string, section: (typeof SECTIONS)[number]) {
-  if (section.href === "/parent") return pathname === "/parent";
+  if (section.href === "/parent") {
+    return pathname === "/parent" || section.matches.some((m) => pathname === m || pathname.startsWith(`${m}/`));
+  }
   if (pathname === section.href || pathname.startsWith(`${section.href}/`)) return true;
   return section.matches.some((m) => pathname === m || pathname.startsWith(`${m}/`));
 }

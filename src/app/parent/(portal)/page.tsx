@@ -11,6 +11,7 @@ import PhoneNotifications from "@/components/PhoneNotifications";
 const NOTIF_ICONS: Record<string, string> = {
   daily_summary: "📋",
   home_learning_idea: "✨",
+  home_learning_reply: "📸",
   observation_shared: "👁️",
   new_message: "💬",
   permission_slip: "✍️",
@@ -52,6 +53,14 @@ export default async function ParentDashboardPage() {
         .slice(0, 4),
     }))
     .filter((group) => group.ideas.length > 0);
+
+  // How many "We tried it!" posts each shown idea has (row-level rules: own child only).
+  const shownIdeaIds = ideasByChild.flatMap((g) => g.ideas.map((i) => i.id));
+  const triedCount = new Map<string, number>();
+  if (shownIdeaIds.length > 0) {
+    const { data: tries } = await supabase.from("home_learning_tries").select("idea_id").in("idea_id", shownIdeaIds);
+    for (const t of tries ?? []) triedCount.set(t.idea_id, (triedCount.get(t.idea_id) ?? 0) + 1);
+  }
 
   // A busy week can bring many updates; keep the newest few on top so the
   // children's cards stay near the top of the screen.
@@ -109,6 +118,12 @@ export default async function ParentDashboardPage() {
         <p className="mt-1 text-sm text-ink/70">
           Simple play ideas from your child&apos;s educators, based on what they&apos;ve been loving and learning.
         </p>
+        <Link
+          href="/parent/play"
+          className="mt-3 inline-flex items-center gap-1 rounded-full border border-coral-light bg-white px-4 py-2 text-sm font-semibold text-coral-dark hover:bg-coral-light/40"
+        >
+          🖨️ Things to print and make at home →
+        </Link>
         {ideasByChild.length === 0 ? (
           <p className="mt-4 text-sm text-ink/70">
             No ideas yet. When your child&apos;s educators send one, it will appear here.
@@ -128,6 +143,12 @@ export default async function ParentDashboardPage() {
                       childName={child.first_name}
                       actions={
                         <>
+                          <Link
+                            href={`/parent/ideas/${idea.id}#tried`}
+                            className="rounded-full bg-coral-dark px-3 py-1 text-xs font-semibold text-white hover:bg-coral"
+                          >
+                            {triedCount.get(idea.id) ? `📸 We tried it (${triedCount.get(idea.id)})` : "📸 We tried it!"}
+                          </Link>
                           <form action={setHomeIdeaState}>
                             <input type="hidden" name="idea_id" value={idea.id} />
                             <input type="hidden" name="action" value={idea.family_saved_at ? "unsave" : "save"} />

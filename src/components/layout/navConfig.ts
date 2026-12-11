@@ -83,6 +83,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/programming", label: "Programming Workspace", keywords: "planning cycle" },
       { href: "/generate", label: "Generate Activity", keywords: "ai ideas" },
       { href: "/activities", label: "Activities", keywords: "saved ideas" },
+      { href: "/home-learning", label: "From Home", keywords: "sparkplay at home we tried it family photos partnerships qa6 home learning" },
       { href: "/milestones", label: "Milestones", keywords: "development" },
       { href: "/transitions", label: "Transition Statements", keywords: "school readiness" },
       { href: "/library", label: "Community Library", keywords: "shared" },

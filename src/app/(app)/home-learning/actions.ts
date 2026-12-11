@@ -156,3 +156,40 @@ export async function saveLearningSettings(formData: FormData) {
   revalidatePath("/settings/sparkplay-learning");
   redirect("/settings/sparkplay-learning?saved=1");
 }
+
+/**
+ * An educator marks a family's "We tried it!" post as seen, optionally with
+ * a short reply. A reply tells the family (in the app and on their phone).
+ */
+export async function replyToTry(formData: FormData) {
+  const supabase = await createClient();
+  const tryId = String(formData.get("try_id") ?? "");
+  const ideaId = String(formData.get("idea_id") ?? "");
+  const back = safeReturn(formData.get("returnTo"), `/home-learning/${ideaId}`);
+  const reply = text(formData.get("reply"), 500);
+
+  const { data, error } = await supabase
+    .from("home_learning_tries")
+    .update({ staff_seen_at: new Date().toISOString(), ...(reply !== null ? { staff_reply: reply } : {}) })
+    .eq("id", tryId)
+    .select("id, child_id, created_by, idea_id");
+  await ensureSaved({ error, data }, { expectRows: true, fallback: back });
+  const row = data![0];
+
+  if (reply) {
+    const { data: child } = await supabase.from("children").select("first_name").eq("id", row.child_id).maybeSingle();
+    // The reply itself is saved; a family member who has since left the app
+    // just isn't notified, so this doesn't fail the action.
+    const { error: notifyError } = await supabase.from("parent_notifications").insert({
+        recipient_user_id: row.created_by,
+        type: "home_learning_reply" as const,
+        title: `The centre replied about ${child?.first_name ?? "your child"}'s play at home`,
+        body: reply.slice(0, 200),
+        href: `/parent/ideas/${row.idea_id}#tried`,
+    });
+    if (notifyError) console.error("[replyToTry] notify failed", notifyError.message);
+  }
+  revalidatePath(`/home-learning/${row.idea_id}`);
+  revalidatePath("/home-learning");
+  redirect(`${back}${back.includes("?") ? "&" : "?"}replied=1#from-home`);
+}

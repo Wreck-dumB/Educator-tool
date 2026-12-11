@@ -18,6 +18,7 @@ const PARENT_TEXT: Record<string, string> = {
   daily_summary: "Today's summary is ready.",
   enrolment_update_reviewed: "Your enrolment update has been reviewed.",
   home_learning_idea: "A new play idea to try at home.",
+  home_learning_reply: "Your child's educator replied to your post.",
 };
 const STAFF_TEXT: Record<string, string> = {
   material_order_alert: "Some materials need ordering.",
@@ -26,6 +27,7 @@ const STAFF_TEXT: Record<string, string> = {
   broadcast_message: "New message from the centre.",
   discussion_raised: "A new team discussion needs your input.",
   discussion_decided: "A team discussion has been decided.",
+  home_learning_tried: "A family tried a play idea at home.",
 };
 
 export function pushText(table: "parent_notifications" | "staff_notifications", type: string): string {

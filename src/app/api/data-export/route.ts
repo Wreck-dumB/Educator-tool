@@ -31,7 +31,7 @@ const OWNER_SCOPED_TABLES = [
   "child_attendance_days", "child_contacts", "child_follow_ups", "child_health_plans",
   "child_incident_reports", "child_milestone_observations", "children", "complaint_records",
   "daily_food", "daily_nappy", "daily_routines", "daily_sleep", "environment_safety_checks",
-  "excursions", "form_templates", "generated_activities", "invoices", "material_order_alerts",
+  "excursions", "form_templates", "generated_activities", "home_learning_ideas", "home_learning_tries", "invoices", "material_order_alerts",
   "materials", "meal_plans", "medication_administration_log", "nqs_self_assessments",
   "nqs_standard_ratings", "nutrition_education_logs", "observations", "physical_activity_logs",
   "policies", "posters", "programs", "qip_daily_checkins", "qip_items",

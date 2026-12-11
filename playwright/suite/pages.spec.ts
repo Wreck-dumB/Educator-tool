@@ -31,6 +31,7 @@ const PARENT_PAGES = [
   "/parent/wall",
   "/parent/behaviour-support",
   "/parent/records",
+  "/parent/play",
 ];
 
 for (const role of ["director", "2ic", "staff"] as const) {

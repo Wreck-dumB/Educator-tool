@@ -108,6 +108,8 @@ export default async function DashboardPage() {
                 ? { border: "border-coral/60", bg: "bg-coral/10", icon: "💉", textHead: "text-coral-dark", textBody: "text-coral-dark", btn: "bg-coral hover:bg-coral-dark", dismiss: "border-coral/60 text-coral-dark hover:bg-coral/10" }
                 : n.type === "discussion_raised" || n.type === "discussion_decided"
                 ? { border: "border-sky-300", bg: "bg-sky-50", icon: "💬", textHead: "text-sky-900", textBody: "text-sky-800", btn: "bg-sky-700 hover:bg-sky-800", dismiss: "border-sky-400 text-sky-800 hover:bg-sky-100" }
+                : n.type === "home_learning_tried"
+                ? { border: "border-coral-light", bg: "bg-coral-light/30", icon: "📸", textHead: "text-coral-dark", textBody: "text-ink/80", btn: "bg-coral-dark hover:bg-coral", dismiss: "border-coral-light text-coral-dark hover:bg-coral-light/40" }
                 : n.type === "broadcast_message"
                 ? { border: "border-sage", bg: "bg-sage-light", icon: "📢", textHead: "text-sage-dark", textBody: "text-sage-dark/80", btn: "bg-sage hover:bg-sage-dark", dismiss: "border-sage text-sage-dark hover:bg-sage-light" }
                 : { border: "border-amber-300", bg: "bg-amber-50", icon: "🛒", textHead: "text-amber-900", textBody: "text-amber-800", btn: "bg-amber-400 hover:bg-amber-500", dismiss: "border-amber-400 text-amber-700 hover:bg-amber-100" };
