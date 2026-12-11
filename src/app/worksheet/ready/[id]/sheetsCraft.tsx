@@ -264,6 +264,13 @@ function maskDef(a: MaskAnimal, cx: number, cy: number): MaskDef {
   }
 }
 
+/** How far each mask reaches above and below its centre, before scaling (for a snug page). */
+const MASK_EXTENT: Record<MaskAnimal, [number, number]> = {
+  koala: [218, 168], kangaroo: [322, 162], lion: [208, 208], frog: [128, 142], cat: [262, 162], tiger: [262, 162],
+  dog: [168, 168], bear: [190, 168], bunny: [374, 162], mouse: [228, 152], owl: [238, 178], dinosaur: [238, 162],
+  echidna: [228, 202], platypus: [152, 192], butterfly: [272, 182], superhero: [0, 0],
+};
+
 function MaskArt({ animal }: { animal: MaskAnimal }) {
   const cx = 350, cy = animal === "superhero" ? 200 : 380, eyeY = cy - 15;
   const d = maskDef(animal, cx, cy);
@@ -272,8 +279,13 @@ function MaskArt({ animal }: { animal: MaskAnimal }) {
   const straps = [R(cx - dx - 62, eyeY - 26, 82, 52, 10), R(cx + dx - 20, eyeY - 26, 82, 52, 10)];
   const face = d.noFace ? [] : [E(cx, fy, d.rx, d.ry)];
   const badge = animal === "superhero";
+  // Bigger masks fit a child's face better; the butterfly is already as wide as the page.
+  const k = badge || animal === "butterfly" ? 1 : 1.12;
+  const [up, down] = MASK_EXTENT[animal];
+  const viewBox = badge ? "0 0 700 560" : `0 ${Math.round(cy - up * k - 14)} 700 ${Math.round((up + down) * k + 28)}`;
   return (
-    <svg viewBox={badge ? "0 0 700 560" : "0 0 700 600"} className="w-full" role="img" aria-label={`${animal} mask template`}>
+    <svg viewBox={viewBox} className="w-full" role="img" aria-label={`${animal} mask template`}>
+      <g transform={`translate(${cx} ${cy}) scale(${k}) translate(${-cx} ${-cy})`}>
       <Union parts={[...straps, ...d.sil, ...face]} />
       {d.det}
       {[-1, 1].map((s) => <ellipse key={s} {...HOLE} cx={cx + s * 88} cy={eyeY} rx={badge ? 46 : 40} ry={badge ? 32 : 28} />)}
@@ -284,30 +296,31 @@ function MaskArt({ animal }: { animal: MaskAnimal }) {
         <polygon {...DETAIL} points={starPts(cx, 425, 55, 24)} />
         <T x={cx} y={300} size={15} weight={600} fill="#666">Cut out the badge too: tape it to your top</T>
       </>}
+      </g>
     </svg>
   );
 }
 
 // ═══ Crowns and headbands ═════════════════════════════════════════════════════
 function crownParts(x0: number, y0: number, w: number, style: "points" | "stars" | "hearts" | "waves"): { parts: Part[]; det: ReactNode } {
-  const n = 5, step = w / n, base = y0 + 200, valley = y0 + 115;
+  const n = 5, step = w / n, base = y0 + 160, valley = y0 + 92;
   const parts: Part[] = [];
   const det: ReactNode[] = [];
   if (style === "waves") {
     let d = `M ${x0} ${base} L ${x0} ${valley}`;
-    for (let i = 0; i < n; i++) d += ` Q ${x0 + (i + 0.5) * step} ${y0 - 5} ${x0 + (i + 1) * step} ${valley}`;
+    for (let i = 0; i < n; i++) d += ` Q ${x0 + (i + 0.5) * step} ${y0 - 8} ${x0 + (i + 1) * step} ${valley}`;
     parts.push(Pa(`${d} L ${x0 + w} ${base} Z`));
-    for (let i = 0; i < n; i++) det.push(<circle key={i} {...DETAIL} cx={x0 + (i + 0.5) * step} cy={y0 + 80} r={14} />);
+    for (let i = 0; i < n; i++) det.push(<circle key={i} {...DETAIL} cx={x0 + (i + 0.5) * step} cy={y0 + 62} r={13} />);
   } else {
     let d = `M ${x0} ${base} L ${x0} ${valley}`;
-    for (let i = 0; i < n; i++) d += ` L ${x0 + (i + 0.5) * step} ${y0 + 40} L ${x0 + (i + 1) * step} ${valley}`;
+    for (let i = 0; i < n; i++) d += ` L ${x0 + (i + 0.5) * step} ${y0 + 32} L ${x0 + (i + 1) * step} ${valley}`;
     parts.push(Pa(`${d} L ${x0 + w} ${base} Z`));
     for (let i = 0; i < n; i++) {
       const tx = x0 + (i + 0.5) * step;
-      if (style === "points") parts.push(C(tx, y0 + 34, 16));
-      if (style === "stars") parts.push(Pg(starPts(tx, y0 + 30, 34, 15)));
-      if (style === "hearts") parts.push(Pa(heartD(tx, y0 + 32, 62)));
-      det.push(<polygon key={i} {...DETAIL} points={`${tx},${valley - 30} ${tx + 14},${valley - 12} ${tx},${valley + 6} ${tx - 14},${valley - 12}`} />);
+      if (style === "points") parts.push(C(tx, y0 + 27, 15));
+      if (style === "stars") parts.push(Pg(starPts(tx, y0 + 25, 31, 14)));
+      if (style === "hearts") parts.push(Pa(heartD(tx, y0 + 27, 56)));
+      det.push(<polygon key={i} {...DETAIL} points={`${tx},${valley - 26} ${tx + 12},${valley - 11} ${tx},${valley + 4} ${tx - 12},${valley - 11}`} />);
     }
   }
   det.push(<line key="band" {...DETAIL} x1={x0 + 4} y1={valley + 14} x2={x0 + w - 4} y2={valley + 14} />);
@@ -315,33 +328,40 @@ function crownParts(x0: number, y0: number, w: number, style: "points" | "stars"
 }
 
 function CrownArt({ style, label, label2, name }: { style: "points" | "stars" | "hearts" | "waves"; label?: string; label2?: string; name?: string }) {
-  const x0 = 30, w = 610;
+  // Three crown pieces (16.5 cm each, 49 cm together) plus a plain strip to
+  // make up a child's head (about 50–53 cm), trimmed to fit.
+  const x0 = 22, w = 640, strip = 543;
   const fill = (s?: string) => (s ?? "").replace("{name}", name ?? "").trim();
-  const pieces = [10, 245].map((y0) => ({ y0, ...crownParts(x0, y0, w, style) }));
-  const jewels: Part[] = [C(80, 525, 26), Pg(starPts(170, 527, 32, 14)), Pa(heartD(260, 530, 60)), Pg("350,495 380,527 350,559 320,527"),
-    C(440, 525, 26), Pg(starPts(530, 527, 32, 14)), Pa(heartD(620, 530, 60))];
+  const pieces = [8, 186, 364].map((y0) => ({ y0, ...crownParts(x0, y0, w, style) }));
+  const jewels: Part[] = [C(80, 668, 24), Pg(starPts(170, 670, 30, 13)), Pa(heartD(260, 673, 56)), Pg("350,640 378,670 350,700 322,670"),
+    C(440, 668, 24), Pg(starPts(530, 670, 30, 13)), Pa(heartD(620, 673, 56))];
+  const stripTab: [P, P, number] = [[x0 + w, strip], [x0 + w, strip + 50], 34];
   return (
-    <svg viewBox="0 0 700 575" className="w-full" role="img" aria-label="Crown template">
+    <svg viewBox="0 0 700 712" className="w-full" role="img" aria-label="Crown template">
       {pieces.map(({ y0, parts, det }, k) => {
-        const tabs: [P, P, number][] = [[[x0 + w, y0 + 115], [x0 + w, y0 + 200], 34]];
-        const text = fill(k === 0 ? label : label2);
+        const tabs: [P, P, number][] = [[[x0 + w, y0 + 92], [x0 + w, y0 + 160], 34]];
+        const text = fill(k === 0 ? label : k === 1 ? label2 : undefined);
         return (
           <g key={y0}>
             <Union parts={[...parts, ...tabs.map(([a, b, d]) => tab(a, b, d))]} />
             <TabLabels tabs={tabs} />
-            {folds([[x0 + w, y0 + 115, x0 + w, y0 + 200]])}
+            {folds([[x0 + w, y0 + 92, x0 + w, y0 + 160]])}
             {det}
-            {text && <T x={x0 + w / 2} y={y0 + 165} size={text.length > 22 ? 24 : 30}>{text}</T>}
+            {text && <T x={x0 + w / 2} y={y0 + 133} size={text.length > 22 ? 22 : 27}>{text}</T>}
           </g>
         );
       })}
+      <Union parts={[R(x0, strip, w, 50), tab(...stripTab)]} />
+      <TabLabels tabs={[stripTab]} />
+      {folds([[x0 + w, strip, x0 + w, strip + 50]])}
+      <T x={x0 + w / 2} y={strip + 25} size={14} weight={600} fill="#777">extra strip: add it if needed, then trim to fit</T>
+      <T x={350} y={620} size={14} weight={600} fill="#666">Jewels to colour, cut out and stick on</T>
       <Union parts={jewels} />
-      <T x={350} y={478} size={14} weight={600} fill="#666">Jewels to colour, cut out and stick on</T>
     </svg>
   );
 }
 
-function earParts(style: EarStyle, cx: number, top: number): { parts: Part[]; det: ReactNode } {
+function earParts(style: EarStyle, cx: number, top: number, x0 = 22, bw = 640): { parts: Part[]; det: ReactNode } {
   const sides = [-1, 1] as const;
   switch (style) {
     case "bunny": return {
@@ -383,11 +403,11 @@ function earParts(style: EarStyle, cx: number, top: number): { parts: Part[]; de
     };
     case "dinosaur": return {
       parts: Array.from({ length: 9 }, (_, i) => {
-        const x = 30 + (i * 610) / 9, w = 610 / 9;
+        const x = x0 + (i * bw) / 9, w = bw / 9;
         return Pg(`${x + 2},${top + 5} ${x + w / 2},${top - 85} ${x + w - 2},${top + 5}`);
       }),
       det: Array.from({ length: 9 }, (_, i) => {
-        const x = 30 + (i * 610) / 9 + 610 / 18;
+        const x = x0 + (i * bw) / 9 + bw / 18;
         return <line key={i} {...DETAIL} x1={x} y1={top - 55} x2={x} y2={top - 10} />;
       }),
     };
@@ -400,12 +420,13 @@ function earParts(style: EarStyle, cx: number, top: number): { parts: Part[]; de
 }
 
 function HeadbandArt({ ears, label, name }: { ears: EarStyle; label?: string; name?: string }) {
-  const x0 = 30, w = 610, top = 290, top2 = 430, h = 72;
-  const { parts, det } = earParts(ears, 335, top);
+  // Four strips of 16.5 cm (66 cm together): join them, fit round the head, trim the extra.
+  const x0 = 22, w = 640, top = 290, h = 70, extra = [400, 500, 600];
+  const { parts, det } = earParts(ears, x0 + w / 2, top, x0, w);
   const text = (label ?? "").replace("{name}", name ?? "").trim();
   return (
-    <svg viewBox="0 0 700 520" className="w-full" role="img" aria-label="Headband template">
-      {[top, top2].map((y) => {
+    <svg viewBox="0 0 700 680" className="w-full" role="img" aria-label="Headband template">
+      {[top, ...extra].map((y) => {
         const tabs: [P, P, number][] = [[[x0 + w, y], [x0 + w, y + h], 34]];
         return (
           <g key={y}>
@@ -417,7 +438,7 @@ function HeadbandArt({ ears, label, name }: { ears: EarStyle; label?: string; na
       })}
       {det}
       {text && <T x={x0 + w / 2} y={top + h / 2 + 4} size={28}>{text}</T>}
-      <T x={350} y={top2 - 22} size={14} weight={600} fill="#666">Second strip: glue the two strips together, then fit to your head</T>
+      <T x={350} y={383} size={14} weight={600} fill="#666">Join the strips end to end, fit round the head, then trim the extra</T>
     </svg>
   );
 }
@@ -479,16 +500,16 @@ function StickPuppetsArt({ pictures }: { pictures: string[] }) {
 }
 
 function FingerPuppetsArt({ pictures }: { pictures: string[] }) {
-  const cells: P[] = [[120, 30], [350, 30], [580, 30], [120, 330], [350, 330], [580, 330]];
+  const cells: P[] = [[115, 30], [345, 30], [575, 30], [115, 330], [345, 330], [575, 330]];
   return (
     <svg viewBox="0 0 700 610" className="w-full" role="img" aria-label="Finger puppet templates">
       {cells.map(([x, y], i) => {
-        const band: [P, P, number] = [[x + 90, y + 175], [x + 90, y + 232], 20];
+        const band: [P, P, number] = [[x + 100, y + 175], [x + 100, y + 232], 20];
         return (
           <g key={i}>
-            <Union parts={[R(x - 90, y + 175, 180, 57, 6), tab(band[0], band[1], band[2]), C(x, y + 85, 88)]} />
+            <Union parts={[R(x - 100, y + 175, 200, 57, 6), tab(band[0], band[1], band[2]), C(x, y + 85, 88)]} />
             <TabLabels tabs={[band]} />
-            {folds([[x + 90, y + 175, x + 90, y + 232]])}
+            {folds([[x + 100, y + 175, x + 100, y + 232]])}
             {pictures[i] && <Pic id={pictures[i]} x={x} y={y + 85} s={122} />}
             <T x={x - 10} y={y + 210} size={12} weight={600} fill="#777">wrap round your finger</T>
           </g>
@@ -569,7 +590,7 @@ function Dots({ n, x, y, s }: { n: number; x: number; y: number; s: number }) {
 }
 
 function CubeArt({ faces }: { faces: (string | number)[] }) {
-  const s = 150, x0 = 50, y0 = 45;
+  const s = 160, x0 = 22, y0 = 40;
   // [top, left, front, right, back, bottom] in the cross net
   const pos: P[] = [[1, 0], [0, 1], [1, 1], [2, 1], [3, 1], [1, 2]].map(([c, r]) => [x0 + c * s, y0 + r * s]);
   const at = (c: number, r: number): P => [x0 + c * s, y0 + r * s];
@@ -578,7 +599,7 @@ function CubeArt({ faces }: { faces: (string | number)[] }) {
     [at(1, 2), at(0, 2), 26], [at(3, 2), at(2, 2), 26], [at(4, 2), at(3, 2), 26], [at(4, 1), at(4, 2), 26],
   ];
   return (
-    <svg viewBox="0 0 700 545" className="w-full" role="img" aria-label="Fold-up cube template">
+    <svg viewBox="0 0 700 575" className="w-full" role="img" aria-label="Fold-up cube template">
       <Union parts={[...pos.map(([x, y]) => R(x, y, s, s)), ...tabs.map(([a, b, d]) => tab(a, b, d))]} />
       <TabLabels tabs={tabs} />
       {folds([
@@ -603,7 +624,6 @@ function HouseArt() {
   const gables: Part[] = [0, 2].map((i) => Pg(`${xs[i]},${y0} ${xs[i] + D / 2},${y0 - gable} ${xs[i + 1]},${y0}`));
   const tabs: [P, P, number][] = [
     [[xs[4], y0], [xs[4], y0 + h], 28],
-    ...[0, 1, 2, 3].map((i) => [[xs[i + 1], y0 + h], [xs[i], y0 + h], 24] as [P, P, number]),
     ...[0, 2].flatMap((i) => [[[xs[i], y0], [xs[i] + D / 2, y0 - gable], 20], [[xs[i] + D / 2, y0 - gable], [xs[i + 1], y0], 20]] as [P, P, number][]),
   ];
   const rx = 40, ry = 345, rw = W + 20, rl = 115;
@@ -955,29 +975,31 @@ function HelicoptersArt() {
 }
 
 function RocketArt() {
-  const cx = 170, cy = 360, Rr = 135, ang = (13.5 * Math.PI) / 180;
+  // A toilet roll is about 4.5 cm across (14 cm round). The wrap is 14.9 cm long
+  // and the nose cone's rim 14.1 cm (a 233° slice), so both go all the way round.
+  const cx = 170, cy = 388, Rr = 135, ang = (26.5 * Math.PI) / 180;
   const sx = cx + Rr * Math.cos(-ang), sy = cy + Rr * Math.sin(-ang);
   const ex = cx - Rr * Math.cos(-ang), ey = sy;
-  const wrapTab: [P, P, number] = [[510, 20], [510, 300], 30];
+  const wrapTab: [P, P, number] = [[605, 20], [605, 290], 30];
   const coneTab: [P, P, number] = [[cx, cy], [Math.round(sx), Math.round(sy)], 22];
-  const fins = [380, 480, 580].map((x) => ({ x, t: [[x, 500], [x, 370], 22] as [P, P, number] }));
+  const fins = [380, 480, 580].map((x) => ({ x, t: [[x, 525], [x, 395], 22] as [P, P, number] }));
   return (
-    <svg viewBox="0 0 700 525" className="w-full" role="img" aria-label="Toilet roll rocket template">
-      <Union parts={[R(30, 20, 480, 280), tab(...wrapTab)]} />
+    <svg viewBox="0 0 700 540" className="w-full" role="img" aria-label="Toilet roll rocket template">
+      <Union parts={[R(25, 20, 580, 270), tab(...wrapTab)]} />
       <TabLabels tabs={[wrapTab]} />
-      {folds([[510, 20, 510, 300]])}
-      <circle {...DETAIL} cx={270} cy={130} r={48} /><circle {...DETAIL} cx={270} cy={130} r={34} />
-      <line {...DETAIL} x1={40} y1={60} x2={500} y2={60} /><line {...DETAIL} x1={40} y1={245} x2={500} y2={245} />
-      {Array.from({ length: 12 }, (_, k) => <circle key={k} cx={60 + k * 40} cy={272} r={4} fill="#444" />)}
-      <T x={270} y={210} size={18}>wrap round a toilet roll</T>
+      {folds([[605, 20, 605, 290]])}
+      <circle {...DETAIL} cx={315} cy={125} r={48} /><circle {...DETAIL} cx={315} cy={125} r={34} />
+      <line {...DETAIL} x1={35} y1={58} x2={595} y2={58} /><line {...DETAIL} x1={35} y1={238} x2={595} y2={238} />
+      {Array.from({ length: 14 }, (_, k) => <circle key={k} cx={55 + k * 40} cy={264} r={4} fill="#444" />)}
+      <T x={315} y={200} size={18}>wrap round a toilet roll</T>
       <Union parts={[Pa(`M ${cx} ${cy} L ${sx.toFixed(1)} ${sy.toFixed(1)} A ${Rr} ${Rr} 0 1 1 ${ex.toFixed(1)} ${ey.toFixed(1)} Z`), tab(...coneTab)]} />
       <TabLabels tabs={[coneTab]} />
       {folds([[cx, cy, sx, sy]])}
       <T x={cx} y={cy + 70} size={14} weight={600} fill="#666">nose cone</T>
-      <Union parts={fins.flatMap(({ x, t }) => [Pg(`${x},370 ${x + 85},500 ${x},500`), tab(...t)])} />
+      <Union parts={fins.flatMap(({ x, t }) => [Pg(`${x},395 ${x + 85},525 ${x},525`), tab(...t)])} />
       <TabLabels tabs={fins.map((f) => f.t)} />
-      {folds(fins.map(({ x }) => [x, 370, x, 500] as [number, number, number, number]))}
-      <T x={520} y={350} size={14} weight={600} fill="#666">fins</T>
+      {folds(fins.map(({ x }) => [x, 395, x, 525] as [number, number, number, number]))}
+      <T x={520} y={372} size={14} weight={600} fill="#666">fins</T>
     </svg>
   );
 }

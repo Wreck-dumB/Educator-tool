@@ -33,6 +33,8 @@ function craft(d: CraftDef) {
 
 const BASIC = ["Crayons or pencils", "Scissors", "Glue stick"];
 const CARD_STOCK = "Print on thin card if you can";
+/** Sizes are worked out for real heads, faces, fingers and toilet rolls. */
+const ACTUAL = "Print at actual size (100%)";
 
 // ═══ Masks ════════════════════════════════════════════════════════════════════
 const MASKS: [Extract<CraftSpec, { type: "mask" }>["animal"], string, string][] = [
@@ -56,7 +58,7 @@ const MASKS: [Extract<CraftSpec, { type: "mask" }>["animal"], string, string][] 
 MASKS.forEach(([animal, title, description]) => craft({
   id: `mask-${animal}`, title, skills: ["mask", "dramatic play", "pretend play", animal], eylf: ["5.3", "1.2", "5.1"], description,
   craft: { type: "mask", animal },
-  need: [...BASIC, "Hole punch", "Elastic or string (or a paddle-pop stick)", CARD_STOCK],
+  need: [...BASIC, "Hole punch", "Elastic or string (or a paddle-pop stick)", CARD_STOCK, ACTUAL],
   steps: [
     "Colour the mask. Add collage, feathers, fluff or glitter if you like.",
     "Cut around the thick outside line.",
@@ -67,10 +69,10 @@ MASKS.forEach(([animal, title, description]) => craft({
 
 // ═══ Crowns ═══════════════════════════════════════════════════════════════════
 const CROWN_STEPS = [
-  "Colour both crown strips and the jewels. Cut them out.",
+  "Colour the three crown pieces and the jewels. Cut them out.",
   "Glue the jewels onto the crown.",
-  "Glue the grey tab of strip 1 behind the end of strip 2.",
-  "Wrap it round the child's head and glue (or staple) the last tab to fit. Add a paper strip if it's too small.",
+  "Glue each grey tab behind the end of the next piece to make one long crown.",
+  "Wrap it round the child's head. Add the extra strip if needed, trim, then glue or staple to fit.",
 ];
 const CROWNS: { id: string; title: string; style: "points" | "stars" | "hearts" | "waves"; label?: string; label2?: string; category?: CategoryId; skills: string[]; description: string; eylf: string[] }[] = [
   { id: "crown-name", title: "My name crown", style: "points", label: "{name}", skills: ["crown", "name", "identity"], eylf: ["1.2", "5.3"], description: "A crown with the child's own name printed on the band (type names to print one each)." },
@@ -83,7 +85,7 @@ const CROWNS: { id: string; title: string; style: "points" | "stars" | "hearts" 
 CROWNS.forEach((c) => craft({
   id: c.id, title: c.title, category: c.category, skills: c.skills, eylf: c.eylf, description: c.description,
   craft: { type: "crown", style: c.style, label: c.label, label2: c.label2 },
-  need: [...BASIC, "Stapler (adult)", "Glitter, stickers or collage (optional)"],
+  need: [...BASIC, "Stapler (adult)", "Glitter, stickers or collage (optional)", ACTUAL],
   steps: CROWN_STEPS,
 }));
 
@@ -103,12 +105,12 @@ const HEADBANDS: [Extract<CraftSpec, { type: "headband" }>["ears"], string, stri
 HEADBANDS.forEach(([ears, title, description, category]) => craft({
   id: `headband-${ears}`, title, category, skills: ["headband", "dramatic play", ears], eylf: ["5.3", "1.2"], description,
   craft: { type: "headband", ears, label: "{name}" },
-  need: [...BASIC, "Stapler (adult)", CARD_STOCK],
+  need: [...BASIC, "Stapler (adult)", CARD_STOCK, ACTUAL],
   steps: [
-    "Colour both strips and the ears (or antlers, horn or spikes).",
+    "Colour the ears (or antlers, horn or spikes) and the strips.",
     "Cut around the thick outside lines.",
-    "Glue the grey tab of the first strip to the end of the second strip.",
-    "Fit it round the child's head and glue or staple the last tab.",
+    "Glue the strips end to end using the grey tabs.",
+    "Fit it round the child's head, trim the extra and glue or staple it closed.",
   ],
 }));
 
@@ -122,7 +124,7 @@ HEADBANDS.forEach(([ears, title, description, category]) => craft({
   id: `glasses-${style}`, title, age: "4+", stages: THREE_UP, skills: ["glasses", "dramatic play", ...(style === "sunnies" ? ["sun safety", "slip", "slop"] : [])],
   eylf: style === "sunnies" ? ["3.2", "5.3"] : ["5.3", "1.2"], description,
   craft: { type: "glasses", style },
-  need: [...BASIC, CARD_STOCK],
+  need: [...BASIC, CARD_STOCK, ACTUAL],
   steps: [
     "Colour the frame and both arms.",
     "Cut around the frame. Adult: cut out the grey lens holes.",
@@ -160,7 +162,7 @@ STICK_SETS.forEach((s) => craft({
 ]).forEach((s) => craft({
   id: `finger-puppets-${s.id}`, title: s.title, age: "4+", stages: THREE_UP, skills: ["puppet", "finger puppet", "rhymes", ...s.skills], eylf: ["5.1", "5.3", "4.1"], description: s.description,
   craft: { type: "finger_puppets", pictures: s.pictures },
-  need: [...BASIC, "Sticky tape"],
+  need: [...BASIC, "Sticky tape", ACTUAL],
   steps: [
     "Colour each animal and its band.",
     "Cut around each puppet (the circle and band together).",
@@ -217,7 +219,7 @@ craft({
 craft({
   id: "house", title: "Fold-up house", age: "4+", stages: THREE_UP, skills: ["3d shape", "house", "home", "construction"], eylf: ["4.2", "2.1", "5.3"],
   description: "A little house with a roof: draw who lives inside and build a street together.",
-  craft: { type: "house" }, need: [...BASIC, CARD_STOCK], steps: [...NET_STEPS.slice(0, 3), "Glue the wall tabs, then fold the roof and glue it on the pointy walls."],
+  craft: { type: "house" }, need: [...BASIC, CARD_STOCK], steps: [...NET_STEPS.slice(0, 3), "Glue the end tab to join the walls, then fold the roof and glue it onto the tabs on the pointy walls."],
 });
 ([["car", "Fold-up car"], ["bus", "Fold-up bus"], ["fire-truck", "Fold-up fire truck"]] as const).forEach(([vehicle, title]) => craft({
   id: `vehicle-${vehicle}`, title, age: "4+", stages: THREE_UP, skills: ["3d shape", "transport", "vehicles", "construction", vehicle.replace("-", " ")], eylf: ["4.2", "5.3"],
@@ -252,7 +254,7 @@ craft({
 craft({
   id: "rocket", title: "Toilet roll rocket", age: "4+", stages: THREE_UP, skills: ["space", "rocket", "recycling", "3d shape"], eylf: ["4.1", "5.3"],
   description: "A wrap, nose cone and fins to turn a toilet roll into a rocket.",
-  craft: { type: "rocket" }, need: [...BASIC, "An empty toilet roll", "Sticky tape"],
+  craft: { type: "rocket" }, need: [...BASIC, "An empty toilet roll", "Sticky tape", ACTUAL],
   steps: [
     "Colour the wrap, nose cone and fins.",
     "Wrap the big piece round the toilet roll and glue the tab.",
