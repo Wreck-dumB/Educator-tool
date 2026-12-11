@@ -87,7 +87,7 @@ export default function ReadySheetClient({ entry, initialNames, initialThemeId }
         >
           {i > 0 && <hr className="mx-auto my-6 max-w-[820px] border-dashed border-ink/10 print:hidden" />}
           <SheetPage title={entry.title} instruction={instruction} name={n} showName={showNames} footer={footer}>
-            <SheetBody spec={entry.spec} ctx={ctx} />
+            <SheetBody spec={entry.spec} ctx={{ ...ctx, name: n }} />
           </SheetPage>
         </div>
       ))}

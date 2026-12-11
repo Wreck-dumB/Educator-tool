@@ -12,6 +12,7 @@ import {
   PIXEL_COLOURS, PIXEL_DESIGNS, DOT_COPY_DESIGNS, PICTURE_SEQUENCES, SOUND_WORDS, SAME_SOUND,
 } from "@/lib/printables/designs";
 import { DOT_TO_DOT_SHAPES } from "@/lib/dotToDot";
+import { CraftSheet } from "./sheetsCraft";
 import {
   PlayCardSheet, MiniCardsSheet, HuntSheet, TrackerSheet, WordSearchSheet, ProjectSheet, HighContrastSheet,
   BigShapeSheet, WordTableSheet, FirstThenSheet,
@@ -244,7 +245,7 @@ function symbolStrokes(kind: StrokeKind, cx: number, cy: number, S: number): { d
 }
 
 // ═══ Renderers ════════════════════════════════════════════════════════════════
-interface Ctx { theme: PrintableTheme; seed: string }
+interface Ctx { theme: PrintableTheme; seed: string; name?: string }
 
 const W = 760;
 
@@ -954,6 +955,7 @@ export function instructionFor(spec: SheetSpec, theme: PrintableTheme): string {
     case "big_shape": return "🖍️ Scribble, paint, dab or stick stickers inside the big shape.";
     case "word_table": return "✏️ Fill in the table. Ask for help with any words.";
     case "first_then": return "➜ Put a picture in each box: first we…, then we…";
+    case "craft": return "✂️ Solid line = cut · dashed line = fold · grey tab = glue. Colour it in first!";
   }
 }
 
@@ -988,5 +990,6 @@ export function SheetBody({ spec, ctx }: { spec: SheetSpec; ctx: Ctx }) {
     case "big_shape": return <BigShapeSheet shapes={spec.shapes} label={spec.label} />;
     case "word_table": return <WordTableSheet columns={spec.columns} rows={spec.rows} note={spec.note} />;
     case "first_then": return <FirstThenSheet />;
+    case "craft": return <CraftSheet craft={spec.craft} need={spec.need} steps={spec.steps} name={ctx.name} />;
   }
 }

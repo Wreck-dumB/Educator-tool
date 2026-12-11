@@ -18,6 +18,7 @@ import { DOT_TO_DOT_SHAPES } from "@/lib/dotToDot";
 import type { PrintTemplateType } from "@/lib/utils/printable";
 import { themeFromText } from "./themes";
 import { ALL_AGES_ENTRIES } from "./allAges";
+import { CRAFT_ENTRIES } from "./crafts";
 
 // ─── Spec types ───────────────────────────────────────────────────────────────
 export type StrokeKind =
@@ -64,7 +65,42 @@ export type SheetSpec =
   | { kind: "high_contrast"; patterns: ContrastPattern[] }
   | { kind: "big_shape"; shapes: TraceShape[]; label?: string }
   | { kind: "word_table"; columns: string[]; rows: string[][]; note?: string }
-  | { kind: "first_then" };
+  | { kind: "first_then" }
+  // ─── Craft templates (crafts.ts): cut, fold, glue and build ───
+  | { kind: "craft"; craft: CraftSpec; need: string[]; steps: string[] };
+
+export type MaskAnimal =
+  | "koala" | "kangaroo" | "lion" | "frog" | "cat" | "tiger" | "dog" | "bear" | "bunny" | "mouse" | "owl"
+  | "dinosaur" | "echidna" | "platypus" | "butterfly" | "superhero";
+export type EarStyle = "bunny" | "cat" | "koala" | "bear" | "mouse" | "kangaroo" | "reindeer" | "bee" | "dinosaur" | "unicorn";
+export type OrnamentShape = "star" | "tree" | "bauble" | "bell" | "stocking" | "egg" | "heart";
+
+/** A craft template. Picture ids come from the hand-drawn library (src/lib/clipart.ts). Labels may use {name}. */
+export type CraftSpec =
+  | { type: "mask"; animal: MaskAnimal }
+  | { type: "crown"; style: "points" | "stars" | "hearts" | "waves"; label?: string; label2?: string }
+  | { type: "headband"; ears: EarStyle; label?: string }
+  | { type: "glasses"; style: "round" | "star" | "heart" | "sunnies" }
+  | { type: "stick_puppets"; pictures: string[] }
+  | { type: "finger_puppets"; pictures: string[] }
+  | { type: "standups"; pictures: string[] }
+  | { type: "bookmarks"; pictures: string[]; words: string[] }
+  | { type: "medals"; labels: string[] }
+  | { type: "cube"; faces: (string | number)[] }
+  | { type: "house" }
+  | { type: "vehicle"; vehicle: "car" | "bus" | "fire-truck" }
+  | { type: "pinwheel" }
+  | { type: "chain"; pattern: "plain" | "stripes" | "dots" | "zigzag" | "hearts" | "stars" | "numbers" | "rainbow" }
+  | { type: "people_chain" }
+  | { type: "card"; front: string; message: string; back?: string }
+  | { type: "popup_card"; message: string }
+  | { type: "lantern" }
+  | { type: "basket"; decor: "eggs" | "flowers" }
+  | { type: "envelope"; label?: string }
+  | { type: "ornaments"; shapes: OrnamentShape[] }
+  | { type: "diya" }
+  | { type: "helicopters" }
+  | { type: "rocket" };
 
 /** An adult-led activity card (educator play card or family take-home card). */
 export interface PlayCardData {
@@ -102,10 +138,12 @@ export const THEMEABLE_KINDS: SheetKind[] = [
 ];
 
 export type CategoryId =
-  | "baby-play" | "toddler-play" | "songs-games" | "outdoors" | "family" | "inclusion" | "oshc"
+  | "crafts" | "occasions" | "baby-play" | "toddler-play" | "songs-games" | "outdoors" | "family" | "inclusion" | "oshc"
   | "pre-writing" | "scissors" | "fine-motor" | "maths" | "thinking" | "literacy" | "wellbeing";
 
 export const CATEGORIES: { id: CategoryId; label: string; emoji: string; blurb: string }[] = [
+  { id: "crafts", label: "Craft templates", emoji: "🎭", blurb: "Cut, fold, glue and build: masks, crowns, headbands, puppets, fold-up boxes, vehicles, a house and STEM models." },
+  { id: "occasions", label: "Occasions & celebrations", emoji: "🎉", blurb: "Cards, decorations, lanterns, baskets, chains and crowns for birthdays, family days and celebrations through the year." },
   { id: "baby-play", label: "Baby play cards", emoji: "👶", blurb: "Adult-led play for 0–12 months: tummy time, high-contrast cards, sensory play, songs and serve-and-return talk." },
   { id: "toddler-play", label: "Toddler & twos play", emoji: "🧸", blurb: "Play cards and big, chunky sheets for 1–3 year olds: posting, stacking, scribbling, dab-a-dot and pretend play." },
   { id: "songs-games", label: "Songs, movement & group games", emoji: "🎵", blurb: "Cut-out song cards and group game cards for staff to keep on a ring — for every age." },
@@ -753,6 +791,9 @@ classic({
 // ═══ ALL AGES: babies, toddlers, twos, school age, families, inclusion ═══════
 ALL_AGES_ENTRIES.forEach((e) => entries.push(e));
 
+// ═══ CRAFT TEMPLATES: cut, fold, glue and build ══════════════════════════════
+CRAFT_ENTRIES.forEach((e) => entries.push(e));
+
 // ─── Exports ──────────────────────────────────────────────────────────────────
 export const PRINTABLE_LIBRARY: PrintableEntry[] = entries;
 
@@ -784,6 +825,9 @@ export function printableUrl(entry: PrintableEntry, opts: { names?: string[]; th
 // spends a credit generating one. Plain keyword scoring, no AI.
 const SYNONYMS: Record<string, string[]> = {
   cutting: ["scissor"], scissors: ["scissor"], snip: ["scissor"],
+  craft: ["craft"], crafts: ["craft"], make: ["craft"], masks: ["mask"], crowns: ["crown"], puppets: ["puppet"], puppet: ["puppet"],
+  card: ["card"], cards: ["card"], decorations: ["decoration"], lantern: ["lantern"], christmas: ["christmas"], easter: ["easter"],
+  diwali: ["diwali"], birthday: ["birthday"], mothers: ["mother"], fathers: ["father"], harmony: ["harmony"],
   writing: ["pre-writing", "pencil", "letter formation"], handwriting: ["pre-writing", "letter formation"],
   pencil: ["pencil control"], grip: ["pencil control", "fine motor"], tracing: ["trace"], trace: ["trace"],
   fine: ["fine motor"], motor: ["fine motor"], playdough: ["playdough"], dough: ["playdough"],
