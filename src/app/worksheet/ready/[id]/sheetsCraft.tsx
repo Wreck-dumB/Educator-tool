@@ -87,7 +87,7 @@ function Cut({ x1, y1, x2, y2 }: { x1: number; y1: number; x2: number; y2: numbe
   return <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={INK} strokeWidth={3} strokeLinecap="round" />;
 }
 
-/** A colour-in outline of a picture from the hand-drawn library. */
+/** A colour-in outline of a picture from the hand-drawn library. The PNG is opaque white, so keep its square inside the cut line. */
 function Pic({ id, x, y, s }: { id: string; x: number; y: number; s: number }) {
   return <image href={`/api/clipart/outline/${id}`} x={x - s / 2} y={y - s / 2} width={s} height={s} preserveAspectRatio="xMidYMid meet" />;
 }
@@ -472,7 +472,7 @@ function StickPuppetsArt({ pictures }: { pictures: string[] }) {
   return (
     <svg viewBox="0 0 700 640" className="w-full" role="img" aria-label="Stick puppet templates">
       <Union parts={cells.map(([x, y]) => C(x, y, 148))} />
-      {pictures.slice(0, 4).map((id, i) => <Pic key={i} id={id} x={cells[i][0]} y={cells[i][1] - 8} s={235} />)}
+      {pictures.slice(0, 4).map((id, i) => <Pic key={i} id={id} x={cells[i][0]} y={cells[i][1] - 6} s={200} />)}
       {pictures.slice(0, 4).map((id, i) => <T key={`t${i}`} x={cells[i][0]} y={cells[i][1] + 128} size={15} weight={600} fill="#666">{LABEL(id)}</T>)}
     </svg>
   );
@@ -489,7 +489,7 @@ function FingerPuppetsArt({ pictures }: { pictures: string[] }) {
             <Union parts={[R(x - 90, y + 175, 180, 57, 6), tab(band[0], band[1], band[2]), C(x, y + 85, 88)]} />
             <TabLabels tabs={[band]} />
             {folds([[x + 90, y + 175, x + 90, y + 232]])}
-            {pictures[i] && <Pic id={pictures[i]} x={x} y={y + 85} s={150} />}
+            {pictures[i] && <Pic id={pictures[i]} x={x} y={y + 85} s={122} />}
             <T x={x - 10} y={y + 210} size={12} weight={600} fill="#777">wrap round your finger</T>
           </g>
         );
