@@ -13,7 +13,8 @@ Parked ideas and planned work, so nothing gets lost between sessions.
 - Picture chooser (same day): puppets, stand-ups, bookmarks, story/feelings/blank cubes and cards let educators pick ANY library picture (search + groups; fills the slot then moves on). Saved in the link as ?pic=a,b,-,c ("-" = empty, only for cube sides); unknown names fall back. Code: src/lib/printables/craftPictures.ts + PicturePicker.tsx. Suite 703.
 - Watch: /worksheets/ready HTML is ~490 KB (524 sheets in one page); fine on wifi (<0.5 s), consider paging if phones feel slow.
 - SparkPlay at Home, family side (2026-12-11): "We tried it!" (note + 1 photo per post, max 10 per idea) on /parent/ideas/[id]; educator notified, replies from /home-learning/[id] or the new From Home menu page (/home-learning, 90-day QA6 counts); photos in private bucket home-learning-photos (admin-signed after RLS; staff see them only on registered devices; phone shrinks to JPEG ≤1600px because Vercel caps uploads at 4.5 MB). Migration 0108. Family printables shelf /parent/play (355 sheets, age-filtered) printing at /parent/print/[id]; /api/clipart/* now open to any signed-in user. Suite home-learning.spec.ts; live suite 717.
-- Still not built: families ASKING for an idea (settings says "coming next update"); turning a family post into an observation.
+- One-tap 'Save to learning record' on From Home posts (2026-12-11): learning story 'At home: <idea>' with family words + reflection + idea EYLF codes + photo copy (consent 'given' only); try.observation_id (migration 0109) stops double saves.
+- Still not built: families ASKING for an idea (settings says "coming next update").
 
 ## ✅ Phone notifications (2026-12-11, migration 0107)
 - Per-device switch on /security ("Login & notifications" in the menu) and a prompt on the parent home until it's on. iPhone/iPad: must Add to Home Screen first (Apple's rule; the card says so).
