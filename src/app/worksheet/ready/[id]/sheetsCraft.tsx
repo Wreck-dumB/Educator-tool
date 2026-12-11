@@ -7,6 +7,7 @@
 
 import { createElement, type ReactNode } from "react";
 import type { CraftSpec, MaskAnimal, EarStyle, OrnamentShape } from "@/lib/printables/catalogue";
+import { CLIPART_ITEMS } from "@/lib/clipart";
 
 const INK = "#1a1a1a";
 const GLUE_FILL = "#e6e6e6";
@@ -486,7 +487,8 @@ function GlassesArt({ style }: { style: "round" | "star" | "heart" | "sunnies" }
 }
 
 // ═══ Puppets, stand-ups, bookmarks, medals ════════════════════════════════════
-const LABEL = (id: string) => id.replace(/^feeling-/, "").replace(/-/g, " ");
+const PICTURE_LABEL = new Map(CLIPART_ITEMS.map((i) => [i.id, i.label]));
+const LABEL = (id: string) => (PICTURE_LABEL.get(id) ?? id).replace(/^Feeling[: ]*/i, "").replace(/-/g, " ");
 
 function StickPuppetsArt({ pictures }: { pictures: string[] }) {
   const cells: P[] = [[175, 160], [525, 160], [175, 480], [525, 480]];

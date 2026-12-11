@@ -5,23 +5,38 @@ import Link from "next/link";
 import { ageLabel, stagesOf, supportsNames, type SheetEntry } from "@/lib/printables/catalogue";
 import { PRINTABLE_THEMES, getTheme } from "@/lib/printables/themes";
 import { SheetBody, SheetPage, instructionFor } from "./sheets";
+import { encodePictures, pictureSlots, withPictures } from "@/lib/printables/craftPictures";
+import PicturePicker from "./PicturePicker";
 
 function splitNames(text: string): string[] {
   return text.split(/[,\n]/).map((n) => n.trim()).filter(Boolean).slice(0, 100);
 }
 
-export default function ReadySheetClient({ entry, initialNames, initialThemeId }: {
+export default function ReadySheetClient({ entry, initialNames, initialThemeId, initialPictures = null }: {
   entry: SheetEntry;
   initialNames: string[];
   initialThemeId: string | null;
+  /** Pictures chosen for a craft template (from ?pic=), if any. */
+  initialPictures?: string[] | null;
 }) {
+  const slots = pictureSlots(entry.spec);
+  const [pictures, setPictures] = useState<string[] | null>(initialPictures ?? slots?.slots ?? null);
+  const spec = slots && pictures ? withPictures(entry.spec, pictures) : entry.spec;
+  const changePictures = (next: string[]) => {
+    setPictures(next);
+    // Keep the choice in the link so it can be bookmarked, shared or reopened
+    const url = new URL(window.location.href);
+    if (slots && next.every((p, i) => p === slots.slots[i])) url.searchParams.delete("pic");
+    else url.searchParams.set("pic", encodePictures(next));
+    window.history.replaceState(null, "", url);
+  };
   const [namesText, setNamesText] = useState(initialNames.join(", "));
   const [themeId, setThemeId] = useState(initialThemeId);
   const names = splitNames(namesText);
   const pages = names.length > 0 && supportsNames(entry) ? names : [""];
   const theme = getTheme(themeId);
   const ctx = { theme, seed: `${entry.id}:${theme.id}` };
-  const instruction = instructionFor(entry.spec, theme);
+  const instruction = instructionFor(spec, theme);
   const showNames = supportsNames(entry);
   const framework = stagesOf(entry).every((st) => st === "school-age") ? "MTOP" : "EYLF";
   const footer = `Age ${ageLabel(entry)} · ${framework} ${entry.eylf.join(", ")}`;
@@ -57,6 +72,9 @@ export default function ReadySheetClient({ entry, initialNames, initialThemeId }
               className="w-full rounded-xl border-2 border-coral/40 bg-white px-3 py-2 text-base text-ink focus:border-coral focus:outline-none focus:ring-1 focus:ring-coral"
             />
           </div>}
+          {slots && pictures && (
+            <PicturePicker pictures={pictures} original={slots.slots} allowBlank={slots.allowBlank} noun={slots.noun} onChange={changePictures} />
+          )}
           {themeId && (
             <div>
               <p className="mb-2 text-sm font-semibold text-coral-dark">🎨 Picture theme — match it to the children&apos;s interests</p>
@@ -87,7 +105,7 @@ export default function ReadySheetClient({ entry, initialNames, initialThemeId }
         >
           {i > 0 && <hr className="mx-auto my-6 max-w-[820px] border-dashed border-ink/10 print:hidden" />}
           <SheetPage title={entry.title} instruction={instruction} name={n} showName={showNames} footer={footer}>
-            <SheetBody spec={entry.spec} ctx={{ ...ctx, name: n }} />
+            <SheetBody spec={spec} ctx={{ ...ctx, name: n }} />
           </SheetPage>
         </div>
       ))}

@@ -56,6 +56,32 @@ test.describe("craft templates print on one page", () => {
     });
   }
 
+  test("picture chooser: swap a puppet, keep it in the link, reset", async ({ page }) => {
+    await page.goto("/worksheet/ready/craft-stick-puppets-farm");
+    const picker = page.getByTestId("picture-picker");
+    await picker.getByRole("button", { name: /Puppet 2:/ }).click();
+    await picker.getByLabel("Search pictures").fill("koala");
+    await picker.getByRole("button", { name: "Koala", exact: true }).click();
+    await expect(page.locator('svg image[href="/api/clipart/outline/koala"]')).toHaveCount(1);
+    await expect(page.locator('svg image[href="/api/clipart/outline/pig"]')).toHaveCount(0);
+    await expect(page).toHaveURL(/pic=cow%2Ckoala%2Csheep%2Cchicken|pic=cow,koala,sheep,chicken/);
+    await page.reload();
+    await expect(page.locator('svg image[href="/api/clipart/outline/koala"]')).toHaveCount(1);
+    await expect(page.locator("svg text", { hasText: "Koala" })).toHaveCount(1);
+    await picker.getByRole("button", { name: /Original pictures/ }).click();
+    await expect(page.locator('svg image[href="/api/clipart/outline/pig"]')).toHaveCount(1);
+    await expect(page).not.toHaveURL(/pic=/);
+  });
+
+  test("picture chooser: blank cube sides, bad picture names ignored, dice has none", async ({ page }) => {
+    await page.goto("/worksheet/ready/craft-cube-blank?pic=koala,-,not-a-picture,-,-,bus");
+    await expect(page.locator("svg image")).toHaveCount(2);
+    await page.goto("/worksheet/ready/craft-card-birthday?pic=balloons");
+    await expect(page.locator('svg image[href="/api/clipart/outline/balloons"]')).toHaveCount(1);
+    await page.goto("/worksheet/ready/craft-cube-dice");
+    await expect(page.getByTestId("picture-picker")).toHaveCount(0);
+  });
+
   test("a name typed in prints on the crown band", async ({ page }) => {
     await page.goto("/worksheet/ready/craft-crown-name?name=Matilda&name=Kai");
     await expect(page.locator("svg text", { hasText: "Matilda" })).toHaveCount(1);
