@@ -10,6 +10,8 @@ Parked ideas and planned work, so nothing gets lost between sessions.
 - No First Nations crafts on purpose (inclusion sheets point to local community).
 - Revised same day for REAL sizes (1 drawing unit = 0.257 mm at A4 with 1.5 cm margins): crowns 3 pieces + extra strip, headbands 4 strips (were 31 cm, heads are 50–53 cm); rocket wrap/cone fit a 14 cm toilet roll; masks 12% bigger; finger bands 5.1 cm; house bottom tabs removed; "Print at actual size" on size-critical sheets. ALWAYS check new crafts against real objects.
 - Tests: playwright/suite/crafts.spec.ts (≈100 checks: each craft opens, fits one page at 680×1009, pictures exist + load, names print on crowns, outlines need login). Suite now 701.
+- Picture chooser (same day): puppets, stand-ups, bookmarks, story/feelings/blank cubes and cards let educators pick ANY library picture (search + groups; fills the slot then moves on). Saved in the link as ?pic=a,b,-,c ("-" = empty, only for cube sides); unknown names fall back. Code: src/lib/printables/craftPictures.ts + PicturePicker.tsx. Suite 703.
+- Watch: /worksheets/ready HTML is ~490 KB (524 sheets in one page); fine on wifi (<0.5 s), consider paging if phones feel slow.
 
 ## ✅ Phone notifications (2026-12-11, migration 0107)
 - Per-device switch on /security ("Login & notifications" in the menu) and a prompt on the parent home until it's on. iPhone/iPad: must Add to Home Screen first (Apple's rule; the card says so).
