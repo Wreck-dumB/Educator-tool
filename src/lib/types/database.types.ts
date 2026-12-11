@@ -764,6 +764,7 @@ export interface Database {
           staff_seen_by: string | null;
           staff_reply: string | null;
           staff_reply_at: string | null;
+          observation_id: string | null;
           created_at: string;
         };
         Insert: {
@@ -777,6 +778,7 @@ export interface Database {
         Update: {
           staff_seen_at?: string | null;
           staff_reply?: string | null;
+          observation_id?: string | null;
         };
         Relationships: [];
       };

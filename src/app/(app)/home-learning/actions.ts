@@ -6,6 +6,9 @@ import { createClient } from "@/lib/supabase/server";
 import { getMyStaffRole } from "@/lib/supabase/staff";
 import { getMyServiceOwnerId } from "@/lib/supabase/services";
 import { ensureSaved, friendlyDbError } from "@/lib/actionError";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { getChildPhotoConsentDetail } from "@/lib/supabase/photoConsent";
+import { TRY_BUCKET } from "@/lib/supabase/homeLearningTries";
 
 // SparkPlay Learning: an educator checks a drafted idea, edits it, and sends
 // it to the child's families (or saves or discards it).
@@ -192,4 +195,113 @@ export async function replyToTry(formData: FormData) {
   revalidatePath(`/home-learning/${row.idea_id}`);
   revalidatePath("/home-learning");
   redirect(`${back}${back.includes("?") ? "&" : "?"}replied=1#from-home`);
+}
+
+/**
+ * One tap: a family's "We tried it!" post becomes an observation in the
+ * child's learning record: the family's words, the educator's optional
+ * reflection, the idea's EYLF outcomes and (with current photo consent) the
+ * photo. Opens the usual "saved" page, where it can be shared or followed up.
+ */
+export async function saveTryAsObservation(formData: FormData) {
+  const supabase = await createClient();
+  const tryId = String(formData.get("try_id") ?? "");
+  const back = safeReturn(formData.get("returnTo"), "/home-learning");
+  const reflection = text(formData.get("reflection"), 2000);
+  const wantPhoto = formData.get("include_photo") === "on";
+  const fail = (msg: string): never => redirect(`${back}${back.includes("?") ? "&" : "?"}failed=${encodeURIComponent(msg)}#from-home`);
+
+  // Row-level rules: only this centre's (on-shift) staff get the post back.
+  const { data: post } = await supabase.from("home_learning_tries").select("*").eq("id", tryId).maybeSingle();
+  if (!post) fail("That post couldn't be found. Refresh and try again.");
+  if (post!.observation_id) redirect(`/observations/saved?obs=${post!.observation_id}&from=${encodeURIComponent(back)}`);
+
+  const [{ data: idea }, { data: child }] = await Promise.all([
+    supabase.from("home_learning_ideas").select("title, eylf_codes").eq("id", post!.idea_id).maybeSingle(),
+    supabase.from("children").select("first_name").eq("id", post!.child_id).maybeSingle(),
+  ]);
+  const childName = child?.first_name ?? "The child";
+  const ideaTitle = idea?.title ?? "a play idea";
+
+  const parts = [
+    `${childName} tried "${ideaTitle}" at home (SparkPlay at Home).`,
+    post!.note ? `The family shared: "${post!.note}"` : "The family shared a photo.",
+  ];
+  if (reflection) parts.push(`Educator reflection: ${reflection}`);
+
+  // Photo: copied into the observation photos only with current consent.
+  let photoUrl: string | null = null;
+  let photoNote: string | null = null;
+  if (wantPhoto && post!.photo_path) {
+    const consent = await getChildPhotoConsentDetail([post!.child_id]);
+    if (consent.get(post!.child_id)?.status !== "given") {
+      photoNote = `Saved without the photo: ${childName} has no current photo consent (Children → ${childName} → Photo consent).`;
+    } else if (post!.photo_path.startsWith(`${post!.owner_user_id}/`) && !post!.photo_path.includes("..")) {
+      try {
+        const admin = createAdminClient();
+        const { data: file, error: dlErr } = await admin.storage.from(TRY_BUCKET).download(post!.photo_path);
+        if (dlErr || !file) throw new Error(dlErr?.message ?? "no file");
+        const ext = post!.photo_path.split(".").pop() ?? "jpg";
+        const dest = `${post!.owner_user_id}/${crypto.randomUUID()}.${ext}`;
+        const { error: upErr } = await admin.storage
+          .from("observation-photos")
+          .upload(dest, Buffer.from(await file.arrayBuffer()), { contentType: file.type || "image/jpeg", upsert: false });
+        if (upErr) throw new Error(upErr.message);
+        photoUrl = dest;
+      } catch (e) {
+        console.error("[saveTryAsObservation] photo copy failed", (e as Error).message);
+        photoNote = "Saved without the photo: it couldn't be copied. You can add it from the observation log.";
+      }
+    }
+  }
+
+  const { data: obs, error } = await supabase
+    .from("observations")
+    .insert({
+      owner_user_id: post!.owner_user_id,
+      child_id: post!.child_id,
+      note_text: parts.join("\n\n"),
+      observed_at: post!.created_at,
+      photo_url: photoUrl,
+      observation_type: "learning_story",
+      observation_title: `At home: ${ideaTitle}`.slice(0, 200),
+      observation_context: "Home: tried with family (SparkPlay at Home)",
+    })
+    .select("id")
+    .single();
+  if (error || !obs) {
+    if (photoUrl) await createAdminClient().storage.from("observation-photos").remove([photoUrl]);
+    fail(friendlyDbError(error ?? { message: "Could not save the observation" }));
+  }
+
+  // Link it, once: a second tap at the same moment loses and is undone.
+  const { data: linked } = await supabase
+    .from("home_learning_tries")
+    .update({ observation_id: obs!.id, staff_seen_at: new Date().toISOString() })
+    .eq("id", post!.id)
+    .is("observation_id", null)
+    .select("id");
+  if (!linked || linked.length === 0) {
+    await supabase.from("observations").delete().eq("id", obs!.id);
+    if (photoUrl) await createAdminClient().storage.from("observation-photos").remove([photoUrl]);
+    fail("This post was already saved to the learning record.");
+  }
+
+  const codes = idea?.eylf_codes ?? [];
+  if (codes.length > 0) {
+    const { data: outcomes } = await supabase.from("eylf_outcomes").select("id").in("code", codes);
+    if (outcomes && outcomes.length > 0) {
+      const { error: linkErr } = await supabase
+        .from("observation_eylf_links")
+        .insert(outcomes.map((o) => ({ observation_id: obs!.id, eylf_outcome_id: o.id })));
+      if (linkErr) console.error("[saveTryAsObservation] EYLF links", linkErr.message);
+    }
+  }
+
+  revalidatePath("/observations");
+  revalidatePath(`/children/${post!.child_id}`);
+  revalidatePath("/home-learning");
+  revalidatePath(`/home-learning/${post!.idea_id}`);
+  const saved = `/observations/saved?obs=${obs!.id}&from=${encodeURIComponent(back)}`;
+  redirect(photoNote ? `${saved}&error=${encodeURIComponent(photoNote)}` : saved);
 }

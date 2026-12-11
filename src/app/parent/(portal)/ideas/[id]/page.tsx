@@ -87,6 +87,12 @@ export default async function ParentIdeaPage({
                 ) : t.staff_seen_at ? (
                   <p className="mt-2 text-xs font-medium text-sage-dark">✓ Seen by the centre</p>
                 ) : null}
+                {t.observation_id && (
+                  <p className="mt-2 text-xs font-medium text-sage-dark">
+                    📒 Added to {childName}&apos;s learning record. Removing this post won&apos;t remove it from there:
+                    ask the centre if you&apos;d like it taken out.
+                  </p>
+                )}
                 {t.created_by === user.id && (
                   <form action={removeTry} className="mt-2">
                     <input type="hidden" name="try_id" value={t.id} />

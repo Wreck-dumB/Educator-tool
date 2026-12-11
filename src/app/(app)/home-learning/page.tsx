@@ -34,6 +34,7 @@ export default async function FromHomePage({ searchParams }: { searchParams: Pro
   const ideasTried = new Set(last90.map((r) => r.idea_id)).size;
   const familiesTried = new Set(last90.map((r) => r.created_by)).size;
   const unseen = recent.filter((r) => !r.staff_seen_at).length;
+  const recorded = last90.filter((r) => r.observation_id).length;
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -45,11 +46,12 @@ export default async function FromHomePage({ searchParams }: { searchParams: Pro
       </p>
       {replied && <p className={successBannerClass}>Saved. The family can see it.</p>}
 
-      <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4" data-testid="from-home-stats">
+      <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5" data-testid="from-home-stats">
         {[
           ["Ideas sent", sentCount ?? 0],
           ["Ideas tried", ideasTried],
           ["Families joined in", familiesTried],
+          ["In learning records", recorded],
           ["Waiting for you", unseen],
         ].map(([label, n]) => (
           <div key={label} className="rounded-2xl border border-coral-light bg-white px-4 py-3">

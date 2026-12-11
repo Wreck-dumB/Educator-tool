@@ -1,5 +1,6 @@
 import { cardClass, inputClass, secondaryButtonClass } from "@/lib/ui";
-import { replyToTry } from "@/app/(app)/home-learning/actions";
+import Link from "next/link";
+import { replyToTry, saveTryAsObservation } from "@/app/(app)/home-learning/actions";
 import type { TryWithPhoto } from "@/lib/supabase/homeLearningTries";
 
 // One family "We tried it!" post as educators see it, with the seen / reply
@@ -62,6 +63,42 @@ export default function FromHomePost({
             {post.staff_seen_at ? "Send reply" : "Mark seen / send reply"}
           </button>
         </form>
+      )}
+
+      {post.observation_id ? (
+        <p className="mt-3 text-sm font-medium text-sage-dark">
+          ✓ In {childName}&apos;s learning record ·{" "}
+          <Link
+            href={`/observations/saved?obs=${post.observation_id}&from=${encodeURIComponent(returnTo)}`}
+            className="text-coral-dark underline"
+          >
+            View
+          </Link>
+        </p>
+      ) : (
+        <details className="mt-3 rounded-xl border border-coral-light/70 px-3 py-2">
+          <summary className="cursor-pointer text-sm font-semibold text-coral-dark">📒 Save to learning record</summary>
+          <form action={saveTryAsObservation} className="mt-2 space-y-2">
+            <input type="hidden" name="try_id" value={post.id} />
+            <input type="hidden" name="returnTo" value={returnTo} />
+            <p className="text-xs text-ink/70">
+              Becomes a learning story for {childName} with the family&apos;s words and the idea&apos;s EYLF outcomes.
+            </p>
+            <label className="block text-sm font-medium text-ink">
+              Your reflection <span className="font-normal text-ink/70">(optional: what it shows, what&apos;s next)</span>
+              <textarea name="reflection" rows={2} maxLength={2000} className={inputClass} />
+            </label>
+            {post.photo_path && (
+              <label className="flex items-center gap-2 text-sm text-ink">
+                <input type="checkbox" name="include_photo" defaultChecked className="h-4 w-4" />
+                Include the family&apos;s photo (needs {childName}&apos;s photo consent)
+              </label>
+            )}
+            <button type="submit" className={secondaryButtonClass}>
+              Save to {childName}&apos;s learning record
+            </button>
+          </form>
+        </details>
       )}
     </article>
   );

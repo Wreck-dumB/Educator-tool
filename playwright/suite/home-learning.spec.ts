@@ -33,6 +33,7 @@ const REPLY = "Thank you! Suite test reply.";
 
 test.describe.serial("We tried it!", () => {
   let ideaId = "";
+  let observationId = "";
   let director: SupabaseClient;
 
   test.beforeAll(async () => {
@@ -65,6 +66,16 @@ test.describe.serial("We tried it!", () => {
 
   test.afterAll(async () => {
     if (!ideaId) return;
+    if (observationId) {
+      const { data: obs } = await director.from("observations").select("photo_url").eq("id", observationId).maybeSingle();
+      await director.from("observations").delete().eq("id", observationId);
+      // The copied photo: only removable with the service key (local runs).
+      const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || (() => { try { return env("SUPABASE_SERVICE_ROLE_KEY"); } catch { return ""; } })();
+      if (obs?.photo_url && serviceKey) {
+        await createClient(env("NEXT_PUBLIC_SUPABASE_URL"), serviceKey, { auth: { persistSession: false } })
+          .storage.from("observation-photos").remove([obs.photo_url]);
+      }
+    }
     const parent = await signedIn("parent");
     await parent.from("home_learning_tries").delete().eq("idea_id", ideaId);
     await parent
@@ -113,10 +124,46 @@ test.describe.serial("We tried it!", () => {
     await expect(page.getByText(REPLY)).toBeVisible();
   });
 
+  test("educator saves it to the learning record, once", async ({ browser }) => {
+    const page = await pageAs(browser, "director");
+    await page.goto(`/home-learning/${ideaId}`);
+    const mine = page.getByTestId("from-home-post").filter({ hasText: NOTE });
+    await mine.getByText("📒 Save to learning record").click();
+    await mine.getByLabel(/Your reflection/).fill("Suite test reflection: one-to-one counting.");
+    await mine.getByRole("button", { name: /^Save to .* learning record$/ }).click();
+    await page.waitForURL(/\/observations\/saved\?obs=/);
+    observationId = new URL(page.url()).searchParams.get("obs")!;
+    expect(observationId).toMatch(/^[0-9a-f-]{36}$/);
+
+    const { data: obs } = await director
+      .from("observations")
+      .select("child_id, note_text, observation_title, observation_type, photo_url")
+      .eq("id", observationId)
+      .single();
+    expect(obs!.observation_title).toBe("At home: Suite test: spoon counting");
+    expect(obs!.observation_type).toBe("learning_story");
+    expect(obs!.note_text).toContain(NOTE);
+    expect(obs!.note_text).toContain("Suite test reflection");
+    // The photo comes across only with the child's current photo consent.
+    const { data: consent } = await director.rpc("child_photo_consent", { _child_ids: [obs!.child_id] });
+    const given = (consent as { status: string }[] | null)?.[0]?.status === "given";
+    if (given) expect(obs!.photo_url).toBeTruthy();
+    else {
+      expect(obs!.photo_url).toBeNull();
+      await expect(page.getByText(/Saved without the photo/)).toBeVisible();
+    }
+
+    await page.goto(`/home-learning/${ideaId}`);
+    const after = page.getByTestId("from-home-post").filter({ hasText: NOTE });
+    await expect(after.getByText(/In .* learning record/)).toBeVisible();
+    await expect(after.getByText("📒 Save to learning record")).toHaveCount(0);
+  });
+
   test("family sees the reply, then removes the post", async ({ browser }) => {
     const page = await pageAs(browser, "parent");
     await page.goto(`/parent/ideas/${ideaId}`);
     await expect(page.getByText(REPLY)).toBeVisible();
+    await expect(page.getByText(/Added to .* learning record/)).toBeVisible();
     const item = page.getByTestId("we-tried-it").locator("li").filter({ hasText: NOTE });
     await item.getByRole("button", { name: "Remove" }).click();
     await expect(page.getByText("Removed.")).toBeVisible();
