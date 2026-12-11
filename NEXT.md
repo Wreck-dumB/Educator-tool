@@ -8,6 +8,8 @@ Parked ideas and planned work, so nothing gets lost between sessions.
 - Pictures = colour-in outlines of the hand-drawn library via /api/clipart/outline/[id] (login required). That PNG is OPAQUE WHITE: keep its square inside any cut line.
 - Drawing kit: `Union` (pieces → one outline), `tab()` glue tabs (walk shapes clockwise → tab lands outside), `Fold`, `Cut`. Checked every sheet fits one A4 page (rendered at 718px, footer visible) on live.
 - No First Nations crafts on purpose (inclusion sheets point to local community).
+- Revised same day for REAL sizes (1 drawing unit = 0.257 mm at A4 with 1.5 cm margins): crowns 3 pieces + extra strip, headbands 4 strips (were 31 cm, heads are 50–53 cm); rocket wrap/cone fit a 14 cm toilet roll; masks 12% bigger; finger bands 5.1 cm; house bottom tabs removed; "Print at actual size" on size-critical sheets. ALWAYS check new crafts against real objects.
+- Tests: playwright/suite/crafts.spec.ts (≈100 checks: each craft opens, fits one page at 680×1009, pictures exist + load, names print on crowns, outlines need login). Suite now 701.
 
 ## ✅ Phone notifications (2026-12-11, migration 0107)
 - Per-device switch on /security ("Login & notifications" in the menu) and a prompt on the parent home until it's on. iPhone/iPad: must Add to Home Screen first (Apple's rule; the card says so).
