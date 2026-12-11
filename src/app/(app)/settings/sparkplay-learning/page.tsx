@@ -72,7 +72,7 @@ export default async function SparkPlayLearningSettingsPage({
             <input type="checkbox" name="photos_allowed" defaultChecked={settings.photos_allowed} className="mt-1" />
             <span>
               <strong>Families can send photos back</strong>
-              <span className="block text-xs text-ink/70">Used by the &quot;We tried it&quot; button in a later update.</span>
+              <span className="block text-xs text-ink/70">With Used by the &quot;We tried it&quot; button in a later update.quot;We tried it!Used by the &quot;We tried it&quot; button in a later update.quot;, families can add one photo to their note. Only your educators see it, on registered centre devices. Replies show under From Home.</span>
             </span>
           </label>
         </fieldset>
