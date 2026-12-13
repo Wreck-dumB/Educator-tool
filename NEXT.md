@@ -2,6 +2,13 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Weekly Review — 2026-12-13
+- Deps: `npm audit` found 1 critical (cross-spawn), 2 high (ws, brace-expansion) + moderates. Only `ws` (via fabric → jsdom) is in the production tree; the rest are lint/build tooling. `npm audit fix` bumped lockfile only (ws 8.21→8.23, cross-spawn 7.0.6→7.1.2, brace-expansion/minimatch, terser, typescript-eslint 8.72→8.75); package.json untouched. `tsc --noEmit` and `next build` pass. 5 moderates remain (glob/minimatch via @sentry/nextjs build plugin), no fix without a breaking bump; not worth acting on.
+- Competitors: nothing notable found for Xplor, Storypark, Kidsoft, OWNA, HubHello or Lillio in the last 2 weeks (search returned only listicles). Not verified from company newsrooms. Only loosely relevant: Procare bought Playground (Sept 2026, US); Brightwheel AI still "coming soon".
+- Regulation: no new NQF change for December. Child safety reforms already in force (Quality Standard changes 1 Jan 2026; most National Law/Regulation changes 27 Feb 2026). ACECQA published the NQF Annual Performance Report 2026 on 3 Dec (report only). Queensland's Education and Care Services Regulation 2026 has some parts starting 1 Dec: check if any touches enrolment records (not verified).
+- AI: nothing new. Australian AI documentation tools (Ask ECE, LoveHeart, childcare.tools, The Toolkit) already exist; a Monash/Swinburne/UNE survey found 65% of 75 educators use gen-AI at work and no early-learning-specific AI guidance exists yet.
+- Backlog idea: a short "how AI drafts are made / always review before use" note on AI-generated learning stories, since sector guidance on AI is absent and this is the obvious gap.
+
 ## ✅ Craft templates (2026-12-11) — 98 new ready-to-print sheets (library now 524)
 - Two new categories in /worksheets/ready: "Craft templates" (61) and "Occasions & celebrations" (37). Data: src/lib/printables/crafts.ts; drawings: src/app/worksheet/ready/[id]/sheetsCraft.tsx (spec kind "craft", 24 craft types).
 - 16 animal masks, 6 crowns + 10 headbands (print each child's name via {name}), 4 glasses (incl. Slip Slop Slap sunnies), stick/finger puppets, stand-ups, fold-up dice/story/feelings/blank cubes, house, car/bus/fire truck, pinwheel, paper helicopters (OSHC STEM), toilet-roll rocket, medals, bookmarks, 14 occasion cards, 2 pop-up cards, Christmas/Easter/heart decorations, lantern, diya, red envelope, post-office envelope, baskets, Harmony Day people chain, 7 paper chains incl. 24→1 countdown.
