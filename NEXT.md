@@ -2,6 +2,14 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+
+## Weekly Review — 2026-12-21
+- **Dependencies:** `npm audit` found 1 high in prod deps: `ws` (memory-exhaustion DoS, GHSA-37g9-w4hg-h9qr), pulled in only via fabric → jsdom. Fixed with `npm audit fix` (lockfile only, no package.json change); `tsc --noEmit` and `next build` pass. 5 moderate remain (minimatch, semver, terser; ignored per policy).
+- **Competitors:** nothing notable found for Xplor, Storypark, OWNA, Lillio, Kidsoft etc. in the last two weeks (search returned only directory listings; no pricing or feature news). Storypark's AI tools (Assist: story review, translation) launched in 2025, so already-known context.
+- **Regulatory:** no new ACECQA/NQF change dated for Dec 2026. The child safety reforms (NQS QA2/QA7 changes 1 Jan 2026, higher penalties 2 Jan, National Early Childhood Worker Register, digital device rules from 27 Feb 2026) are the live background. Worth a check that our own device/photo handling copy matches the ACECQA device guidance.
+- **AI tooling:** no new launch found.
+- Backlog suggestion: review photo/device features against ACECQA's 2026 digital-device guidance (Feb 2026).
+
 ## ✅ Craft templates (2026-12-11) — 98 new ready-to-print sheets (library now 524)
 - Two new categories in /worksheets/ready: "Craft templates" (61) and "Occasions & celebrations" (37). Data: src/lib/printables/crafts.ts; drawings: src/app/worksheet/ready/[id]/sheetsCraft.tsx (spec kind "craft", 24 craft types).
 - 16 animal masks, 6 crowns + 10 headbands (print each child's name via {name}), 4 glasses (incl. Slip Slop Slap sunnies), stick/finger puppets, stand-ups, fold-up dice/story/feelings/blank cubes, house, car/bus/fire truck, pinwheel, paper helicopters (OSHC STEM), toilet-roll rocket, medals, bookmarks, 14 occasion cards, 2 pop-up cards, Christmas/Easter/heart decorations, lantern, diya, red envelope, post-office envelope, baskets, Harmony Day people chain, 7 paper chains incl. 24→1 countdown.
