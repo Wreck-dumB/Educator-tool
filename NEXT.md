@@ -2,6 +2,12 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Staff meetings (2026-12-22, migrations 0110 + 0111, commit 49fff9b)
+- /meetings (menu: Team → Staff Meetings). Director/2IC "Plan & draft agenda" → src/lib/meetings.ts draftAgenda() builds it (no AI, $0, ~1 s on the busy centre): open actions carried forward, QIP goals not achieved, child incidents (counts, no names; serious ones listed), staff incidents + drills, family feedback, team input, complaints, open discussions, staff checks expiring in 60 days, drill due (none in 90 days), policies not reviewed in 12 months, open follow-ups. Covers everything since the last held meeting (or 30 days). "Refresh agenda" adds only what's new.
+- Minutes typed straight into the agenda (who's here, apologies, Discussed / Decided per item, + Add an action with who/by, carried actions Keep going / Done / Drop). "Finish & send minutes" notifies the team; each action notifies its person. Staff see minutes read-only, tick off their own actions on /meetings#my-actions. Print view /meetings/[id]/print.
+- Team input: anyone adds an idea/question/concern/compliment (name can be hidden) → next agenda. Families: /parent/feedback (Forms & requests) → Director/2IC notified, reply from /meetings#input (family told + sees it). Unanswered family feedback stays listed after discussion until replied/closed.
+- Tests: playwright/suite/meetings.spec.ts (11 checks, end to end incl. carry-forward). Data export includes the 4 tables.
+- Ideas if asked: AI summary of minutes, recurring meeting schedule, attach a meeting action to a QIP item automatically.
 
 ## Weekly Review — 2026-12-21
 - **Dependencies:** `npm audit` found 1 high in prod deps: `ws` (memory-exhaustion DoS, GHSA-37g9-w4hg-h9qr), pulled in only via fabric → jsdom. Fixed with `npm audit fix` (lockfile only, no package.json change); `tsc --noEmit` and `next build` pass. 5 moderate remain (minimatch, semver, terser; ignored per policy).
