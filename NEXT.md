@@ -2,6 +2,11 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Dan's Trial Centre (2026-12-22)
+- Real trial centre for inviting families by hand before the domain/email exist. `node scripts/setup-trial-centre.mjs` (safe to re-run). Held by placeholder owner krondor2024+trialcentre@gmail.com (director_user_id is unique per centre); Dan's d.rust92@outlook.com is a Director there and switches centres from the menu (working centre set to it).
+- Sample parent Casey (krondor2024+casey@gmail.com, TEST_LOGIN_PASSWORD) linked to sample child Riley in Main Room. Check: `node playwright/qa-trial-casey.script.js`.
+- Manual family invites: child page → invite email → copy link → send yourself → family signs up → `node scripts/confirm-invited-parent.mjs <email>` (only confirms emails with a pending invite) → family logs in and accepts. Retire this once Resend SMTP is live.
+
 ## ✅ Staff meetings (2026-12-22, migrations 0110 + 0111, commit 49fff9b)
 - /meetings (menu: Team → Staff Meetings). Director/2IC "Plan & draft agenda" → src/lib/meetings.ts draftAgenda() builds it (no AI, $0, ~1 s on the busy centre): open actions carried forward, QIP goals not achieved, child incidents (counts, no names; serious ones listed), staff incidents + drills, family feedback, team input, complaints, open discussions, staff checks expiring in 60 days, drill due (none in 90 days), policies not reviewed in 12 months, open follow-ups. Covers everything since the last held meeting (or 30 days). "Refresh agenda" adds only what's new.
 - Minutes typed straight into the agenda (who's here, apologies, Discussed / Decided per item, + Add an action with who/by, carried actions Keep going / Done / Drop). "Finish & send minutes" notifies the team; each action notifies its person. Staff see minutes read-only, tick off their own actions on /meetings#my-actions. Print view /meetings/[id]/print.
