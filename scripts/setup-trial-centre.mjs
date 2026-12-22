@@ -7,8 +7,10 @@
 //   placeholder owner account (OWNER_EMAIL) nobody logs in to.
 // - A sample parent "Casey" (CASEY_EMAIL, a Gmail "+" alias so mail lands in
 //   Dan's inbox) is linked to a sample child so Dan can see the parent view.
-//   Casey's password is the TEST_LOGIN_PASSWORD Dan set in .env.local (the
-//   same one as the other test logins).
+//   Casey starts with the TEST_LOGIN_PASSWORD from .env.local; once created,
+//   re-running never resets it (Dan changed it on 2026-12-22).
+// - The sample child is "Finn" with every detail blank, so a real mum can fill
+//   them in from the parent enrolment page as if he were enrolled.
 //
 // Safe to run again. Run: node scripts/setup-trial-centre.mjs
 
@@ -54,10 +56,8 @@ async function findUser(email) {
 
 async function ensureUser(email, first, last, password) {
   const existing = await findUser(email);
-  if (existing) {
-    if (password) must(await admin.auth.admin.updateUserById(existing.id, { password, email_confirm: true }), `update ${email}`);
-    return existing.id;
-  }
+  if (existing) return existing.id; // never touch an existing login's password
+
   const created = must(
     await admin.auth.admin.createUser({
       email,
@@ -110,9 +110,7 @@ if (fresh) {
   const child = must(
     await admin.from("children").insert({
       owner_user_id: owner,
-      first_name: "Riley",
-      date_of_birth: "2022-05-14",
-      current_interests: "Sandpit, trucks, bubbles",
+      first_name: "Finn",
       room_id: room.id,
     }).select("id").single(),
     "child",
@@ -132,4 +130,4 @@ must(await admin.from("profiles").update({ working_service_id: service.id }).eq(
 
 console.log(`${fresh ? "Created" : "Refreshed"} "${CENTRE_NAME}" (service ${service.id}).`);
 console.log(`  Director: ${DAN_EMAIL} (switch centres from the menu)`);
-console.log(`  Parent:   Casey — ${CASEY_EMAIL}, password = TEST_LOGIN_PASSWORD, linked to Riley`);
+console.log(`  Parent:   Casey — ${CASEY_EMAIL}, linked to Finn`);
