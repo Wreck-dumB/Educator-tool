@@ -2,12 +2,20 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Staff meetings (2026-12-22, migrations 0110 + 0111, commit 49fff9b)
+- /meetings (menu: Team → Staff Meetings). Director/2IC "Plan & draft agenda" → src/lib/meetings.ts draftAgenda() builds it (no AI, $0, ~1 s on the busy centre): open actions carried forward, QIP goals not achieved, child incidents (counts, no names; serious ones listed), staff incidents + drills, family feedback, team input, complaints, open discussions, staff checks expiring in 60 days, drill due (none in 90 days), policies not reviewed in 12 months, open follow-ups. Covers everything since the last held meeting (or 30 days). "Refresh agenda" adds only what's new.
+- Minutes typed straight into the agenda (who's here, apologies, Discussed / Decided per item, + Add an action with who/by, carried actions Keep going / Done / Drop). "Finish & send minutes" notifies the team; each action notifies its person. Staff see minutes read-only, tick off their own actions on /meetings#my-actions. Print view /meetings/[id]/print.
+- Team input: anyone adds an idea/question/concern/compliment (name can be hidden) → next agenda. Families: /parent/feedback (Forms & requests) → Director/2IC notified, reply from /meetings#input (family told + sees it). Unanswered family feedback stays listed after discussion until replied/closed.
+- Tests: playwright/suite/meetings.spec.ts (11 checks, end to end incl. carry-forward). Data export includes the 4 tables.
+- Ideas if asked: AI summary of minutes, recurring meeting schedule, attach a meeting action to a QIP item automatically.
+
 ## ✅ Weekly Review — 2026-12-13
 - Deps: `npm audit` found 1 critical (cross-spawn), 2 high (ws, brace-expansion) + moderates. Only `ws` (via fabric → jsdom) is in the production tree; the rest are lint/build tooling. `npm audit fix` bumped lockfile only (ws 8.21→8.23, cross-spawn 7.0.6→7.1.2, brace-expansion/minimatch, terser, typescript-eslint 8.72→8.75); package.json untouched. `tsc --noEmit` and `next build` pass. 5 moderates remain (glob/minimatch via @sentry/nextjs build plugin), no fix without a breaking bump; not worth acting on.
 - Competitors: nothing notable found for Xplor, Storypark, Kidsoft, OWNA, HubHello or Lillio in the last 2 weeks (search returned only listicles). Not verified from company newsrooms. Only loosely relevant: Procare bought Playground (Sept 2026, US); Brightwheel AI still "coming soon".
 - Regulation: no new NQF change for December. Child safety reforms already in force (Quality Standard changes 1 Jan 2026; most National Law/Regulation changes 27 Feb 2026). ACECQA published the NQF Annual Performance Report 2026 on 3 Dec (report only). Queensland's Education and Care Services Regulation 2026 has some parts starting 1 Dec: check if any touches enrolment records (not verified).
 - AI: nothing new. Australian AI documentation tools (Ask ECE, LoveHeart, childcare.tools, The Toolkit) already exist; a Monash/Swinburne/UNE survey found 65% of 75 educators use gen-AI at work and no early-learning-specific AI guidance exists yet.
 - Backlog idea: a short "how AI drafts are made / always review before use" note on AI-generated learning stories, since sector guidance on AI is absent and this is the obvious gap.
+
 
 ## ✅ Craft templates (2026-12-11) — 98 new ready-to-print sheets (library now 524)
 - Two new categories in /worksheets/ready: "Craft templates" (61) and "Occasions & celebrations" (37). Data: src/lib/printables/crafts.ts; drawings: src/app/worksheet/ready/[id]/sheetsCraft.tsx (spec kind "craft", 24 craft types).

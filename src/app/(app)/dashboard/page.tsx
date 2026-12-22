@@ -108,6 +108,8 @@ export default async function DashboardPage() {
                 ? { border: "border-coral/60", bg: "bg-coral/10", icon: "💉", textHead: "text-coral-dark", textBody: "text-coral-dark", btn: "bg-coral hover:bg-coral-dark", dismiss: "border-coral/60 text-coral-dark hover:bg-coral/10" }
                 : n.type === "discussion_raised" || n.type === "discussion_decided"
                 ? { border: "border-sky-300", bg: "bg-sky-50", icon: "💬", textHead: "text-sky-900", textBody: "text-sky-800", btn: "bg-sky-700 hover:bg-sky-800", dismiss: "border-sky-400 text-sky-800 hover:bg-sky-100" }
+                : n.type === "meeting_action" || n.type === "meeting_minutes" || n.type === "family_feedback"
+                ? { border: "border-sky-300", bg: "bg-sky-50", icon: n.type === "family_feedback" ? "💌" : "🗒️", textHead: "text-sky-900", textBody: "text-sky-800", btn: "bg-sky-700 hover:bg-sky-800", dismiss: "border-sky-400 text-sky-800 hover:bg-sky-100" }
                 : n.type === "home_learning_tried"
                 ? { border: "border-coral-light", bg: "bg-coral-light/30", icon: "📸", textHead: "text-coral-dark", textBody: "text-ink/80", btn: "bg-coral-dark hover:bg-coral", dismiss: "border-coral-light text-coral-dark hover:bg-coral-light/40" }
                 : n.type === "broadcast_message"
