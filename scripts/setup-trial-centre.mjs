@@ -102,6 +102,25 @@ for (const [userId, label] of [[owner, "owner"], [dan.id, "dan"]]) {
   else must(await admin.from("staff_memberships").insert({ service_id: service.id, user_id: userId, role: "director" }), `membership ${label}`);
 }
 
+// Educators on Gmail aliases Dan owns. They start with TEST_LOGIN_PASSWORD;
+// Dan changes each at /reset-password. Re-running never resets a password and
+// never changes a role Dan has set on the Staff page.
+const EDUCATORS = [
+  { email: "krondor2024+bec@gmail.com", name: "Bec" },
+  { email: "krondor2024+lil@gmail.com", name: "Lil" },
+  { email: "krondor2024+chelle@gmail.com", name: "Chelle" },
+];
+for (const ed of EDUCATORS) {
+  const id = await ensureUser(ed.email, ed.name, "", caseyPassword);
+  const { data: prof } = await admin.from("profiles").select("id").eq("id", id).maybeSingle();
+  if (!prof) must(await admin.from("profiles").insert({ id, role: "educator", display_name: ed.name, ...consent }), `profile ${ed.name}`);
+  const existing = must(
+    await admin.from("staff_memberships").select("id").eq("service_id", service.id).eq("user_id", id).maybeSingle(),
+    `find membership ${ed.name}`,
+  );
+  if (!existing) must(await admin.from("staff_memberships").insert({ service_id: service.id, user_id: id, role: "staff" }), `membership ${ed.name}`);
+}
+
 if (fresh) {
   const room = must(
     await admin.from("rooms").insert({ owner_user_id: owner, name: "Main Room", sort_order: 0 }).select("id").single(),
@@ -131,3 +150,4 @@ must(await admin.from("profiles").update({ working_service_id: service.id }).eq(
 console.log(`${fresh ? "Created" : "Refreshed"} "${CENTRE_NAME}" (service ${service.id}).`);
 console.log(`  Director: ${DAN_EMAIL} (switch centres from the menu)`);
 console.log(`  Parent:   Casey — ${CASEY_EMAIL}, linked to Finn`);
+console.log(`  Educators: ${EDUCATORS.map((e) => `${e.name} — ${e.email}`).join(", ")}`);
