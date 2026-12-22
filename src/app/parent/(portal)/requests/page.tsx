@@ -10,6 +10,12 @@ export default function RequestsPage() {
       intro="Sign forms and let the service know about changes."
       links={[
         {
+          href: "/parent/feedback",
+          label: "Feedback for the centre",
+          description: "A compliment, an idea or a concern. The Director reads every one.",
+          icon: "💌",
+        },
+        {
           href: "/parent/permission-slips",
           label: "Permission slips",
           description: "Read and sign permission slips.",

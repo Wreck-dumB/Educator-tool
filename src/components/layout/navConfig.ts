@@ -148,6 +148,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/staff", label: "Staff", manager: true, keywords: "educators team worker register educational leader recruitment induction referees screening" },
       { href: "/staff/roster", label: "Staff Roster", keywords: "shifts rota" },
       { href: "/staff/roster/leave", label: "Leave Calendar", keywords: "holidays" },
+      { href: "/meetings", label: "Staff Meetings", keywords: "agenda minutes actions team meeting feedback follow ups goals" },
       { href: "/reflections", label: "Reflections", keywords: "critical reflection" },
       { href: "/pd-hours", label: "PD Hours", keywords: "professional development training" },
     ],

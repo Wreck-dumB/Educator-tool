@@ -751,6 +751,152 @@ export interface Database {
         Update: Partial<Database["public"]["Tables"]["sparkplay_learning_settings"]["Insert"]>;
         Relationships: [];
       };
+      staff_meetings: {
+        Row: {
+          id: string;
+          owner_user_id: string;
+          title: string;
+          meeting_date: string;
+          start_time: string | null;
+          location: string | null;
+          status: "planned" | "held";
+          covers_from: string;
+          attendee_ids: string[];
+          apologies: string | null;
+          general_notes: string | null;
+          created_by: string;
+          created_at: string;
+          updated_at: string;
+          finalised_at: string | null;
+          finalised_by: string | null;
+        };
+        Insert: {
+          owner_user_id: string;
+          title?: string;
+          meeting_date: string;
+          start_time?: string | null;
+          location?: string | null;
+          covers_from: string;
+          attendee_ids?: string[];
+          apologies?: string | null;
+          general_notes?: string | null;
+        };
+        Update: {
+          title?: string;
+          meeting_date?: string;
+          start_time?: string | null;
+          location?: string | null;
+          attendee_ids?: string[];
+          apologies?: string | null;
+          general_notes?: string | null;
+          finalised_at?: string | null;
+        };
+        Relationships: [];
+      };
+      meeting_agenda_items: {
+        Row: {
+          id: string;
+          meeting_id: string;
+          owner_user_id: string;
+          position: number;
+          section: "actions" | "goals" | "incidents" | "family" | "staff" | "compliance" | "general";
+          title: string;
+          detail: string | null;
+          source_type: string | null;
+          source_id: string | null;
+          link: string | null;
+          discussion_notes: string | null;
+          decision: string | null;
+          created_at: string;
+        };
+        Insert: {
+          meeting_id: string;
+          owner_user_id?: string;
+          position?: number;
+          section: "actions" | "goals" | "incidents" | "family" | "staff" | "compliance" | "general";
+          title: string;
+          detail?: string | null;
+          source_type?: string | null;
+          source_id?: string | null;
+          link?: string | null;
+          discussion_notes?: string | null;
+          decision?: string | null;
+        };
+        Update: {
+          position?: number;
+          title?: string;
+          detail?: string | null;
+          discussion_notes?: string | null;
+          decision?: string | null;
+        };
+        Relationships: [];
+      };
+      meeting_actions: {
+        Row: {
+          id: string;
+          owner_user_id: string;
+          meeting_id: string;
+          agenda_item_id: string | null;
+          description: string;
+          assigned_to: string | null;
+          due_date: string | null;
+          status: "open" | "done" | "dropped";
+          done_note: string | null;
+          done_at: string | null;
+          done_by: string | null;
+          created_by: string;
+          created_at: string;
+        };
+        Insert: {
+          meeting_id: string;
+          owner_user_id?: string;
+          agenda_item_id?: string | null;
+          description: string;
+          assigned_to?: string | null;
+          due_date?: string | null;
+          status?: "open" | "done" | "dropped";
+        };
+        Update: {
+          description?: string;
+          assigned_to?: string | null;
+          due_date?: string | null;
+          status?: "open" | "done" | "dropped";
+          done_note?: string | null;
+        };
+        Relationships: [];
+      };
+      meeting_suggestions: {
+        Row: {
+          id: string;
+          owner_user_id: string;
+          author_user_id: string;
+          author_kind: "staff" | "family";
+          child_id: string | null;
+          category: "idea" | "concern" | "compliment" | "question";
+          body: string;
+          show_name: boolean;
+          status: "open" | "on_agenda" | "discussed" | "closed";
+          meeting_id: string | null;
+          response: string | null;
+          responded_at: string | null;
+          responded_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          owner_user_id?: string;
+          author_kind?: "staff" | "family";
+          child_id?: string | null;
+          category: "idea" | "concern" | "compliment" | "question";
+          body: string;
+          show_name?: boolean;
+        };
+        Update: {
+          status?: "open" | "on_agenda" | "discussed" | "closed";
+          meeting_id?: string | null;
+          response?: string | null;
+        };
+        Relationships: [];
+      };
       home_learning_tries: {
         Row: {
           id: string;
@@ -3077,7 +3223,7 @@ export interface Database {
         Row: {
           id: string;
           recipient_user_id: string;
-          type: "observation_shared" | "new_message" | "permission_slip" | "wall_post_approved" | "absence_acknowledged" | "broadcast_message" | "incident_update" | "daily_summary" | "enrolment_update_reviewed" | "home_learning_idea" | "home_learning_reply";
+          type: "observation_shared" | "new_message" | "permission_slip" | "wall_post_approved" | "absence_acknowledged" | "broadcast_message" | "incident_update" | "daily_summary" | "enrolment_update_reviewed" | "home_learning_idea" | "home_learning_reply" | "feedback_reply";
           title: string;
           body: string | null;
           href: string | null;
@@ -3087,7 +3233,7 @@ export interface Database {
         Insert: {
           id?: string;
           recipient_user_id: string;
-          type: "observation_shared" | "new_message" | "permission_slip" | "wall_post_approved" | "absence_acknowledged" | "broadcast_message" | "incident_update" | "daily_summary" | "enrolment_update_reviewed" | "home_learning_idea" | "home_learning_reply";
+          type: "observation_shared" | "new_message" | "permission_slip" | "wall_post_approved" | "absence_acknowledged" | "broadcast_message" | "incident_update" | "daily_summary" | "enrolment_update_reviewed" | "home_learning_idea" | "home_learning_reply" | "feedback_reply";
           title: string;
           body?: string | null;
           href?: string | null;
@@ -3354,7 +3500,7 @@ export interface Database {
           id: string;
           owner_user_id: string;
           recipient_user_id: string;
-          type: "material_order_alert" | "birthday_reminder" | "immunisation_overdue" | "broadcast_message" | "discussion_raised" | "discussion_decided" | "home_learning_tried";
+          type: "material_order_alert" | "birthday_reminder" | "immunisation_overdue" | "broadcast_message" | "discussion_raised" | "discussion_decided" | "home_learning_tried" | "meeting_action" | "meeting_minutes" | "family_feedback";
           title: string;
           body: string | null;
           href: string | null;
@@ -3365,7 +3511,7 @@ export interface Database {
           id?: string;
           owner_user_id: string;
           recipient_user_id: string;
-          type: "material_order_alert" | "birthday_reminder" | "immunisation_overdue" | "broadcast_message" | "discussion_raised" | "discussion_decided" | "home_learning_tried";
+          type: "material_order_alert" | "birthday_reminder" | "immunisation_overdue" | "broadcast_message" | "discussion_raised" | "discussion_decided" | "home_learning_tried" | "meeting_action" | "meeting_minutes" | "family_feedback";
           title: string;
           body?: string | null;
           href?: string | null;

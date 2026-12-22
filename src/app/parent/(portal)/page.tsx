@@ -12,6 +12,7 @@ const NOTIF_ICONS: Record<string, string> = {
   daily_summary: "📋",
   home_learning_idea: "✨",
   home_learning_reply: "📸",
+  feedback_reply: "💌",
   observation_shared: "👁️",
   new_message: "💬",
   permission_slip: "✍️",
