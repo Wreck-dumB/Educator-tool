@@ -763,7 +763,7 @@ function PlaydoughSheet({ text }: { text: string }) {
       <svg viewBox="0 0 760 460" width="100%" style={{ display: "block" }} aria-label={`Playdough outline of ${text}`}>
         <rect x="2" y="2" width="756" height="456" rx="24" fill="none" stroke="#ddd" strokeWidth="3" />
         <text x="380" y="390" fontSize={fontSize} textAnchor="middle" fill="#fff" stroke="#333" strokeWidth="4" fontWeight="bold"
-          style={{ fontFamily: "var(--font-andika), sans-serif" }}>{text}</text>
+          style={{ fontFamily: "var(--font-trace), var(--font-andika), sans-serif" }}>{text}</text>
       </svg>
       {n !== null && (
         <>

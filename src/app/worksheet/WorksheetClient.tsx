@@ -56,11 +56,16 @@ function pickColouringFontSize(nameLength: number, maxWidth: number): number {
   return 40;
 }
 
-// Name recognition, not spelling — always Capitalised-then-lowercase regardless of input casing
+// Name recognition: each part of the name starts with a capital ("Max Taj",
+// "Mary-Jane"). A name typed all in capitals or all lowercase is tidied to
+// Capitalised-then-lowercase; otherwise the educator's own casing is kept, so
+// "McKenzie" or "DeShawn" aren't flattened to "Mckenzie" / "Deshawn".
 function capitaliseName(name: string): string {
   const trimmed = name.trim();
   if (!trimmed) return "Name";
-  return trimmed.charAt(0).toUpperCase() + trimmed.slice(1).toLowerCase();
+  const flat = trimmed === trimmed.toUpperCase() || trimmed === trimmed.toLowerCase();
+  const base = flat ? trimmed.toLowerCase() : trimmed;
+  return base.replace(/(^|[\s-])(\p{L})/gu, (_, sep: string, ch: string) => sep + ch.toUpperCase());
 }
 
 // ─── ImageDisplay ─────────────────────────────────────────────────────────────
@@ -249,7 +254,7 @@ function TraceRow({
     <>
       {label && (
         <text x="0" y={y - 2} fontSize="10" fill="#aaa"
-          fontFamily="var(--font-andika), 'Andika', Arial, sans-serif" style={{ userSelect: "none" }}>
+          fontFamily="var(--font-trace), var(--font-andika), 'Andika', Arial, sans-serif" style={{ userSelect: "none" }}>
           {label}
         </text>
       )}
@@ -262,7 +267,7 @@ function TraceRow({
       )}
       {showText && !singleLine && (
         <text x="4" y={baseline} fontSize={fontSize} fontWeight={dotted ? "normal" : "bold"}
-          fontFamily="var(--font-andika), 'Andika', Arial, sans-serif"
+          fontFamily="var(--font-trace), var(--font-andika), 'Andika', Arial, sans-serif"
           fill={dotted ? "none" : fill}
           stroke={dotted ? fill : undefined}
           strokeWidth={dotted ? fontSize * 0.02 : undefined}
@@ -364,7 +369,7 @@ function NameColouringTemplate({
           textAnchor="middle"
           fontSize={fontSize}
           fontWeight="bold"
-          fontFamily="var(--font-andika), 'Andika', Arial, sans-serif"
+          fontFamily="var(--font-trace), var(--font-andika), 'Andika', Arial, sans-serif"
           fill="#ffffff"
           stroke="#2b2b2b"
           strokeWidth={Math.max(2.5, fontSize * 0.05)}
@@ -428,7 +433,7 @@ function NameLabelTemplate({ name, title, imageUrl, imageStyle }: {
           textAnchor="middle"
           fontSize={fontSize}
           fontWeight="bold"
-          fontFamily="var(--font-andika), 'Andika', Arial, sans-serif"
+          fontFamily="var(--font-trace), var(--font-andika), 'Andika', Arial, sans-serif"
           fill="#2b2b2b"
           style={{ userSelect: "none" }}
         >
@@ -481,7 +486,7 @@ function LetterColouringTemplate({ text, name, title }: { text: string; name: st
           textAnchor="middle"
           fontSize={fontSize}
           fontWeight="bold"
-          fontFamily="var(--font-andika), 'Andika', Arial, sans-serif"
+          fontFamily="var(--font-trace), var(--font-andika), 'Andika', Arial, sans-serif"
           fill="#ffffff"
           stroke="#2b2b2b"
           strokeWidth={Math.max(2.5, fontSize * 0.05)}
