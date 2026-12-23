@@ -2,6 +2,10 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Clean hollow letters (2026-12-23, commit 9c96127)
+- Hollow/dotted name letters (name tracing row 1, name + letter colouring) showed crossed lines where letter parts meet: stock Andika builds K, t, f, x, y, R, Q, 4 from overlapping pieces. Now worksheet + parent print pages use "SparkPlay Trace" (src/app/worksheet/fonts, Andika with overlaps merged, renamed per OFL), Andika fallback for rarer letters. Rebuild: scripts/build-trace-font.py (needs fonttools, brotli, skia-pathops).
+- Also fixed: colouring sheets lowercased everything after the first letter ("Max Taj" → "Max taj", "McKenzie" → "Mckenzie").
+
 ## ✅ Dan's Trial Centre (2026-12-22)
 - Real trial centre for inviting families by hand before the domain/email exist. `node scripts/setup-trial-centre.mjs` (safe to re-run). Held by placeholder owner krondor2024+trialcentre@gmail.com (director_user_id is unique per centre); Dan's d.rust92@outlook.com is a Director there and switches centres from the menu (working centre set to it).
 - Sample parent Casey (krondor2024+casey@gmail.com; Dan changed the password, script never resets it) linked to child Finn in Main Room, all details blank so his mum fills them in at /parent/enrolment (Director approves). Check: `node playwright/qa-trial-casey.script.js` (set CASEY_PASSWORD first).
