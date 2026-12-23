@@ -106,9 +106,13 @@ for (const [userId, label] of [[owner, "owner"], [dan.id, "dan"]]) {
 // Dan changes each at /reset-password. Re-running never resets a password and
 // never changes a role Dan has set on the Staff page.
 const EDUCATORS = [
-  { email: "krondor2024+bec@gmail.com", name: "Bec" },
-  { email: "krondor2024+lil@gmail.com", name: "Lil" },
-  { email: "krondor2024+chelle@gmail.com", name: "Chelle" },
+  { email: "krondor2024+bec@gmail.com", name: "Bec", role: "staff" },
+  { email: "krondor2024+lil@gmail.com", name: "Lil", role: "staff" },
+  { email: "krondor2024+chelle@gmail.com", name: "Chelle", role: "staff" },
+  // Holiday trial on their own laptops (added 2026-12-23).
+  { email: "krondor2024+claire@gmail.com", name: "Claire", role: "director" },
+  { email: "krondor2024+amber@gmail.com", name: "Amber", role: "director" },
+  { email: "krondor2024+courtney@gmail.com", name: "Courtney", role: "2ic" },
 ];
 for (const ed of EDUCATORS) {
   const id = await ensureUser(ed.email, ed.name, "", caseyPassword);
@@ -118,7 +122,7 @@ for (const ed of EDUCATORS) {
     await admin.from("staff_memberships").select("id").eq("service_id", service.id).eq("user_id", id).maybeSingle(),
     `find membership ${ed.name}`,
   );
-  if (!existing) must(await admin.from("staff_memberships").insert({ service_id: service.id, user_id: id, role: "staff" }), `membership ${ed.name}`);
+  if (!existing) must(await admin.from("staff_memberships").insert({ service_id: service.id, user_id: id, role: ed.role }), `membership ${ed.name}`);
 }
 
 if (fresh) {
@@ -150,4 +154,4 @@ must(await admin.from("profiles").update({ working_service_id: service.id }).eq(
 console.log(`${fresh ? "Created" : "Refreshed"} "${CENTRE_NAME}" (service ${service.id}).`);
 console.log(`  Director: ${DAN_EMAIL} (switch centres from the menu)`);
 console.log(`  Parent:   Casey — ${CASEY_EMAIL}, linked to Finn`);
-console.log(`  Educators: ${EDUCATORS.map((e) => `${e.name} — ${e.email}`).join(", ")}`);
+console.log(`  Staff: ${EDUCATORS.map((e) => `${e.name} (${e.role}) — ${e.email}`).join(", ")}`);

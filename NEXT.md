@@ -10,6 +10,7 @@ Parked ideas and planned work, so nothing gets lost between sessions.
 - Real trial centre for inviting families by hand before the domain/email exist. `node scripts/setup-trial-centre.mjs` (safe to re-run). Held by placeholder owner krondor2024+trialcentre@gmail.com (director_user_id is unique per centre); Dan's d.rust92@outlook.com is a Director there and switches centres from the menu (working centre set to it).
 - Sample parent Casey (krondor2024+casey@gmail.com; Dan changed the password, script never resets it) linked to child Finn in Main Room, all details blank so his mum fills them in at /parent/enrolment (Director approves). Check: `node playwright/qa-trial-casey.script.js` (set CASEY_PASSWORD first).
 - Educators Bec / Lil / Chelle (krondor2024+bec|lil|chelle@gmail.com, role staff, created 2026-12-23 with TEST_LOGIN_PASSWORD for Dan to change at /reset-password). Off-shift lock applies: they see children only after signing in for a shift.
+- Holiday trial (2026-12-23): Claire + Amber (director), Courtney (2ic) on krondor2024+claire|amber|courtney@gmail.com, TEST_LOGIN_PASSWORD to start. Directors must set up two-step login (authenticator app) at first login (centre has require_director_mfa on).
 - Manual family invites: child page → invite email → copy link → send yourself → family signs up → `node scripts/confirm-invited-parent.mjs <email>` (only confirms emails with a pending invite) → family logs in and accepts. Retire this once Resend SMTP is live.
 
 ## ✅ Staff meetings (2026-12-22, migrations 0110 + 0111, commit 49fff9b)
