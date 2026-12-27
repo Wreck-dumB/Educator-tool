@@ -2,6 +2,13 @@
 
 Parked ideas and planned work, so nothing gets lost between sessions.
 
+## ✅ Weekly Review — 2026-12-28
+- Deps: `npm audit fix` (lockfile only, no package.json change) cleared mammoth (high), ws (high), cross-spawn (critical, transitive), brace-expansion (high) plus moderate semver/terser/glob/minimatch. `tsc --noEmit` and `next build` pass.
+- FLAGGED, not applied: parse5 → jsdom → fabric (high, DoS on malformed surrogate pairs). Only fix offered is `fabric@5.5.2`, a major downgrade from 6/7. Low real risk unless fabric/jsdom parses untrusted HTML server-side; check before deciding.
+- Competitors: nothing notable found for Xplor, Storypark, OWNA, Lillio etc. in the last 2 weeks (searches only returned review-aggregator pages; no dated release/pricing news). Not padding.
+- Regulation: no new changes due. Already in force: NQS QA2/QA7 child-safety changes (1 Jan 2026) and 27 Feb 2026 reforms (WWCC required before starting, staff must notify provider of WWCC status change, mandatory child safety training, no personal devices with children, national worker register). Worth confirming the staff-checks tracker covers WWCC-change notification and training. Source: acecqa.gov.au child safety reforms pages.
+- AI tooling: nothing notable found.
+
 ## ✅ Clean hollow letters (2026-12-23, commit 9c96127)
 - Hollow/dotted name letters (name tracing row 1, name + letter colouring) showed crossed lines where letter parts meet: stock Andika builds K, t, f, x, y, R, Q, 4 from overlapping pieces. Now worksheet + parent print pages use "SparkPlay Trace" (src/app/worksheet/fonts, Andika with overlaps merged, renamed per OFL), Andika fallback for rarer letters. Rebuild: scripts/build-trace-font.py (needs fonttools, brotli, skia-pathops).
 - Also fixed: colouring sheets lowercased everything after the first letter ("Max Taj" → "Max taj", "McKenzie" → "Mckenzie").
